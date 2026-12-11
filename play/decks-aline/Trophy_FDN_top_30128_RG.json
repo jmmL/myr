@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_30128_RG",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 0b3aca7fbe5e40a3854157de32437fc2:0, player win-rate bucket 0.64 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Ambush Wolf",
+      "count": 1
+    },
+    {
+      "name": "Ashroot Animist",
+      "count": 1
+    },
+    {
+      "name": "Beast-Kin Ranger",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 2
+    },
+    {
+      "name": "Broken Wings",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 2
+    },
+    {
+      "name": "Bushwhack",
+      "count": 2
+    },
+    {
+      "name": "Cackling Prowler",
+      "count": 1
+    },
+    {
+      "name": "Campus Guide",
+      "count": 1
+    },
+    {
+      "name": "Dragon Trainer",
+      "count": 1
+    },
+    {
+      "name": "Elfsworn Giant",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Firebrand",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 9
+    },
+    {
+      "name": "Gnarlid Colony",
+      "count": 2
+    },
+    {
+      "name": "Gorehorn Raider",
+      "count": 1
+    },
+    {
+      "name": "Loot, Exuberant Explorer",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Searslicer Goblin",
+      "count": 1
+    },
+    {
+      "name": "Slumbering Cerberus",
+      "count": 1
+    },
+    {
+      "name": "Spinner of Souls",
+      "count": 1
+    },
+    {
+      "name": "Strongbox Raider",
+      "count": 1
+    }
+  ]
+}

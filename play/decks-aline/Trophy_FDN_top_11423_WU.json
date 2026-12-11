@@ -1,0 +1,79 @@
+{
+  "name": "Trophy_FDN_top_11423_WU",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck d8b22fa523b14079ad306ba4419b84be:0, player win-rate bucket 0.64 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Empyrean Eagle",
+      "count": 3
+    },
+    {
+      "name": "Erudite Wizard",
+      "count": 1
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 1
+    },
+    {
+      "name": "Faebloom Trick",
+      "count": 2
+    },
+    {
+      "name": "Fleeting Distraction",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 1
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Lightshell Duo",
+      "count": 1
+    },
+    {
+      "name": "Luminous Rebuke",
+      "count": 2
+    },
+    {
+      "name": "Mocking Sprite",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Refute",
+      "count": 2
+    },
+    {
+      "name": "Skyknight Squire",
+      "count": 1
+    },
+    {
+      "name": "Spectral Sailor",
+      "count": 2
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Uncharted Voyage",
+      "count": 2
+    }
+  ]
+}

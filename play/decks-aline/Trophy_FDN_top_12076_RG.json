@@ -1,0 +1,99 @@
+{
+  "name": "Trophy_FDN_top_12076_RG",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 03fe9a33008542f488f0c6167708b217:0, player win-rate bucket 0.62 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Affectionate Indrik",
+      "count": 1
+    },
+    {
+      "name": "Beast-Kin Ranger",
+      "count": 2
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Burnished Hart",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 1
+    },
+    {
+      "name": "Bushwhack",
+      "count": 2
+    },
+    {
+      "name": "Chandra, Flameshaper",
+      "count": 1
+    },
+    {
+      "name": "Courageous Goblin",
+      "count": 1
+    },
+    {
+      "name": "Elvish Regrower",
+      "count": 1
+    },
+    {
+      "name": "Flamewake Phoenix",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Goblin Boarders",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Heartfire Immolator",
+      "count": 1
+    },
+    {
+      "name": "Incinerating Blast",
+      "count": 1
+    },
+    {
+      "name": "Mossborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Shivan Dragon",
+      "count": 1
+    },
+    {
+      "name": "Slumbering Cerberus",
+      "count": 2
+    },
+    {
+      "name": "Spitfire Lagac",
+      "count": 1
+    },
+    {
+      "name": "Sure Strike",
+      "count": 1
+    },
+    {
+      "name": "Wildwood Scourge",
+      "count": 1
+    }
+  ]
+}

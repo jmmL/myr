@@ -1,0 +1,87 @@
+{
+  "name": "Trophy_FDN_top_07579_WB",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 6517555a1bdc42f7bd7faf1087418be2:0, player win-rate bucket 0.60 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Ajani's Pridemate",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 1
+    },
+    {
+      "name": "Bloodthirsty Conqueror",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Angel",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Elenda, Saint of Dusk",
+      "count": 2
+    },
+    {
+      "name": "Fiendish Panda",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 2
+    },
+    {
+      "name": "Hungry Ghoul",
+      "count": 2
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 1
+    },
+    {
+      "name": "Luminous Rebuke",
+      "count": 3
+    },
+    {
+      "name": "Macabre Waltz",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Sanguine Syphoner",
+      "count": 1
+    },
+    {
+      "name": "Soul-Shackled Zombie",
+      "count": 1
+    },
+    {
+      "name": "Sun-Blessed Healer",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Vampire Nighthawk",
+      "count": 1
+    }
+  ]
+}

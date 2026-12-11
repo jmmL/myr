@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_13299_WG",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 66099e5194cc4687bbaead293ecc5f0d:0, player win-rate bucket 0.60 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Anthem of Champions",
+      "count": 1
+    },
+    {
+      "name": "Banishing Light",
+      "count": 2
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Eager Trufflesnout",
+      "count": 1
+    },
+    {
+      "name": "Elvish Regrower",
+      "count": 2
+    },
+    {
+      "name": "Felidar Savior",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Garruk's Uprising",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Paladin",
+      "count": 1
+    },
+    {
+      "name": "Joust Through",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 3
+    },
+    {
+      "name": "Nessian Hornbeetle",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Preposterous Proportions",
+      "count": 1
+    },
+    {
+      "name": "Quakestrider Ceratops",
+      "count": 1
+    },
+    {
+      "name": "Quick-Draw Katana",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Spinner of Souls",
+      "count": 1
+    },
+    {
+      "name": "Sun-Blessed Healer",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_29671_WBpU",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 1e4681b12da8465194016bb79b4cd771:1, player win-rate bucket 0.72 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Arbiter of Woe",
+      "count": 1
+    },
+    {
+      "name": "Banishing Light",
+      "count": 4
+    },
+    {
+      "name": "Burglar Rat",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 2
+    },
+    {
+      "name": "Felidar Savior",
+      "count": 1
+    },
+    {
+      "name": "Fiendish Panda",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 1
+    },
+    {
+      "name": "Kykar, Zephyr Awakener",
+      "count": 1
+    },
+    {
+      "name": "Macabre Waltz",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 6
+    },
+    {
+      "name": "Prideful Parent",
+      "count": 4
+    },
+    {
+      "name": "Ravenous Amulet",
+      "count": 1
+    },
+    {
+      "name": "Reassembling Skeleton",
+      "count": 1
+    },
+    {
+      "name": "Squad Rallier",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Tragic Banshee",
+      "count": 2
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    }
+  ]
+}

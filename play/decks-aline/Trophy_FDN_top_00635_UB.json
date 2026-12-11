@@ -1,0 +1,99 @@
+{
+  "name": "Trophy_FDN_top_00635_UB",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 63e48048e61f4888ba8ef5326a6c6b42:0, player win-rate bucket 0.62 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Abyssal Harvester",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 1
+    },
+    {
+      "name": "Billowing Shriekmass",
+      "count": 2
+    },
+    {
+      "name": "Burglar Rat",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Inkmage",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Dreadwing Scavenger",
+      "count": 3
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faebloom Trick",
+      "count": 2
+    },
+    {
+      "name": "Gutless Plunderer",
+      "count": 1
+    },
+    {
+      "name": "High-Society Hunter",
+      "count": 1
+    },
+    {
+      "name": "Hungry Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Infernal Vessel",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Revenge of the Rats",
+      "count": 1
+    },
+    {
+      "name": "Rune-Sealed Wall",
+      "count": 1
+    },
+    {
+      "name": "Spectral Sailor",
+      "count": 1
+    },
+    {
+      "name": "Stab",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Tragic Banshee",
+      "count": 1
+    },
+    {
+      "name": "Zul Ashur, Lich Lord",
+      "count": 1
+    }
+  ]
+}

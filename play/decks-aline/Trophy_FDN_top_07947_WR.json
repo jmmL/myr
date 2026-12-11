@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_07947_WR",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 499182eadace4dcda7b0aa2400615ac5:0, player win-rate bucket 0.86 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Ajani's Pridemate",
+      "count": 1
+    },
+    {
+      "name": "Banishing Light",
+      "count": 2
+    },
+    {
+      "name": "Battlesong Berserker",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 2
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Angel",
+      "count": 2
+    },
+    {
+      "name": "Felidar Savior",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 2
+    },
+    {
+      "name": "Frenzied Goblin",
+      "count": 1
+    },
+    {
+      "name": "Goblin Boarders",
+      "count": 2
+    },
+    {
+      "name": "Goblin Surprise",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Heroic Reinforcements",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Paladin",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 6
+    },
+    {
+      "name": "Plains",
+      "count": 9
+    },
+    {
+      "name": "Resolute Reinforcements",
+      "count": 1
+    },
+    {
+      "name": "Skyknight Squire",
+      "count": 1
+    },
+    {
+      "name": "Squad Rallier",
+      "count": 1
+    },
+    {
+      "name": "Sun-Blessed Healer",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_28789_BR",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 2081826a0ed345d794576da2aa16223d:0, player win-rate bucket 0.64 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Arbiter of Woe",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 2
+    },
+    {
+      "name": "Battlesong Berserker",
+      "count": 1
+    },
+    {
+      "name": "Burglar Rat",
+      "count": 3
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Gutless Plunderer",
+      "count": 1
+    },
+    {
+      "name": "Hungry Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 1
+    },
+    {
+      "name": "Krenko, Mob Boss",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Perforating Artist",
+      "count": 1
+    },
+    {
+      "name": "Pilfer",
+      "count": 1
+    },
+    {
+      "name": "Ravenous Amulet",
+      "count": 1
+    },
+    {
+      "name": "Rise of the Dark Realms",
+      "count": 1
+    },
+    {
+      "name": "Stromkirk Bloodthief",
+      "count": 1
+    },
+    {
+      "name": "Strongbox Raider",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Tragic Banshee",
+      "count": 2
+    },
+    {
+      "name": "Vampire Gourmand",
+      "count": 1
+    }
+  ]
+}

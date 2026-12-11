@@ -1,0 +1,71 @@
+{
+  "name": "Trophy_FDN_top_05885_WR",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck edea44722a5b4772afb9dd32a1a14e08:0, player win-rate bucket 0.68 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Felidar Savior",
+      "count": 2
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 1
+    },
+    {
+      "name": "Goblin Surprise",
+      "count": 2
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Gorehorn Raider",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 4
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 3
+    },
+    {
+      "name": "Heroic Reinforcements",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Paladin",
+      "count": 2
+    },
+    {
+      "name": "Luminous Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 6
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Prideful Parent",
+      "count": 2
+    },
+    {
+      "name": "Savannah Lions",
+      "count": 1
+    },
+    {
+      "name": "Youthful Valkyrie",
+      "count": 2
+    }
+  ]
+}

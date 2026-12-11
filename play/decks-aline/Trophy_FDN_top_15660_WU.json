@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_15660_WU",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck a6431d6104ef4adabc2be949a201c9d6:0, player win-rate bucket 0.64 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Banishing Light",
+      "count": 3
+    },
+    {
+      "name": "Campus Guide",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Inkmage",
+      "count": 1
+    },
+    {
+      "name": "Curator of Destinies",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Angel",
+      "count": 1
+    },
+    {
+      "name": "Elementalist Adept",
+      "count": 2
+    },
+    {
+      "name": "Erudite Wizard",
+      "count": 1
+    },
+    {
+      "name": "Faebloom Trick",
+      "count": 1
+    },
+    {
+      "name": "Felidar Savior",
+      "count": 1
+    },
+    {
+      "name": "Homunculus Horde",
+      "count": 1
+    },
+    {
+      "name": "Icewind Elemental",
+      "count": 2
+    },
+    {
+      "name": "Inspiring Paladin",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Lightshell Duo",
+      "count": 1
+    },
+    {
+      "name": "Mischievous Mystic",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Serra Angel",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Uncharted Voyage",
+      "count": 1
+    },
+    {
+      "name": "Youthful Valkyrie",
+      "count": 1
+    }
+  ]
+}

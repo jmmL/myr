@@ -1,0 +1,33 @@
+# Runtime card scripts (GPL-3.0, fetched via `make cards`)
+/.cards/
+
+# Local datasets, models, and run artifacts
+/data/
+/models/
+/runs/
+/organic/runs/
+*.pt
+*.orgw
+*.dzgw
+*.npy
+*.npz
+*.log
+
+# Compiled outputs and cgo headers
+/play/bin/
+/organic/liborganic.h
+*.dylib
+*.so
+*.o
+
+# Browser arena runtime caches
+/play/art/
+/play/data/
+
+# Python / OS / IDE junk
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+.DS_Store

@@ -1,0 +1,99 @@
+{
+  "name": "Trophy_FDN_top_29396_UG",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 840b82ea54aa4267be17fe22b4f3b857:0, player win-rate bucket 0.72 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Aegis Turtle",
+      "count": 1
+    },
+    {
+      "name": "Ambush Wolf",
+      "count": 2
+    },
+    {
+      "name": "Bigfin Bouncer",
+      "count": 1
+    },
+    {
+      "name": "Brineborn Cutthroat",
+      "count": 1
+    },
+    {
+      "name": "Broken Wings",
+      "count": 1
+    },
+    {
+      "name": "Bushwhack",
+      "count": 1
+    },
+    {
+      "name": "Dwynen, Gilt-Leaf Daen",
+      "count": 1
+    },
+    {
+      "name": "Eager Trufflesnout",
+      "count": 1
+    },
+    {
+      "name": "Faebloom Trick",
+      "count": 1
+    },
+    {
+      "name": "Felling Blow",
+      "count": 2
+    },
+    {
+      "name": "Fleeting Distraction",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Heraldic Banner",
+      "count": 1
+    },
+    {
+      "name": "Icewind Elemental",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Lightshell Duo",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Refute",
+      "count": 2
+    },
+    {
+      "name": "Sire of Seven Deaths",
+      "count": 1
+    },
+    {
+      "name": "Strix Lookout",
+      "count": 2
+    },
+    {
+      "name": "Sylvan Scavenging",
+      "count": 1
+    },
+    {
+      "name": "Treetop Snarespinner",
+      "count": 1
+    },
+    {
+      "name": "Wary Thespian",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Things we can change</title>
+<meta name="claude:search" content="A map of every setting in the card-game bot research that could be changed, grouped by area, each with the experiments that tried it and whether it helped, hurt or made no difference. Coloured cells summarise each setting; a filterable list below gives the details. Also called the dials map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference map the user scans to see what has and hasn't been tried
+   IDEA an engineering datasheet / patch panel: every dial on the rig, lit by what we know about it
+   PICTURE the coverage map: every dial as a labelled cell in three columns (bot, gym, evaluation), coloured by status
+   COLOUR cobalt title strip, white ground, black ink, pale cobalt zones; status colours green / cobalt / grey / red / hollow
+   TYPE Space Grotesk 600 display + Inter text
+   LAYOUT strip with title and tally; map full width in three columns (one on phones); filters; detailed list below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111318,#e8ebf5);--mute:light-dark(#5a6072,#9aa3bd);--zone:light-dark(#eef2ff,#121830);--rule:light-dark(#d5dcf2,#232c4a);--cob:#1240e0;--cobt:light-dark(#1240e0,#6f8dff);--helped:light-dark(#0b8a4c,#3fcf88);--measured:light-dark(#1240e0,#6f8dff);--none:light-dark(#8a90a2,#7a8199);--hurt:light-dark(#d23a1e,#ff6a4d);--planned:light-dark(#b87900,#f0b53c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--cob);color:#fff}
+.strip h1{font-size:clamp(32px,4.6vw,48px);text-wrap:balance;max-width:20ch}
+.strip p{margin:12px 0 0;max-width:68ch;color:#dfe6ff}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tally div{background:rgba(255,255,255,.1);border-radius:6px;padding:10px 12px}
+.tally b{display:block;font:600 28px/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.tally span{font-size:13px;color:#dfe6ff}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.col{background:var(--zone);border-radius:8px;padding:16px}
+.col h2{font-size:22px}
+.col>p{margin:2px 0 12px;font-size:14px;color:var(--mute)}
+.grp{margin-top:12px}
+.grp h3{font:600 13px/1.3 Inter,sans-serif;color:var(--mute);margin-bottom:6px}
+.cells{display:flex;flex-wrap:wrap;gap:6px}
+.cell{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;border-radius:5px;font-size:13px;line-height:1.25;color:#fff;text-decoration:none;border:2px solid transparent}
+.cell:focus-visible,.fbtn:focus-visible{outline:3px solid var(--cobt);outline-offset:2px}
+.cell.dim{opacity:.18}
+.st-helped{background:var(--helped)}
+.st-measured{background:var(--measured)}
+.st-none{background:var(--none)}
+.st-hurt{background:var(--hurt)}
+.st-planned{background:repeating-linear-gradient(135deg,var(--planned) 0 6px,color-mix(in srgb,var(--planned) 70%,var(--bg)) 6px 12px)}
+.st-untried{background:transparent;color:var(--ink);border-color:var(--ink);border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 0}
+.fbtn{font:500 14px Inter,sans-serif;min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.fbtn[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dot{width:14px;height:14px;border-radius:3px;flex:none}
+.legend input{font:16px Inter,sans-serif;min-height:44px;padding:6px 12px;border:1px solid var(--rule);border-radius:22px;background:var(--bg);color:var(--ink);flex:1 1 220px;max-width:340px}
+.area{margin-top:36px}
+.area>h2{font-size:clamp(26px,3vw,34px);padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.sub{font:600 18px/1.3 "Space Grotesk",sans-serif;margin:24px 0 4px;color:var(--cobt)}
+.dial{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 28px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.dial h3{font-size:18px}
+.dial .what{font-size:14px;color:var(--mute);margin-top:4px}
+.badge{display:inline-block;margin-top:8px;font-size:12px;padding:2px 8px;border-radius:4px;color:#fff}
+.now{margin:0 0 6px}
+.now b,.next b{font-weight:600}
+.tries{list-style:none;margin:6px 0;padding:0}
+.tries li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;padding:3px 0}
+.tag{font:600 12px/1.6 Inter,sans-serif;padding:0 7px;border-radius:4px;color:#fff;white-space:nowrap}
+.tag.st-untried{color:var(--ink)}
+.next{margin:6px 0 0;color:var(--ink)}
+.next span{color:var(--mute)}
+.empty{padding:24px 0;color:var(--mute)}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dial{grid-template-columns:minmax(0,1fr)}.tally b{font-size:22px}}
+@media(prefers-reduced-motion:no-preference){.cell{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header class="band strip">
+  <div class="wrap top">
+    <div>
+      <h1>We've tuned the training a lot, and barely touched how the bot sees and decides</h1>
+      <p>Every dial we could turn on the bot, the gym it trains in, and how we judge it. Colour shows what we know about each one from experiments 001–048. Click a dial for details.</p>
+    </div>
+    <div class="tally" id="tally"></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="map" id="map"></div>
+    <div class="legend" id="legend" role="group" aria-label="Filter by status"></div>
+    <div id="list"></div>
+    <p class="empty" id="empty" hidden>No dials match that filter.</p>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Words used here: <b>the bot</b> is the whole player (model + search + settings); <b>the model</b> is the trained network, with a policy head (odds for each move) and a value head (chance of winning); <b>search</b> is the lookahead code around it; <b>the gym</b> is the training environment (the dirac engine plus its harness). Results are scores between two bots on the same deals with seats swapped; 50% means no difference. g011 is the current best model.</p>
+    <p>Source: <code>experiments/INDEX.tsv</code> and reports, as of 5 December 2026. The page lives at <code>experiments/dials/index.html</code>; update it when an experiment turns a dial.</p>
+  </div>
+</footer>
+
+<script>
+{
+const ST={helped:"Helped",measured:"Real effect, not adopted",none:"No clear effect",hurt:"Made it worse",planned:"Planned or running",untried:"Not tried"};
+const RANK=["helped","measured","none","hurt","planned","untried"];
+/* d: [id, name, what it means, now, tries [[exp, text, status]], not-yet-tried options] */
+const AREAS=[
+{k:"bot",t:"The bot",p:"The player at the table: model, search and what each decides.",g:[
+ {t:"Model (the trained network)",d:[
+  ["m-size","Size","How wide and how many layers the network has.","64 wide, 2 layers (a4); g011 was 64 wide, 1 layer.",[["019","128 wide, no search: no difference","none"],["044 · 046","256 wide × 3 layers: about +2–3 points at the same search, but 17× slower per move, so it loses at equal thinking time","measured"],["044","384 wide × 3 layers: no gain; not enough training data to fill it","none"],["047","Bigger model vs g011, both at about 1 second per move: level so far (49% over 50 pairs), too few games to tell. 048 suggests it loses by about 3 points: in 1 second it gets 260 simulations, and g011's extra search is worth more than the bigger model's gain","none"],["083","a4 grown to 128 wide × 4 layers (4.8× the weights), starting as exactly a4: 3.3 hours of training never got past a4 (48% without search). With search at about 40% of a4's thinking time it scored 49%. No gain shown at this amount of training (82,000 games); a longer run could still differ, but the flat curve points at the training recipe first","none"]],"Size it for a GPU once moves are evaluated in batches."],
+  ["m-shape","How it reads the game","How a position is turned into numbers for the network.","Each visible card becomes its own vector; the vectors are summed and maxed per zone (my board, their board, my hand, the stack), plus a bag of hashed facts and 92 numbers. Cards never look at each other before pooling.",[["050","a1: every visible card looks at every other card (2 attention layers), with links for attached, blocking and targets; beat the heuristic bot 64% after 220k games","helped"]],"Links between cards, such as blocking, targeting or attached (Basilisk 3); attention across cards (manabot, Ataraxos)."],
+  ["m-cards","Card knowledge","What the model knows about each card before it has played with it.","Printed facts (type, cost, power and toughness, keywords) plus the card's name hashed to a learned vector that starts random. Only instants and sorceries get a tag for what they do; a creature's or permanent's abilities (enters-the-battlefield effects, triggers, activated abilities) are invisible except through its name.",[["050","a1 reads every card's compiled rules (trigger, cost, targets, each step) and learns what they mean from its own games: part of the first bot to beat the heuristic bot with no help (64%)","helped"]],"Rules text turned into structured features (gorge already compiles every card's abilities), so it knows what a card does; how good a card is stays learned from its own games. Card ratings and human games are ruled out: the aim is organic learning."],
+  ["m-actions","How moves are described","How each option is shown to the model so it can score it.","Gorge's option list. Each option carries its own card's vector and one related card (e.g. the attacker a blocker would block). An attack or block plan is scored as one set from a snapshot taken before any creature is assigned.",[["050","a1: each option points at the cards it uses and targets, one decision per creature; beat the heuristic bot 64%","helped"]],"Moves that point at the specific cards involved; one decision per creature."],
+  ["m-heads","Outputs (heads)","What the network predicts.","Policy head and value head.",[["074", "A training-only output that guesses the opponent's main colours and hand cards (a4 test, arm C): learned well (colour guess from chance to nearly right), but the bot did not get stronger: 0.472 vs plain training", "none"],["023","Training-only heads that learn from the true hidden state: cancelled before running","planned"],["043","Belief head that guesses the opponent's hand: registered, not run","planned"]],"Turns left and final life totals; a head that models a non-copy opponent."],
+  ["m-memory","Memory of earlier turns","Whether the model knows what happened before this moment.","None. It sees only the current position.",[],"A short history of recent actions; a running state carried through the game."],
+  ["m-soup","Averaging saved models","Blending the weights of several checkpoints into one.","Not used.",[["021","Average of g009–g011: 48%, no gain","none"]],""]]},
+ {t:"Search (the lookahead)",d:[
+  ["s-onoff","Use search or not","Whether the bot thinks ahead, or the model alone picks each move.","Search at play time and in training.",[["008","Model trained without search scored 34–36% against g011 with search, at the same CPU","hurt"],["027","Gains in raw model play (+3.5 points) vanished once search was added","measured"],["054","a2 plus search: beats itself without search (58% at 8 simulations, 62% at 100) and beats g011 at 100 simulations each (64%). Without search it is level with g011 at 100 (51%)","helped"],["054","a3 + search at 560 simulations vs g011 at 5,000, both about 1 second per move (g011's smaller model gets about 9× more simulations): level, 51% ± 5 over 100 pairs on unseen decks. Not stronger, so g011 stays the crowned-bot record","measured"],["058","a3 + search vs g011 at 100 simulations each, on unseen decks: 59% ± 3.5 over 300 pairs. a3's lead at equal simulations holds beyond its training decks","helped"],["060","a3 + play-out search (16 imagined games per candidate move) vs a3 alone: 72.5% ± 5 over 100 pairs on unseen decks","helped"]],"Train without search for millions of games, add search only to play (Basilisk, Ataraxos)."],
+  ["s-algo","Search method","The algorithm used to look ahead.","The crowned bot (since 060): play-out search, each candidate move tried in 144 short imagined games with a3 playing both sides. g011 and a3's older bot: an AlphaZero-style tree.",[["057","Imagined opponent who can't see our hand (switch OppFair at 50%): 41.5% vs plain g011 (±4.0). Half the simulations stop counting for our own moves, so part of the loss is fewer effective simulations","hurt"],["060","Play-out search (Ataraxos-style: guess the hidden cards, play each move forward two turns with a3 on both sides, nudge a3's odds by the results) vs a3's tree search at equal time: 55.0% ± 2.4 over 300 pairs. Predicted 55%","helped"],["060","The same bot vs g011 at 5,000 simulations, both at about 1 second per move: 54.5% ± 3.3 over 300 pairs. The first a-line bot to beat g011 at the 1 second budget; now the crowned bot (a3-po in the a-line arena)","helped"]],"More imagined games per move now that a3 runs in Go (065); Gumbel AlphaZero; information-set tree search."],
+  ["s-sims","Simulations per move","How many imagined continuations it tries before moving.","100 in training and tests (about 40 ms). You accept about 1 s per move.",[[["066","Play-out search spending its imagined games on the promising moves (halving) instead of equally, same total: 0.495, no change (188 of 200 pairs split). The search's choice is already settled at 144 per move","none"],["045","200 vs 100: no measurable gain (50.8%)","none"],["045","400 vs 100: +4.8 points (54.8%)","measured"],["006","400 on a quarter of training positions: worse (48.3%)","hurt"],["047","About 5,000 (1 second per move) vs 100: 55% over 50 pairs, no better than 400 so far","none"],["048","1,600 vs 400: +2.6 points (52.6%). 5,000 vs 1,600: about +1.8 (51.8%, not certain). Each 4× buys about half the last step, but gains haven't stopped: the full 1 second (about 5,000) is worth roughly +9 points over 100","measured"],["059","a3 + search: 560 vs 100 simulations scores 58.5% ± 4 (100 pairs, unseen decks). a3 gains as much from 5.6× the simulations as g011 does from 50×, so a faster a3 search would pay","measured"],["062","a3 + search split into 8 smaller trees run side by side: 3.4× the simulations per second, but at equal time it scored 44% vs one tree (25 pairs) and 47% vs g011 (75 pairs; one tree scored 49% on the same deals). Many shallow trees lose to one deep one","hurt"],["065","Play-out search (the crowned bot) with the model run in Go: only 1.2× faster than Python, because stepping the imagined games is the slow part, not the model. So no extra play-outs fit and nothing was played for score. Also found: at 144 play-outs the crowned bot thinks about 0.35 s per move, a third of the 1 s budget, so it has room for 2.5–3× more","measured"],["070","Crowned bot given its full 1 second (340 play-outs per candidate instead of 144): 51% ± 3.4 over 50 pairs, then stopped by you. 47 of 50 deals split, so the extra play-outs almost never change who wins. Not adopted; 144 stays","none"],["071","Play-out search with its imagined games run on 8 threads at once (each thread also asks a3 itself): 1.74× faster than Python (0.22 s vs 0.38 s per move at 144 play-outs), same moves. Corrects 065: the slow part was threads waiting on each other, not stepping the games. The limit now is the Mac's cores (4 fast, 6 slow)","measured"]],"Use the whole 1 second at play time; self-play at 400–1,600 simulations for sharper training targets."],
+  ["s-cands","Which moves it compares","The set of options search chooses between.","The heuristic's move plus up to 5 others. Land plays never. Attacks only as whole plans: none, all-in, or one creature changed.",[["054","a2 with search: comparing attacks and blocks as whole plans made it worse than no search (30–36%); comparing them one creature at a time, the way the new model picks, made it better (58–62%)","helped"],["054","Training a3 to copy search's choices: search never offers land plays beside spells, so every lesson said 'don't play the land'. In 10 updates the bot stopped playing lands (land drops 96% → 25%) and lost every game. Fixed: moves search didn't compare are left alone in training","hurt"],["060","Play-out search compares every legal move a3 offers, land plays included (a3's top 16; about 3 per decision). It overrules a3's land choice in about 9–11% of land decisions. Part of why it beat the tree search's 6-move list, but not tested on its own","measured"]],"Every legal move; one decision per attacker and blocker (dirac has a switch for this); land plays (also a switch)."],
+  ["s-filler","Who plays the other moves","Inside each imagined game, who decides the moves search doesn't handle.","g011's tree search: the hand-written heuristic. The crowned bot's play-out search: a3 itself, for both players.",[["060","a3 plays both sides of every imagined game, no heuristic anywhere: this search beat a3's tree search and g011 at 1 second per move","helped"]],"A stronger model (a4) for both players."],
+  ["s-belief","Guessing hidden cards","How search fills in the opponent's hand and deck.","Random decks from our 28k decklists that match the opponent's colours. They contain about 27% of the cards the opponent has shown.",[["022","Weight decks by the cards already seen: cancelled before running","planned"],["056","A guesser network trained on a3's own games (not used in play yet): on decks it never saw it guesses the opponent's hand 23% better than the deck list search uses now, and whether they hold removal 16% better. On randomly built decks it keeps most of its card-guessing edge but overestimates how much removal they carry","measured"],["057","Upper bound: g011's search told the opponent's real hand in every imagined world scored 50.5% against itself (±4.7). Perfect guessing buys this search nothing at 100 sims","none"],["060","Play-out search told the opponent's real hand: 75.5% vs 72.5% with honest guesses (both vs a3 alone, 100 pairs). Within noise: a better guesser would buy little yet","none"]],"A trained model that guesses the opponent's cards (Ataraxos)."],
+  ["s-leaf","Judging an imagined position","How search scores a position it reaches.","Tree search: the value head, once, a few moves ahead. Play-out search: play forward two turns with a3, then the value head.",[["060","Play-out search plays about 14 a3 decisions forward (2 turns), then a3's value head scores the position; 14% of imagined games reach the real end. Part of the bot that beat g011 at 1 second per move","helped"],["072","A separate, bigger model trained only to judge positions, on 79,000 of a3's own games: predicted results worse than a3's value head, and no better than an a3-sized one trained the same way. Fine-tuning a3's value head on those games changed nothing. Parked; no games played","none"]],"Play forward with the model to the end of the turn or game and average the value along the way (Ataraxos)."],
+  ["s-pick","Choosing the final move","How the bot turns search results or model odds into one move.","Most-visited move (tree search); a3's log-odds plus the play-out average / 0.02 (play-out search).",[["034","For raw model play, always taking the top move beat sampling by 9 points","measured"],["060","Play-out search, how firmly to stick to a3's own odds (vs a3 alone): firm 72.5%, medium 63.5%, loose 51.5%, results only 72.0%. Firm kept: same strength as results-only, but it overrules a3 2–7× less often","measured"]],""]]},
+ {t:"Decisions the model makes",d:[
+  ["d-land","Land plays","Whether and when to play a land.","The heuristic decides. The model never learned it.",[["030 · 039","Outside evaluators were asking the model about lands; fixing that took g011 from 43% to 90% vs random and from 0% to 54% vs DraftZero","helped"],["050","a1 decides every land play itself: learned to make its land drop 99.5% of the time from wins and losses alone","helped"]],"The model decides whether and when to play a land."],
+  ["d-cast","Casting spells","Which spell to cast, if any.","Search picks among casts the heuristic offers; outside evaluators use a fallback.",[["038","Letting the model choose casts in the evaluator: 39.5% sampled, 49.5% greedy","hurt"]],"The model decides every cast, trained that way from the start."],
+  ["d-combat","Attacks and blocks","Which creatures attack, and which block what.","Whole plans offered by the heuristic.",[["050","a1 decides each attacker and each block itself; games got faster (25 to 16 turns) as it learned to apply pressure","helped"]],"The model decides creature by creature."],
+  ["d-instant","Instant timing","When to cast combat tricks and removal, including on the opponent's turn.","No timing rule in training; tricks are often cast in the main phase.",[],"Combat and response windows (dirac has a switch); the model decides at every chance it gets."],
+  ["d-mull","Mulligans","Whether to keep an opening hand.","The heuristic decides.",[],"The model decides."],
+  ["d-mana","Mana payment","Which lands to tap.","The engine pays automatically.",[["033","On managym, automatic vs manual payment: no difference (22% vs 22% against its heuristic)","none"]],""],
+  ["d-misc","Triggers and other choices","Order of triggers and smaller choices.","Triggers: the heuristic. Targets: search.",[],"The model decides all of them."]]}
+]},
+{k:"gym",t:"The gym",p:"The environment it trains in: engine, decks, method, opponents and compute.",g:[
+ {t:"Engine and games",d:[
+  ["g-engine","Engine","The rules engine games run on.","dirac, about 6–7× faster than gorge. Other engines are for comparison only.",[["001","Benchmarked dirac against gorge","measured"],["024–041","Trained on managym instead: stalled at about 20% against its own heuristic","none"],["049","Speed test on the same 80 decks: dirac is fastest (1.7 ms a game). managym is 5× slower and has no mulligans. mtg-kernel is about 140× slower and often stops games it can't fully handle. Keep dirac.","measured"]],""],
+  ["g-decks","Which decks it plays","The decks dealt in training games.","Random pairs from 28k Foundations decklists (17lands).",[["050","a1 trained on 8 fixed two-colour decks, all pairings: 64% vs the heuristic bot on those decks (other decks not tested yet)","measured"],["055","a3: a2 moved from 8 decks to all 28k overnight (211k games): beats its 8-deck self 59% on decks neither had seen, 73% vs the heuristic bot on those decks, and stays level (48%) on the old 8. Against g011 it wins 76% when neither searches, 44% when g011 searches 100 moves ahead and it doesn't","helped"]],"A handful of fixed decks first, then widen (Basilisk trained on 9 decks); mirror matches."]]},
+ {t:"How it learns",d:[
+  ["l-method","Training method","The overall recipe that turns games into a better model.","Search-guided self-play (AlphaZero-style), which produced g011.",[["002","3 hours from scratch: g011, 59% vs search without a model","helped"],["008","Learning from wins and losses alone (PPO): 34–36% vs g011 with search","hurt"],["029","manabot's method on managym: 20% vs its heuristic","none"],["050","a1: makes every decision itself, self-play from wins and losses, no search or heuristic: 64% vs the heuristic bot (69% playing its best move), 96% vs random, after 220k games in 4.3 h","helped"],["051","Same bot, trained 4 h longer: 71% vs the heuristic bot (73% playing its best move), and beats its parent head to head 54%","helped"],["054","a3 trained to copy what its lookahead picks (16 and 64 tries per move, about 22k games overnight): no stronger than where it started (47–50% head to head). The lookahead overruled it on only 2–5% of moves, so there was little to learn. Two training faults found and fixed on the way","none"]],"A model that makes every decision, trained from wins and losses over millions of games (Basilisk)."],
+  ["l-target","What it is taught to copy","The answers the model is trained towards.","Gumbel-style completed-Q odds from search (rescaled per position, so nearly one-hot: the top move gets 94% on average even where moves differ by under 1 point of win chance), and a 50/50 blend of game result and search's estimate for value.",[["074", "a3 trained toward its play-out search's choices on a quarter of moves, plus half the search's estimate as the win target (a4 test, arm B): worse than plain training, 0.458 (raw); its play got less sharp", "hurt"],["004","Search's estimate only, no game-result blend: 40.5%","hurt"]],"Completed-Q without the per-position rescale, or plain visit shares (never compared); lessons from the true hidden state (023, cancelled)."],
+  ["l-damp","Keeping updates gentle","Brakes that stop each update moving the model too far.","None in the main method.",[["074", "A gentle pull back toward a recent copy of itself, with past-copy games and the hand guess (arm C): 0.472 vs plain training", "none"],["009","Damping plus a pull toward an average model: cancelled after it collapsed early","hurt"],["011","Pull toward an average of past models: −0.9 points","none"]],"Ataraxos's pull toward a random-move policy."],
+  ["l-rate","Learning-rate schedule","How fast the model changes as training goes on.","Fixed recipe from the baseline.",[["031","Slower schedule on managym: no difference","none"]],""],
+  ["l-batch","Games per update","How much fresh play goes into each update.","2,500 games per round.",[["017 · 027","2× games and batch size: +3.5 points in raw play, replicated, but gone once search is added","measured"],["035","Fewer, bigger updates: worse","hurt"],["036","Two passes over each batch: no gain","none"],["037","2× parallel games: no gain","none"]],""],
+  ["l-replay","How much past data it reuses","The window of earlier games kept for training.","The last 3 rounds.",[["005","Separate windows for move odds and value: no difference (49.75%)","none"]],""],
+  ["l-var","Smoothing the learning signal","Ways to reduce the luck in wins and losses.","Not used.",[["010","Advantage estimates (GAE): withdrawn before running","planned"]],""],
+  ["l-warm","Start fresh or continue","Whether a run starts from scratch or from an old model.","g011 is the base for new runs.",[["042","Continue g011 for 32,500 more games: 50.7%, no gain","none"],["041","Continue a managym model against its heuristic: no gain","none"]],""]]},
+ {t:"Opponents in training",d:[
+  ["o-opp","Who it practises against","The opponents in training games.","Itself (the latest model).",[["077","A hunter: a copy of a4 trained only to beat a frozen a4 (264,000 games, stopped itself after 1.9 h): 0.533 vs a4, flat after the first hour. a4 is hard to exploit, so training against hunters is not the next step","none"],["074", "30% of games against past copies (a3 and snapshots), with the pull and the hand guess (arm C): 0.472 vs plain training", "none"],["040","Only a fixed heuristic, from scratch: lost 99% and learned nothing","hurt"],["041","Same, starting from a trained model: no gain","none"],["007","Train to beat frozen g011: cancelled","planned"]],"A pool of past versions plus heuristics (a league)."]]},
+ {t:"Run length and compute",d:[
+  ["c-len","How long a run trains","Wall time and games per run.","Up to 8 h (24 h by exception), from today. Longest so far: 3.7 h, about 32,500 games.",[["074", "Plain training continued from a3 for 194,000 more games in 6.5 h (arm A): beat a3 without search, 0.541 over its last three checks; the a3 run had stopped too early. With search too (075): 0.560 vs the crowned a3 bot, so it became a4, the new crowned bot", "helped"],["002","3 h, 30,000 games: produced g011","helped"],["042","3.7 h more from g011: no gain","none"]],"Days and millions of games (Basilisk used about 16 million)."],
+  ["c-hw","Hardware","The machine doing the work.","M4, 10 CPU cores. Its GPU is unused by our training.",[],"GPU for batched model evaluation; a rented 48-core machine (proposed, not done)."],
+  ["c-speed","Speed of the game loop","Games per CPU-second.","About 0.025 CPU-s per game without search, about 0.3 with search.",[["076","Training was the slow part, not the games. One trainer alone on the GPU plus less padding: plain training 30,000 → 86,000 games an hour. Splitting work with the CPU, half precision and compiling gave nothing: the small network is limited by memory speed","helped"],["4 Dec","Reusing the model evaluator between games: 6× less CPU","helped"]],""]]}
+]},
+{k:"eval",t:"Evaluation",p:"How we decide whether a bot got better.",g:[
+ {t:"Who it is judged against",d:[
+  ["e-opp","Fixed opponents","The bots used as yardsticks.","Search without a model, gorge's tactical bot, managym's heuristic, random, and g011.",[["034 · 038","A shared ladder puts every bot on one scale","helped"]],""],
+  ["e-ext","Outside bots and people","Opponents built by others, and human players.","DraftZero on XMage.",[["039","g011 vs DraftZero: 54%, after the land fix","measured"]],"Spellbench ladder; a few human practice games."]]},
+ {t:"How games are scored",d:[
+  ["e-paired","Paired games on the same deals","Both bots play each deal from both seats, so deck luck cancels.","Head-to-head against the parent model, stopping early once the answer is clear.",[["003","Checked that the ranking matches long runs","measured"]],""],
+  ["e-time","Equal time or equal simulations","Whether both bots get the same thinking time or the same number of simulations.","Both, depending on the question.",[["044","The bigger model wins at equal simulations and loses at equal time","measured"]],""],
+  ["e-luck","Luck of the deal","How much the deal alone decides the game.","85–87% of paired deals are won by the same deck whichever seat holds it, so scores crowd towards 50%.",[["045","Measured the share of deals the deck decides","measured"]],"Fixed-deck matchups and mirrors; deals picked where skill matters."]]},
+ {t:"Looking at skills directly",d:[
+  ["e-skill","Skill tests","Set positions with a known right answer.","40 tactical puzzles.",[["003","The puzzles didn't separate models (g000 ranked above g011)","none"]],"A combat and timing suite: lethal attacks, chump or take the hit, tricks after blocks."],
+  ["e-watch","Watching its decisions","Seeing the bot's move odds in real games.","Browser arena (play/).",[],"Show the odds for each decision, as Basilisk's page does; compare old and new bots on the same positions."],
+  ["e-fidelity","Evaluator correctness","Making sure an outside evaluator plays the game the model learned.","Checked after 030.",[["030","Found that outside evaluators asked the model about land plays it never learned","helped"],["028","Tested whether the adapter loses information: it didn't explain the gap","measured"]],""]]}
+]}];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dials=[];
+for(const a of AREAS)for(const g of a.g)for(const d of g.d){const tries=d[4];let s="untried";if(tries.length){const done=tries.map(x=>x[2]).filter(x=>x!=="planned");s=done.length?RANK.find(r=>done.includes(r)):"planned";}dials.push({a,g,d,s});}
+
+const tally=document.getElementById("tally");
+const count=s=>dials.filter(x=>x.s===s).length;
+const tried=dials.filter(x=>x.s!=="untried"&&x.s!=="planned").length;
+tally.innerHTML=[[dials.length,"dials"],[tried,"tried"],[count("untried"),"not tried"],[count("helped"),"helped"],[count("measured"),"real effect"],[count("none")+count("hurt"),"no gain or worse"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
+
+document.getElementById("map").innerHTML=AREAS.map(a=>`<section class="col"><h2>${esc(a.t)}</h2><p>${esc(a.p)}</p>${a.g.map(g=>`<div class="grp"><h3>${esc(g.t)}</h3><div class="cells">${dials.filter(x=>x.g===g).map(x=>`<a class="cell st-${x.s}" data-s="${x.s}" href="#${x.d[0]}" title="${esc(ST[x.s])}">${esc(x.d[1])}</a>`).join("")}</div></div>`).join("")}</section>`).join("");
+
+let filt="all",q="";
+try{filt=localStorage.getItem("dials-filter")||"all"}catch(e){}
+const legend=document.getElementById("legend");
+legend.innerHTML=`<button class="fbtn" data-f="all">All</button>`+RANK.map(r=>`<button class="fbtn" data-f="${r}"><span class="dot st-${r}"></span>${ST[r]}</button>`).join("")+`<input id="q" type="search" placeholder="Search dials, e.g. combat" aria-label="Search dials">`;
+
+const list=document.getElementById("list");
+list.innerHTML=AREAS.map(a=>`<section class="area"><h2>${esc(a.t)}</h2>${a.g.map(g=>`<div class="grp-block"><p class="sub">${esc(g.t)}</p>${dials.filter(x=>x.g===g).map(x=>{const [id,n,w,now,tries,next]=x.d;return `<article class="dial" id="${id}" data-s="${x.s}"><div><h3>${esc(n)}</h3><p class="what">${esc(w)}</p><span class="badge st-${x.s}"${x.s==="untried"?' style="color:var(--ink)"':""}>${esc(ST[x.s])}</span></div><div><p class="now"><b>Now:</b> ${esc(now)}</p>${tries.length?`<ul class="tries">${tries.map(t=>`<li><span class="tag st-${t[2]}">${esc(t[0])}</span><span>${esc(t[1])}</span></li>`).join("")}</ul>`:""}${next?`<p class="next"><b>Not tried yet:</b> <span>${esc(next)}</span></p>`:""}</div></article>`}).join("")}</div>`).join("")}</section>`).join("");
+
+const apply=()=>{
+  for(const b of legend.querySelectorAll(".fbtn"))b.setAttribute("aria-pressed",String(b.dataset.f===filt));
+  let shown=0;
+  for(const el of list.querySelectorAll(".dial")){const ok=(filt==="all"||el.dataset.s===filt)&&(!q||el.textContent.toLowerCase().includes(q));el.hidden=!ok;if(ok)shown++;}
+  for(const b of list.querySelectorAll(".grp-block"))b.hidden=![...b.querySelectorAll(".dial")].some(e=>!e.hidden);
+  for(const s of list.querySelectorAll(".area"))s.hidden=![...s.querySelectorAll(".dial")].some(e=>!e.hidden);
+  for(const c of document.querySelectorAll(".cell"))c.classList.toggle("dim",filt!=="all"&&c.dataset.s!==filt);
+  document.getElementById("empty").hidden=shown>0;
+};
+legend.addEventListener("click",e=>{const b=e.target.closest(".fbtn");if(!b)return;filt=b.dataset.f;try{localStorage.setItem("dials-filter",filt)}catch(err){}apply();});
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();apply();});
+document.getElementById("map").addEventListener("click",e=>{const c=e.target.closest(".cell");if(!c)return;if(filt!=="all"&&c.dataset.s!==filt){filt="all";apply();}});
+apply();
+}
+</script>
+</body>
+</html>

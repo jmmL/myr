@@ -1,0 +1,75 @@
+{
+  "name": "Trophy_FDN_top_03315_G",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 052c1b9e4e3f4e32b3d4da6be14f6cd0:0, player win-rate bucket 0.64 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Adventuring Gear",
+      "count": 1
+    },
+    {
+      "name": "Affectionate Indrik",
+      "count": 1
+    },
+    {
+      "name": "Beast-Kin Ranger",
+      "count": 2
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Blanchwood Armor",
+      "count": 3
+    },
+    {
+      "name": "Cackling Prowler",
+      "count": 1
+    },
+    {
+      "name": "Dwynen's Elite",
+      "count": 4
+    },
+    {
+      "name": "Elvish Archdruid",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 16
+    },
+    {
+      "name": "Grow from the Ashes",
+      "count": 1
+    },
+    {
+      "name": "Heraldic Banner",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Needletooth Pack",
+      "count": 1
+    },
+    {
+      "name": "Quakestrider Ceratops",
+      "count": 1
+    },
+    {
+      "name": "Reclamation Sage",
+      "count": 1
+    },
+    {
+      "name": "Spinner of Souls",
+      "count": 1
+    },
+    {
+      "name": "Wary Thespian",
+      "count": 2
+    }
+  ]
+}

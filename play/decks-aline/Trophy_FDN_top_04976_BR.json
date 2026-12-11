@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_04976_BR",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 597fe4de022d49bcac92a03cd31752d2:0, player win-rate bucket 0.68 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Bake into a Pie",
+      "count": 2
+    },
+    {
+      "name": "Battlesong Berserker",
+      "count": 1
+    },
+    {
+      "name": "Burglar Rat",
+      "count": 1
+    },
+    {
+      "name": "Dragon Trainer",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 2
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Gorehorn Raider",
+      "count": 2
+    },
+    {
+      "name": "Gutless Plunderer",
+      "count": 2
+    },
+    {
+      "name": "Hungry Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Infernal Vessel",
+      "count": 1
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 2
+    },
+    {
+      "name": "Involuntary Employment",
+      "count": 2
+    },
+    {
+      "name": "Mountain",
+      "count": 7
+    },
+    {
+      "name": "Perforating Artist",
+      "count": 1
+    },
+    {
+      "name": "Solemn Simulacrum",
+      "count": 1
+    },
+    {
+      "name": "Soul-Shackled Zombie",
+      "count": 1
+    },
+    {
+      "name": "Stromkirk Bloodthief",
+      "count": 1
+    },
+    {
+      "name": "Strongbox Raider",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Vampire Soulcaller",
+      "count": 1
+    }
+  ]
+}

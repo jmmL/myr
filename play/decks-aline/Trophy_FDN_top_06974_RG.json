@@ -1,0 +1,87 @@
+{
+  "name": "Trophy_FDN_top_06974_RG",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 65562396b3e94c8faefb8b30871db980:0, player win-rate bucket 0.64 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Ambush Wolf",
+      "count": 1
+    },
+    {
+      "name": "Battlesong Berserker",
+      "count": 1
+    },
+    {
+      "name": "Beast-Kin Ranger",
+      "count": 1
+    },
+    {
+      "name": "Cackling Prowler",
+      "count": 1
+    },
+    {
+      "name": "Dragon Trainer",
+      "count": 2
+    },
+    {
+      "name": "Dwynen's Elite",
+      "count": 1
+    },
+    {
+      "name": "Etali, Primal Storm",
+      "count": 1
+    },
+    {
+      "name": "Felling Blow",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 9
+    },
+    {
+      "name": "Giant Growth",
+      "count": 1
+    },
+    {
+      "name": "Heraldic Banner",
+      "count": 1
+    },
+    {
+      "name": "Incinerating Blast",
+      "count": 1
+    },
+    {
+      "name": "Leyline Axe",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 4
+    },
+    {
+      "name": "Mild-Mannered Librarian",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Nessian Hornbeetle",
+      "count": 2
+    },
+    {
+      "name": "Overrun",
+      "count": 1
+    },
+    {
+      "name": "Sower of Chaos",
+      "count": 1
+    },
+    {
+      "name": "Twinflame Tyrant",
+      "count": 1
+    }
+  ]
+}

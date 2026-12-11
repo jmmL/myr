@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_18216_UB",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck ef5575f91e4b44398419bd29a6d81877:0, player win-rate bucket 0.68 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Arcane Epiphany",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 1
+    },
+    {
+      "name": "Bigfin Bouncer",
+      "count": 1
+    },
+    {
+      "name": "Billowing Shriekmass",
+      "count": 1
+    },
+    {
+      "name": "Burglar Rat",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Elementalist Adept",
+      "count": 3
+    },
+    {
+      "name": "Faebloom Trick",
+      "count": 2
+    },
+    {
+      "name": "Fleeting Distraction",
+      "count": 2
+    },
+    {
+      "name": "Icewind Elemental",
+      "count": 1
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Micromancer",
+      "count": 1
+    },
+    {
+      "name": "Pilfer",
+      "count": 1
+    },
+    {
+      "name": "Refute",
+      "count": 2
+    },
+    {
+      "name": "Scrawling Crawler",
+      "count": 1
+    },
+    {
+      "name": "Seeker's Folly",
+      "count": 1
+    },
+    {
+      "name": "Spectral Sailor",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Uncharted Voyage",
+      "count": 1
+    }
+  ]
+}

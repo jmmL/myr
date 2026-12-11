@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_24837_WR",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 86210a8364d5481083033ea9f5babbb2:0, player win-rate bucket 0.60 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Brazen Scourge",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 3
+    },
+    {
+      "name": "Celestial Armor",
+      "count": 1
+    },
+    {
+      "name": "Drakuseth, Maw of Flames",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 1
+    },
+    {
+      "name": "Goblin Boarders",
+      "count": 1
+    },
+    {
+      "name": "Gorehorn Raider",
+      "count": 1
+    },
+    {
+      "name": "Heroic Reinforcements",
+      "count": 1
+    },
+    {
+      "name": "Joust Through",
+      "count": 2
+    },
+    {
+      "name": "Kellan, Planar Trailblazer",
+      "count": 1
+    },
+    {
+      "name": "Luminous Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Meteor Golem",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Savannah Lions",
+      "count": 1
+    },
+    {
+      "name": "Slagstorm",
+      "count": 1
+    },
+    {
+      "name": "Slumbering Cerberus",
+      "count": 3
+    },
+    {
+      "name": "Spitfire Lagac",
+      "count": 1
+    },
+    {
+      "name": "Squad Rallier",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "name": "Trophy_FDN_top_09531_WG",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 52d618d8866341bc90827b8f63787066:0, player win-rate bucket 0.60 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Ajani, Caller of the Pride",
+      "count": 1
+    },
+    {
+      "name": "Banishing Light",
+      "count": 1
+    },
+    {
+      "name": "Beast-Kin Ranger",
+      "count": 2
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Bushwhack",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 3
+    },
+    {
+      "name": "Forest",
+      "count": 7
+    },
+    {
+      "name": "Gnarlid Colony",
+      "count": 2
+    },
+    {
+      "name": "Good-Fortune Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Paladin",
+      "count": 3
+    },
+    {
+      "name": "Luminous Rebuke",
+      "count": 2
+    },
+    {
+      "name": "Overrun",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 7
+    },
+    {
+      "name": "Rogue's Passage",
+      "count": 1
+    },
+    {
+      "name": "Savannah Lions",
+      "count": 1
+    },
+    {
+      "name": "Serra Angel",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Scavenging",
+      "count": 3
+    }
+  ]
+}

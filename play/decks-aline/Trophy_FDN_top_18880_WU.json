@@ -1,0 +1,87 @@
+{
+  "name": "Trophy_FDN_top_18880_WU",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 924e83516d3a4507b42d216f54446954:0, player win-rate bucket 0.68 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Arahbo, the First Fang",
+      "count": 1
+    },
+    {
+      "name": "Banishing Light",
+      "count": 1
+    },
+    {
+      "name": "Bigfin Bouncer",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Angel",
+      "count": 1
+    },
+    {
+      "name": "Elementalist Adept",
+      "count": 2
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 2
+    },
+    {
+      "name": "Felidar Savior",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Icewind Elemental",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Lightshell Duo",
+      "count": 1
+    },
+    {
+      "name": "Meteor Golem",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Refute",
+      "count": 3
+    },
+    {
+      "name": "Savannah Lions",
+      "count": 1
+    },
+    {
+      "name": "Skyship Buccaneer",
+      "count": 1
+    },
+    {
+      "name": "Solemn Simulacrum",
+      "count": 1
+    },
+    {
+      "name": "Sun-Blessed Healer",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 2
+    },
+    {
+      "name": "Uncharted Voyage",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+THIRD-PARTY NOTICES AND ACKNOWLEDGMENTS
+
+Myr is licensed under the MIT License (see LICENSE). It builds on and
+acknowledges the following open-source projects and datasets:
+
+--------------------------------------------------------------------------------
+1. gorge & dirac (Apache License 2.0)
+   Source: https://github.com/adams-shaun/gorge
+   Copyright: Shaun Adams and gorge contributors
+
+   Myr runs on the `dirac` MTG rules/simulation engine and `gorged` browser
+   arena server provided by `gorge`. Our companion fork adds ~180 lines of
+   integration hooks on top of upstream `adams-shaun/gorge`.
+
+   Per Apache License 2.0 Section 4(d), the NOTICE included in `gorge` is
+   preserved below:
+
+     SpellBench Protocol v2 environment
+     Copyright (c) 2026 the maintainer Maiorino
+     Source: https://github.com/jackmaiorino/spellbench
+     Revision: 1beea4c104911bba77a5672c644e570ed9afe28a
+     License: MIT
+
+     Portions of server/spellbench, cmd/spellbench-gorge-agent and
+     cmd/spellbench-gorge-env are derived from SpellBench's gorge engine
+     adapter.
+
+--------------------------------------------------------------------------------
+2. Forge Card Scripts (GNU General Public License v3.0)
+   Source: https://github.com/Card-Forge/forge
+           https://github.com/adams-shaun/forge
+
+   Card and token script definitions used at runtime by `gorge`/`dirac` come
+   from Forge and are licensed under GPL-3.0. They are NOT included in or
+   distributed with this repository; `make cards` fetches them separately into
+   the gitignored `.cards/` directory at setup time.
+
+--------------------------------------------------------------------------------
+3. DraftZero (MIT License)
+   Source: https://github.com/danieljbrooks/draft-zero
+   Copyright (c) 2026 Daniel Brooks
+
+   Inspired the Foundations (FDN) Limited benchmark setup, deck pool scripts,
+   and early evaluation comparisons documented in experiments/.
+
+--------------------------------------------------------------------------------
+4. 17Lands Public Datasets
+   Source: https://www.17lands.com/
+
+   Foundations (FDN) Premier Draft decklists and run records used to build the
+   training pool and browser arena lobby decks (`play/decks-aline/`) derive
+   from 17Lands public game data.
+
+--------------------------------------------------------------------------------
+5. Benchmark Reference Engines (cited in experiments/)
+   - manabot / managym: https://github.com/loopflowstudio/manabot (MIT License)
+   - mtg-kernel: https://github.com/mtg-kernel/mtg-kernel (MIT License)
+
+--------------------------------------------------------------------------------
+6. Wizards of the Coast Fan Content Policy & Scryfall
+   Myr is unofficial Fan Content permitted under the Wizards of the Coast Fan
+   Content Policy. Not approved/endorsed by Wizards. Portions of the materials
+   used are property of Wizards of the Coast. ©Wizards of the Coast LLC.
+   Optional card images cached locally by the browser UI (`play/art/`,
+   gitignored) are fetched from Scryfall (https://scryfall.com/).

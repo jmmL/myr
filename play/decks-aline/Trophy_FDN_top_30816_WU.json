@@ -1,0 +1,95 @@
+{
+  "name": "Trophy_FDN_top_30816_WU",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck fc50331d451f49a9919b3f14717b23fc:0, player win-rate bucket 0.64 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Ajani's Pridemate",
+      "count": 1
+    },
+    {
+      "name": "Ajani, Caller of the Pride",
+      "count": 1
+    },
+    {
+      "name": "Arahbo, the First Fang",
+      "count": 1
+    },
+    {
+      "name": "Bigfin Bouncer",
+      "count": 1
+    },
+    {
+      "name": "Cat Collector",
+      "count": 2
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 2
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Empyrean Eagle",
+      "count": 2
+    },
+    {
+      "name": "Felidar Savior",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 2
+    },
+    {
+      "name": "Icewind Elemental",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Joust Through",
+      "count": 1
+    },
+    {
+      "name": "Micromancer",
+      "count": 1
+    },
+    {
+      "name": "Mischievous Mystic",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 7
+    },
+    {
+      "name": "Strix Lookout",
+      "count": 2
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Uncharted Voyage",
+      "count": 1
+    },
+    {
+      "name": "Vanguard Seraph",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 1
+    }
+  ]
+}

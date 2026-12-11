@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_24714_GpR",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 580a1a0f34d1475986a1e548ed6b6fd8:0, player win-rate bucket 0.60 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Ashroot Animist",
+      "count": 2
+    },
+    {
+      "name": "Banner of Kinship",
+      "count": 1
+    },
+    {
+      "name": "Beast-Kin Ranger",
+      "count": 4
+    },
+    {
+      "name": "Bite Down",
+      "count": 2
+    },
+    {
+      "name": "Cackling Prowler",
+      "count": 1
+    },
+    {
+      "name": "Dwynen's Elite",
+      "count": 2
+    },
+    {
+      "name": "Elfsworn Giant",
+      "count": 2
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Felling Blow",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 10
+    },
+    {
+      "name": "Genesis Wave",
+      "count": 1
+    },
+    {
+      "name": "Ghalta, Primal Hunger",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 4
+    },
+    {
+      "name": "Nessian Hornbeetle",
+      "count": 1
+    },
+    {
+      "name": "Overrun",
+      "count": 1
+    },
+    {
+      "name": "Rogue's Passage",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Wary Thespian",
+      "count": 1
+    }
+  ]
+}
