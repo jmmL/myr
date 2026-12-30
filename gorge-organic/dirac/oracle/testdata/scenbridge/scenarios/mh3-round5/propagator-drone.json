@@ -1,0 +1,162 @@
+{
+ "card": "Propagator Drone",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "second-drone-is-dismembered",
+   "cr": [
+    "702.100a",
+    "603.4",
+    "608.2h"
+   ],
+   "why": "The second Drone left as a -3/-3 creature: not greater than the Spawn's 0/1, so no counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Propagator Drone"
+     ],
+     "hand": [
+      "Propagator Drone",
+      "Dismember",
+      "Doom Blade"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Propagator Drone",
+     "mana": "CCCG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Doom Blade",
+     "mana": "BC",
+     "targets": [
+      "p0:Propagator Drone"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Propagator Drone#2",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dismember",
+     "mana": "BBCCC",
+     "targets": [
+      "p0:Propagator Drone#2"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Eldrazi Spawn Token",
+     "pt": "0/1"
+    }
+   ]
+  },
+  {
+   "name": "second-drone-is-murdered",
+   "cr": [
+    "702.100a",
+    "603.4",
+    "608.2h"
+   ],
+   "why": "The second Drone left as a 2/2 creature: greater than 0/1, so one counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Propagator Drone"
+     ],
+     "hand": [
+      "Propagator Drone",
+      "Murder",
+      "Doom Blade"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Propagator Drone",
+     "mana": "CCCG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Doom Blade",
+     "mana": "BC",
+     "targets": [
+      "p0:Propagator Drone"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Propagator Drone#2",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBC",
+     "targets": [
+      "p0:Propagator Drone#2"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Eldrazi Spawn Token",
+     "pt": "1/2"
+    }
+   ]
+  }
+ ]
+}

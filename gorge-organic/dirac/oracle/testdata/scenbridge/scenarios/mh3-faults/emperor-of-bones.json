@@ -1,0 +1,831 @@
+{
+ "card": "Emperor of Bones",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "reanimated-creature-blinked-is-not-sacrificed",
+   "cr": [
+    "400.7",
+    "603.7c"
+   ],
+   "why": "The delayed sacrifice cannot find the blinked creature; it also lost the finality counter and returns to its OWNER's control.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emperor of Bones",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Distinguished Conjurer"
+     ]
+    },
+    "p1": {
+     "graveyard": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "declare-attackers",
+     "active": "p0",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Craw Wurm",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emperor of Bones",
+     "mana": "BB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Distinguished Conjurer",
+     "mana": "WWWWW",
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "battlefield"
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Craw Wurm"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "own-reanimated-creature-blinked-is-not-sacrificed",
+   "cr": [
+    "400.7",
+    "603.7c"
+   ],
+   "why": "Same with your own card: after the blink it is a new object the delayed trigger does not know; no finality counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emperor of Bones",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Distinguished Conjurer"
+     ],
+     "graveyard": [
+      "Craw Wurm"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "declare-attackers",
+     "active": "p0",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Craw Wurm",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emperor of Bones",
+     "mana": "BB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Distinguished Conjurer",
+     "mana": "WWWWW",
+     "targets": [
+      "p0:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Craw Wurm",
+       "zone": "battlefield"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "reanimated-creature-bounced-and-recast-is-not-sacrificed",
+   "cr": [
+    "400.7",
+    "603.7c"
+   ],
+   "why": "Bounced and cast again: a new object, the delayed sacrifice does not know it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emperor of Bones",
+      "Forest",
+      "Forest"
+     ],
+     "graveyard": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Unsummon"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "declare-attackers",
+     "active": "p0",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Grizzly Bears",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emperor of Bones",
+     "mana": "BB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "ordinary-creature-is-sacrificed",
+   "cr": [
+    "603.7c",
+    "122.1h"
+   ],
+   "why": "Nothing happened to the creature: it is sacrificed, and the finality counter exiles it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emperor of Bones"
+     ],
+     "graveyard": [
+      "Craw Wurm"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "declare-attackers",
+     "active": "p0",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emperor of Bones",
+     "mana": "BB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "creature-an-opponent-controls-is-not-sacrificed",
+   "cr": [
+    "701.21a"
+   ],
+   "why": "The Emperor's controller is told to sacrifice it and can't while the opponent controls it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emperor of Bones"
+     ],
+     "graveyard": [
+      "Craw Wurm"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Act of Aggression"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "declare-attackers",
+     "active": "p0",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emperor of Bones",
+     "mana": "BB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Act of Aggression",
+     "mana": "RRRRR",
+     "targets": [
+      "p0:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "group-member-an-opponent-controls-stays",
+   "cr": [
+    "603.7a",
+    "701.21a"
+   ],
+   "why": "Chandra's two tokens are sacrificed by one trigger; the one the opponent controls stays.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Chandra, Acolyte of Flame"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Act of Aggression"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Chandra, Acolyte of Flame",
+     "ability": "Token"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Act of Aggression",
+     "mana": "RRRRR",
+     "targets": [
+      "p0:Elemental Token"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Elemental Token"
+     },
+     "eq": 0
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Elemental Token"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "group-member-that-was-blinked-stays",
+   "cr": [
+    "400.7",
+    "603.7a"
+   ],
+   "why": "Push the Limit returns two Vehicles; the blinked one is a new object, the other is sacrificed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Distinguished Conjurer"
+     ],
+     "graveyard": [
+      "Smuggler's Copter",
+      "Cultivator's Caravan"
+     ],
+     "hand": [
+      "Push the Limit"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Push the Limit",
+     "mana": "RRRRRRR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Distinguished Conjurer",
+     "mana": "WWWWW",
+     "targets": [
+      "p0:Smuggler's Copter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Smuggler's Copter",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Cultivator's Caravan",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "its-controller-sacrifices-it",
+   "cr": [
+    "701.21a"
+   ],
+   "why": "Celestial Sword: \"Its controller sacrifices it\", so the opponent who took it does.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Celestial Sword",
+      "Craw Wurm"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Act of Aggression"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Celestial Sword",
+     "mana": "CCC",
+     "targets": [
+      "p0:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Act of Aggression",
+     "mana": "RRRRR",
+     "targets": [
+      "p0:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "its-controller-sacrifices-it-blinked",
+   "cr": [
+    "400.7"
+   ],
+   "why": "The blinked creature is a new object the Sword's delayed trigger does not know.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Celestial Sword",
+      "Craw Wurm",
+      "Distinguished Conjurer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Celestial Sword",
+     "mana": "CCC",
+     "targets": [
+      "p0:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Distinguished Conjurer",
+     "mana": "WWWWW",
+     "targets": [
+      "p0:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "blinked-in-response-to-the-trigger",
+   "cr": [
+    "400.7"
+   ],
+   "why": "Footsteps of the Goryo: the creature is blinked while the sacrifice trigger is on the stack.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Distinguished Conjurer"
+     ],
+     "graveyard": [
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Footsteps of the Goryo"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Footsteps of the Goryo",
+     "mana": "BBB",
+     "targets": [
+      "p0:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Distinguished Conjurer",
+     "mana": "WWWWW",
+     "targets": [
+      "p0:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "mobilize-token-an-opponent-controls-stays",
+   "cr": [
+    "701.21a"
+   ],
+   "why": "x",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Zurgo Stormrender"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Act of Aggression"
+     ],
+     "life": 60
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Zurgo Stormrender"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Act of Aggression",
+     "mana": "RRRRR",
+     "targets": [
+      "p0:Warrior Token"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Warrior Token"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Warrior Token"
+     },
+     "eq": 0
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

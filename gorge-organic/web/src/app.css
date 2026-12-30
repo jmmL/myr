@@ -1,0 +1,204 @@
+/*
+ * The design system.
+ *
+ * The cards bring the colour, so nothing else competes with them: the table is
+ * one mid-dark slate, panels are a step lighter, and there is one typeface.
+ * Hierarchy comes from size, weight and space. A border, a badge or a movement
+ * has to say something about the game; if it only fills a gap, leave it out.
+ *
+ * Saturation MEANS something here. A saturated colour is mana, card colour,
+ * seat identity, or one of the two signals below (accent, ember).
+ */
+
+:root {
+  /* The table. Mid-dark, not black: a card's own black frame has to show on it. */
+  --felt: #20292d;
+  --felt-raised: #273237;
+  --felt-sunk: #12181b;
+  --edge-felt: #35434a;
+
+  /* Panels, one step lighter than the table. */
+  --instrument: #29343a;
+  --instrument-raised: #334047;
+  --edge-inst: #46555d;
+  --edge-w: 1px;
+
+  --ink: #f1f4f4;
+  --ink-inst: #d7dedf;
+  --ink-dim: #adb8bc;
+  --ink-faint: #96a3a8;
+
+  /* Mana keeps its conventional identities: colour is the sport's native
+     language and a player reads it faster than any label. */
+  --mana-w: #f5eedb;
+  --mana-u: #4a8fd4;
+  --mana-b: #5b4e6b;
+  --mana-r: #d0473e;
+  --mana-g: #4a9e63;
+  --mana-c: #9a958c;
+
+  /* The state colours.
+       primary   you: the main button, the current step, what you have chosen.
+                 It has no hue, so it is never mistaken for a card's colour;
+       accent    something you may use now: a playable card, a legal target;
+       ember     attacking, damage. */
+  --primary: #e9eeee;
+  --on-primary: #182024;
+  --accent: var(--on);
+  /* your turn, and a switch that is on: the accent, whatever is being asked */
+  --on: #57cbbd;
+  /* Blocks: one colour per attacker, on its block arrows and letter badges. */
+  --block-0: #5b9bff;
+  --block-1: #f0b429;
+  --block-2: #c58bff;
+  --block-3: #6fdc8c;
+  --ember: #e0533f;
+  /* the bright heart of an attack's trail */
+  --ember-hot: #ffb05c;
+  /* An attacker's badge, on either side: brighter than the opponent's amber and any card's gold. */
+  --attacker: #f4de4a;
+  /* power and toughness that +1/+1 or -1/-1 counters have changed */
+  --pt-changed: #7db4ff;
+  /* The two quick answers to an attack: hot and calm. With the badge and the amber above, the warm
+     colours step down in lightness (yellow, amber, orange), so they differ without their hue too. */
+  --attack-all: #ea6420;
+  --stand-down: #2f5c7a;
+  /* What the next stack item does to whom: a target of its controller's own, or another player's.
+     Leaf green, away from the accent's blue-green; orange, lighter than an attack's red. */
+  --aim-own: #8ccf5e;
+  --aim-theirs: #f5933f;
+  /* Whose turn it is, told apart by lightness as well as hue. */
+  --turn-yours: var(--on);
+  --turn-theirs: #d9a05b;
+  /* A question you must answer and an offer you may decline mark the board
+     alike: either way these are the cards to touch. */
+  --initiative: var(--accent);
+  --offered: var(--accent);
+  --danger: var(--ember);
+  /* A card that can be cast or played from outside the hand: its glow and its zone's mark. */
+  --elsewhere: #b56bff;
+  --elsewhere-glow: 0 0 0 2px var(--elsewhere), 0 0 12px 3px color-mix(in srgb, var(--elsewhere) 75%, transparent);
+
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  /* The persistent Feedback button is fixed in the viewport's bottom-right
+     corner (FeedbackButton.svelte): --feedback-h is its height and
+     --feedback-clear the whole corner it owns (its bottom offset, height and
+     one more gap above). A prompt that can reach that corner reserves it. */
+  --feedback-h: 1.75rem;
+  --feedback-clear: calc(var(--sp-2) + var(--feedback-h) + var(--sp-2));
+
+  /* The board clock is one compact instrument row in a real centre lane.
+     The clearance is named because card rows must never be allowed to consume
+     it; Board and PhaseTrack share the row height so the reservation and the
+     painted band cannot drift apart. The clearance is one spacing step: the
+     visible row-to-bar gap is this token plus Quadrant's own content padding
+     and the cell padding, and fb-20260916T200757Z halved that gap (37px per
+     side measured -> 17px) after the player called the old band wasted. */
+  --phase-track-row-h: 1.9rem;
+  --hot-strip-h: 2.25rem;
+  --phase-instrument-h: calc(var(--phase-track-row-h) + var(--hot-strip-h));
+  --phase-card-clearance: var(--sp-1);
+  /* Opening-hand thumbnails shrink to this floor before the fixed one-row
+     layout clips; the full CardDetail remains the reading surface. */
+  --opening-card-min-w: 2rem;
+  /* One gameplay-card scale: hand, creatures, artifacts and lands. */
+  --play-card-w: 104px;
+
+  /* One typeface, with real tabular figures. The condensed cut is for the
+     names on small cards, where it shows about a fifth more of the name. */
+  --font-ui: 'IBM Plex Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-narrow: 'IBM Plex Sans Condensed', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* 10 and 11 exist for one reason: the board tile is a 90px box and the
+     scale's smallest step does not fit inside it. Three components had each
+     invented their own sub-12px size (9px, 10px, 11px) — exactly the drift a
+     token system is for. Two steps below 12, and nothing below 10, which is
+     the floor at which Plex's figures stay countable. */
+  --t-10: 0.625rem;
+  --t-11: 0.6875rem;
+  --t-12: 0.75rem;
+  --t-14: 0.875rem;
+  --t-16: 1rem;
+  --t-20: 1.25rem;
+  --t-28: 1.75rem;
+  --t-40: 2.5rem;
+
+  /* small marks and list rows, cards, buttons and fields, panels */
+  --radius: 3px;
+  --radius-card: 5px;
+  --radius-control: 8px;
+  --radius-panel: 12px;
+
+  /* The one lift in the client: an object that has left the surface — the
+     hover inspector, the recently-resolved card. Two components had already
+     invented the same shadow separately. Nothing else casts one; the felt is
+     flat and the instrument is flatter. */
+  --shadow-lift: 0 10px 28px rgb(0 0 0 / 0.5);
+
+  color-scheme: dark;
+  font: var(--t-16) / 1.45 var(--font-ui);
+  color: var(--ink);
+  background: var(--felt);
+
+  /* Tabular figures everywhere: a life total that reflows as it changes is
+     harder to read at a glance than one that does not. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* While you choose a target (lib/asking), whatever can be one takes an attack's yellow. */
+html[data-asking='target'] { --accent: var(--attacker); }
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--felt);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100svh;
+}
+
+/* A value: a sequence number, a count. */
+.data {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--t-12);
+  letter-spacing: -0.01em;
+}
+
+/* Keyboard focus stays visible everywhere — part of the quality floor, not a
+   decoration to be styled away per component. */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--initiative);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Motion answers actions. The only unprompted motion in this client is a
+   permanent's ring when it changes and the pending -> stack transition; there
+   are no entrance animations and no hover transitions on everything. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

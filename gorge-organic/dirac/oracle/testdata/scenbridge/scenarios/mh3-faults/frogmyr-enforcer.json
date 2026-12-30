@@ -1,0 +1,1179 @@
+{
+ "card": "Frogmyr Enforcer",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "glimpse-prototype",
+   "cr": [
+    "718.3b"
+   ],
+   "why": "Red 2/2 from exile.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Frogmyr Enforcer",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "RCCC",
+     "cast_mode": "prototype"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "pt": "2/2",
+     "colours": "R"
+    }
+   ]
+  },
+  {
+   "name": "glimpse-prototype-affinity",
+   "cr": [
+    "702.41a"
+   ],
+   "why": "Two artifacts: {1}{R}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ornithopter",
+      "Bonesplitter"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Frogmyr Enforcer",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "RC",
+     "cast_mode": "prototype"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "pt": "2/2",
+     "colours": "R"
+    }
+   ]
+  },
+  {
+   "name": "glimpse-main",
+   "cr": [
+    "718.3"
+   ],
+   "why": "Seven mana: colourless 4/4.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Frogmyr Enforcer",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "CCCCCCC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "pt": "4/4",
+     "colours": ""
+    }
+   ]
+  },
+  {
+   "name": "six-retrace-prototype",
+   "cr": [
+    "702.81a",
+    "718.3"
+   ],
+   "why": "Pays {3}{R} and a land.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Six",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Forest",
+      "Island"
+     ],
+     "graveyard": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "RCCC",
+     "cast_mode": "prototype",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "pt": "2/2",
+     "colours": "R"
+    },
+    {
+     "card": "p0:Forest",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "eladamri-prototype-from-top",
+   "cr": [
+    "718.3a"
+   ],
+   "why": "Creature spell from the top.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Eladamri, Korvecdal"
+     ],
+     "library_top": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "RCCC",
+     "cast_mode": "prototype"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "pt": "2/2",
+     "colours": "R"
+    }
+   ]
+  },
+  {
+   "name": "raptor-four-energy-prototype-only",
+   "cr": [
+    "718.3a"
+   ],
+   "why": "Only the prototype can be paid.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Amped Raptor"
+     ],
+     "library_top": [
+      "Frogmyr Enforcer"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amped Raptor",
+     "mana": "RC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "pt": "2/2",
+     "colours": "R"
+    }
+   ]
+  },
+  {
+   "name": "raptor-three-energy-nothing",
+   "cr": [
+    "118.3"
+   ],
+   "why": "Neither can be paid.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Amped Raptor"
+     ],
+     "library_top": [
+      "Frogmyr Enforcer"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 1
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amped Raptor",
+     "mana": "RC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "raptor-seven-energy-choose-prototype",
+   "cr": [
+    "718.3a"
+   ],
+   "why": "Both can.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Amped Raptor"
+     ],
+     "library_top": [
+      "Frogmyr Enforcer"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 5
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amped Raptor",
+     "mana": "RC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "prototype"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "pt": "2/2",
+     "colours": "R"
+    }
+   ]
+  },
+  {
+   "name": "raptor-seven-energy-choose-main",
+   "cr": [
+    "718.3"
+   ],
+   "why": "Both can.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Amped Raptor"
+     ],
+     "library_top": [
+      "Frogmyr Enforcer"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 5
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amped Raptor",
+     "mana": "RC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Cast Frogmyr Enforcer"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "pt": "4/4",
+     "colours": ""
+    }
+   ]
+  },
+  {
+   "name": "raptor-decline",
+   "cr": [
+    "609.3"
+   ],
+   "why": "May.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Amped Raptor"
+     ],
+     "library_top": [
+      "Frogmyr Enforcer"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 5
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amped Raptor",
+     "mana": "RC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": []
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "cascade-goes-past-frogmyr",
+   "cr": [
+    "702.85a"
+   ],
+   "why": "The card has mana value 7, not less than 7: cascade goes past it.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Frogmyr Enforcer",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "GGCCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "library"
+    },
+    {
+     "life": {
+      "p1": 17
+     }
+    }
+   ]
+  },
+  {
+   "name": "crabomination-prototype",
+   "cr": [
+    "718.3"
+   ],
+   "why": "",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Crabomination"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Frogmyr Enforcer"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "BBCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "prototype"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Frogmyr Enforcer"
+     },
+     "eq": 1
+    },
+    {
+     "card": "p1:Frogmyr Enforcer",
+     "pt": "2/2",
+     "colours": "R"
+    }
+   ]
+  },
+  {
+   "name": "six-no-land-no-prototype",
+   "cr": [
+    "702.81a"
+   ],
+   "why": "Retrace needs a land card to discard.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Six"
+     ],
+     "graveyard": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RCCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Frogmyr Enforcer"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "vortex-discovers-prototype",
+   "cr": [
+    "701.57a",
+    "718.3"
+   ],
+   "why": "Discover 7 may cast it prototyped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Monstrous Vortex",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Pelakka Wurm"
+     ],
+     "library": [
+      "Frogmyr Enforcer",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Pelakka Wurm",
+     "mana": "GGGCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "prototype"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "battlefield",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "herigast-emerge-prototype",
+   "cr": [
+    "718.3b",
+    "702.119a"
+   ],
+   "why": "The emerge cost is the spell's mana cost, {3}{R} for a prototyped one; Bears takes 2 off.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "RC",
+     "cast_mode": "emerged_prototype",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "battlefield",
+     "pt": "2/2",
+     "colours": "R"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Herigast, Erupting Nullkite",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "herigast-emerge-prototype-sacrifices-herigast",
+   "cr": [
+    "718.3b",
+    "702.119a"
+   ],
+   "why": "Mana value 9 takes off all the generic mana and none of the {R}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "R",
+     "cast_mode": "emerged_prototype",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Herigast, Erupting Nullkite"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "battlefield",
+     "pt": "2/2",
+     "colours": "R"
+    },
+    {
+     "card": "p0:Herigast, Erupting Nullkite",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "herigast-emerge-prototype-needs-red",
+   "cr": [
+    "718.3b",
+    "702.119a"
+   ],
+   "why": "No reduction pays the {R}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Frogmyr Enforcer",
+        "label": "prototype) (emerged"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Frogmyr Enforcer",
+        "label": "prototype) (emerged"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "herigast-emerge-prototype-affinity",
+   "cr": [
+    "718.3b",
+    "702.119a"
+   ],
+   "why": "An artifact takes one more off.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Grizzly Bears",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "R",
+     "cast_mode": "emerged_prototype",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "battlefield",
+     "pt": "2/2",
+     "colours": "R"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "herigast-emerge-unprototyped-still-offered",
+   "cr": [
+    "718.3b",
+    "702.119a"
+   ],
+   "why": "Not prototyped, the emerge cost is {7}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "CCCCC",
+     "cast_mode": "emerged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "battlefield",
+     "pt": "4/4",
+     "colours": ""
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "herigast-prototype-without-emerge",
+   "cr": [
+    "718.3b",
+    "702.119a"
+   ],
+   "why": "The ordinary prototyped cast sacrifices nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "RCCC",
+     "cast_mode": "prototype"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "battlefield",
+     "pt": "2/2",
+     "colours": "R"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "opposing-herigast-no-emerge-prototype",
+   "cr": [
+    "718.3b",
+    "702.119a"
+   ],
+   "why": "Only its controller's spells get emerge.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RCCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Frogmyr Enforcer",
+        "label": "prototype) (emerged"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Frogmyr Enforcer",
+        "label": "(prototype)"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "herigast-emerge-prototype-countered",
+   "cr": [
+    "718.3b",
+    "702.119a"
+   ],
+   "why": "A countered one is an ordinary card again.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Counterspell"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "RC",
+     "cast_mode": "emerged_prototype",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Counterspell",
+     "mana": "UU",
+     "targets": [
+      "p0:Frogmyr Enforcer"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

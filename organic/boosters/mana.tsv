@@ -1,0 +1,609 @@
+# mana value and whether the front face is a land, from Scryfall (27 Dec 2026), for every card of the FDN, MH3 and BLB lists
+card	mana_value	land
+Abrade	2	0
+Abstruse Appropriation	4	0
+Abyssal Harvester	3	0
+Accursed Marauder	2	0
+Adventuring Gear	1	0
+Aegis Turtle	1	0
+Aerie Auxiliary	4	0
+Aether Revolt	4	0
+Aether Spike	2	0
+Aetherize	4	0
+Affectionate Indrik	6	0
+Ajani Fells the Godsire	5	0
+Ajani's Pridemate	2	0
+Ajani, Caller of the Pride	3	0
+Ajani, Nacatl Pariah	2	0
+Akroma's Memorial	7	0
+Alesha, Who Laughs at Fate	3	0
+Ambush Wolf	3	0
+Amped Raptor	2	0
+Amphibian Downpour	3	0
+An Offer You Can't Refuse	1	0
+Angel of Finality	4	0
+Angel of the Ruins	7	0
+Annoyed Altisaur	7	0
+Anthem of Champions	2	0
+Apothecary Stomper	6	0
+Arahbo, the First Fang	3	0
+Arbiter of Woe	6	0
+Arcane Epiphany	5	0
+Arcbound Condor	4	0
+Archmage of Runes	5	0
+Archway of Innovation	0	1
+Arena of Glory	0	1
+Argent Dais	2	0
+Armasaur Guide	5	0
+Arna Kennerüd, Skycaptain	5	0
+Ashling, Flame Dancer	4	0
+Ashroot Animist	4	0
+Authority of the Consuls	1	0
+Axgard Cavalry	2	0
+Azlask, the Swelling Scourge	3	0
+Bake into a Pie	4	0
+Balmor, Battlemage Captain	2	0
+Banishing Light	3	0
+Banner of Kinship	5	0
+Barbarian Ring	0	1
+Basking Broodscale	2	0
+Battlesong Berserker	4	0
+Beast-Kin Ranger	3	0
+Bespoke Battlewagon	4	0
+Bigfin Bouncer	4	0
+Billowing Shriekmass	4	0
+Birthing Ritual	2	0
+Bite Down	2	0
+Blanchwood Armor	3	0
+Blasphemous Edict	5	0
+Bloodfell Caves	0	1
+Bloodsoaked Insight	7	0
+Bloodstained Mire	0	1
+Bloodthirsty Conqueror	5	0
+Bloom Tender	2	0
+Blossoming Sands	0	1
+Boggart Trawler	3	0
+Boltwave	1	0
+Bountiful Landscape	0	1
+Brainsurge	3	0
+Branching Evolution	3	0
+Brass's Bounty	7	0
+Brazen Scourge	3	0
+Breaker of Creation	8	0
+Breathe Your Last	3	0
+Breya, Etherium Shaper	4	0
+Bridgeworks Battle	3	0
+Brineborn Cutthroat	2	0
+Broken Wings	3	0
+Bulk Up	2	0
+Burglar Rat	2	0
+Buried Alive	3	0
+Burnished Hart	3	0
+Burst Lightning	1	0
+Bushwhack	1	0
+Cackling Prowler	4	0
+Campus Guide	2	0
+Cat Collector	3	0
+Cathar Commando	2	0
+Cayth, Famed Mechanist	4	0
+Celestial Armor	3	0
+Cephalid Coliseum	0	1
+Cephalid Inkmage	3	0
+Chandra, Flameshaper	7	0
+Charitable Levy	2	0
+Chthonian Nightmare	2	0
+Claws Out	5	0
+Clinquant Skymage	4	0
+Collective Resistance	2	0
+Colossal Dreadmask	6	0
+Condemn	1	0
+Conduit Goblin	2	0
+Consign to Memory	1	0
+Consuming Aberration	5	0
+Consuming Corruption	2	0
+Contaminated Landscape	0	1
+Copycrook	4	0
+Coram, the Undertaker	4	0
+Corrupted Shapeshifter	4	0
+Courageous Goblin	2	0
+Crabomination	6	0
+Crackling Cyclops	3	0
+Cranial Ram	2	0
+Crypt Feaster	4	0
+Crystal Barricade	2	0
+Curator of Destinies	6	0
+Cursed Mirror	3	0
+Cursed Wombat	2	0
+Cyclops Superconductor	3	0
+Dauntless Veteran	3	0
+Day of Judgment	4	0
+Dazzling Angel	3	0
+Deceptive Landscape	0	1
+Decree of Justice	4	0
+Deem Inferior	4	0
+Deep Analysis	4	0
+Depth Defiler	5	0
+Deserted Temple	0	1
+Detective's Phoenix	3	0
+Devourer of Destiny	7	0
+Diregraf Ghoul	1	0
+Disa the Restless	5	0
+Disciple of Freyalise	6	0
+Dismal Backwater	0	1
+Dismember	3	0
+Disruptor Flute	2	0
+Distinguished Conjurer	2	0
+Divine Resilience	1	0
+Dog Umbra	2	0
+Doubling Season	5	0
+Dragon Trainer	5	0
+Drake Hatcher	2	0
+Drakuseth, Maw of Flames	7	0
+Dreadmobile	3	0
+Dreadwing Scavenger	3	0
+Dreamdrinker Vampire	2	0
+Dreamtide Whale	3	0
+Drossclaw	2	0
+Drowner of Truth	7	0
+Drownyard Lurker	7	0
+Dwynen's Elite	2	0
+Dwynen, Gilt-Leaf Daen	4	0
+Eager Trufflesnout	3	0
+Eaten Alive	1	0
+Echoes of Eternity	6	0
+Eladamri, Korvecdal	3	0
+Eldrazi Linebreaker	3	0
+Eldrazi Ravager	6	0
+Eldrazi Repurposer	3	0
+Electroduplicate	3	0
+Electrozoa	3	0
+Elementalist Adept	2	0
+Elenda, Saint of Dusk	4	0
+Elfsworn Giant	5	0
+Elvish Archdruid	3	0
+Elvish Regrower	4	0
+Embercleave	6	0
+Emerald Medallion	2	0
+Emissary of Soulfire	3	0
+Emperor of Bones	2	0
+Empyrean Eagle	3	0
+Emrakul's Messenger	2	0
+Emrakul, the World Anew	12	0
+Endurance	3	0
+Envoy of the Ancestors	3	0
+Erudite Wizard	3	0
+Essence Reliquary	3	0
+Essence Scatter	2	0
+Estrid's Invocation	3	0
+Etali, Primal Storm	6	0
+Etched Slith	2	0
+Etherium Pteramander	1	0
+Eviscerator's Insight	2	0
+Evolution Witness	3	0
+Evolving Wilds	0	1
+Exemplar of Light	4	0
+Expanding Ooze	3	0
+Expel the Unworthy	2	0
+Expressive Iteration	2	0
+Exsanguinate	2	0
+Extravagant Replication	6	0
+Faebloom Trick	3	0
+Faithful Watchdog	2	0
+Fake Your Own Death	2	0
+Fanatic of Rhonas	2	0
+Fanatical Firebrand	1	0
+Fanged Flames	2	0
+Fangs of Kalonia	2	0
+Felidar Savior	4	0
+Fell the Profane	4	0
+Felling Blow	3	0
+Fetid Gargantua	5	0
+Fiend Artisan	2	0
+Fiendish Panda	4	0
+Fiery Annihilation	3	0
+Firebrand Archer	2	0
+Firespitter Whelp	3	0
+Fishing Pole	1	0
+Flamewake Phoenix	3	0
+Flare of Cultivation	3	0
+Flare of Denial	3	0
+Flare of Duplication	3	0
+Flare of Fortitude	4	0
+Flare of Malice	4	0
+Fledgling Dragon	4	0
+Fleeting Distraction	1	0
+Fleeting Flight	1	0
+Flooded Strand	0	1
+Foreboding Landscape	0	1
+Forest	0	1
+Fowl Strike	2	0
+Frenzied Goblin	1	0
+Frogmyr Enforcer	7	0
+Furnace Hellkite	7	0
+Fury	5	0
+Galvanic Discharge	1	0
+Garruk's Uprising	3	0
+Genesis Wave	3	0
+Genku, Future Shaper	4	0
+Ghalta, Primal Hunger	12	0
+Ghostfire Slice	3	0
+Giada, Font of Hope	2	0
+Giant Growth	1	0
+Gift of the Viper	1	0
+Glaring Fleshraker	3	0
+Glasswing Grace	5	0
+Gleaming Barrier	2	0
+Glimpse the Impossible	3	0
+Glyph Elemental	2	0
+Gnarlid Colony	2	0
+Goblin Boarders	3	0
+Goblin Bushwhacker	1	0
+Goblin Negotiation	2	0
+Goblin Surprise	3	0
+Golden-Tail Trainer	3	0
+Goldvein Pick	2	0
+Good-Fortune Unicorn	3	0
+Gorehorn Raider	5	0
+Grappling Kraken	6	0
+Gravedig	2	0
+Grief	4	0
+Grim Servant	4	0
+Grim Tutor	3	0
+Grist, Voracious Larva	1	0
+Grow from the Ashes	3	0
+Guarded Heir	6	0
+Guardian of the Forgotten	4	0
+Guide of Souls	1	0
+Gutless Plunderer	3	0
+Harbinger of the Seas	3	0
+Hare Apparent	2	0
+Healer's Hawk	1	0
+Heartfire Immolator	2	0
+Helpful Hunter	2	0
+Herald of Eternal Dawn	7	0
+Heraldic Banner	3	0
+Herigast, Erupting Nullkite	9	0
+Hero's Downfall	3	0
+Heroic Reinforcements	4	0
+Hexgold Slith	2	0
+Hidetsugu's Second Rite	4	0
+High Fae Trickster	4	0
+High-Society Hunter	5	0
+Homunculus Horde	4	0
+Hope-Ender Coatl	3	0
+Horrid Shadowspinner	3	0
+Horrific Assault	1	0
+Hungry Ghoul	2	0
+Hydra Trainer	2	0
+Hydroelectric Specimen	3	0
+Icewind Elemental	5	0
+Idol of False Gods	2	0
+Imprisoned in the Moon	3	0
+Imskir Iron-Eater	8	0
+Incinerating Blast	5	0
+Indebted Spirit	1	0
+Infernal Captor	4	0
+Infernal Vessel	3	0
+Infestation Sage	1	0
+Inspiration from Beyond	3	0
+Inspired Inventor	3	0
+Inspiring Call	3	0
+Inspiring Paladin	3	0
+Inventor's Axe	1	0
+Invert Polarity	3	0
+Involuntary Employment	4	0
+Island	0	1
+It That Heralds the End	2	0
+Izzet Generatorium	2	0
+Jet Medallion	2	0
+Jolted Awake	1	0
+Joust Through	1	0
+Juggernaut	4	0
+Jungle Hollow	0	1
+Junk Diver	3	0
+Jyoti, Moag Ancient	4	0
+K'rrik, Son of Yawgmoth	7	0
+Kaalia of the Vast	4	0
+Kaito, Cunning Infiltrator	3	0
+Kami of Jealous Thirst	3	0
+Kappa Cannoneer	6	0
+Kellan, Planar Trailblazer	1	0
+Kiora, the Rising Tide	3	0
+Koma, World-Eater	7	0
+Kozilek's Command	2	0
+Kozilek's Unsealing	3	0
+Kozilek, the Broken Reality	9	0
+Krenko, Mob Boss	4	0
+Kudo, King Among Bears	2	0
+Kykar, Zephyr Awakener	4	0
+Laelia, the Blade Reforged	3	0
+Lathril, Blade of the Elves	4	0
+Legion Leadership	2	0
+Lethal Throwdown	1	0
+Leyline Axe	4	0
+Lightshell Duo	4	0
+Liliana, Dreadhorde General	6	0
+Lion Umbra	2	0
+Llanowar Elves	1	0
+Loot, Exuberant Explorer	3	0
+Luminous Rebuke	5	0
+Lunar Insight	3	0
+Macabre Waltz	2	0
+Make Your Move	3	0
+Malevolent Rumble	2	0
+Mandibular Kite	1	0
+Marauding Blight-Priest	3	0
+Marionette Apprentice	2	0
+Meltdown	1	0
+Metastatic Evangel	2	0
+Meteor Golem	7	0
+Meteoric Mace	6	0
+Micromancer	4	0
+Midnight Snack	3	0
+Mild-Mannered Librarian	1	0
+Mindless Conscription	3	0
+Mischievous Mystic	2	0
+Mischievous Pup	3	0
+Mocking Sprite	3	0
+Mogg Mob	3	0
+Molten Gatekeeper	3	0
+Monstrous Vortex	4	0
+Monumental Henge	0	1
+Mossborn Hydra	3	0
+Mountain	0	1
+Muldrotha, the Gravetide	6	0
+Muster the Departed	3	0
+Nadier's Nightblade	3	0
+Nadu, Winged Wisdom	3	0
+Necrodominance	3	0
+Needletooth Pack	5	0
+Nessian Hornbeetle	2	0
+Nesting Grounds	0	1
+Nethergoyf	1	0
+Nightshade Dryad	2	0
+Nine-Lives Familiar	3	0
+Niv-Mizzet, Visionary	6	0
+Null Elemental Blast	1	0
+Nulldrifter	7	0
+Nyxborn Hydra	1	0
+Nyxborn Unicorn	2	0
+Obstinate Gargoyle	3	0
+Ocelot Pride	1	0
+Omniscience	10	0
+Omo, Queen of Vesuva	3	0
+Ondu Knotmaster	4	0
+Ophiomancer	3	0
+Orim's Chant	1	0
+Overrun	5	0
+Painful Quandary	5	0
+Paradise Druid	2	0
+Party Thrasher	2	0
+Path of Annihilation	4	0
+Pearl Medallion	2	0
+Pearl-Ear, Imperial Advisor	3	0
+Perforating Artist	3	0
+Perilous Landscape	0	1
+Persist	2	0
+Petrifying Meddler	5	0
+Phelia, Exuberant Shepherd	2	0
+Phlage, Titan of Fire's Fury	3	0
+Phyrexian Arena	3	0
+Phyrexian Ironworks	3	0
+Phyrexian Tower	0	1
+Pilfer	2	0
+Pinnacle Monk	5	0
+Plains	0	1
+Planar Genesis	2	0
+Polluted Delta	0	1
+Powerbalance	2	0
+Preposterous Proportions	7	0
+Prideful Parent	3	0
+Priest of Titania	2	0
+Primal Prayers	4	0
+Prismatic Ending	1	0
+Progenitus	10	0
+Propagator Drone	2	0
+Proud Pack-Rhino	3	0
+Psychic Frog	2	0
+Pyretic Rebirth	4	0
+Quakestrider Ceratops	6	0
+Quest for the Necropolis	1	0
+Quick-Draw Katana	2	0
+Quilled Greatwurm	6	0
+Raise the Past	4	0
+Ral and the Implicit Maze	5	0
+Ral, Monsoon Mage	2	0
+Ravenous Amulet	2	0
+Razorgrass Ambush	2	0
+Reassembling Skeleton	2	0
+Reckless Pyrosurfer	2	0
+Reclamation Sage	3	0
+Recruiter of the Guard	3	0
+Reef Worm	4	0
+Refurbished Familiar	4	0
+Refute	3	0
+Reiterating Bolt	2	0
+Resolute Reinforcements	2	0
+Retrofitted Transmogrant	1	0
+Revenge of the Rats	4	0
+Revitalizing Repast	1	0
+Riddle Gate Gargoyle	2	0
+Ripples of Undeath	2	0
+Rise of the Dark Realms	9	0
+Rite of the Dragoncaller	6	0
+Rogue's Passage	0	1
+Roil Cartographer	2	0
+Rosecot Knight	5	0
+Rosheen, Roaring Prophet	4	0
+Ruby Medallion	2	0
+Ruby, Daring Tracker	2	0
+Rugged Highlands	0	1
+Run Away Together	2	0
+Rune-Scarred Demon	7	0
+Rune-Sealed Wall	3	0
+Rush of Inspiration	3	0
+Sage of the Unknowable	2	0
+Sanguine Syphoner	2	0
+Sapphire Medallion	2	0
+Sarpadian Simulacrum	1	0
+Satya, Aetherflux Genius	4	0
+Savannah Lions	1	0
+Scavenging Ooze	2	0
+Scoured Barrens	0	1
+Scrawling Crawler	3	0
+Scurrilous Sentry	4	0
+Scurry of Gremlins	4	0
+Searslicer Goblin	2	0
+Secluded Courtyard	0	1
+Seeker's Folly	3	0
+Seething Landscape	0	1
+Seismic Rupture	3	0
+Self-Reflection	6	0
+Serra Angel	5	0
+Serum Visionary	3	0
+Sevinne's Reclamation	3	0
+Shadow of the Second Sun	6	0
+Shattered Landscape	0	1
+Sheltering Landscape	0	1
+Shifting Woodland	0	1
+Shilgengar, Sire of Famine	5	0
+Shivan Dragon	6	0
+Shrieking Drake	1	0
+Siege Smash	2	0
+Signature Slam	3	0
+Sink into Stupor	3	0
+Sire of Seven Deaths	7	0
+Six	3	0
+Skittering Precursor	3	0
+Skoa, Embermage	6	0
+Skyknight Squire	2	0
+Skyship Buccaneer	5	0
+Slagstorm	3	0
+Slumbering Cerberus	2	0
+Smelted Chargebug	2	0
+Snakeskin Veil	1	0
+Snapping Voidcraw	3	0
+Sneaky Snacker	2	0
+Snow-Covered Wastes	0	1
+Solar Transformer	2	0
+Solemn Simulacrum	4	0
+Solitude	5	0
+Solstice Zealot	3	0
+Sorin of House Markov	2	0
+Soul-Shackled Zombie	4	0
+Soulstone Sanctuary	0	1
+Sower of Chaos	4	0
+Sowing Mycospawn	4	0
+Spawn-Gang Commander	5	0
+Spectral Sailor	1	0
+Sphinx of Forgotten Lore	4	0
+Sphinx's Tutelage	3	0
+Spinner of Souls	3	0
+Spitfire Lagac	4	0
+Springheart Nantuko	2	0
+Spymaster's Vault	0	1
+Squad Rallier	4	0
+Stab	1	0
+Static Prison	1	0
+Strength of the Harvest	3	0
+Strix Lookout	2	0
+Strix Serenade	1	0
+Stroke of Midnight	3	0
+Stromkirk Bloodthief	3	0
+Strongbox Raider	4	0
+Stump Stomp	2	0
+Subtlety	4	0
+Sun-Blessed Healer	2	0
+Sundering Eruption	3	0
+Suppression Ray	5	0
+Sure Strike	2	0
+Swamp	0	1
+Swiftblade Vindicator	2	0
+Swiftfoot Boots	2	0
+Swiftwater Cliffs	0	1
+Sylvan Safekeeper	1	0
+Sylvan Scavenging	3	0
+Tamiyo Meets the Story Circle	2	0
+Tamiyo, Inquisitive Student	1	0
+Tatyova, Benthic Druid	5	0
+Temperamental Oozewagg	4	0
+Tempest Harvester	2	0
+Temporal Manipulation	5	0
+Territory Culler	5	0
+The Creation of Avacyn	3	0
+The Hunger Tide Rises	3	0
+The Necrobloom	4	0
+Thief of Existence	3	0
+Think Twice	2	0
+Thornwood Falls	0	1
+Thought-Knot Seer	4	0
+Thousand-Year Storm	6	0
+Thraben Charm	2	0
+Thrill of Possibility	2	0
+Thriving Skyclaw	4	0
+Time Stop	6	0
+Tinybones, Bauble Burglar	2	0
+Titans' Vanguard	5	0
+Tolarian Terror	7	0
+Toxic Deluge	3	0
+Tragic Banshee	5	0
+Tranquil Cove	0	1
+Tranquil Landscape	0	1
+Treetop Snarespinner	4	0
+Trickster's Elk	3	0
+Triton Wavebreaker	1	0
+Tune the Narrative	1	0
+Twinblade Blessing	3	0
+Twinflame Tyrant	5	0
+Twisted Landscape	0	1
+Twisted Riddlekeeper	8	0
+Ugin's Binding	3	0
+Ugin's Labyrinth	0	1
+Ulalek, Fused Atrocity	5	0
+Ulamog, the Defiler	10	0
+Uncharted Voyage	4	0
+Unfathomable Truths	5	0
+Unstable Amulet	2	0
+Urza's Cave	0	1
+Urza's Incubator	3	0
+Utter Insignificance	2	0
+Valkyrie's Call	5	0
+Vampire Gourmand	2	0
+Vampire Nighthawk	3	0
+Vampire Soulcaller	5	0
+Vanguard Seraph	4	0
+Vengeful Bloodwitch	2	0
+Vexing Bauble	1	0
+Victimize	3	0
+Vivien Reid	5	0
+Voidpouncer	2	0
+Volatile Stormdrake	2	0
+Voltstorm Angel	5	0
+Wardens of the Cycle	4	0
+Warped Tusker	7	0
+Warren Soultrader	3	0
+Wary Thespian	2	0
+Wastescape Battlemage	2	0
+Waterlogged Teachings	4	0
+Wheel of Potential	3	0
+White Orchid Phantom	2	0
+Wight of the Reliquary	2	0
+Wildwood Scourge	1	0
+Wind-Scarred Crag	0	1
+Windswept Heath	0	1
+Wing It	2	0
+Winter Moon	2	0
+Wirewood Symbiote	1	0
+Witch Enchanter	4	0
+Wither and Bloom	2	0
+Witness Protection	1	0
+Wooded Foothills	0	1
+Worn Powerstone	3	0
+Wrath of the Skies	2	0
+Writhing Chrysalis	4	0
+Wumpus Aberration	4	0
+Wurmcoil Larva	5	0
+Youthful Valkyrie	2	0
+Zimone, Paradox Sculptor	4	0
+Zombify	4	0
+Zul Ashur, Lich Lord	2	0

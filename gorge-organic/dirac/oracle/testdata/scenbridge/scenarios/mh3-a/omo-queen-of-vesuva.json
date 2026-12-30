@@ -1,0 +1,336 @@
+{
+ "card": "Omo, Queen of Vesuva",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "everything-counters-on-a-land-and-a-creature",
+   "cr": [
+    "122.1",
+    "205.3i",
+    "205.3m"
+   ],
+   "why": "Omo enters and puts an everything counter on the opponent's Mountain and on Grizzly Bears: the land has every land type, the nonland creature every creature type and no land type.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Omo, Queen of Vesuva"
+     ],
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Mountain"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Omo, Queen of Vesuva",
+     "mana": "CCG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Mountain"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Mountain",
+     "counters": {
+      "EVERYTHING": 1
+     },
+     "types": [
+      "Mountain",
+      "Forest",
+      "Gate"
+     ]
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "counters": {
+      "EVERYTHING": 1
+     },
+     "types": [
+      "Bear",
+      "Goblin"
+     ],
+     "no_types": [
+      "Forest"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "attack-trigger-land-taps-for-white",
+   "cr": [
+    "305.6",
+    "605.1a"
+   ],
+   "why": "Omo attacks and puts the counter on Wastes: it is a Plains too and pays {W}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Omo, Queen of Vesuva",
+      "Wastes"
+     ],
+     "hand": [
+      "Savannah Lions"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Omo, Queen of Vesuva"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Wastes"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": []
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Wastes",
+     "ability": "",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Add W"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Savannah Lions"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Wastes",
+     "counters": {
+      "EVERYTHING": 1
+     },
+     "tapped": true
+    },
+    {
+     "card": "p0:Savannah Lions",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "coliseum-pays-white-without-damage",
+   "cr": [
+    "305.6",
+    "605.1a"
+   ],
+   "why": "The Plains ability of a Coliseum with the counter deals no damage.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Omo, Queen of Vesuva",
+      "Cephalid Coliseum"
+     ],
+     "hand": [
+      "Savannah Lions"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Omo, Queen of Vesuva"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Cephalid Coliseum"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": []
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Cephalid Coliseum",
+     "ability": "",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Add W"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Savannah Lions"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Cephalid Coliseum",
+     "counters": {
+      "EVERYTHING": 1
+     },
+     "tapped": true
+    },
+    {
+     "card": "p0:Savannah Lions",
+     "zone": "battlefield"
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "labyrinth-pays-white",
+   "cr": [
+    "305.6",
+    "605.1a"
+   ],
+   "why": "Ugin's Labyrinth with the counter pays {W}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Omo, Queen of Vesuva",
+      "Ugin's Labyrinth"
+     ],
+     "hand": [
+      "Savannah Lions"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Omo, Queen of Vesuva"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Ugin's Labyrinth"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": []
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ugin's Labyrinth",
+     "ability": "",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Add W"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Savannah Lions"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ugin's Labyrinth",
+     "counters": {
+      "EVERYTHING": 1
+     },
+     "tapped": true
+    },
+    {
+     "card": "p0:Savannah Lions",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

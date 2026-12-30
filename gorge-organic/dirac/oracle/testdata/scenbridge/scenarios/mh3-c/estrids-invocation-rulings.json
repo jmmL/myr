@@ -1,0 +1,615 @@
+{
+ "card": "Estrid's Invocation",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "copy-of-a-copy",
+   "cr": [
+    "707.3"
+   ],
+   "why": "Ruling: an enchantment that copies something else is copied as what it copied, with the extra ability.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Glorious Anthem",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Estrid's Invocation",
+      "Estrid's Invocation"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Glorious Anthem"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation#2",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Estrid's Invocation"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "5/5"
+    }
+   ]
+  },
+  {
+   "name": "stolen-invocation-returns-to-its-owner",
+   "cr": [
+    "110.2a",
+    "614.12"
+   ],
+   "why": "Printed text: 'return it to the battlefield under its owner's control.' The opponent stole the Invocation with Confiscate; at their upkeep they exile it and it returns on its owner's side, who copies Glorious Anthem again: the owner's Bears are 4/4.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Glorious Anthem",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Estrid's Invocation"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Confiscate"
+     ],
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Glorious Anthem"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Confiscate",
+     "mana": "UUUUUU",
+     "targets": [
+      "p0:Estrid's Invocation"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0",
+     "expect": [
+      {
+       "card": "p0:Grizzly Bears",
+       "zone": "battlefield",
+       "pt": "3/3"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Glorious Anthem"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "4/4"
+    },
+    {
+     "card": "p1:Confiscate",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "a-copied-invocation-asks-at-upkeep",
+   "cr": [
+    "707.3",
+    "603.5"
+   ],
+   "why": "The extra ability is part of the copied values, 'you may' included: its controller is asked at the beginning of upkeep and may say no.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Glyph Elemental"
+     ],
+     "hand": [
+      "Estrid's Invocation",
+      "Estrid's Invocation"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Glyph Elemental"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation#2",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Estrid's Invocation"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Estrid's Invocation#2",
+     "zone": "battlefield",
+     "pt": "2/2"
+    },
+    {
+     "card": "p0:Estrid's Invocation",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "copycrook-as-an-invocation-asks-at-upkeep",
+   "cr": [
+    "707.3",
+    "603.5"
+   ],
+   "why": "The extra ability is part of the copied values, 'you may' included: its controller is asked at the beginning of upkeep and may say no.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Glyph Elemental"
+     ],
+     "hand": [
+      "Estrid's Invocation",
+      "Copycrook"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Glyph Elemental"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "CCUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Estrid's Invocation"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Copycrook",
+     "zone": "battlefield",
+     "pt": "2/2"
+    },
+    {
+     "card": "p0:Estrid's Invocation",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "copycrook-as-an-invocation-asks-beside-shifting-woodland",
+   "cr": [
+    "707.3",
+    "603.5"
+   ],
+   "why": "The question does not depend on the other cards in the game: with a card that can become a copy (Shifting Woodland) in a library, dirac left the 'you may' out and exiled the Copycrook.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Glyph Elemental"
+     ],
+     "hand": [
+      "Estrid's Invocation",
+      "Copycrook"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Shifting Woodland"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Glyph Elemental"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "CCUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Estrid's Invocation"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Copycrook",
+     "zone": "battlefield",
+     "pt": "2/2"
+    },
+    {
+     "card": "p0:Estrid's Invocation",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "copycrook-as-an-invocation-bounced-in-response-stays-in-hand",
+   "cr": [
+    "400.7",
+    "113.7a"
+   ],
+   "why": "Returned to hand with the upkeep trigger on the stack, the Copycrook is a new object: the trigger exiles nothing and, 'if you do', returns nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Glyph Elemental"
+     ],
+     "hand": [
+      "Estrid's Invocation",
+      "Copycrook",
+      "Unsummon",
+      "Shock"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Shifting Woodland"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Glyph Elemental"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "CCUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Estrid's Invocation"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Estrid's Invocation"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Copycrook",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Estrid's Invocation",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

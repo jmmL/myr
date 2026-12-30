@@ -1,0 +1,177 @@
+{
+ "card": "Murderous Redcap",
+ "scenarios": [
+  {
+   "name": "power-of-a-source-that-died-and-returned",
+   "cr": [
+    "608.2h"
+   ],
+   "why": "A trigger that uses its source's power uses the power it had when it left, also if persist has brought the card back.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain"
+     ],
+     "hand": [
+      "Murderous Redcap"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Swamp"
+     ],
+     "hand": [
+      "Stab"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCBB"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murderous Redcap"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ],
+       "seat": 0
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "B"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Stab",
+     "targets": [
+      "p0:Murderous Redcap"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "expect": [
+      {
+       "card": "p0:Murderous Redcap",
+       "zone": "graveyard"
+      },
+      {
+       "stack_size": 2
+      },
+      {
+       "trigger_on_stack": "p0:Murderous Redcap"
+      },
+      {
+       "trigger_on_stack": "p0:Murderous Redcap"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ],
+       "seat": 0
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Murderous Redcap",
+       "zone": "battlefield",
+       "counters": {
+        "-1/-1": 1
+       },
+       "pt": "1/1"
+      },
+      {
+       "stack_size": 2
+      },
+      {
+       "trigger_on_stack": "p0:Murderous Redcap"
+      },
+      {
+       "trigger_on_stack": "p0:Murderous Redcap"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "life": {
+        "p1": 19
+       }
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Murderous Redcap"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "life": {
+        "p1": 19
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

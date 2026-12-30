@@ -1,0 +1,5 @@
+family: TypeMask
+name: TVanguard
+value: 32768
+status: reserved
+doc: TVanguard: the Vanguard card type (CR 205.2). A Vanguard is not a permanent, and the kernel reads no Vanguard type mask: it classifies a command-zone static by its zone alone (static_classgates.go prepStaticClasses, a Vanguard's or a face-up plane's), so kgen does not build the bit.

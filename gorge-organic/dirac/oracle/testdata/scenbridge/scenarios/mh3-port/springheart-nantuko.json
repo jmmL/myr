@@ -1,0 +1,148 @@
+{
+ "card": "Springheart Nantuko",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "bestowed-landfall-pay-copies-creature",
+   "cr": [
+    "702.103",
+    "707.2",
+    "603.2"
+   ],
+   "why": "Bestowed on Grizzly Bears; a land enters and paying {1}{G} creates a token copy of the Bears.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Springheart Nantuko",
+      "Plains"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Springheart Nantuko",
+     "mana": "GG",
+     "cast_mode": "bestowed",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Plains"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 1 G"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 2
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Insect",
+      "token": true
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "bestowed-landfall-decline-makes-insect",
+   "cr": [
+    "702.103",
+    "603.2"
+   ],
+   "why": "Declining the payment creates a 1/1 Insect instead.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Springheart Nantuko",
+      "Forest"
+     ],
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Springheart Nantuko",
+     "mana": "GG",
+     "cast_mode": "bestowed",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Forest"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Insect",
+      "token": true
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ]
+}

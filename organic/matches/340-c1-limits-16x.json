@@ -1,0 +1,101 @@
+{
+ "_doc": "Exp 340 moved to c1 (27 Dec): c1 against itself with its limits on imagined games raised 16 times, on both sets (worlds an option and network answers a move). Settings are c1's (crown-template.json). Never pool with the a10/K2 plans. A win adopts nothing: it gives points against time.",
+ "new": "old",
+ "budget": 16,
+ "old": {
+  "fdn": "organic/bots/c1.json",
+  "mh3": "organic/bots/c1.json"
+ },
+ "mode": "search",
+ "sets": {
+  "fdn": {
+   "decks": "open",
+   "pairs": 1500,
+   "seed": 34361
+  },
+  "mh3": {
+   "decks": "open",
+   "pairs": 1500,
+   "seed": 34362
+  }
+ },
+ "looks": [
+  [
+   750,
+   2.797
+  ],
+  [
+   1500,
+   1.977
+  ]
+ ],
+ "rule": "average",
+ "max_loss": 1.5,
+ "max_slower": null,
+ "extra": {
+  "fdn": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "unbiased_deal": true,
+   "opp_unbiased_deal": true,
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true
+  },
+  "mh3": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true
+  }
+ }
+}

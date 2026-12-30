@@ -1,0 +1,623 @@
+{
+ "card": "The Creation of Avacyn",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "two-with-three-cards-counts-them-all",
+   "cr": [
+    "607.3"
+   ],
+   "why": "Ruling: with a creature card among them, chapter II costs life equal to the combined mana value of all the exiled cards: 5 + 0 + 1.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nesting Grounds",
+      "Mountain"
+     ],
+     "hand": [
+      "The Creation of Avacyn"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Serra Angel",
+      "Island",
+      "Shock"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:The Creation of Avacyn",
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Serra Angel"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Nesting Grounds",
+     "ability_index": 1,
+     "mana": "R",
+     "targets": [
+      "p0:The Creation of Avacyn",
+      "p0:Mountain"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Nesting Grounds",
+     "ability_index": 1,
+     "mana": "R",
+     "targets": [
+      "p0:The Creation of Avacyn",
+      "p0:Mountain"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Shock"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 14,
+      "p1": 20
+     }
+    },
+    {
+     "card": "p0:Serra Angel",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Shock",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "three-with-three-cards-is-one-question-yes",
+   "cr": [
+    "607.3"
+   ],
+   "why": "Ruling: all or none of the permanent cards; the instant goes to hand.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nesting Grounds",
+      "Mountain"
+     ],
+     "hand": [
+      "The Creation of Avacyn"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Serra Angel",
+      "Island",
+      "Shock"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:The Creation of Avacyn",
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Serra Angel"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Nesting Grounds",
+     "ability_index": 1,
+     "mana": "R",
+     "targets": [
+      "p0:The Creation of Avacyn",
+      "p0:Mountain"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Nesting Grounds",
+     "ability_index": 1,
+     "mana": "R",
+     "targets": [
+      "p0:The Creation of Avacyn",
+      "p0:Mountain"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Shock"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Serra Angel",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Shock",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:The Creation of Avacyn",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "three-with-three-cards-is-one-question-no",
+   "cr": [
+    "607.3"
+   ],
+   "why": "Ruling: declined, every card goes to hand.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nesting Grounds",
+      "Mountain"
+     ],
+     "hand": [
+      "The Creation of Avacyn"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Serra Angel",
+      "Island",
+      "Shock"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:The Creation of Avacyn",
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Serra Angel"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Nesting Grounds",
+     "ability_index": 1,
+     "mana": "R",
+     "targets": [
+      "p0:The Creation of Avacyn",
+      "p0:Mountain"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Nesting Grounds",
+     "ability_index": 1,
+     "mana": "R",
+     "targets": [
+      "p0:The Creation of Avacyn",
+      "p0:Mountain"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Shock"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Serra Angel",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Shock",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:The Creation of Avacyn",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "no-creature-among-two-cards-no-question",
+   "cr": [
+    "607.3"
+   ],
+   "why": "No creature card: no life lost, no question, both cards go to hand.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nesting Grounds",
+      "Mountain"
+     ],
+     "hand": [
+      "The Creation of Avacyn"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Island",
+      "Shock"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:The Creation of Avacyn",
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Nesting Grounds",
+     "ability_index": 1,
+     "mana": "R",
+     "targets": [
+      "p0:The Creation of Avacyn",
+      "p0:Mountain"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Shock"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Shock",
+     "zone": "hand"
+    },
+    {
+     "life": {
+      "p0": 20,
+      "p1": 20
+     }
+    }
+   ]
+  }
+ ]
+}

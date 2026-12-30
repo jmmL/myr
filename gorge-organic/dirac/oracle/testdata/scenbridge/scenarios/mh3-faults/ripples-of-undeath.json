@@ -1,0 +1,138 @@
+{
+ "card": "Ripples of Undeath",
+ "family": "mh3-faults",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "mills-exactly-three",
+   "cr": [
+    "701.17a"
+   ],
+   "why": "First main phase: three cards, no fourth; payment declined.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ripples of Undeath"
+     ],
+     "library_top": [
+      "Island",
+      "Grizzly Bears",
+      "Hill Giant",
+      "Savannah Lions",
+      "Swamp",
+      "Shock",
+      "Divination",
+      "Bonesplitter"
+     ],
+     "mana": "C"
+    },
+    "p1": {}
+   },
+   "steps": [],
+   "expect": [
+    {
+     "graveyard_size": {
+      "p0": 3
+     }
+    },
+    {
+     "hand_size": {
+      "p0": 0
+     }
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "no"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a-card-must-be-taken",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "'If you do, put a card from among those cards into your hand' (no 'may' after paying). Turn 1 declined; on the next turn Lions is drawn, Swamp, Shock, Divination are milled, {1} and 3 life paid: declining to pick must not leave all three in the graveyard.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ripples of Undeath"
+     ],
+     "library_top": [
+      "Island",
+      "Grizzly Bears",
+      "Hill Giant",
+      "Savannah Lions",
+      "Swamp",
+      "Shock",
+      "Divination",
+      "Bonesplitter"
+     ],
+     "mana": "C"
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 17
+     }
+    },
+    {
+     "graveyard_size": {
+      "p0": 5
+     }
+    },
+    {
+     "hand_size": {
+      "p0": 2
+     }
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "no"
+     ]
+    }
+   ]
+  }
+ ]
+}

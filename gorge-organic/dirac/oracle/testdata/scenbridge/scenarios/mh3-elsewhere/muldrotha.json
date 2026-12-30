@@ -1,0 +1,68 @@
+{
+ "card": "Muldrotha, the Gravetide",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "muldrotha-bestow-spends-enchantment",
+   "cr": [
+    "702.103d"
+   ],
+   "why": "bestowed cast uses the enchantment permission only",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Muldrotha, the Gravetide",
+      "Grizzly Bears"
+     ],
+     "graveyard": [
+      "Nyxborn Unicorn",
+      "Glory Seeker",
+      "Pacifism"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Unicorn",
+     "cast_mode": "bestowed",
+     "mana": "WCCC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WWWW",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Glory Seeker"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Pacifism"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ],
+ "covers": {}
+}

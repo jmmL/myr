@@ -1,0 +1,75 @@
+{
+  "name": "Trophy_FDN_top_23526_G",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 66aa996f47b34e929235aa85b8b9df68:0, player win-rate bucket 0.62 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Apothecary Stomper",
+      "count": 1
+    },
+    {
+      "name": "Banner of Kinship",
+      "count": 1
+    },
+    {
+      "name": "Beast-Kin Ranger",
+      "count": 3
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Bushwhack",
+      "count": 2
+    },
+    {
+      "name": "Cackling Prowler",
+      "count": 2
+    },
+    {
+      "name": "Dwynen's Elite",
+      "count": 1
+    },
+    {
+      "name": "Dwynen, Gilt-Leaf Daen",
+      "count": 1
+    },
+    {
+      "name": "Elvish Archdruid",
+      "count": 1
+    },
+    {
+      "name": "Felling Blow",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 14
+    },
+    {
+      "name": "Genesis Wave",
+      "count": 1
+    },
+    {
+      "name": "Giant Growth",
+      "count": 2
+    },
+    {
+      "name": "Heraldic Banner",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 3
+    },
+    {
+      "name": "Treetop Snarespinner",
+      "count": 1
+    },
+    {
+      "name": "Wary Thespian",
+      "count": 2
+    }
+  ]
+}

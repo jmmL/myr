@@ -1,0 +1,366 @@
+{
+ "card": "Rosheen, Roaring Prophet",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "mills-six-and-keeps-an-x-card",
+   "cr": [
+    "701.17a",
+    "107.3"
+   ],
+   "why": "Six cards are milled; Blaze ({X}{R}) goes to hand, the five Prophetic Prisms stay.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "library_top": [
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Blaze",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "mana": "CCRG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Blaze",
+     "zone": "hand"
+    },
+    {
+     "graveyard_size": {
+      "p0": 5
+     }
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Prophetic Prism"
+     },
+     "eq": 5
+    }
+   ]
+  },
+  {
+   "name": "two-colorless-for-each-revealed-card",
+   "cr": [
+    "106.6",
+    "605.1a"
+   ],
+   "why": "Two cards with {X} revealed: four mana, enough for Endless One with X=4.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "hand": [
+      "Endless One",
+      "Blaze"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "ability": "for mana",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Endless One",
+        "p0:Blaze"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "pool": {
+        "p0": "CCCC"
+       }
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Endless One",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Endless One",
+     "zone": "battlefield",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "mana-pays-for-x-spells-only",
+   "cr": [
+    "106.6"
+   ],
+   "why": "The two mana don't pay for Prophetic Prism ({2}), but do for Endless One with X=2. Two unrestricted mana pay for the Prism.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "hand": [
+      "Endless One",
+      "Prophetic Prism"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "ability": "for mana",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Endless One"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Prophetic Prism"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Endless One"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Endless One",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CC"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Endless One",
+     "zone": "battlefield",
+     "pt": "2/2"
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Prophetic Prism"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "mana-pays-for-x-abilities-only",
+   "cr": [
+    "106.6"
+   ],
+   "why": "The two mana pay for Helix Pinnacle's {X} ability, not for Thran Forge's {2}. (Stand-ins for two cards made for the original test.)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Rosheen, Roaring Prophet",
+      "Helix Pinnacle",
+      "Thran Forge"
+     ],
+     "hand": [
+      "Endless One"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "ability": "for mana",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Endless One"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Thran Forge",
+        "label": "artifact"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Helix Pinnacle",
+        "label": "tower"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Helix Pinnacle",
+     "ability": "tower counter",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Helix Pinnacle",
+       "counters": {
+        "TOWER": 2
+       }
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CC"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Thran Forge",
+      "label": "artifact"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "revealing-nothing-adds-nothing",
+   "cr": [
+    "106.6"
+   ],
+   "why": "No card revealed: no mana.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "hand": [
+      "Blaze"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "ability": "for mana",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": []
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Rosheen, Roaring Prophet",
+     "tapped": true
+    },
+    {
+     "pool": {
+      "p0": "R"
+     }
+    }
+   ]
+  }
+ ]
+}

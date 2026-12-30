@@ -1,0 +1,78 @@
+{
+ "card": "Temporal Cleansing",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "sacrifice-finishes-convoke-with-a-target",
+   "cr": [
+    "601.2c",
+    "601.2g",
+    "702.51a"
+   ],
+   "why": "{3}{U}: {U} floats, Hill Giant convokes and the Tower sacrifices Grizzly Bears for {B}{B}; the target stays on offer.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Grizzly Bears",
+      "Hill Giant",
+      "Serra Angel"
+     ],
+     "hand": [
+      "Temporal Cleansing"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Temporal Cleansing",
+     "mana": "U",
+     "targets": [
+      "p1:Craw Wurm"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Phyrexian Tower"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Sacrifice"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

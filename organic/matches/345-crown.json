@@ -1,0 +1,100 @@
+{
+ "_doc": "Exp 345: does the average of 334's last five saves, with search, take both crowns? Against a10 on Foundations and K2 on MH3. The crown rule of 24 Dec. In every pair of values the first is the candidate's. The candidate plays a10's search bundle on both sets, keep_hand, and all_options (it was trained with both). a10 plays 297's bundle and K2 plays without it, as when each was crowned.",
+ "new": "organic/bots/345-c1-candidate.json",
+ "old": {
+  "fdn": "organic/bots/a10.json",
+  "mh3": "organic/bots/mh3-k2.json"
+ },
+ "mode": "search",
+ "sets": {
+  "fdn": {
+   "decks": "sealed",
+   "pairs": 2000,
+   "seed": 34231
+  },
+  "mh3": {
+   "decks": "open",
+   "pairs": 2000,
+   "seed": 34232
+  }
+ },
+ "looks": [
+  [
+   1000,
+   2.797
+  ],
+  [
+   2000,
+   1.977
+  ]
+ ],
+ "rule": "average",
+ "max_loss": 1.5,
+ "max_slower": 1.1,
+ "extra": {
+  "fdn": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "unbiased_deal": true,
+   "opp_unbiased_deal": true,
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    false
+   ],
+   "all_options": true,
+   "opp_all_options": false
+  },
+  "mh3": {
+   "look_ext": [
+    true,
+    false
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    0
+   ],
+   "playout_max_asks": [
+    10000,
+    0
+   ],
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    false
+   ],
+   "all_options": true,
+   "opp_all_options": false
+  }
+ }
+}

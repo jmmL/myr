@@ -1,0 +1,239 @@
+{
+ "card": "Volatile Stormdrake",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "pay-the-mana-value-and-keep-it-after-stormdrake-dies",
+   "cr": [
+    "611.2a",
+    "701.12a"
+   ],
+   "why": "Ruling: the exchange lasts indefinitely, even after Volatile Stormdrake leaves the battlefield.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Volatile Stormdrake",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Centaur Courser"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Volatile Stormdrake",
+     "mana": "UU"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p1:Centaur Courser"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Volatile Stormdrake"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Volatile Stormdrake",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Centaur Courser"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "hexproof-from-abilities-is-lost-with-hexproof",
+   "cr": [
+    "702.11d",
+    "613.1f"
+   ],
+   "why": "Shadowspear: 'Permanents your opponents control lose hexproof'. Hexproof from activated and triggered abilities is a variant of hexproof (702.11d) and goes too, so Rod of Ruin can target Stormdrake and its 1 damage is dealt.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Shadowspear",
+      "Rod of Ruin"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Volatile Stormdrake",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Shadowspear",
+     "ability": "lose hexproof",
+     "mana": "C"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rod of Ruin",
+     "ability": "1 damage",
+     "mana": "CCC",
+     "targets": [
+      "p1:Volatile Stormdrake"
+     ],
+     "observe": {
+      "kind": "target",
+      "has": [
+       "Grizzly Bears",
+       "Volatile Stormdrake"
+      ]
+     }
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Volatile Stormdrake",
+     "zone": "battlefield",
+     "damage": 1
+    }
+   ]
+  },
+  {
+   "name": "hexproof-from-abilities-stands-before-shadowspear",
+   "cr": [
+    "702.11d",
+    "613.1f"
+   ],
+   "why": "The control: Shadowspear is there but unused, so Rod of Ruin can target the Bears and not Stormdrake.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Shadowspear",
+      "Rod of Ruin"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Volatile Stormdrake",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rod of Ruin",
+     "ability": "1 damage",
+     "mana": "CCC",
+     "targets": [
+      "p1:Grizzly Bears"
+     ],
+     "observe": {
+      "kind": "target",
+      "has": [
+       "Grizzly Bears"
+      ],
+      "not": [
+       "Volatile Stormdrake"
+      ]
+     }
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Volatile Stormdrake",
+     "zone": "battlefield",
+     "damage": 0
+    }
+   ]
+  },
+  {
+   "name": "nowhere-to-run-lets-abilities-target-it",
+   "cr": [
+    "702.11d",
+    "702.11e"
+   ],
+   "why": "Nowhere to Run: 'Creatures your opponents control can be the targets of spells and abilities as though they didn't have hexproof.' Hexproof from activated and triggered abilities is a variant of hexproof, so Rod of Ruin can target Stormdrake. dirac refuses decks with such a card.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nowhere to Run",
+      "Rod of Ruin"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Volatile Stormdrake",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rod of Ruin",
+     "ability": "1 damage",
+     "mana": "CCC",
+     "targets": [
+      "p1:Volatile Stormdrake"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Volatile Stormdrake",
+     "zone": "battlefield",
+     "damage": 1
+    }
+   ]
+  }
+ ]
+}

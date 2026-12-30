@@ -1,0 +1,134 @@
+{
+ "card": "Electroduplicate",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "phased-out-token-keeps-its-sacrifice",
+   "cr": [
+    "702.26b",
+    "707.2"
+   ],
+   "why": "The end-step sacrifice is the token's own ability: it doesn't trigger while the token is phased out and does at the next end step after it phased in.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Electroduplicate",
+      "Slip Out the Back"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [],
+     "hand": [],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Electroduplicate",
+     "mana": "RCC",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Slip Out the Back",
+     "mana": "U",
+     "targets": [
+      "p0:token:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Savannah Lions"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Savannah Lions"
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ]
+}

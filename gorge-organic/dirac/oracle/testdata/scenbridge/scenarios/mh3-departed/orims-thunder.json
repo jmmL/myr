@@ -1,0 +1,65 @@
+{
+ "card": "Orim's Thunder",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "kicked-deals-the-prototypes-mana-value",
+   "cr": [
+    "608.2h",
+    "718.3b"
+   ],
+   "why": "ParentTargeted: the prototyped Frogmyr has mana value 4, so a 6-toughness creature survives.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Frogmyr Enforcer",
+      "Orim's Thunder"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Colossal Dreadmaw"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "RRRR",
+     "cast_mode": "prototype"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Orim's Thunder",
+     "mana": "WWWR",
+     "targets": [
+      "p0:Frogmyr Enforcer",
+      "p1:Colossal Dreadmaw"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Colossal Dreadmaw",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

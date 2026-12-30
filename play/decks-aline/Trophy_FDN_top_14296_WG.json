@@ -1,0 +1,95 @@
+{
+  "name": "Trophy_FDN_top_14296_WG",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 4bb5962ffa6a40d29518546177e03722:0, player win-rate bucket 0.64 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Ajani, Caller of the Pride",
+      "count": 1
+    },
+    {
+      "name": "Angel of Finality",
+      "count": 1
+    },
+    {
+      "name": "Beast-Kin Ranger",
+      "count": 2
+    },
+    {
+      "name": "Bite Down",
+      "count": 2
+    },
+    {
+      "name": "Bushwhack",
+      "count": 1
+    },
+    {
+      "name": "Cat Collector",
+      "count": 1
+    },
+    {
+      "name": "Eager Trufflesnout",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Gnarlid Colony",
+      "count": 2
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 2
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Luminous Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Mild-Mannered Librarian",
+      "count": 1
+    },
+    {
+      "name": "Overrun",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Quilled Greatwurm",
+      "count": 1
+    },
+    {
+      "name": "Serra Angel",
+      "count": 1
+    },
+    {
+      "name": "Sun-Blessed Healer",
+      "count": 1
+    },
+    {
+      "name": "Wary Thespian",
+      "count": 1
+    },
+    {
+      "name": "Youthful Valkyrie",
+      "count": 1
+    }
+  ]
+}

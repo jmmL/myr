@@ -1,0 +1,314 @@
+{
+ "card": "Orim's Chant",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "the-target-can-not-cast",
+   "cr": [
+    "601.3",
+    "101.2"
+   ],
+   "why": "The opponent can't cast Lightning Bolt this turn; you still can.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Orim's Chant",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Orim's Chant",
+     "mana": "W",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Lightning Bolt"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "R"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 1,
+      "kind": "cast",
+      "card": "p1:Lightning Bolt"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "you-may-target-yourself",
+   "cr": [
+    "115.1",
+    "601.3"
+   ],
+   "why": "Aimed at yourself it stops you, not the opponent.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Orim's Chant",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Orim's Chant",
+     "mana": "W",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Lightning Bolt"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "R"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 1,
+      "kind": "cast",
+      "card": "p1:Lightning Bolt"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "kicked-your-own-creatures-can-not-attack",
+   "cr": [
+    "702.33d",
+    "508.1c",
+    "508.1d"
+   ],
+   "why": "Kicked: the target still can't cast Lightning Bolt, and creatures can't attack this turn, not even your Juggernaut, which attacks each combat if able. On your next turn it does.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Orim's Chant"
+     ],
+     "battlefield": [
+      "Juggernaut"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Orim's Chant",
+     "mana": "WW",
+     "cast_mode": "kicked",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 1,
+        "kind": "cast",
+        "card": "p1:Lightning Bolt"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0",
+     "expect": [
+      {
+       "life": {
+        "p1": 20
+       }
+      },
+      {
+       "card": "p0:Juggernaut",
+       "tapped": false
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 15
+     }
+    }
+   ]
+  },
+  {
+   "name": "kicked-the-opponents-creatures-can-not-attack",
+   "cr": [
+    "702.33d",
+    "508.1c",
+    "508.1d"
+   ],
+   "why": "Kicked on the opponent's turn: their Juggernaut can't attack. On their next turn it does.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Orim's Chant"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Juggernaut"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Orim's Chant",
+     "mana": "WW",
+     "cast_mode": "kicked",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p1",
+     "expect": [
+      {
+       "life": {
+        "p0": 20
+       }
+      },
+      {
+       "card": "p1:Juggernaut",
+       "tapped": false
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 15
+     }
+    }
+   ]
+  }
+ ]
+}

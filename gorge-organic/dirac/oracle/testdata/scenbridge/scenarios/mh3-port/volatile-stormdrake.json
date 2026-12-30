@@ -1,0 +1,123 @@
+{
+ "card": "Volatile Stormdrake",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "exchange-then-pay-energy-to-keep",
+   "cr": [
+    "701.12a",
+    "603.2"
+   ],
+   "why": "Stormdrake's ETB exchanges it for the opponent's Grizzly Bears, gives four {E}, and paying 2 {E} keeps the Bears.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Volatile Stormdrake"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Volatile Stormdrake",
+     "mana": "UU"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p1:Grizzly Bears"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Volatile Stormdrake"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "exchange-then-decline-sacrifices",
+   "cr": [
+    "701.12a",
+    "603.2"
+   ],
+   "why": "Declining to pay sacrifices the stolen Bears; the opponent keeps the Stormdrake.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Volatile Stormdrake"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Volatile Stormdrake",
+     "mana": "UU"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p1:Grizzly Bears"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Volatile Stormdrake"
+     },
+     "eq": 1
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

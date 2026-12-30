@@ -1,0 +1,95 @@
+{
+ "card": "Blackcleave Cliffs",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "a-land-entering-beside-it-is-no-other-land-yet",
+   "cr": [
+    "614.12"
+   ],
+   "why": "Two other lands stay in play; the Mountain that returns with the Cliffs is not counted: untapped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain",
+      "Blackcleave Cliffs",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Ghostly Flicker"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ghostly Flicker",
+     "mana": "UUU",
+     "targets": [
+      "p0:Mountain",
+      "p0:Blackcleave Cliffs"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Blackcleave Cliffs",
+     "zone": "battlefield",
+     "tapped": false
+    }
+   ]
+  },
+  {
+   "name": "three-lands-that-stayed-count",
+   "cr": [
+    "614.12"
+   ],
+   "why": "Three other lands stay in play: tapped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain",
+      "Blackcleave Cliffs",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Ghostly Flicker"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ghostly Flicker",
+     "mana": "UUU",
+     "targets": [
+      "p0:Mountain",
+      "p0:Blackcleave Cliffs"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Blackcleave Cliffs",
+     "zone": "battlefield",
+     "tapped": true
+    }
+   ]
+  }
+ ]
+}

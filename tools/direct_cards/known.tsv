@@ -1,0 +1,569 @@
+# 6766 tests
+# test	verdict	mark of what it said	why
+fdntext/abyssal-harvester.json#a-discarded-creature-card-counts	pass	e9daa378	note: type not kept
+fdntext/abyssal-harvester.json#copies-a-creature-that-died-this-turn	pass	e9daa378	note: type not kept
+fdntext/abyssal-harvester.json#legendary-copy-is-legendary	pass	b7c3cb5f	note: type not kept
+fdntext/abyssal-harvester.json#printed-line	pass	16b68d31	note: type not kept
+fdntext/abyssal-harvester.json#summoning-sick-cannot-tap	pass	16b68d31	note: type not kept
+fdntext/aegis-turtle.json#cast-is-a-blue-0-5-turtle	pass	8d9716af	note: type not kept
+fdntext/affectionate-indrik.json#fights-on-entering	pass	6cb5c19f	note: type not kept
+fdntext/affectionate-indrik.json#printed-line-and-target-gone	pass	6cb5c19f	note: type not kept
+fdntext/ajani-caller-of-the-pride.json#minus-eight-cats-equal-to-life	pass	e757a3a9	note: type not kept
+fdntext/ajani-caller-of-the-pride.json#printed-line	pass	6eeab010	note: type not kept
+fdntext/ajanis-pridemate.json#one-lifelinker-several-blockers	pass	d508bd75	note: type not kept
+fdntext/alesha-who-laughs-at-fate.json#attack-counter-and-first-strike	pass	389f6217	note: type not kept
+fdntext/angel-of-finality.json#enters-and-exiles-the-opponents-graveyard	pass	fa500e98	note: type not kept
+fdntext/apothecary-stomper.json#mode-counters-on-your-creature	pass	77236190	note: type not kept
+fdntext/arahbo-the-first-fang.json#enters-makes-a-cat	pass	ebe559bb	note: type not kept
+fdntext/bake-into-a-pie.json#destroys-and-makes-a-food	pass	6993f650	note: type not kept
+fdntext/balmor-battlemage-captain.json#trample-division-with-two-blockers	not-asked	aeb45374	the bot isn't asked how to divide trample damage
+fdntext/balmor-battlemage-captain.json#trample-may-keep-all-damage-on-one-blocker	wrong	643492cf	the bot isn't asked how to divide trample damage
+fdntext/bigfin-bouncer.json#etb-returns-the-opponents-creature-only	pass	958313b3	note: type not kept
+fdntext/billowing-shriekmass.json#mills-three-flying-2-3	pass	7a48dd78	note: type not kept
+fdntext/bloom-tender.json#alone-makes-G	cant	4259e27d	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/bloom-tender.json#colourless-and-lands-add-nothing	cant	4259e27d	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/bloom-tender.json#five-colours	cant	4259e27d	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/bloom-tender.json#multicolour-counts-each	cant	4259e27d	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/bloom-tender.json#one-of-each-colour-only	cant	4259e27d	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/bloom-tender.json#opponents-do-not-count	cant	4259e27d	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/bloom-tender.json#summoning-sick	cant	25347132	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/bloom-tender.json#white-and-green	cant	4259e27d	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/brasss-bounty.json#a-creature-turned-into-a-land-counts	pass	0b9d8a8c	note: type not kept
+fdntext/brasss-bounty.json#a-treasure-is-sacrificed-for-mana	cant	68401e44	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/brazen-scourge.json#haste-attacks-the-turn-it-is-cast	pass	ed0b85e9	note: type not kept
+fdntext/brineborn-cutthroat.json#flash-in-during-their-turn-no-counter-for-itself	pass	41e4b4ad	note: type not kept
+fdntext/brineborn-cutthroat.json#printed-line-and-flashback	pass	41e4b4ad	note: type not kept
+fdntext/campus-guide.json#search-puts-a-basic-on-top	pass	9d4264b7	note: type not kept
+fdntext/cat-collector.json#eating-the-food-is-the-first-gain-and-makes-a-cat	pass	e757a3a9	note: type not kept
+fdntext/cat-collector.json#enters-with-a-food	pass	23e997c2	note: type not kept
+fdntext/consuming-aberration.json#a-second-aberration-triggers-the-first	pass	f408491e	note: type not kept
+fdntext/crackling-cyclops.json#two-spells-stack-to-six	pass	88adf26b	note: type not kept
+fdntext/crypt-feaster.json#cast-is-3-4-black-zombie-with-menace	pass	52544b8f	note: type not kept
+fdntext/crystal-barricade.json#bolt-on-the-barricade-is-not-prevented	pass	e2cc026b	note: type not kept
+fdntext/curator-of-destinies.json#cannot-be-countered-and-flies	pass	fb6cdd96	note: type not kept
+fdntext/diregraf-ghoul.json#enters-tapped	pass	52544b8f	note: type not kept
+fdntext/dragon-trainer.json#enters-with-a-4-4-red-flying-dragon	pass	39a357e2	note: type not kept
+fdntext/drake-hatcher.json#combat-damage-counters-vigilance	pass	3aceb280	note: type not kept
+fdntext/drake-hatcher.json#prowess-adds-to-counters	pass	0f3eddfe	note: type not kept
+fdntext/dreadwing-scavenger.json#etb-draws-then-discards	pass	18461a5f	note: type not kept
+fdntext/dwynen-gilt-leaf-daen.json#is-3-4-and-pumps-other-elves-of-yours-only	pass	b7c3cb5f	note: type not kept
+fdntext/dwynen-gilt-leaf-daen.json#legend-rule-and-each-pumps-the-other	pass	b7c3cb5f	note: type not kept
+fdntext/dwynens-elite.json#another-elf-makes-a-token	pass	b7c3cb5f	note: type not kept
+fdntext/eager-trufflesnout.json#printed-line	pass	1b3df4d2	note: type not kept
+fdntext/electroduplicate.json#r2-copy-of-a-plain-token	pass	7c16aa66	note: type not kept
+fdntext/elementalist-adept.json#flash-in-opponents-turn	pass	3aceb280	note: type not kept
+fdntext/elfsworn-giant.json#land-makes-an-elf-warrior	pass	b04d47ff	note: type not kept
+fdntext/elvish-regrower.json#printed-line	pass	1a8c9bca	note: type not kept
+fdntext/embercleave.json#reduces-only-itself	pass	cd538016	note: land could pay
+fdntext/empyrean-eagle.json#pumps-your-other-fliers-only	pass	2351f62d	note: type not kept
+fdntext/exemplar-of-light.json#life-gain-counter-then-one-card	pass	fa500e98	note: type not kept
+fdntext/extravagant-replication.json#copies-a-creature-each-upkeep	pass	e9daa378	note: type not kept
+fdntext/faebloom-trick.json#two-faeries-then-tap	pass	b9a1bdf4	note: type not kept
+fdntext/fake-your-own-death.json#dies-returns-tapped-with-a-treasure	pass	0b9d8a8c	note: type not kept
+fdntext/felidar-savior.json#etb-counter-on-each-of-two-other-creatures	pass	9d263aaa	note: type not kept
+fdntext/firebrand-archer.json#cast-is-2-1	pass	576d0c15	note: type not kept
+fdntext/fishing-pole.json#untap-turns-bait-into-a-fish	pass	b73228f2	note: type not kept
+fdntext/flamewake-phoenix.json#printed-line	pass	fa0c8753	note: type not kept
+fdntext/frenzied-goblin.json#pay-and-the-target-cannot-block-this-turn	pass	3c23265b	note: type not kept
+fdntext/ghalta-primal-hunger.json#cast-for-gg-with-12-power	pass	49a241a2	note: type not kept
+fdntext/giada-font-of-hope.json#mana-pays-for-an-angel	cant	efc077a6	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/giada-font-of-hope.json#r1-summoning-sick-no-mana	cant	25347132	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/gleaming-barrier.json#dies-and-leaves-a-treasure	pass	0b9d8a8c	note: type not kept
+fdntext/gnarlid-colony.json#unkicked	pass	6cb5c19f	note: type not kept
+fdntext/goblin-bushwhacker.json#kicked-pumps-and-hastes-my-creatures	pass	aa803ea7	note: type not kept
+fdntext/goblin-negotiation.json#excess-becomes-goblins	pass	7c16aa66	note: type not kept
+fdntext/goblin-surprise.json#two-red-goblin-tokens	pass	7c16aa66	note: type not kept
+fdntext/goldvein-pick.json#player-damage-makes-a-treasure	pass	0b9d8a8c	note: type not kept
+fdntext/goldvein-pick.json#treasure-makes-any-colour	cant	5f6bd0ab	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/good-fortune-unicorn.json#entering-creature-gets-the-counter	pass	c53e3248	note: type not kept
+fdntext/guarded-heir.json#two-knights	pass	e8224a3f	note: type not kept
+fdntext/hare-apparent.json#first-one-makes-none	pass	95242e84	note: type not kept
+fdntext/hare-apparent.json#itself-gone-the-others-count	pass	7fa83928	note: type not kept
+fdntext/hare-apparent.json#two-others-make-two-rabbits	pass	7fa83928	note: type not kept
+fdntext/helpful-hunter.json#enters-draws-one	pass	e757a3a9	note: type not kept
+fdntext/herald-of-eternal-dawn.json#printed-line	pass	fa500e98	note: type not kept
+fdntext/herald-of-eternal-dawn.json#ten-poison-does-not-lose	cant	e482e133	starts with poison counters, which dirac does not keep; no draftable FDN or MH3 card gives any
+fdntext/heraldic-banner.json#banner-mana-is-not-another-colour	cant	2d221654	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/heraldic-banner.json#banner-mana-is-red-when-red-is-chosen	cant	2d221654	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/heroic-reinforcements.json#two-soldiers-and-everyone-mine-gets-plus-one	pass	2d7b6c19	note: type not kept
+fdntext/high-fae-trickster.json#flash-itself-and-flier	pass	63801e5d	note: type not kept
+fdntext/homunculus-horde.json#second-card-makes-one-copy-third-and-fourth-none	pass	0be3981a	note: type not kept
+fdntext/imprisoned-in-the-moon.json#counters-stay-and-the-creature-returns	pass	e9daa378	note: type not kept
+fdntext/infernal-vessel.json#bounced-and-recast-is-no-demon	pass	3ab53551	note: type not kept
+fdntext/infernal-vessel.json#cast-is-2-1-and-exile-does-not-return-it	pass	3ab53551	note: type not kept
+fdntext/infernal-vessel.json#dies-returns-as-a-4-3-demon	pass	3ab53551	note: type not kept
+fdntext/infestation-sage.json#dies-gives-a-flying-insect	pass	06f61a14	note: type not kept
+fdntext/kaito-cunning-infiltrator.json#minus-two-makes-a-ninja	pass	e95c7077	note: type not kept
+fdntext/kaito-cunning-infiltrator.json#printed-line	pass	4958671c	note: type not kept
+fdntext/kiora-the-rising-tide.json#seven-cards-makes-the-octopus	pass	c4619898	note: type not kept
+fdntext/koma-world-eater.json#cannot-be-countered	pass	d1c67ebb	note: type not kept
+fdntext/koma-world-eater.json#trample-damage-makes-four-coils	pass	d1c67ebb	note: type not kept
+fdntext/krenko-mob-boss.json#alone-makes-one	pass	b7c3cb5f	note: type not kept
+fdntext/kykar-zephyr-awakener.json#cast-is-3-4-flying-bird-wizard	pass	82311bdc	note: type not kept
+fdntext/kykar-zephyr-awakener.json#noncreature-spell-makes-a-spirit	pass	7a48dd78	note: type not kept
+fdntext/lathril-blade-of-the-elves.json#menace-and-hit-makes-two	pass	b7c3cb5f	note: type not kept
+fdntext/lathril-blade-of-the-elves.json#printed-line	pass	ef4e92c2	note: type not kept
+fdntext/liliana-dreadhorde-general.json#enters-with-6-and-plus-one-makes-a-zombie	pass	52544b8f	note: type not kept
+fdntext/llanowar-elves.json#summoning-sick-elves-cannot-tap	cant	25347132	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/llanowar-elves.json#taps-for-green-to-pay-force-spike	pass	1a8c9bca	note: type not kept
+fdntext/loot-exuberant-explorer.json#summoning-sick-loot-cannot-tap	pass	360ec6d2	note: type not kept
+fdntext/marauding-blight-priest.json#gaining-3-makes-opponent-lose-1-once	pass	87dc7828	note: type not kept
+fdntext/meteor-golem.json#destroy-creature	pass	9d4264b7	note: type not kept
+fdntext/midnight-snack.json#raid-food-at-your-end-step-after-attacking	pass	6993f650	note: type not kept
+fdntext/mild-mannered-librarian.json#a-new-object-may-activate-again	pass	770627d0	note: type not kept
+fdntext/mild-mannered-librarian.json#printed-1-1-human	pass	770627d0	note: type not kept
+fdntext/mischievous-mystic.json#second-draw-makes-one-faerie-third-none	pass	b9a1bdf4	note: type not kept
+fdntext/mossborn-hydra.json#enters-with-one	pass	972e79e1	note: type not kept
+fdntext/muldrotha-the-gravetide.json#an-artifact-creature-may-be-either-type	wrong	b1477094	label only: after a creature the one Ornithopter still offered is the artifact cast, and the menu doesn't name the type
+fdntext/muldrotha-the-gravetide.json#one-of-each-type-per-turn	pass	f6e93ec4	note: land could pay
+fdntext/needletooth-pack.json#morbid-two-counters-on-own-creature	pass	279a707d	note: type not kept
+fdntext/nessian-hornbeetle.json#power-four-gives-one-counter	pass	06f61a14	note: type not kept
+fdntext/niv-mizzet-visionary.json#printed-and-noncombat-draw	pass	922ad520	note: type not kept
+fdntext/niv-mizzet-visionary.json#r1-the-opponents-emblem-is-not	refused	38ef562c	dirac refuses a helper card: Chandra, Torch of Defiance: not lowered (not lowered: DB$ Play: Play ShowCardToA
+fdntext/niv-mizzet-visionary.json#r1-your-emblem-is-a-source-you-control	refused	38ef562c	dirac refuses a helper card: Chandra, Torch of Defiance: not lowered (not lowered: DB$ Play: Play ShowCardToA
+fdntext/pairs/abyssal-harvester.json#second-nightmare-replaces-the-first	pass	47b22ec6	note: type not kept
+fdntext/pairs/herald-of-eternal-dawn.json#killed-at-no-life-the-loss-follows	wrong	fd650d15	bookkeeping: the game is over, and dirac leaves the loser's cards where they are
+fdntext/paradise-druid.json#mana-pays-a-tax	pass	d0e06e9a	note: payment not asked
+fdntext/perforating-artist.json#two-artists	pass	74978100	note: type not kept
+fdntext/prideful-parent.json#enters-with-a-cat-friend	pass	e757a3a9	note: type not kept
+fdntext/progenitus.json#printed-card	pass	83cb4f80	note: type not kept
+fdntext/quakestrider-ceratops.json#enters-as-12-8	pass	279a707d	note: type not kept
+fdntext/reassembling-skeleton.json#returns-tapped	pass	6f634da1	note: type not kept
+fdntext/resolute-reinforcements.json#enters-with-one-white-soldier	pass	2d7b6c19	note: type not kept
+fdntext/revenge-of-the-rats.json#a-rat-per-creature-card-in-your-graveyard	pass	972ff2a4	note: type not kept
+fdntext/rite-of-the-dragoncaller.json#instant-makes-a-dragon-before-resolving	pass	39a357e2	note: type not kept
+fdntext/rune-scarred-demon.json#etb-tutors-any-card	pass	51836b17	note: type not kept
+fdntext/rune-sealed-wall.json#surveil-one-to-graveyard	pass	e2cc026b	note: type not kept
+fdntext/sanguine-syphoner.json#attack-drains-one	pass	795a8bfa	note: type not kept
+fdntext/savannah-lions.json#a-white-2-1-cat	pass	e757a3a9	note: type not kept
+fdntext/scavenging-ooze.json#their-creature-card-gives-counter-and-life	pass	41a047a4	note: type not kept
+fdntext/scrawling-crawler.json#two-crawlers	pass	e9af6820	note: type not kept
+fdntext/searslicer-goblin.json#attacked-so-a-goblin-at-end	pass	7c16aa66	note: type not kept
+fdntext/searslicer-goblin.json#two-searslicers-two-goblins	pass	aa803ea7	note: type not kept
+fdntext/secluded-courtyard.json#ability-of-a-creature-card-in-the-graveyard	cant	1981d51b	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/secluded-courtyard.json#ability-of-a-creature-of-the-type	cant	1981d51b	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/secluded-courtyard.json#black-mana-casts-a-Rat	cant	1981d51b	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/secluded-courtyard.json#blue-mana-casts-a-Human	cant	1981d51b	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/secluded-courtyard.json#colorless-is-not-a-colour	cant	1981d51b	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/secluded-courtyard.json#colorless-pays-anything	cant	1981d51b	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/secluded-courtyard.json#green-mana-casts-a-Elf	cant	1981d51b	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/secluded-courtyard.json#not-a-creature-of-another-type	cant	1981d51b	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/secluded-courtyard.json#not-a-noncreature-source-s-ability	cant	1981d51b	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/secluded-courtyard.json#not-a-noncreature-spell	cant	1981d51b	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/secluded-courtyard.json#not-the-ability-of-another-type	cant	1981d51b	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/secluded-courtyard.json#red-mana-casts-a-Goblin	cant	1981d51b	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/secluded-courtyard.json#white-mana-casts-a-Cat	cant	1981d51b	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/self-reflection.json#copies-your-creature-not-its-counters	pass	e9daa378	note: type not kept
+fdntext/serra-angel.json#flying-vigilance	pass	fa500e98	note: type not kept
+fdntext/sire-of-seven-deaths.json#cast-is-colourless-7-7	pass	46576e33	note: type not kept
+fdntext/skyknight-squire.json#a-counter-for-another-creature	pass	814ead2e	note: type not kept
+fdntext/skyknight-squire.json#r1-losing-a-counter-loses-flight	pass	814ead2e	note: type not kept
+fdntext/skyknight-squire.json#third-counter-gives-flight-and-knighthood	pass	814ead2e	note: type not kept
+fdntext/solemn-simulacrum.json#search-basic-tapped	pass	9d4264b7	note: type not kept
+fdntext/sorcerous-spyglass.json#beside-authority-of-the-consuls	pass	1957b537	note: payment not asked
+fdntext/sorcerous-spyglass.json#beside-giada-font-of-hope	pass	1957b537	note: payment not asked
+fdntext/soulstone-sanctuary.json#a-new-land-creature-cannot-tap-for-mana	cant	25347132	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/soulstone-sanctuary.json#an-old-one-can	cant	25347132	uses a mana ability on its own; the bot pays automatically and has no such play
+fdntext/soulstone-sanctuary.json#r1-all-creature-types-really-all	pass	a2c5bc2a	note: type not kept
+fdntext/sower-of-chaos.json#activates-the-turn-it-enters	pass	74978100	note: type not kept
+fdntext/sphinx-of-forgotten-lore.json#printed-line	pass	fb6cdd96	note: type not kept
+fdntext/spitfire-lagac.json#land-drop-deals-1-to-opponent	pass	f55d7d30	note: type not kept
+fdntext/stroke-of-midnight.json#destroys-and-its-controller-gets-the-human	pass	770627d0	note: type not kept
+fdntext/stromkirk-bloodthief.json#opponent-lost-life-counter-on-a-vampire	pass	0c297cab	note: type not kept
+fdntext/sun-blessed-healer.json#kicked-returns-a-two-drop	pass	3ab53551	note: type not kept
+fdntext/sun-blessed-healer.json#x-counts-as-zero	pass	3ab53551	note: type not kept
+fdntext/swiftblade-vindicator.json#printed-card	pass	de61ff29	note: type not kept
+fdntext/sylvan-scavenging.json#raccoon-mode-with-power-four	pass	23800b2d	note: type not kept
+fdntext/tinybones-bauble-burglar.json#ability-makes-them-discard-and-it-is-stashed	pass	217e782d	note: type not kept
+fdntext/tolarian-terror.json#cast-for-seven	pass	d1c67ebb	note: type not kept
+fdntext/tragic-banshee.json#minus-1	pass	7a48dd78	note: type not kept
+fdntext/treetop-snarespinner.json#may-target-itself-the-turn-it-enters	pass	f4db4c4c	note: type not kept
+fdntext/twinflame-tyrant.json#r1-all-damage-on-one-blocker-then-doubled	wrong	f1db892f	the bot isn't asked how to divide trample damage
+fdntext/twinflame-tyrant.json#r1-doubling-applied-first	stopped	00c2dcd9	dirac stops at a prevent-next shield beside a damage doubler (CR 616.1 order not built); no draftable FDN or MH3 card makes such a shield
+fdntext/twinflame-tyrant.json#r1-prevention-applied-first	stopped	00c2dcd9	dirac stops at a prevent-next shield beside a damage doubler (CR 616.1 order not built); no draftable FDN or MH3 card makes such a shield
+fdntext/twinflame-tyrant.json#r1-the-opponents-emblem-is-not	refused	38ef562c	dirac refuses a helper card: Chandra, Torch of Defiance: not lowered (not lowered: DB$ Play: Play ShowCardToA
+fdntext/twinflame-tyrant.json#r1-your-emblem-is-a-source-you-control	refused	38ef562c	dirac refuses a helper card: Chandra, Torch of Defiance: not lowered (not lowered: DB$ Play: Play ShowCardToA
+fdntext/valkyries-call.json#flying-stays-next-turn	pass	e9daa378	note: type not kept
+fdntext/valkyries-call.json#r1-giada-sees-the-returning-angel	pass	e9daa378	note: type not kept
+fdntext/valkyries-call.json#returns-as-flying-angel	pass	e9daa378	note: type not kept
+fdntext/vampire-nighthawk.json#printed-2-3	pass	b4dd89c2	note: type not kept
+fdntext/vanguard-seraph.json#printed-body-and-flying	pass	2629d434	note: type not kept
+fdntext/wind-scarred-crag.json#taps-for-mana-to-pay-a-tax	pass	c44747f4	note: payment not asked
+fdntext/witness-protection.json#leaves-with-the-aura	pass	fa500e98	note: type not kept
+fdntext/zul-ashur-lich-lord.json#printed-line	pass	736550da	note: type not kept
+mh3text/edges/invert-polarity.json#invert-lost	cant	be150ef2	fixes a coin flip, which this runner can't
+mh3text/edges/invert-polarity.json#invert-lost-creature	cant	be150ef2	fixes a coin flip, which this runner can't
+mh3text/edges/invert-polarity.json#invert-won-creature	cant	be150ef2	fixes a coin flip, which this runner can't
+mh3text/edges/invert-polarity.json#invert-won-keep	cant	be150ef2	fixes a coin flip, which this runner can't
+mh3text/edges/invert-polarity.json#invert-won-retarget	cant	be150ef2	fixes a coin flip, which this runner can't
+mh3text/edges/ral-monsoon-mage--ral-leyline-prodigy.json#ral-lost	cant	be150ef2	fixes a coin flip, which this runner can't
+mh3text/edges/ral-monsoon-mage--ral-leyline-prodigy.json#ral-won	cant	be150ef2	fixes a coin flip, which this runner can't
+mh3text/edges/ral-monsoon-mage--ral-leyline-prodigy.json#ral-won-declined	cant	be150ef2	fixes a coin flip, which this runner can't
+mh3text/edges/tamiyo-inquisitive-student--tamiyo-seasoned-scholar.json#lib-tamiyo-minus-seven-of-none	cant	c1eeb3f5	asks who may look at a card, which this runner can't read
+mh3text/older/aerie-auxiliary.json#cast-supports-two-own-and-opposing	pass	495a0d4c	note: type not kept
+mh3text/older/amped-raptor.json#casts-the-first-nonland-for-energy	pass	279a707d	note: type not kept
+mh3text/older/basking-broodscale.json#adapt-puts-a-counter-and-makes-a-spawn	cant	aaf28dcc	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/older/chthonian-nightmare.json#x-zero-spends-no-energy-and-energy-adds-up	refused	aeefa04c	dirac refuses a helper card: Serra Avatar: not lowered (not lowered: ChangesZone Any->Graveyard)
+mh3text/older/corrupted-shapeshifter.json#three-three-flier	pass	6d13b344	note: type not kept
+mh3text/older/drowner-of-truth.json#colourless-mana-spent-makes-two-spawn-before-it	pass	32f4780c	note: type not kept
+mh3text/older/drowner-of-truth.json#jungle-makes-blue	cant	cd762692	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/older/drowner-of-truth.json#jungle-makes-green	cant	cd762692	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/older/emissary-of-soulfire.json#white-blue-djinn-monk	pass	41c23f77	note: type not kept
+mh3text/older/emrakul-the-world-anew.json#hard-cast-12-12-colorless-flying	pass	46576e33	note: type not kept
+mh3text/older/glaring-fleshraker.json#colourless-creature-spell-token-and-two-pings	pass	32f4780c	note: type not kept
+mh3text/older/glaring-fleshraker.json#itself-neither-makes-a-token-nor-pings	pass	9055db07	note: type not kept
+mh3text/older/hydroelectric-specimen.json#laboratory-makes-blue	cant	e0c88bf8	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/older/hydroelectric-specimen.json#redirects-a-bolt-from-a-creature	pass	2574c20b	note: type not kept
+mh3text/older/kami-of-jealous-thirst.json#body-is-a-one-three-black-spirit	pass	7a48dd78	note: type not kept
+mh3text/older/kozileks-command.json#spawn-and-scry-for-the-other-player	pass	32f4780c	note: type not kept
+mh3text/older/kozileks-unsealing.json#spawns-are-colourless-zero-one-and-enchantment-devoid	pass	32f4780c	note: type not kept
+mh3text/older/marionette-apprentice.json#fabricate-decline-makes-a-servo	pass	10b1c9fb	note: type not kept
+mh3text/older/marionette-apprentice.json#fabricate-take-the-counter	pass	e27d4fc9	note: type not kept
+mh3text/older/molten-gatekeeper.json#another-creature-you-cast-pings	pass	9d4264b7	note: type not kept
+mh3text/older/nulldrifter.json#cast-trigger-draws-two-before-the-spell-resolves	pass	0aa8d7c9	note: type not kept
+mh3text/older/path-of-annihilation.json#enters-with-two-spawn-and-is-colourless	pass	1ab333e1	note: type not kept
+mh3text/older/pinnacle-monk.json#enters-returns-an-instant	pass	41c23f77	note: type not kept
+mh3text/older/pinnacle-monk.json#peak-mana-is-red	cant	d725ee87	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/older/recruiter-of-the-guard.json#is-a-1-1-human-soldier-and-may-be-declined	pass	de61ff29	note: type not kept
+mh3text/older/sink-into-stupor.json#springs-mana-is-blue	cant	16978325	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/older/skittering-precursor.json#body-devoid-three-three	pass	9055db07	note: type not kept
+mh3text/older/skittering-precursor.json#sacrificing-a-nontoken-creature-makes-a-spawn	pass	32f4780c	note: type not kept
+mh3text/older/snapping-voidcraw.json#both-abilities-offered-when-not-sick	cant	138796ad	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/older/snapping-voidcraw.json#cant-tap-the-turn-it-is-cast	cant	0e3c6010	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/older/snapping-voidcraw.json#colourless-1-3-turtle	pass	be862c24	note: type not kept
+mh3text/older/snapping-voidcraw.json#summoning-sick-makes-no-mana	cant	0e3c6010	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/older/snapping-voidcraw.json#taps-for-two-colourless	cant	f1b668eb	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/older/sneaky-snacker.json#draw-step-card-is-the-first-of-the-three	pass	319b7cf8	note: type not kept
+mh3text/older/sneaky-snacker.json#third-draw-counted-over-two-spells	pass	319b7cf8	note: type not kept
+mh3text/older/sneaky-snacker.json#third-draw-in-the-opponents-turn-counts	pass	319b7cf8	note: type not kept
+mh3text/older/sneaky-snacker.json#third-draw-returns-it-tapped	pass	319b7cf8	note: type not kept
+mh3text/older/sorin-of-house-markov.json#cast-as-a-1-4-lifelink-noble	pass	8666d6b3	note: type not kept
+mh3text/older/sorin-of-house-markov.json#minus-six-takes-and-makes-a-lifelink-vampire	pass	c51e3107	note: type not kept
+mh3text/older/sorin-of-house-markov.json#minus-six-the-white-target-does-not-count-itself	pass	e757a3a9	note: type not kept
+mh3text/older/sorin-of-house-markov.json#minus-six-without-white-no-lifelink	pass	c51e3107	note: type not kept
+mh3text/older/sorin-of-house-markov.json#plus-two-makes-a-food-once-a-turn	pass	6993f650	note: type not kept
+mh3text/older/sorin-of-house-markov.json#three-life-this-turn-transforms-at-postcombat-main	pass	53a6aae2	note: type not kept
+mh3text/older/sorin-of-house-markov.json#transformed-by-moonmist-he-has-no-loyalty	refused	47b42386	dirac refuses a helper card: Moonmist: not lowered (not lowered: SP$ SetState: SetState Transform on a layout
+mh3text/older/sowing-mycospawn.json#unkicked-fetches-any-land-before-it-resolves	pass	68abcc9f	note: type not kept
+mh3text/older/strix-serenade.json#counters-a-creature-spell-and-its-controller-gets-a-bird	pass	0cb9f8aa	note: type not kept
+mh3text/older/sundering-eruption.json#fissure-taps-for-red	cant	cad43440	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/older/suppression-ray.json#plaza-makes-U-next-turn	cant	2c550124	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/older/suppression-ray.json#plaza-makes-W-next-turn	cant	2c550124	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/older/sylvan-safekeeper.json#is-a-1-1-human-wizard	pass	3aceb280	note: type not kept
+mh3text/older/tamiyo-inquisitive-student.json#front-is-a-0-3-flier	pass	8baa060f	note: type not kept
+mh3text/older/tamiyo-inquisitive-student.json#third-card-in-a-turn-transforms-her	pass	02335d61	note: type not kept
+mh3text/older/the-creation-of-avacyn.json#after-one-the-card-is-face-down	refused	bfe7a980	dirac refuses a helper card: Riftsweeper: not lowered (not lowered: DB$ ChangeZone: shuffled move from Exile)
+mh3text/older/the-creation-of-avacyn.json#after-two-the-card-is-face-up	refused	bfe7a980	dirac refuses a helper card: Riftsweeper: not lowered (not lowered: DB$ ChangeZone: shuffled move from Exile)
+mh3text/pairs/aether-revolt.json#not-own-things-and-not-combat	cant	a5a5a008	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/pairs/aether-revolt.json#revolt-active-combat-trample-not-increased	not-asked	dc9cd46a	the bot isn't asked how to divide trample damage
+mh3text/pairs/amped-raptor.json#raptor-kicked-pouncer-paid-by-spawns-final	pass	2930c279	note: payment not asked
+mh3text/pairs/annoyed-altisaur.json#cascade-into-voidpouncer-can-be-kicked	pass	ccf93463	note: payment not asked
+mh3text/pairs/arna-kennerd-skycaptain.json#arna-copies-own-aura-and-doubles-flying-counter	cant	c64cf704	starts with a reach counter, which dirac's start can't place
+mh3text/pairs/arna-kennerd-skycaptain.json#copy-of-bestowed-unicorn-token-is-a-creature	pass	c53e3248	note: type not kept
+mh3text/pairs/chthonian-nightmare.json#cannot-activate-with-no-reachable-target	not-offered	28fbe5d0	right: an ability with no legal target isn't offered; the test tries it to see that nothing is paid
+mh3text/pairs/chthonian-nightmare.json#nightmare-with-no-target-of-affordable-value	not-offered	90444a12	right: an ability with no legal target isn't offered; the test tries it to see that nothing is paid
+mh3text/pairs/colossal-dreadmask.json#deathtouch-lifelink-larva-trample-vs-shield-gains-over-only	not-asked	bff31542	the bot isn't asked how to divide trample damage
+mh3text/pairs/colossal-dreadmask.json#dreadmask-destroyed-between-double-strike-steps-no-second-damage	not-asked	a5a6c596	the bot isn't asked how to divide trample damage
+mh3text/pairs/colossal-dreadmask.json#dreadmasked-bears-with-four-blockers-chooses-which-two-die	wrong	a5f90428	the bot isn't asked how to divide trample damage
+mh3text/pairs/colossal-dreadmask.json#dreadmasked-bears-with-three-blockers-chooses-which-two-die	wrong	0a94f79e	the bot isn't asked how to divide trample damage
+mh3text/pairs/colossal-dreadmask.json#dreadmasked-bears-with-two-blockers-chooses	not-asked	f4f5c6e1	the bot isn't asked how to divide trample damage
+mh3text/pairs/colossal-dreadmask.json#trample-one-shielded-blocker-all-on-blocker	wrong	b9337113	the bot isn't asked how to divide trample damage
+mh3text/pairs/colossal-dreadmask.json#trample-one-shielded-blocker-lethal-then-player	not-asked	dc9cd46a	the bot isn't asked how to divide trample damage
+mh3text/pairs/colossal-dreadmask.json#trample-over-lion-umbra-blocker-needs-five	not-asked	9ab38921	the bot isn't asked how to divide trample damage
+mh3text/pairs/colossal-dreadmask.json#trample-two-blockers-one-bounced-all-excess-over-the-remaining	not-asked	63687a3b	the bot isn't asked how to divide trample damage
+mh3text/pairs/colossal-dreadmask.json#two-tramplers-each-its-own-division-one-shielded	not-asked	a500f038	the bot isn't asked how to divide trample damage
+mh3text/pairs/colossal-dreadmask.json#v05-damage-marked-earlier-counts-for-lethal	not-asked	6bad7cb5	the bot isn't asked how to divide trample damage
+mh3text/pairs/copycrook.json#copy-of-frogged-wurm-is-a-wurm	pass	080179da	note: type not kept
+mh3text/pairs/copycrook.json#crook-copy-of-mirror-wurm-stays-a-wurm	pass	080179da	note: type not kept
+mh3text/pairs/corrupted-shapeshifter.json#shapeshifter-under-kudo-keeps-its-keyword-but-is-2-2	pass	6d13b344	note: type not kept
+mh3text/pairs/envoy-of-the-ancestors.json#lifelink-trample-into-shield-gains-only-what-lands	not-asked	dc9cd46a	the bot isn't asked how to divide trample damage
+mh3text/pairs/fanatic-of-rhonas.json#eternalized-token-has-mana-value-0	pass	93659d1d	note: type not kept
+mh3text/pairs/fanatic-of-rhonas.json#eternalized-token-makes-ferocious-mana	cant	0e561427	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/pairs/flare-of-fortitude.json#flare-double-strike-trample-over-own-indestructible-blocker	not-asked	43dd5d5b	the bot isn't asked how to divide trample damage
+mh3text/pairs/flare-of-fortitude.json#flare-player-takes-no-trample-damage-attacker-lifelink-still-gains	not-asked	43dd5d5b	the bot isn't asked how to divide trample damage
+mh3text/pairs/fury.json#double-strike-trample-over-indestructible-second-step-all-to-player	not-asked	883b4480	the bot isn't asked how to divide trample damage
+mh3text/pairs/fury.json#double-strike-trample-vs-dog-umbra-blocker	not-asked	97ad92e6	the bot isn't asked how to divide trample damage
+mh3text/pairs/fury.json#double-strike-trample-vs-shield-blocker-twelve-through	not-asked	cf8dd47f	the bot isn't asked how to divide trample damage
+mh3text/pairs/fury.json#v01-second-step-excess-may-go-on-indestructible-blocker	wrong	b56e5c71	the bot isn't asked how to divide trample damage
+mh3text/pairs/fury.json#v07a	wrong	0f45ab0e	the bot isn't asked how to divide trample damage
+mh3text/pairs/fury.json#v07b	not-asked	bff73cba	the bot isn't asked how to divide trample damage
+mh3text/pairs/fury.json#v07c	not-asked	f891bf4f	the bot isn't asked how to divide trample damage
+mh3text/pairs/gift-of-the-viper.json#gift-deathtouch-trample-one-shield-blocker-one-lethal	not-asked	48f2b5ee	the bot isn't asked how to divide trample damage
+mh3text/pairs/gift-of-the-viper.json#gift-deathtouch-trample-vs-umbra-blocker-umbra-goes-creature-lives	not-asked	bff31542	the bot isn't asked how to divide trample damage
+mh3text/pairs/gift-of-the-viper.json#v03-double-strike-trample-deathtouch-two-blockers-one-shielded	not-asked	41b4768e	the bot isn't asked how to divide trample damage
+mh3text/pairs/gift-of-the-viper.json#v04-double-strike-trample-deathtouch-umbra-blocker	not-asked	529775e5	the bot isn't asked how to divide trample damage
+mh3text/pairs/golden-tail-trainer.json#trainer-no-discount-for-creature-cast-of-bestow-card	pass	938cfe90	note: land could pay
+mh3text/pairs/grief.json#grief-discards-emrakul-its-owner-may-cast-it	pass	ccf93463	note: payment not asked
+mh3text/pairs/grist-voracious-larva.json#minus-six-tokens-are-1-1-insects-and-trigger-enters	pass	06f61a14	note: type not kept
+mh3text/pairs/guide-of-souls.json#guide-gives-counters-angel-and-flying-doubled	pass	e9daa378	note: type not kept
+mh3text/pairs/harbinger-of-the-seas.json#harbinger-phyrexian-tower-no-sacrifice	cant	25347132	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/pairs/idol-of-false-gods.json#idol-becomes-creature-at-eight-counters	cant	b95c1f94	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/pairs/kozilek-the-broken-reality.json#nine-power-attacker-with-four-blockers-chooses-which-die	wrong	07e1b44a	the bot isn't asked how to divide trample damage
+mh3text/pairs/kudo-king-among-bears.json#kudo-crewed-dreadmobile-is-2-2	pass	02be7f84	note: type not kept
+mh3text/pairs/kudo-king-among-bears.json#kudo-leaves-damaged-wurm-regains-size-and-small-dies	pass	42b145c4	note: type not kept
+mh3text/pairs/kudo-king-among-bears.json#kudo-with-living-weapon-germ-is-3-3-flying-bear	pass	22eacb56	note: type not kept
+mh3text/pairs/kudo-king-among-bears.json#kudo-with-watchdog-counters-on-top-of-base	pass	dbacaf67	note: type not kept
+mh3text/pairs/marionette-apprentice.json#spawn-sacrificed-to-pay-for-a-spell-drains-before-the-spell	cant	b95c1f94	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/pairs/metastatic-evangel.json#proliferate-counters-of-each-kind-both-sides	cant	52e30f45	starts with a flying counter, which dirac's start can't place
+mh3text/pairs/nyxborn-hydra.json#bestowed-hydra-aura-counters-not-doubled-then-creature	pass	6c4daebc	note: type not kept
+mh3text/pairs/nyxborn-hydra.json#bestowed-hydra-trample-on-fury-blocker-shielded	not-asked	2ea5ddf6	the bot isn't asked how to divide trample damage
+mh3text/pairs/omo-queen-of-vesuva.json#elk-then-omo-is-every-type-again	pass	7d47c371	note: type not kept
+mh3text/pairs/omo-queen-of-vesuva.json#omo-counter-outlives-omo-without-effect	pass	e9daa378	note: type not kept
+mh3text/pairs/party-thrasher.json#thrasher-discards-emrakul-madness-and-still-exiles-two	pass	ccf93463	note: payment not asked
+mh3text/pairs/phyrexian-tower.json#tower-sacrifice-triggers-death-watchers-but-gives-mana-at-once	cant	ef87a483	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/pairs/planar-genesis.json#genesis-with-one-land-in-library	pass	4d41acc1	note: nothing to acknowledge
+mh3text/pairs/primal-prayers.json#prayers-costs-one-energy-whatever-mana-value-then-runs-out	pass	bb0e3544	note: land could pay
+mh3text/pairs/psychic-frog.json#frog-madness-emrakul-from-untapped-wastes	pass	ccf93463	note: payment not asked
+mh3text/pairs/ral-and-the-implicit-maze.json#trample-lethal-to-player-while-umbra-creature-is-destroyed	not-asked	5e57a55e	the bot isn't asked how to divide trample damage
+mh3text/pairs/refurbished-familiar.json#familiar-makes-opponent-discard-emrakul-madness-at-instant-timing	pass	ccf93463	note: payment not asked
+mh3text/pairs/satya-aetherflux-genius.json#satya-attacks-alone-with-exalted-even-though-token-joins	not-offered	833105b8	label only: the exalted trigger carries another trigger's text in the ordering question
+mh3text/pairs/shifting-woodland.json#harbinger-after-the-copy-does-not-touch-it	pass	080179da	note: type not kept
+mh3text/pairs/shifting-woodland.json#woodland-with-everything-counter-becomes-every-creature-type	pass	d6597008	note: type not kept
+mh3text/pairs/temperamental-oozewagg.json#oozewagg-trample-countered-attacker-shield-blocker-and-gift	not-asked	ba200ba8	the bot isn't asked how to divide trample damage
+mh3text/pairs/temperamental-oozewagg.json#shield-lost-in-first-strike-step-takes-trample-with-it	not-asked	40b50bed	the bot isn't asked how to divide trample damage
+mh3text/pairs/temperamental-oozewagg.json#umbra-destroyed-in-first-strike-step-takes-trample-and-lifelink	not-asked	914bc1b5	the bot isn't asked how to divide trample damage
+mh3text/pairs/tricksters-elk.json#elk-on-kudo-others-stay-2-2-bears	pass	080179da	note: type not kept
+mh3text/pairs/urzas-incubator.json#incubator-unicorn-not-bestowed	pass	938cfe90	note: land could pay
+mh3text/pairs/utter-insignificance.json#utter-on-kudo-others-stay-2-2-bears	pass	080179da	note: type not kept
+mh3text/pairs/utter-insignificance.json#utter-on-kudo-watched-by-later-creature	pass	080179da	note: type not kept
+mh3text/pairs/wumpus-aberration.json#attacker-may-split-damage-to-kill-both-blockers	not-asked	444705e1	the bot isn't asked how to divide trample damage
+mh3text/rest/aether-revolt.json#the-opponents-emblem-is-not-raised	refused	38ef562c	dirac refuses a helper card: Chandra, Torch of Defiance: not lowered (not lowered: DB$ Play: Play ShowCardToA
+mh3text/rest/aether-revolt.json#your-emblem-is-raised	refused	38ef562c	dirac refuses a helper card: Chandra, Torch of Defiance: not lowered (not lowered: DB$ Play: Play ShowCardToA
+mh3text/rest/ajani-nacatl-pariah.json#cast-him-one-white-cat	pass	b7c3cb5f	note: type not kept
+mh3text/rest/angel-of-the-ruins.json#etb-exiles-an-artifact-and-an-enchantment	pass	fa500e98	note: type not kept
+mh3text/rest/breya-etherium-shaper.json#enters-with-two-thopters	pass	42b145c4	note: type not kept
+mh3text/rest/cayth-famed-mechanist.json#granted-fabricate-servo	pass	10b1c9fb	note: type not kept
+mh3text/rest/cephalid-coliseum.json#blue-mana-hurts	cant	f73b5b35	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/rest/charitable-levy.json#noncreature-spells-cost-one-more	pass	e0bb6bb6	note: land could pay
+mh3text/rest/decree-of-justice.json#cycle-pay-three-for-three-soldiers	pass	2d7b6c19	note: type not kept
+mh3text/rest/decree-of-justice.json#x-two-makes-two-angels	pass	fa500e98	note: type not kept
+mh3text/rest/deserted-temple.json#taps-for-colourless	cant	95e0b3e5	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/rest/dreadmobile.json#not-a-creature-until-crewed	pass	02be7f84	note: type not kept
+mh3text/rest/eladamri-korvecdal.json#their-eladamri-is-no-help-to-you	cant	c1eeb3f5	asks who may look at a card, which this runner can't read
+mh3text/rest/eladamri-korvecdal.json#you-see-your-top-card-any-time	cant	a47a080a	asks who may look at a card, which this runner can't read
+mh3text/rest/emperor-of-bones.json#an-earlier-creature-is-not-sacrificed-again	not-offered	9ce9b74c	label only: the delayed trigger on the stack is named after the creature, not after Emperor of Bones
+mh3text/rest/estrids-invocation.json#copies-and-comes-back-as-something-else	pass	dbacaf67	note: type not kept
+mh3text/rest/frogmyr-enforcer.json#prototype-is-a-red-two-two	pass	958fd6a4	note: type not kept
+mh3text/rest/furnace-hellkite.json#firebreathing-stacks-and-wears-off	pass	39a357e2	note: type not kept
+mh3text/rest/grist-voracious-larva.json#minus-six-insect-copies-of-your-dead	pass	06f61a14	note: type not kept
+mh3text/rest/grist-voracious-larva.json#plus-one-black-card-milled	pass	06f61a14	note: type not kept
+mh3text/rest/harbinger-of-the-seas.json#ends-when-it-leaves	pass	3ac50e63	note: type not kept
+mh3text/rest/harbinger-of-the-seas.json#nonbasics-are-islands	pass	5807eb44	note: type not kept
+mh3text/rest/idol-of-false-gods.json#makes-a-spawn	pass	1ab333e1	note: type not kept
+mh3text/rest/idol-of-false-gods.json#spawn-sacrifices-for-colourless-and-feeds-the-idol	cant	b95c1f94	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/rest/jyoti-moag-ancient.json#another-creature-entering-makes-none	cant	f908205a	a Commander game
+mh3text/rest/jyoti-moag-ancient.json#one-commander-cast-one-dryad	cant	f908205a	a Commander game
+mh3text/rest/jyoti-moag-ancient.json#their-commander-doesnt-count	cant	6587a12f	a Commander game
+mh3text/rest/jyoti-moag-ancient.json#two-commander-casts-two-dryads	cant	f908205a	a Commander game
+mh3text/rest/kudo-king-among-bears.json#a-creature-arriving-later-is-shrunk	pass	c51e3107	note: type not kept
+mh3text/rest/kudo-king-among-bears.json#others-become-two-two-bears	pass	0314dd9e	note: type not kept
+mh3text/rest/monumental-henge.json#taps-for-white	cant	a90c3a11	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/rest/nesting-grounds.json#moves-only-one-kind-of-counter	wrong	42a023d9	the test doesn't say which kind of counter to move, and the first one offered isn't the one it expects; both are legal
+mh3text/rest/nesting-grounds.json#taps-for-colorless	cant	0b5aa70c	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/rest/omo-queen-of-vesuva.json#a-land-creature-gets-no-creature-types	pass	35a609ac	note: type not kept
+mh3text/rest/phyrexian-tower.json#sacrifice-for-two-black	cant	ef87a483	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/rest/planar-genesis.json#a-land-may-go-to-hand-instead	pass	4d41acc1	note: nothing to acknowledge
+mh3text/rest/planar-genesis.json#decline-the-land-take-a-card	pass	4d41acc1	note: nothing to acknowledge
+mh3text/rest/planar-genesis.json#land-enters-tapped	pass	4d41acc1	note: nothing to acknowledge
+mh3text/rest/planar-genesis.json#land-onto-battlefield-tapped	pass	4d41acc1	note: nothing to acknowledge
+mh3text/rest/planar-genesis.json#no-land-among-the-four	pass	4d41acc1	note: nothing to acknowledge
+mh3text/rest/planar-genesis.json#rest-goes-to-the-bottom	pass	4d41acc1	note: nothing to acknowledge
+mh3text/rest/priest-of-titania.json#counts-all-elves-including-the-opponents	cant	cf691869	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/rest/reef-worm.json#dies-into-a-fish	pass	b73228f2	note: type not kept
+mh3text/rest/reef-worm.json#kraken-stats	pass	ef9b7f5d	note: type not kept
+mh3text/rest/reef-worm.json#whale-stats	pass	6e39cc1e	note: type not kept
+mh3text/rest/rosheen-roaring-prophet.json#second-use-counts-only-what-is-revealed-then	cant	5e5b3107	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/rest/rosheen-roaring-prophet.json#two-colourless-each-for-x-spells-only	cant	5e5b3107	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/rest/shifting-woodland.json#delirium-becomes-a-bear-this-turn	pass	e9daa378	note: type not kept
+mh3text/rest/shilgengar-sire-of-famine.json#returns-creature-cards-with-finality	pass	f0a4a7fd	note: type not kept
+mh3text/rest/the-hunger-tide-rises.json#chapter-one-makes-an-insect	pass	06f61a14	note: type not kept
+mh3text/rest/thief-of-existence.json#devoid-and-body	pass	46576e33	note: type not kept
+mh3text/rest/triton-wavebreaker.json#host-dies-it-is-a-creature-again	pass	e40fefb6	note: type not kept
+mh3text/rest/ugins-labyrinth.json#imprint-declined-one-colourless	cant	4b663f84	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/rest/ugins-labyrinth.json#imprint-then-two-colourless	cant	4b663f84	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/rest/urzas-cave.json#taps-for-colourless	cant	4ea4ce1d	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/rest/warren-soultrader.json#life-and-a-creature-for-a-treasure	pass	0b9d8a8c	note: type not kept
+mh3text/rest/warren-soultrader.json#treasure-mana-casts-a-blue-spell	cant	df5549db	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/rest/white-orchid-phantom.json#flying-first-strike	pass	75641743	note: type not kept
+mh3text/rest/worn-powerstone.json#taps-for-two-colourless	cant	e6b690b1	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/ajani-fells-the-godsire.json#chapter-two-token-then-vigilance-counter-on-your-creature	pass	23f6d2c0	note: type not kept
+mh3text/top/annoyed-altisaur.json#reach-blocks-a-flier	pass	279a707d	note: type not kept
+mh3text/top/archway-of-innovation.json#enters-untapped-with-an-island	cant	25347132	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/archway-of-innovation.json#taps-for-blue	cant	13b63233	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/arena-of-glory.json#tokens-from-a-noncreature-spell-get-no-haste	cant	a9ebda4b	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/bespoke-battlewagon.json#arrives-untapped-noncreature-can-tap-at-once	pass	02be7f84	note: type not kept
+mh3text/top/bespoke-battlewagon.json#becoming-a-creature-again-does-not-reset-a-set-size	pass	02be7f84	note: type not kept
+mh3text/top/bespoke-battlewagon.json#crew-four-with-two-creatures	pass	02be7f84	note: type not kept
+mh3text/top/bespoke-battlewagon.json#four-energy-makes-a-5-6-artifact-creature-until-end-of-turn	pass	02be7f84	note: type not kept
+mh3text/top/boggart-trawler.json#bog-gives-black	cant	d96ff094	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/boggart-trawler.json#exiles-the-targeted-opponents-graveyard	pass	7c16aa66	note: type not kept
+mh3text/top/bountiful-landscape.json#taps-for-colorless	cant	af3b6bd6	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/breaker-of-creation.json#cast-gains-one-life-per-colorless-permanent	pass	46576e33	note: type not kept
+mh3text/top/bridgeworks-battle.json#the-land-makes-green-only	cant	abf918d3	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/bridgeworks-battle.json#the-land-paid-for-is-untapped	cant	abf918d3	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/colossal-dreadmask.json#living-weapon-makes-a-six-six-trample-germ	pass	22eacb56	note: type not kept
+mh3text/top/conduit-goblin.json#enters-with-two-energy-exactly	pass	aa803ea7	note: type not kept
+mh3text/top/contaminated-landscape.json#taps-for-colorless	cant	eeda5b3c	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/copycrook.json#copied-enters-trigger-works	pass	875b1bec	note: type not kept
+mh3text/top/copycrook.json#copy-connives-and-a-nonland-discard-grows-it	pass	e9daa378	note: type not kept
+mh3text/top/copycrook.json#declined-copy-has-no-connive	pass	500734cc	note: type not kept
+mh3text/top/cranial-ram.json#living-weapon-germ-is-1-2	pass	22eacb56	note: type not kept
+mh3text/top/cursed-mirror.json#copied-enters-trigger-works	pass	875b1bec	note: type not kept
+mh3text/top/cursed-mirror.json#copies-with-haste-until-end-of-turn	cant	7cb3fb5f	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/cursed-mirror.json#declined-is-a-red-mana-rock	cant	186e594f	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/cursed-mirror.json#declined-stays-a-rock	cant	25347132	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/cursed-mirror.json#no-creature-to-copy	cant	25347132	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/cursed-wombat.json#adapt-gets-one-extra	pass	b36c7dd5	note: type not kept
+mh3text/top/cyclops-superconductor.json#printed-body-and-exactly-three-energy	pass	88adf26b	note: type not kept
+mh3text/top/deceptive-landscape.json#taps-for-colorless	cant	10c572b0	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/depth-defiler.json#unkicked-bounce-only	pass	46576e33	note: type not kept
+mh3text/top/disciple-of-freyalise.json#garden-taps-for-green	cant	d66b623d	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/disciple-of-freyalise.json#sacrifice-gains-and-draws-its-power	pass	1a8c9bca	note: type not kept
+mh3text/top/dreamdrinker-vampire.json#adapt-one-counter-then-menace	pass	e73eb101	note: type not kept
+mh3text/top/drossclaw.json#living-weapon-makes-a-germ-wearing-it	pass	22eacb56	note: type not kept
+mh3text/top/drownyard-lurker.json#cast-trigger-makes-a-spawn-before-the-spell	pass	84adcad2	note: type not kept
+mh3text/top/drownyard-lurker.json#cycling-draws-one-and-makes-a-spawn	pass	32f4780c	note: type not kept
+mh3text/top/drownyard-lurker.json#spawn-is-sacrificed-for-colorless-mana	cant	43e04b03	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/echoes-of-eternity.json#colorless-permanent-spell-copied	pass	46576e33	note: type not kept
+mh3text/top/eldrazi-repurposer.json#cast-trigger-makes-a-spawn-first	pass	5fd72657	note: type not kept
+mh3text/top/eldrazi-repurposer.json#spawn-sacrifices-for-colorless	cant	43e04b03	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/electrozoa.json#two-energy-exactly-paid-each-first-main	pass	4f84f4fa	note: type not kept
+mh3text/top/emrakul-the-world-anew.json#madness-for-six-colorless	pass	8fa3433f	note: payment not asked
+mh3text/top/emrakul-the-world-anew.json#madness-in-the-opponents-turn	pass	8fa3433f	note: payment not asked
+mh3text/top/emrakuls-messenger.json#the-second-draw-makes-a-spawn	pass	586e32a2	note: type not kept
+mh3text/top/etched-slith.json#menace-needs-two-blockers	pass	d6ef25d1	note: type not kept
+mh3text/top/evolution-witness.json#adapt-two-returns-a-permanent-card	pass	69b99ec0	note: type not kept
+mh3text/top/expanding-ooze.json#adapt-puts-one-counter-only-once	pass	41a047a4	note: type not kept
+mh3text/top/fanatic-of-rhonas.json#eternalize-makes-a-four-four-zombie-copy	pass	93659d1d	note: type not kept
+mh3text/top/fanatic-of-rhonas.json#ferocious-adds-four	cant	dfe10c41	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/fanatic-of-rhonas.json#ferocious-needs-your-own-power-four	cant	138796ad	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/fanatic-of-rhonas.json#ferocious-pays-four-in-both-engines	pass	abbc636e	note: payment not asked
+mh3text/top/fanatic-of-rhonas.json#its-own-power-counts	pass	abbc636e	note: payment not asked
+mh3text/top/fanatic-of-rhonas.json#power-exactly-four	cant	138796ad	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/fanatic-of-rhonas.json#summoning-sick	cant	cd0ccfde	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/fanatic-of-rhonas.json#taps-for-one-green	cant	dfe10c41	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/fanatic-of-rhonas.json#the-token-has-the-abilities	cant	cd0ccfde	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/fell-the-profane.json#mire-taps-for-black	cant	d50b15fe	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/fetid-gargantua.json#adapt-two-one-trigger-draw-two-lose-two	pass	f408491e	note: type not kept
+mh3text/top/foreboding-landscape.json#taps-for-colorless	cant	29f64fdc	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/genku-future-shaper.json#a-bounce-makes-a-moonfolk	pass	66ec3722	note: type not kept
+mh3text/top/genku-future-shaper.json#a-death-makes-a-fox	pass	a590d016	note: type not kept
+mh3text/top/genku-future-shaper.json#a-noncreature-permanent-makes-a-rat	pass	972ff2a4	note: type not kept
+mh3text/top/genku-future-shaper.json#printed-body	pass	8baa060f	note: type not kept
+mh3text/top/ghostfire-slice.json#exactly-two-less	pass	318b92c4	note: land could pay
+mh3text/top/ghostfire-slice.json#only-this-spell-is-discounted	pass	47dc134c	note: land could pay
+mh3text/top/glasswing-grace.json#the-chapel-enters-tapped-then-makes-black	cant	d38311de	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/glasswing-grace.json#the-chapel-makes-white	cant	d38311de	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/glimpse-the-impossible.json#nothing-played-three-cards-three-spawn	pass	32f4780c	note: type not kept
+mh3text/top/glimpse-the-impossible.json#spawn-can-be-sacrificed-for-colourless-mana	cant	709a923e	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/glyph-elemental.json#becomes-a-creature-when-the-host-leaves	pass	526305ec	note: type not kept
+mh3text/top/glyph-elemental.json#cast-normally-is-a-creature	pass	526305ec	note: type not kept
+mh3text/top/glyph-elemental.json#landfall-grows-the-creature-each-turn	pass	526305ec	note: type not kept
+mh3text/top/golden-tail-trainer.json#printed-body-and-equipment-costs-power-less	pass	6cce9868	note: type not kept
+mh3text/top/gravedig.json#you-get-the-zombie	pass	52544b8f	note: type not kept
+mh3text/top/grist-voracious-larva.json#a-creature-returned-from-your-graveyard	pass	1ae5cac8	note: type not kept
+mh3text/top/grist-voracious-larva.json#declined-stays-a-creature	pass	06f61a14	note: type not kept
+mh3text/top/guardian-of-the-forgotten.json#a-manifested-creature-card-can-be-turned-face-up	pass	0c42ed84	note: land could pay
+mh3text/top/guardian-of-the-forgotten.json#vigilance-attacks-without-tapping	pass	07a3eaca	note: type not kept
+mh3text/top/guide-of-souls.json#another-creature-entering-gains-one-life-and-one-energy	pass	3ab53551	note: type not kept
+mh3text/top/guide-of-souls.json#counters-and-angel-last	pass	080179da	note: type not kept
+mh3text/top/guide-of-souls.json#pay-three-two-counters-a-flying-counter-and-an-angel	pass	080179da	note: type not kept
+mh3text/top/guide-of-souls.json#the-guide-may-bless-itself	pass	3ab53551	note: type not kept
+mh3text/top/hope-ender-coatl.json#flashed-in-it-counters-unless-paid	pass	7c030dd7	note: type not kept
+mh3text/top/horrid-shadowspinner.json#attack-draw-two-discard-two-lifelink	pass	f408491e	note: type not kept
+mh3text/top/hydra-trainer.json#adapt-two	pass	389f6217	note: type not kept
+mh3text/top/indebted-spirit.json#bestowed-host-gets-one-one-and-afterlife	pass	7a48dd78	note: type not kept
+mh3text/top/indebted-spirit.json#dies-and-leaves-a-flying-spirit	pass	7a48dd78	note: type not kept
+mh3text/top/indebted-spirit.json#illegal-bestow-target-resolves-as-a-creature	pass	7a48dd78	note: type not kept
+mh3text/top/infernal-captor.json#exploit-steals-untaps-and-hastes-until-end-of-turn	pass	9dbe945e	note: type not kept
+mh3text/top/inspired-inventor.json#mode-servo	pass	10b1c9fb	note: type not kept
+mh3text/top/kappa-cannoneer.json#improvise-and-own-entry-counter	pass	8d9716af	note: type not kept
+mh3text/top/legion-leadership.json#back-face-enters-tapped-then-makes-red	cant	cca9dcda	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/legion-leadership.json#back-face-makes-white	cant	cca9dcda	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/legion-leadership.json#the-land-pays-a-force-spike	pass	d68ccad0	note: payment not asked
+mh3text/top/malevolent-rumble.json#no-permanent-card-still-makes-the-spawn	pass	32f4780c	note: type not kept
+mh3text/top/malevolent-rumble.json#the-spawn-gives-colorless-mana	cant	43e04b03	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/mandibular-kite.json#living-weapon-makes-a-germ-wearing-it	pass	22eacb56	note: type not kept
+mh3text/top/muster-the-departed.json#populate-after-a-death	pass	7a48dd78	note: type not kept
+mh3text/top/nightshade-dryad.json#a-tapped-dryad-gives-no-mana	cant	74a7e584	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/nightshade-dryad.json#has-both-mana-abilities	cant	138796ad	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/nightshade-dryad.json#summoning-sick-dryad-gives-no-mana	cant	0e3c6010	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/nightshade-dryad.json#taps-for-any-colour-red	cant	7fb6688b	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/nightshade-dryad.json#taps-for-any-colour-white	cant	7fb6688b	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/nightshade-dryad.json#taps-for-colorless	cant	7fb6688b	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/nyxborn-hydra.json#enters-with-x-counters-with-reach-and-trample	pass	6c4daebc	note: type not kept
+mh3text/top/nyxborn-hydra.json#host-dies-and-the-hydra-remains	pass	6c4daebc	note: type not kept
+mh3text/top/nyxborn-hydra.json#illegal-bestow-target-still-enters-with-x	pass	6c4daebc	note: type not kept
+mh3text/top/nyxborn-unicorn.json#creature-mentors-a-smaller-attacker	pass	c53e3248	note: type not kept
+mh3text/top/nyxborn-unicorn.json#host-dies-and-it-becomes-a-creature	pass	c53e3248	note: type not kept
+mh3text/top/nyxborn-unicorn.json#illegal-bestow-target-resolves-as-a-creature	pass	c53e3248	note: type not kept
+mh3text/top/nyxborn-unicorn.json#put-onto-the-battlefield-it-is-a-creature	pass	c53e3248	note: type not kept
+mh3text/top/obstinate-gargoyle.json#unmodified-has-no-flying	pass	a701793e	note: type not kept
+mh3text/top/ocelot-pride.json#blessing-from-a-land-arriving-after	pass	e757a3a9	note: type not kept
+mh3text/top/perilous-landscape.json#taps-for-colorless	cant	6b53af9b	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/phelia-exuberant-shepherd.json#blink-your-own-gives-a-counter	pass	dbacaf67	note: type not kept
+mh3text/top/phyrexian-ironworks.json#attacking-gets-an-energy	pass	09df6d42	note: type not kept
+mh3text/top/propagator-drone.json#makes-a-spawn-that-evolves	pass	5fd72657	note: type not kept
+mh3text/top/ral-and-the-implicit-maze.json#three-makes-a-weird-and-the-saga-is-sacrificed	pass	2574c20b	note: type not kept
+mh3text/top/razorgrass-ambush.json#costs-two-mana	pass	311ab8c1	note: land could pay
+mh3text/top/razorgrass-ambush.json#field-gives-white-only	cant	7aea4923	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/razorgrass-ambush.json#field-paying-three-life-is-untapped	cant	7aea4923	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/razorgrass-ambush.json#needs-white-mana	pass	311ab8c1	note: land could pay
+mh3text/top/reckless-pyrosurfer.json#haste	pass	55001989	note: type not kept
+mh3text/top/refurbished-familiar.json#opponent-discards-and-you-draw-nothing	pass	3ebc1bf4	note: type not kept
+mh3text/top/retrofitted-transmogrant.json#cast-normally-it-is-a-one-one	pass	52544b8f	note: type not kept
+mh3text/top/retrofitted-transmogrant.json#returns-tapped-with-two-counters	pass	52544b8f	note: type not kept
+mh3text/top/revitalizing-repast.json#the-grove-enters-tapped-and-makes-black	cant	de7bcae1	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/revitalizing-repast.json#the-grove-makes-green	cant	de7bcae1	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/riddle-gate-gargoyle.json#enters-with-three-energy-pays-once	pass	a701793e	note: type not kept
+mh3text/top/rosecot-knight.json#takes-an-artifact-and-gets-no-counter	pass	7ac243b0	note: type not kept
+mh3text/top/rush-of-inspiration.json#the-falls-enters-tapped-and-makes-blue	cant	3c71e987	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/rush-of-inspiration.json#the-falls-makes-red	cant	3c71e987	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/sage-of-the-unknowable.json#not-for-a-coloured-spell	cant	225d2762	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/sage-of-the-unknowable.json#pays-for-a-colorless-spell	cant	225d2762	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/sage-of-the-unknowable.json#pays-for-a-coloured-permanents-ability	cant	225d2762	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/sage-of-the-unknowable.json#pays-for-an-artifacts-ability	cant	225d2762	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/sage-of-the-unknowable.json#pays-for-cycling	cant	225d2762	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/sage-of-the-unknowable.json#pays-generic-of-a-devoid-spell	cant	225d2762	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/sage-of-the-unknowable.json#summoning-sick-sage-gives-no-mana	cant	0e3c6010	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/sage-of-the-unknowable.json#taps-for-colorless	cant	225d2762	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/sarpadian-simulacrum.json#haste-attacks-the-turn-it-is-cast	pass	7c16aa66	note: type not kept
+mh3text/top/scurrilous-sentry.json#enters-connive-nonland-grows-it	pass	e1848e13	note: type not kept
+mh3text/top/scurry-of-gremlins.json#two-gremlins-then-energy-counts-your-creatures	pass	ed0b85e9	note: type not kept
+mh3text/top/seething-landscape.json#taps-for-colorless	cant	bae51e31	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/serum-visionary.json#draws-first-then-scries-two	pass	701ade31	note: type not kept
+mh3text/top/shattered-landscape.json#taps-for-colorless	cant	0981b011	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/sheltering-landscape.json#taps-for-colorless	cant	77c5d3b7	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/skoa-embermage.json#enters-deals-four-to-a-player	pass	5d3dcc8c	note: type not kept
+mh3text/top/smelted-chargebug.json#is-a-one-three-artifact-with-menace-and-enters-with-two-energy	pass	06f61a14	note: type not kept
+mh3text/top/solar-transformer.json#colorless-mana-costs-no-energy	cant	b6bd0390	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/solar-transformer.json#coloured-mana-taps-and-pays-one-energy	cant	b6bd0390	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/solar-transformer.json#enters-tapped	cant	9c2df0cc	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/solar-transformer.json#red-mana-pays-an-echo	pass	adadd6f6	note: payment not asked
+mh3text/top/solar-transformer.json#three-energy-and-not-a-fourth	cant	d7562c82	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/solar-transformer.json#three-energy-pay-one-golem-exactly	cant	0dd669c2	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/spawn-gang-commander.json#casting-makes-three-spawn-first	pass	449b24aa	note: type not kept
+mh3text/top/spawn-gang-commander.json#spawn-mana-and-a-spawn-pay-the-ping	cant	b42abb09	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/springheart-nantuko.json#bestowed-declined-makes-an-insect	pass	06f61a14	note: type not kept
+mh3text/top/springheart-nantuko.json#unattached-creature-makes-an-insect	pass	3b7c73fd	note: type not kept
+mh3text/top/strength-of-the-harvest.json#back-face-makes-green	cant	19b53bba	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/strength-of-the-harvest.json#the-land-pays-a-force-spike	pass	d68ccad0	note: payment not asked
+mh3text/top/stump-stomp.json#burnwillow-makes-green	cant	ebb8d42b	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/territory-culler.json#takes-a-creature	pass	46576e33	note: type not kept
+mh3text/top/thriving-skyclaw.json#enters-with-three-energy-pays-once	pass	377ba747	note: type not kept
+mh3text/top/titans-vanguard.json#cast-trigger-counters-only-your-colorless-creatures	pass	46576e33	note: type not kept
+mh3text/top/tranquil-landscape.json#taps-for-colorless	cant	ca444ca4	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/tricksters-elk.json#not-cast-it-is-a-creature	pass	e9daa378	note: type not kept
+mh3text/top/twisted-landscape.json#taps-for-colorless	cant	af3d7a8a	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/twisted-riddlekeeper.json#a-colourless-five-five-flier	pass	e002452a	note: type not kept
+mh3text/top/unfathomable-truths.json#draw-three-and-a-spawn	pass	32f4780c	note: type not kept
+mh3text/top/unfathomable-truths.json#the-spawn-gives-colorless-mana	cant	43e04b03	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/utter-insignificance.json#activated-ability-is-lost	cant	25347132	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/voltstorm-angel.json#enters-with-three-energy-pays-once	pass	fa500e98	note: type not kept
+mh3text/top/warped-tusker.json#cast-makes-a-spawn-before-the-tusker-resolves	pass	32f4780c	note: type not kept
+mh3text/top/witch-enchanter.json#land-taps-for-white	cant	c8eddf81	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/writhing-chrysalis.json#cast-makes-two-spawns	pass	5a641047	note: type not kept
+mh3text/top/writhing-chrysalis.json#each-spawn-sacrificed-adds-a-counter	cant	709a923e	uses a mana ability on its own; the bot pays automatically and has no such play
+mh3text/top/wumpus-aberration.json#without-colorless-mana-the-opponent-puts-a-creature-in	pass	67b5c14e	note: type not kept
+mh3text/top/wurmcoil-larva.json#cast-it-a-black-artifact-wurm	pass	56ca5e59	note: type not kept
+mh3text/top/wurmcoil-larva.json#dies-into-two-different-wurms	pass	56ca5e59	note: type not kept

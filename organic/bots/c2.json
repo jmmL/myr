@@ -1,0 +1,91 @@
+{
+ "name": "c2",
+ "_doc": "The champion on Foundations and MH3 since 30 Dec 2026 (exp 355), the second bot of the c line: the average of the last five saves of 355's parts 11 to 13 (5.2 million more games, 70% MH3, every draftable card in), opening rules fitted to it for each set, and c1's search settings. Same content as 355-candidate.json but for the name. match_sets.py reads everything here, so a plan doesn't repeat any of it (what each part is: c1.json). After a change run `match_sets.py resolve --bot organic/bots/c2.json --write`. Needs an engine that plays every card: dd6b6d05ca or later.",
+ "net": "organic/bots/355/net.orgw",
+ "net_sha256": "bc5c6451eb3d92b046b8c570d9908df5dca26152a78cffe21e26719e7790a1de",
+ "worlds": {
+  "fdn": 56,
+  "mh3": 64
+ },
+ "rules": {
+  "fdn": {
+   "from": "organic/bots/355/fdn/rules.json"
+  },
+  "mh3": {
+   "from": "organic/bots/355/mh3/rules.json"
+  }
+ },
+ "raw_settings": {
+  "keep_hand": [
+   true,
+   false
+  ],
+  "all_options": true
+ },
+ "search_settings": {
+  "fdn": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "unbiased_deal": true,
+   "opp_unbiased_deal": true,
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true
+  },
+  "mh3": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true
+  }
+ }
+}

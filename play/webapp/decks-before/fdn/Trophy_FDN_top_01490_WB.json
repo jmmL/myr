@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_01490_WB",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck ba49b20971da40de9c11c9d2b90e47c8:0, player win-rate bucket 0.60 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Abyssal Harvester",
+      "count": 1
+    },
+    {
+      "name": "Cat Collector",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Angel",
+      "count": 3
+    },
+    {
+      "name": "Exemplar of Light",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Fiendish Panda",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 2
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 3
+    },
+    {
+      "name": "Macabre Waltz",
+      "count": 1
+    },
+    {
+      "name": "Make Your Move",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Midnight Snack",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 7
+    },
+    {
+      "name": "Prideful Parent",
+      "count": 1
+    },
+    {
+      "name": "Sanguine Syphoner",
+      "count": 2
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Sun-Blessed Healer",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Vanguard Seraph",
+      "count": 2
+    }
+  ]
+}

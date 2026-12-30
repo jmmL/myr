@@ -1,0 +1,228 @@
+{
+ "set": "MH3",
+ "corpus": "766a56bb",
+ "sha256": "6cd6adff2e01f1f3fada95b76ed2604daf44498727087719d35d3213b5d7afb6",
+ "library_sha256": "70de6fa1a37bce99cf12c407689118fbe0ba720ad51d3849ea4eadddde6d05e9",
+ "card_tables_sha256": "777f3c0e91d34899e6c781a5ffcf220c0fc66386c0edc639f8a10e5ab73b6b9b",
+ "left_out": {
+  "a card the engine can't play": 106602,
+  "same list twice": 64,
+  "refused against itself": 8
+ },
+ "train": {
+  "decks": 51339,
+  "drafts": 41800,
+  "copies_a_deck": {
+   "common": 16.587,
+   "uncommon": 8.521,
+   "rare": 1.316,
+   "mythic": 0.17
+  },
+  "players_win_rate": {
+   "50-55%": 0.307,
+   "55-60%": 0.209,
+   "60%+": 0.237,
+   "under 50%": 0.246,
+   "unknown": 0.0
+  },
+  "colours": {
+   "WR": 0.156,
+   "WG": 0.111,
+   "UB": 0.095,
+   "UG": 0.078,
+   "WU": 0.077,
+   "RG": 0.075,
+   "URG": 0.062,
+   "BR": 0.055,
+   "WUR": 0.055,
+   "BG": 0.046,
+   "WB": 0.045,
+   "UR": 0.028
+  },
+  "mean_size": 40.08
+ },
+ "held": {
+  "decks": 5680,
+  "drafts": 4639,
+  "copies_a_deck": {
+   "common": 16.591,
+   "uncommon": 8.559,
+   "rare": 1.326,
+   "mythic": 0.163
+  },
+  "players_win_rate": {
+   "50-55%": 0.319,
+   "55-60%": 0.203,
+   "60%+": 0.234,
+   "under 50%": 0.244,
+   "unknown": 0.001
+  },
+  "colours": {
+   "WR": 0.154,
+   "WG": 0.106,
+   "UB": 0.105,
+   "UG": 0.085,
+   "RG": 0.079,
+   "WU": 0.077,
+   "URG": 0.059,
+   "WUR": 0.057,
+   "BR": 0.054,
+   "BG": 0.046,
+   "WB": 0.039,
+   "WRG": 0.029
+  },
+  "mean_size": 40.08
+ },
+ "all_decks_in_17lands": {
+  "decks": 163693,
+  "drafts": 131813,
+  "copies_a_deck": {
+   "common": 16.173,
+   "uncommon": 8.578,
+   "rare": 1.893,
+   "mythic": 0.42
+  },
+  "players_win_rate": {
+   "50-55%": 0.311,
+   "55-60%": 0.209,
+   "60%+": 0.228,
+   "under 50%": 0.251,
+   "unknown": 0.001
+  },
+  "colours": {
+   "WR": 0.12,
+   "UG": 0.1,
+   "UB": 0.083,
+   "URG": 0.082,
+   "RG": 0.08,
+   "BR": 0.068,
+   "WG": 0.063,
+   "WUR": 0.062,
+   "BG": 0.057,
+   "WU": 0.045,
+   "WB": 0.045,
+   "UR": 0.041
+  },
+  "mean_size": 40.1
+ },
+ "booster_cards": 326,
+ "playable": 268,
+ "not_playable": [
+  "Abstruse Appropriation",
+  "Aether Revolt",
+  "Ajani, Nacatl Pariah",
+  "Arena of Glory",
+  "Arna Kennerüd, Skycaptain",
+  "Azlask, the Swelling Scourge",
+  "Barbarian Ring",
+  "Bloodsoaked Insight",
+  "Cayth, Famed Mechanist",
+  "Coram, the Undertaker",
+  "Crabomination",
+  "Detective's Phoenix",
+  "Devourer of Destiny",
+  "Disa the Restless",
+  "Dismember",
+  "Eladamri, Korvecdal",
+  "Emperor of Bones",
+  "Endurance",
+  "Estrid's Invocation",
+  "Expressive Iteration",
+  "Flare of Fortitude",
+  "Fury",
+  "Grief",
+  "Grist, Voracious Larva",
+  "Herigast, Erupting Nullkite",
+  "Invert Polarity",
+  "Jyoti, Moag Ancient",
+  "K'rrik, Son of Yawgmoth",
+  "Kaalia of the Vast",
+  "Kozilek, the Broken Reality",
+  "Laelia, the Blade Reforged",
+  "Nadu, Winged Wisdom",
+  "Nethergoyf",
+  "Omo, Queen of Vesuva",
+  "Orim's Chant",
+  "Persist",
+  "Phyrexian Tower",
+  "Powerbalance",
+  "Primal Prayers",
+  "Prismatic Ending",
+  "Ral, Monsoon Mage",
+  "Ripples of Undeath",
+  "Rosheen, Roaring Prophet",
+  "Satya, Aetherflux Genius",
+  "Shifting Woodland",
+  "Six",
+  "Solitude",
+  "Spymaster's Vault",
+  "Subtlety",
+  "The Necrobloom",
+  "Thought-Knot Seer",
+  "Ugin's Binding",
+  "Ulalek, Fused Atrocity",
+  "Ulamog, the Defiler",
+  "Volatile Stormdrake",
+  "Wastescape Battlemage",
+  "Wheel of Potential",
+  "Winter Moon"
+ ],
+ "playable_but_in_no_training_deck": [
+  "Disruptor Flute"
+ ],
+ "fewest_training_decks": [
+  [
+   0,
+   "Disruptor Flute"
+  ],
+  [
+   27,
+   "Meltdown"
+  ],
+  [
+   40,
+   "Sapphire Medallion"
+  ],
+  [
+   48,
+   "Emerald Medallion"
+  ],
+  [
+   54,
+   "Ruby Medallion"
+  ],
+  [
+   58,
+   "Harbinger of the Seas"
+  ],
+  [
+   58,
+   "Pearl Medallion"
+  ],
+  [
+   60,
+   "Charitable Levy"
+  ],
+  [
+   67,
+   "Jet Medallion"
+  ],
+  [
+   87,
+   "Wirewood Symbiote"
+  ],
+  [
+   111,
+   "Necrodominance"
+  ],
+  [
+   125,
+   "Strix Serenade"
+  ]
+ ],
+ "under_half_as_often_as_real": [
+  "Disruptor Flute"
+ ],
+ "random_match_ups": 20000,
+ "random_match_ups_refused": 0
+}

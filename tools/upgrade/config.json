@@ -1,0 +1,22 @@
+{
+ "_doc": "hold: parts left alone, with the reason; delete a line to let it upgrade. min_age_days: how old a web package must be; what pixi.toml lists has no wait.",
+ "hold": {
+  "go": "until the branches are joined on 31 Dec",
+  "npm:@types/node": "follows the Node version we run, 24",
+  "npm:typescript": "typescript-eslint does not take 7 yet",
+  "brew:go": "Go comes from pixi.lock"
+ },
+ "min_age_days": 5,
+ "brew": [
+  "git",
+  "gh",
+  "rsync",
+  "node",
+  "uv",
+  "pixi"
+ ],
+ "uv_tools": [
+  "kaggle",
+  "modal"
+ ]
+}

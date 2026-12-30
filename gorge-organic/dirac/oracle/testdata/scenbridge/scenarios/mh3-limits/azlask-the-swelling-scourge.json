@@ -1,0 +1,138 @@
+{
+ "card": "Azlask, the Swelling Scourge",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "forty-spawns-each-gain-annihilator",
+   "cr": [
+    "611.2c",
+    "702.86a"
+   ],
+   "why": "The ability names every Scion and Spawn you control. Forty changelings are both, and each gets both abilities.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Azlask, the Swelling Scourge",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride",
+      "Impostor of the Sixth Pride"
+     ],
+     "player_counters": [
+      {
+       "kind": "EXPERIENCE",
+       "n": 1
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Azlask, the Swelling Scourge",
+     "ability": "Creatures you control",
+     "mana": "WUBRG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Impostor of the Sixth Pride",
+      "p0:Impostor of the Sixth Pride#40"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Impostor of the Sixth Pride",
+     "pt": "4/2",
+     "keywords": [
+      "Indestructible"
+     ]
+    },
+    {
+     "card": "p0:Impostor of the Sixth Pride#32",
+     "pt": "4/2",
+     "keywords": [
+      "Indestructible"
+     ]
+    },
+    {
+     "card": "p0:Impostor of the Sixth Pride#33",
+     "pt": "4/2",
+     "keywords": [
+      "Indestructible"
+     ]
+    },
+    {
+     "card": "p0:Impostor of the Sixth Pride#40",
+     "pt": "4/2",
+     "keywords": [
+      "Indestructible"
+     ]
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Island"
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ]
+}

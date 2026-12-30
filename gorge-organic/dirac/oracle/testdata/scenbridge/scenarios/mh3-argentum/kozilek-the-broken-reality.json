@@ -1,0 +1,155 @@
+{
+ "card": "Kozilek, the Broken Reality",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "both-players-manifest-and-you-draw",
+   "cr": [
+    "701.40a",
+    "601.2i",
+    "613.4c"
+   ],
+   "why": "Each player manifests two cards of their choice from hand; you draw four. Your two manifests are colorless creatures and get +3/+2, the opponent's stay 2/2 and Kozilek 9/9.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Kozilek, the Broken Reality",
+      "Grizzly Bears",
+      "Hill Giant",
+      "Craw Wurm"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Shock",
+      "Lightning Bolt",
+      "Giant Growth"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kozilek, the Broken Reality",
+     "mana": "CCCCCCCCC",
+     "targets": [
+      "p0",
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears",
+        "p0:Hill Giant"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Shock",
+        "p1:Lightning Bolt"
+       ],
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Kozilek, the Broken Reality",
+     "zone": "battlefield",
+     "pt": "9/9"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "5/4",
+     "colours": ""
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield",
+     "pt": "5/4"
+    },
+    {
+     "card": "p1:Shock",
+     "zone": "battlefield",
+     "pt": "2/2"
+    },
+    {
+     "card": "p1:Lightning Bolt",
+     "zone": "battlefield",
+     "pt": "2/2"
+    },
+    {
+     "card": "p1:Giant Growth",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "hand"
+    },
+    {
+     "hand_size": {
+      "p0": 5,
+      "p1": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "no-target-nothing-manifested",
+   "cr": [
+    "115.6"
+   ],
+   "why": "No player chosen: nothing is manifested and nothing drawn.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Kozilek, the Broken Reality",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kozilek, the Broken Reality",
+     "mana": "CCCCCCCCC",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": []
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Kozilek, the Broken Reality",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "hand"
+    },
+    {
+     "hand_size": {
+      "p0": 1
+     }
+    }
+   ]
+  }
+ ]
+}

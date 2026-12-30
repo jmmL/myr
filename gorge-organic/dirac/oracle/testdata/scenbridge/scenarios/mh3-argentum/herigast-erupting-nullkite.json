@@ -1,0 +1,278 @@
+{
+ "card": "Herigast, Erupting Nullkite",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "creature-spells-have-emerge",
+   "cr": [
+    "702.119a",
+    "702.119c"
+   ],
+   "why": "Craw Wurm ({4}{G}{G}) by emerge, Centaur Courser (3) sacrificed: {1}{G}{G}. One green mana is never enough; two would be if Herigast herself (9) were sacrificed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Centaur Courser"
+     ],
+     "hand": [
+      "Craw Wurm",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Craw Wurm"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Craw Wurm",
+     "mana": "GG",
+     "cast_mode": "emerged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Centaur Courser"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Centaur Courser",
+       "zone": "graveyard"
+      },
+      {
+       "pool": {
+        "p0": ""
+       }
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "no-emerge-without-herigast",
+   "cr": [
+    "702.119a"
+   ],
+   "why": "Without Herigast three green mana don't cast Craw Wurm; six cast it the ordinary way only.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Centaur Courser"
+     ],
+     "hand": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GGG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Craw Wurm"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GGG"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Craw Wurm"
+     },
+     "want": true
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Craw Wurm",
+      "label": "emerge"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "emerged-exile-hand-draw-three",
+   "cr": [
+    "702.119a",
+    "702.119c",
+    "601.2i"
+   ],
+   "why": "Craw Wurm (6) sacrificed: {R}{R}. The hand is exiled and three cards are drawn.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Herigast, Erupting Nullkite",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Herigast, Erupting Nullkite",
+     "mana": "RR",
+     "cast_mode": "emerged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Craw Wurm",
+       "zone": "graveyard"
+      },
+      {
+       "pool": {
+        "p0": ""
+       }
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Herigast, Erupting Nullkite",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "exile"
+    },
+    {
+     "hand_size": {
+      "p0": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "declining-keeps-the-hand",
+   "cr": [
+    "603.5"
+   ],
+   "why": "Declined: Grizzly Bears stays in hand and nothing is drawn.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Herigast, Erupting Nullkite",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Herigast, Erupting Nullkite",
+     "mana": "RR",
+     "cast_mode": "emerged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Craw Wurm",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Herigast, Erupting Nullkite",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "hand"
+    },
+    {
+     "hand_size": {
+      "p0": 1
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+package history
+
+// history.test.js lays this file into the engine's server/history for one run: it prints what the server reads from GAMES.
+
+import (
+	"encoding/json"
+	"os"
+	"testing"
+)
+
+func TestFactsForTheWebVersion(t *testing.T) {
+	gs, err := Open(os.Getenv("GAMES")).Games()
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, err := json.Marshal(gs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(os.Getenv("ANSWERS"), b, 0o644); err != nil {
+		t.Fatal(err)
+	}
+}

@@ -1,0 +1,174 @@
+{
+ "card": "Nethergoyf",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "escape-with-chosen-cards",
+   "cr": [
+    "702.138a",
+    "205.2a"
+   ],
+   "why": "Ornithopter (artifact creature), Lightning Bolt and Swamp show four card types. Only Divination is left in its owner's graveyard, so it is 1/2; the opponent's Pacifism doesn't count.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Nethergoyf",
+      "Ornithopter",
+      "Lightning Bolt",
+      "Swamp",
+      "Divination"
+     ]
+    },
+    "p1": {
+     "graveyard": [
+      "Pacifism"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nethergoyf",
+     "mana": "BBB",
+     "cast_mode": "escape",
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Ornithopter",
+        "p0:Lightning Bolt",
+        "p0:Swamp"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nethergoyf",
+     "zone": "battlefield",
+     "pt": "1/2"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Lightning Bolt",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Swamp",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Divination",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "card-types-not-cards-pay-for-escape",
+   "cr": [
+    "702.138a",
+    "205.2a"
+   ],
+   "why": "Ornithopter, Grizzly Bears, Memnite and Lightning Bolt are four cards but only three card types.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Nethergoyf",
+      "Ornithopter",
+      "Grizzly Bears",
+      "Memnite",
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "BBB"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Nethergoyf"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "it-can-not-supply-a-type-for-its-own-escape",
+   "cr": [
+    "702.138a",
+    "601.2a"
+   ],
+   "why": "Sorcery, instant and land among the other cards: Nethergoyf itself is not one of them.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Nethergoyf",
+      "Divination",
+      "Lightning Bolt",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "BBB"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Nethergoyf"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "power-counts-types-not-cards",
+   "cr": [
+    "604.3",
+    "205.2a"
+   ],
+   "why": "Ornithopter, Memnite and Grizzly Bears are artifact and creature cards only: 2/3.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nethergoyf"
+     ],
+     "graveyard": [
+      "Ornithopter",
+      "Memnite",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "card": "p0:Nethergoyf",
+     "pt": "2/3"
+    }
+   ]
+  }
+ ]
+}

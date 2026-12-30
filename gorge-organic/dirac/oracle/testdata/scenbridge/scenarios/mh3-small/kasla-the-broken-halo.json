@@ -1,0 +1,85 @@
+{
+ "card": "Kasla, the Broken Halo",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "kasla-druid-makes-the-owed-pip",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "A pip still owed is paid before any other colour is made.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Incubation Druid",
+      "Mountain",
+      "Plains",
+      "Island",
+      "Merfolk of the Pearl Trident",
+      "Goblin Piker"
+     ],
+     "hand": [
+      "Kasla, the Broken Halo"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kasla, the Broken Halo",
+     "mana": "WCCC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Kasla, the Broken Halo",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "kasla-gemstone-mine-makes-the-owed-pip",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "A pip still owed is paid before any other colour is made.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Gemstone Mine",
+      "Mountain",
+      "Merfolk of the Pearl Trident",
+      "Goblin Piker"
+     ],
+     "hand": [
+      "Kasla, the Broken Halo"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kasla, the Broken Halo",
+     "mana": "WCCC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Kasla, the Broken Halo",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"card": "Bolas's Citadel", "family": "mh3-faults", "author": "claude", "scenarios": [{"name": "citadel-back-land", "cr": ["712.11b"], "why": "review finding", "setup": {"p0": {"battlefield": ["Bolas's Citadel"], "library_top": ["Sejiri Shelter", "Island"]}, "p1": {}}, "steps": [{"op": "play", "seat": 0, "card": "p0:Sejiri Shelter"}], "expect": []}]}

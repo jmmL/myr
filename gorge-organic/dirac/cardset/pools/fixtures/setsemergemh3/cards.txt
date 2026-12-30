@@ -1,0 +1,16 @@
+# MH3's Emerge card the kernel plays (CR 702.119a; dirac/oracle
+# sets_emerge_lowers_test.go TestSetsEmergeLandsLower), cast through gorge's
+# potential planner from the lands alone, no ritual floating the mana (exp
+# 281). Herigast and Crabomination are refused by the kernel for other text.
+Twisted Riddlekeeper
+Hill Giant
+Grizzly Bears
+Craw Wurm
+Spined Wurm
+Ornithopter
+Llanowar Elves
+Wastes
+Island
+Mountain
+Swamp
+Forest

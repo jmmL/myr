@@ -1,0 +1,55 @@
+{
+ "card": "Flourishing Strike",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "no-flying-creature-no-entwine",
+   "cr": [
+    "702.42a",
+    "700.2a"
+   ],
+   "why": "One mode needs a creature with flying: with only Grizzly Bears in play the entwined cast is illegal, the plain one legal.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Flourishing Strike"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GGCCCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Flourishing Strike",
+        "label": "Cast Flourishing Strike (entwined)"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Flourishing Strike",
+        "label": "Cast Flourishing Strike"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

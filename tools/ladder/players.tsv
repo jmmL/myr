@@ -1,0 +1,13 @@
+player	kind	spec	anchor	note
+uniform	builtin	uniform	yes	Spellbench builtin: uniformly random legal action; fixed at Elo 0
+heuristic	builtin	heuristic	yes	Spellbench builtin heuristic (not managym's)
+tact	dzgw	runs/gym/baseline-3h/gens/g011/model.dzgw,sample,-tactical-only	yes	gorge tactical bot (the dzgw agent's fallback, never asks the net); exp 030/034
+mheur	mheur	-	yes	managym native Heuristic, answered inside the engine; strongest cheap anchor (exp 034)
+g011l	dzgw	runs/gym/baseline-3h/gens/g011/model.dzgw,sample,-dirac-lands	no	gym incumbent g011, sampled, land drops as dirac (exp 030)
+g011lg	dzgw	runs/gym/baseline-3h/gens/g011/model.dzgw,greedy,-dirac-lands	yes	g011 greedy with dirac lands: the strongest net so far on managym (exp 034)
+g011c	dzgw	runs/gym/baseline-3h/gens/g011/model.dzgw,sample,-dirac-lands,-policy-casts	no	g011 sampled, dirac lands, the net chooses casts (exp 038)
+g011cg	dzgw	runs/gym/baseline-3h/gens/g011/model.dzgw,greedy,-dirac-lands,-policy-casts	no	g011 greedy, dirac lands, the net chooses casts (exp 038)
+sp1-i0410c	dzgw	exploit/runs/sp1/snapshots/i0410/model.dzgw,sample,-dirac-lands,-policy-casts	no	exploit sp1 i0410 sampled, lands + casts (exp 038)
+mpol-ap0-i60	mpol	~/.etude/track/fdn-w64l2-autopay/autopay@0/out/policies/00000060-raw.safetensors	no	manabot w64l2 autopay seed 0 i60, sampled (exp 033/034)
+mpol-ap0-i60g	mpol	~/.etude/track/fdn-w64l2-autopay/autopay@0/out/policies/00000060-raw.safetensors,greedy	no	the same, argmax (exp 034 D2)
+mpol-vsm0-i60	mpol	~/.etude/track/fdn-w64l2-vsmheur/vsmheur@0/out/policies/00000060-raw.safetensors	no	manabot w64l2 trained one-seat against mheur, autopay, seed 0 i60, sampled (exp 040)

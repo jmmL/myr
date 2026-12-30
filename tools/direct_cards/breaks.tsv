@@ -1,0 +1,22 @@
+# what the break does	bot setting, Debug switch or file in dirac/	in a file: this text	becomes
+bot setting: fees paid from a whole plan	PlanFees
+bot setting: plays offered with untapped mana	OfferAll
+bot setting: payments keep the hand castable	KeepHand
+a kicker costs nothing	DebugKickerCostFree
+bestow is never offered	DebugNoBestow
+an evoked creature isn't sacrificed	DebugEvokeNoSac
+a permanent granted prowess twice triggers once	DebugProwessOnce
+emerge isn't cheaper for the creature	DebugEmergeNoReduce
+one narrow offer is gone: a cast only payable with mana that costs energy, beside convoke or kicker	DebugNoEnergyOffer
+shield counters do nothing	DebugIgnoreShield
+cloned permanents aren't copies	DebugPermCopySkip
+ground creatures block flyers	combat.go	if akw&kop.KwFlying != 0 && bkw	if false && akw&kop.KwFlying != 0 && bkw
+hexproof is ignored	legal.go	if kw&kop.KwHexproof != 0 && s.perms[sl].ctrl != p {	if false && kw&kop.KwHexproof != 0 && s.perms[sl].ctrl != p {
+destroy effects ignore indestructible	interp.go	if s.kw(k, sl)&kop.KwIndestructible != 0 {	if false && s.kw(k, sl)&kop.KwIndestructible != 0 {
+one creature can block menace	combat.go	if s.kw(k, a)&kop.KwMenace != 0 {	if false && s.kw(k, a)&kop.KwMenace != 0 {
+vigilant attackers tap	combat.go	if kw&kop.KwVigilance == 0 {	if true || kw&kop.KwVigilance == 0 {
+summoning sick creatures attack	combat.go	if p.flags&pfSick != 0 && kw&kop.KwHaste == 0 &&	if false && p.flags&pfSick != 0 && kw&kop.KwHaste == 0 &&
+first strike is ordinary	combat.go	fs := kw&(kop.KwFirstStrike|kop.KwDoubleStrike) != 0	fs := false && kw&(kop.KwFirstStrike|kop.KwDoubleStrike) != 0
+combat lifelink gains nothing	combat.go	if r.dealt[sl] > 0 && s.kw(k, sl)&kop.KwLifelink != 0 {	if false && r.dealt[sl] > 0 && s.kw(k, sl)&kop.KwLifelink != 0 {
+the trample split counts deathtouch as ordinary damage	combat.go	if dt && lethal > 1 {	if false && dt && lethal > 1 {
+abilities of a named card stay usable (Disruptor Flute)	cast_cantactivate.go	if c, ok := s.chosenNameOf(stc.sl); !ok || s.nameCardAt(sl) != s.nameKey(c) {	if c, ok := s.chosenNameOf(stc.sl); true || !ok || s.nameCardAt(sl) != s.nameKey(c) {

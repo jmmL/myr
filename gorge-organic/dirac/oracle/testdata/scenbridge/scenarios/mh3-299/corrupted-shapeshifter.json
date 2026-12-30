@@ -1,0 +1,76 @@
+{
+ "source": "exp 299: MH3 mismatches between dirac and gorge (see dirac/docs/scenario-bridge.md)",
+ "scenarios": [
+  {
+   "name": "chosen-defender-returns",
+   "cr": [
+    "613.1f",
+    "707.2"
+   ],
+   "why": "The chosen defender is part of its copiable values: it is back once Utter Insignificance leaves. Archetype of Courage only puts the table's layer 6 on the walk, where the fault was.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Corrupted Shapeshifter",
+      "Utter Insignificance",
+      "Disenchant",
+      "Archetype of Courage"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "0/12"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Utter Insignificance",
+     "targets": [
+      "p0:Corrupted Shapeshifter"
+     ],
+     "mana": "UU"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Disenchant",
+     "targets": [
+      "p0:Utter Insignificance"
+     ],
+     "mana": "WW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Corrupted Shapeshifter",
+     "keywords": [
+      "Defender"
+     ],
+     "pt": "0/12"
+    }
+   ]
+  }
+ ],
+ "card": ""
+}

@@ -1,0 +1,252 @@
+Accursed Marauder
+Aerie Auxiliary
+Aether Revolt
+Aether Spike
+Ajani Fells the Godsire
+Ajani, Nacatl Pariah
+Amped Raptor
+Amphibian Downpour
+Annoyed Altisaur
+Arcbound Condor
+Archway of Innovation
+Argent Dais
+Ashling, Flame Dancer
+Basking Broodscale
+Bespoke Battlewagon
+Birthing Ritual
+Bloodstained Mire
+Boggart Trawler
+Bountiful Landscape
+Brainsurge
+Branching Evolution
+Breaker of Creation
+Breathe Your Last
+Bridgeworks Battle
+Buried Alive
+Cephalid Coliseum
+Charitable Levy
+Chthonian Nightmare
+Collective Resistance
+Colossal Dreadmask
+Conduit Goblin
+Consign to Memory
+Consuming Corruption
+Contagion Clasp
+Copycrook
+Corrupted Shapeshifter
+Cranial Ram
+Cursed Mirror
+Cyclops Superconductor
+Deem Inferior
+Deep Analysis
+Depth Defiler
+Deserted Temple
+Devourer of Destiny
+Disciple of Freyalise
+Dismember
+Distinguished Conjurer
+Dog Umbra
+Dreadmobile
+Dreamdrinker Vampire
+Dreamtide Whale
+Drossclaw
+Drownyard Lurker
+Eldrazi Linebreaker
+Eldrazi Repurposer
+Electrozoa
+Emerald Medallion
+Emrakul's Messenger
+Endurance
+Envoy of the Ancestors
+Essence Reliquary
+Etched Slith
+Etherium Pteramander
+Eviscerator's Insight
+Evolution Witness
+Expel the Unworthy
+Expressive Iteration
+Fanatic of Rhonas
+Fanged Flames
+Fangs of Kalonia
+Fell the Profane
+Fetid Gargantua
+Flare of Cultivation
+Flare of Denial
+Flare of Duplication
+Flare of Fortitude
+Flare of Malice
+Fledgling Dragon
+Flooded Strand
+Flusterstorm
+Foreboding Landscape
+Forest
+Frogmyr Enforcer
+Furnace Hellkite
+Galvanic Discharge
+Ghostfire Slice
+Gift of the Viper
+Glaring Fleshraker
+Glimpse the Impossible
+Glyph Elemental
+Gravedig
+Grief
+Grim Servant
+Guardian of the Forgotten
+Guide of Souls
+Harbinger of the Seas
+Hexgold Slith
+Hope-Ender Coatl
+Horrific Assault
+Hydra Trainer
+Hydroelectric Specimen
+Idol of False Gods
+Imskir Iron-Eater
+Indebted Spirit
+Infernal Captor
+Inspired Inventor
+Inventor's Axe
+Island
+It That Heralds the End
+Izzet Generatorium
+Jet Medallion
+Jolted Awake
+Junk Diver
+Kami of Jealous Thirst
+Kappa Cannoneer
+Karn's Bastion
+Kozilek's Command
+Kozilek's Unsealing
+Laelia, the Blade Reforged
+Legion Leadership
+Lethal Throwdown
+Lion Umbra
+Malevolent Rumble
+Mandibular Kite
+Marionette Apprentice
+Meltdown
+Metastatic Evangel
+Meteoric Mace
+Mindless Conscription
+Mogg Mob
+Molten Gatekeeper
+Monumental Henge
+Mountain
+Muster the Departed
+Nadier's Nightblade
+Necrodominance
+Nesting Grounds
+Nightshade Dryad
+Null Elemental Blast
+Nyxborn Hydra
+Nyxborn Unicorn
+Ocelot Pride
+Ophiomancer
+Orim's Chant
+Party Thrasher
+Pearl Medallion
+Pearl-Ear, Imperial Advisor
+Perilous Landscape
+Persist
+Petrifying Meddler
+Phelia, Exuberant Shepherd
+Phyrexian Ironworks
+Pinnacle Monk
+Plains
+Polluted Delta
+Powerbalance
+Priest of Titania
+Primal Prayers
+Prismatic Ending
+Propagator Drone
+Proud Pack-Rhino
+Pyretic Rebirth
+Quest for the Necropolis
+Ral and the Implicit Maze
+Ral, Monsoon Mage
+Razorgrass Ambush
+Reckless Pyrosurfer
+Recruiter of the Guard
+Reef Worm
+Refurbished Familiar
+Reiterating Bolt
+Retrofitted Transmogrant
+Ripples of Undeath
+Roil Cartographer
+Rosecot Knight
+Ruby Medallion
+Rush of Inspiration
+Sage of the Unknowable
+Sapphire Medallion
+Sarpadian Simulacrum
+Scurrilous Sentry
+Scurry of Gremlins
+Seething Landscape
+Serum Visionary
+Sevinne's Reclamation
+Shadow of the Second Sun
+Sheltering Landscape
+Shrieking Drake
+Siege Smash
+Signature Slam
+Sink into Stupor
+Skittering Precursor
+Smelted Chargebug
+Snow-Covered Wastes
+Solar Transformer
+Solitude
+Solstice Zealot
+Sowing Mycospawn
+Spawn-Gang Commander
+Springheart Nantuko
+Spymaster's Vault
+Static Prison
+Steady Progress
+Strix Serenade
+Stump Stomp
+Sundering Eruption
+Swamp
+Sylvan Safekeeper
+Tamiyo Meets the Story Circle
+Tamiyo, Inquisitive Student
+Temperamental Oozewagg
+Tempest Harvester
+Territory Culler
+The Creation of Avacyn
+The Hunger Tide Rises
+Thief of Existence
+Thought-Knot Seer
+Thraben Charm
+Thriving Skyclaw
+Titans' Vanguard
+Toxic Deluge
+Trickster's Elk
+Triton Wavebreaker
+Tune the Narrative
+Twisted Riddlekeeper
+Ugin's Binding
+Ugin's Labyrinth
+Unfathomable Truths
+Unstable Amulet
+Urza's Cave
+Urza's Incubator
+Utter Insignificance
+Victimize
+Voidpouncer
+Volt Charge
+Voltstorm Angel
+Warped Tusker
+Warren Soultrader
+Wastescape Battlemage
+White Orchid Phantom
+Windswept Heath
+Wing It
+Winter Moon
+Wirewood Symbiote
+Witch Enchanter
+Wither and Bloom
+Wooded Foothills
+Worn Powerstone
+Wrath of the Skies
+Writhing Chrysalis
+Wumpus Aberration
+Wurmcoil Larva

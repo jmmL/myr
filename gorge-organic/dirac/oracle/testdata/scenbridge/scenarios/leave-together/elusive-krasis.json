@@ -1,0 +1,1564 @@
+{
+ "card": "Elusive Krasis",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "goblin-and-king-die-of-damage-together",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3"
+   ],
+   "why": "The Goblin was 3/2 with the King, and both leave at once: it is remembered as 3/2, greater than 2 power. (Volcanic Fallout; the state-based check destroys both.)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Volcanic Fallout"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Volcanic Fallout",
+     "mana": "RRC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "goblin-and-king-returned-together",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3",
+    "601.2h"
+   ],
+   "why": "The Goblin was 3/2 with the King, and both leave at once: it is remembered as 3/2, greater than 2 power. (Engulf the Shore.)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Engulf the Shore"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Engulf the Shore",
+     "mana": "UUCC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "goblin-and-king-sacrificed-as-a-cost-king-first",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3",
+    "601.2h"
+   ],
+   "why": "The Goblin was 3/2 with the King, and both leave at once: it is remembered as 3/2, greater than 2 power. (Priest of Forgotten Gods: one cost.)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Priest of Forgotten Gods"
+     ],
+     "hand": [
+      "Goblin Piker"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Priest of Forgotten Gods",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Goblin King",
+        "p0:Goblin Piker"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "goblin-and-king-sacrificed-as-a-cost-goblin-first",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3",
+    "601.2h"
+   ],
+   "why": "The Goblin was 3/2 with the King, and both leave at once: it is remembered as 3/2, greater than 2 power. (Priest of Forgotten Gods: one cost.)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Priest of Forgotten Gods"
+     ],
+     "hand": [
+      "Goblin Piker"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Priest of Forgotten Gods",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Goblin Piker",
+        "p0:Goblin King"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "priest-competing-king",
+   "cr": [
+    "608.2h",
+    "616.1",
+    "702.100a",
+    "704.3"
+   ],
+   "why": "The Goblin was 3/2 with the King and both leave at once, though each move waits for a choice between Rest in Peace and Leyline of the Void: it is remembered as 3/2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Priest of Forgotten Gods",
+      "Rest in Peace"
+     ],
+     "hand": [
+      "Goblin Piker"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of the Void"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Priest of Forgotten Gods",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Goblin King",
+        "p0:Goblin Piker"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "barter-competing-king",
+   "cr": [
+    "608.2h",
+    "616.1",
+    "702.100a",
+    "704.3"
+   ],
+   "why": "The Goblin was 3/2 with the King and both leave at once, though each move waits for a choice between Rest in Peace and Leyline of the Void: it is remembered as 3/2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Vedalken Orrery",
+      "Rest in Peace"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Barter in Blood"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of the Void"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Barter in Blood",
+     "mana": "BBCC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Goblin King",
+        "p0:Goblin Piker"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "priest-competing-goblin",
+   "cr": [
+    "608.2h",
+    "616.1",
+    "702.100a",
+    "704.3"
+   ],
+   "why": "The Goblin was 3/2 with the King and both leave at once, though each move waits for a choice between Rest in Peace and Leyline of the Void: it is remembered as 3/2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Priest of Forgotten Gods",
+      "Rest in Peace"
+     ],
+     "hand": [
+      "Goblin Piker"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of the Void"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Priest of Forgotten Gods",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Goblin Piker",
+        "p0:Goblin King"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "barter-competing-goblin",
+   "cr": [
+    "608.2h",
+    "616.1",
+    "702.100a",
+    "704.3"
+   ],
+   "why": "The Goblin was 3/2 with the King and both leave at once, though each move waits for a choice between Rest in Peace and Leyline of the Void: it is remembered as 3/2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Vedalken Orrery",
+      "Rest in Peace"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Barter in Blood"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of the Void"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Barter in Blood",
+     "mana": "BBCC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Goblin Piker",
+        "p0:Goblin King"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "spite-competing-king",
+   "cr": [
+    "608.2h",
+    "616.1",
+    "702.100a",
+    "704.3"
+   ],
+   "why": "The Goblin was 3/2 with the King and both leave at once, though each move waits for a choice between Rest in Peace and Leyline of the Void: it is remembered as 3/2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Rest in Peace"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Reckless Spite"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of the Void"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reckless Spite",
+     "mana": "BBC",
+     "targets": [
+      "p0:Goblin King",
+      "p0:Goblin Piker"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "spite-competing-goblin",
+   "cr": [
+    "608.2h",
+    "616.1",
+    "702.100a",
+    "704.3"
+   ],
+   "why": "The Goblin was 3/2 with the King and both leave at once, though each move waits for a choice between Rest in Peace and Leyline of the Void: it is remembered as 3/2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Rest in Peace"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Reckless Spite"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of the Void"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reckless Spite",
+     "mana": "BBC",
+     "targets": [
+      "p0:Goblin Piker",
+      "p0:Goblin King"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "fallout-competing",
+   "cr": [
+    "608.2h",
+    "616.1",
+    "702.100a",
+    "704.3"
+   ],
+   "why": "The Goblin was 3/2 with the King and both leave at once, though each move waits for a choice between Rest in Peace and Leyline of the Void: it is remembered as 3/2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Rest in Peace"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Volcanic Fallout"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of the Void"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Volcanic Fallout",
+     "mana": "RRC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "spite-only-the-king-waits-for-a-choice-king-first",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3",
+    "616.1"
+   ],
+   "why": "Rest in Peace exiles both; Magma Spray would exile the King too, so only its move waits for a choice (CR 616.1). The Goblin was 3/2 with the King and both leave at once.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Rest in Peace"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Magma Spray",
+      "Reckless Spite"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      },
+      "Goblin King": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Magma Spray",
+     "mana": "R",
+     "targets": [
+      "p0:Goblin King"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reckless Spite",
+     "mana": "BBC",
+     "targets": [
+      "p0:Goblin King",
+      "p0:Goblin Piker"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Goblin Piker",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Goblin King",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "spite-only-the-king-waits-for-a-choice-goblin-first",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3",
+    "616.1"
+   ],
+   "why": "Rest in Peace exiles both; Magma Spray would exile the King too, so only its move waits for a choice (CR 616.1). The Goblin was 3/2 with the King and both leave at once.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Rest in Peace"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Magma Spray",
+      "Reckless Spite"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      },
+      "Goblin King": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Magma Spray",
+     "mana": "R",
+     "targets": [
+      "p0:Goblin King"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reckless Spite",
+     "mana": "BBC",
+     "targets": [
+      "p0:Goblin Piker",
+      "p0:Goblin King"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Goblin Piker",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Goblin King",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "goblin-dies-after-two-lords",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3",
+    "616.1"
+   ],
+   "why": "The King and the Chieftain die in one check; the Goblin, 2/1 with 2 damage once they are gone, dies in the next: it is remembered as 2/1 (CR 704.3), though every move waits for a choice.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Goblin King",
+      "Goblin Chieftain",
+      "Rest in Peace",
+      "Elusive Krasis"
+     ],
+     "hand": [
+      "Goblin Piker"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of the Void"
+     ],
+     "hand": [
+      "Volcanic Fallout",
+      "Electrolyze"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Volcanic Fallout",
+     "mana": "RRC"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Electrolyze",
+     "mana": "URC",
+     "targets": [
+      "p0:Goblin King",
+      "p0:Goblin Chieftain"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "2/6"
+    }
+   ]
+  },
+  {
+   "name": "king-has-umbra-armor-king-first",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3",
+    "616.1",
+    "702.89a"
+   ],
+   "why": "Both moves would wait for a choice, but the king stays. The Goblin leaves beside the King, as a 3/2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Rest in Peace",
+      "Vedalken Orrery"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Hyena Umbra",
+      "Reckless Spite"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of the Void",
+      "Vedalken Orrery"
+     ],
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Goblin King"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reckless Spite",
+     "mana": "BBC",
+     "targets": [
+      "p0:Goblin King",
+      "p0:Goblin Piker"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Goblin King",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Goblin Piker",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "goblin-has-umbra-armor-king-first",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3",
+    "616.1",
+    "702.89a"
+   ],
+   "why": "Both moves would wait for a choice, but the goblin stays. The King leaves and the Goblin is a 2/1 as evolve resolves.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Rest in Peace",
+      "Vedalken Orrery"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Hyena Umbra",
+      "Reckless Spite"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of the Void",
+      "Vedalken Orrery"
+     ],
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Goblin Piker"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reckless Spite",
+     "mana": "BBC",
+     "targets": [
+      "p0:Goblin King",
+      "p0:Goblin Piker"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Goblin Piker",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Goblin King",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "2/6"
+    }
+   ]
+  },
+  {
+   "name": "king-has-umbra-armor-goblin-first",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3",
+    "616.1",
+    "702.89a"
+   ],
+   "why": "Both moves would wait for a choice, but the king stays. The Goblin leaves beside the King, as a 3/2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Rest in Peace",
+      "Vedalken Orrery"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Hyena Umbra",
+      "Reckless Spite"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of the Void",
+      "Vedalken Orrery"
+     ],
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Goblin King"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reckless Spite",
+     "mana": "BBC",
+     "targets": [
+      "p0:Goblin Piker",
+      "p0:Goblin King"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Goblin King",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Goblin Piker",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  },
+  {
+   "name": "goblin-has-umbra-armor-goblin-first",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3",
+    "616.1",
+    "702.89a"
+   ],
+   "why": "Both moves would wait for a choice, but the goblin stays. The King leaves and the Goblin is a 2/1 as evolve resolves.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Elusive Krasis",
+      "Goblin King",
+      "Rest in Peace",
+      "Vedalken Orrery"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Hyena Umbra",
+      "Reckless Spite"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of the Void",
+      "Vedalken Orrery"
+     ],
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Goblin Piker"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reckless Spite",
+     "mana": "BBC",
+     "targets": [
+      "p0:Goblin Piker",
+      "p0:Goblin King"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Goblin Piker",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Goblin King",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "2/6"
+    }
+   ]
+  },
+  {
+   "name": "token-copy-and-king-die-of-damage",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3",
+    "616.1",
+    "111.7"
+   ],
+   "why": "The token copy of the Goblin was 3/2 with the King and all three die at once. Only the cards' moves wait for a choice (Leyline of the Void replaces cards, not tokens).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Goblin King",
+      "Goblin Piker",
+      "Elusive Krasis",
+      "Rest in Peace"
+     ],
+     "hand": [
+      "Cackling Counterpart"
+     ],
+     "counters": {
+      "Elusive Krasis": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of the Void"
+     ],
+     "hand": [
+      "Volcanic Fallout"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cackling Counterpart",
+     "mana": "UUC",
+     "targets": [
+      "p0:Goblin Piker"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Leyline of the Void"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Volcanic Fallout",
+     "mana": "RRC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Goblin King",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Elusive Krasis",
+     "pt": "3/7"
+    }
+   ]
+  }
+ ]
+}

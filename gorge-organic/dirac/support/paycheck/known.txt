@@ -1,0 +1,18 @@
+# Faults that paycheck.py finds and that are known. One a line: a regular expression over "KIND card, way: what: cause", then
+# perhaps " @ " and the cards, joined by " + ", that must all be on the player's side of the board. The cause of a missing choice
+# names the choice, the life it pays and the mana sources it can't do without, so an entry says why a choice is missing and hides
+# no other of the same card. Take a line out when its fault is fixed: the standing test then guards it, and it says which lines
+# saw nothing. All the missing choices are offered with the payment planner on (DIRAC_SOLVER=1; 41,708 boards, 30 December 2026).
+# X is short by what Phyrexian Tower makes from a creature (using the Tower first gives it)
+MISSING .*, (cast|bestow): a choice: X=\d+, only with (.* \+ )?Phyrexian Tower( \+ .*)?
+# a {B} that life can pay (K'rrik on the board, or a {B/P}), paid with the Tower's or Bloom Tender's {B} instead, isn't offered
+MISSING .*, .*: a choice: mana for a {B} that life can pay, (\d life, )?only with (.* \+ )?(Phyrexian Tower|Bloom Tender)( \+ .*)?
+# Herigast's emerge cost paid partly with Bloom Tender: some creatures aren't offered as the sacrifice (three Mountains, Bloom Tender
+# and Hill Giant: neither Hill Giant nor Bloom Tender itself is; with a fourth Mountain or without the third, Hill Giant is)
+MISSING Herigast, Erupting Nullkite, emerge: a choice: sacrifice \d+, only with Bloom Tender \+ Mountain
+# a set-up whose prelude decks a player, or can't be paid because spells cost {1} more
+REFUSED , set-up: prelude cast:p0:[\w ]+ ended the game
+REFUSED , set-up: the prelude can't be paid
+# legal only where the creature is tapped for mana before the cast is announced (CR 601.2f, 601.2g); a bot's mana is made
+# while it casts, and never before
+MISSING Luminous Rebuke, cast at a creature tapped for mana first: the play

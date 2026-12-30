@@ -1,0 +1,26 @@
+{
+ "card": "Torrent of Fire",
+ "family": "fx-355",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "copied-back-face-is-not-the-greatest-mana-value",
+   "cr": ["202.3b", "712.8e"],
+   "why": "Clone copied Ironfang, the back face of Village Ironsmith: that copy's mana value is 0, so the greatest mana value among p0's permanents is 0 and Torrent of Fire deals no damage.",
+   "setup": {
+    "p0": {"hand": ["Clone", "Torrent of Fire"], "library": ["Island", "Island", "Island", "Island"]},
+    "p1": {"battlefield": ["Village Ironsmith"], "library": ["Forest", "Forest", "Forest", "Forest"]}
+   },
+   "steps": [
+    {"op": "pass_to", "step": "upkeep", "active": "p1"},
+    {"op": "resolve"},
+    {"op": "pass_to", "step": "main1", "active": "p0"},
+    {"op": "cast", "seat": 0, "card": "p0:Clone", "mana": "CCCU"},
+    {"op": "resolve", "answers": [{"kind": "any", "pick": ["Ironfang"]}]},
+    {"op": "cast", "seat": 0, "card": "p0:Torrent of Fire", "mana": "CCCRR", "targets": ["p1"]},
+    {"op": "resolve"}
+   ],
+   "expect": [{"life": {"p1": 20}}]
+  }
+ ]
+}

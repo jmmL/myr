@@ -1,0 +1,337 @@
+{
+ "card": "Ripples of Undeath",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "pay-and-take-a-milled-card",
+   "cr": [
+    "505.1",
+    "603.2b",
+    "118.12",
+    "701.17a"
+   ],
+   "why": "Three cards are milled at the beginning of the first main phase; {1} and 3 life put Savannah Lions into hand.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ripples of Undeath"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Savannah Lions",
+      "Hill Giant"
+     ],
+     "mana": "C"
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "life": {
+      "p0": 17
+     }
+    },
+    {
+     "card": "p0:Savannah Lions",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "yes"
+     ]
+    },
+    {
+     "kind": "any",
+     "pick": [
+      "p0:Savannah Lions"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "declining-to-pay",
+   "cr": [
+    "505.1",
+    "603.2b",
+    "118.12",
+    "701.17a"
+   ],
+   "why": "Declined: all three stay in the graveyard and no life is lost.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ripples of Undeath"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Savannah Lions",
+      "Hill Giant"
+     ],
+     "mana": "C"
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "life": {
+      "p0": 20
+     }
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Savannah Lions",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "no"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "no-mana-no-payment",
+   "cr": [
+    "505.1",
+    "603.2b",
+    "118.12",
+    "701.17a"
+   ],
+   "why": "Without {1} the payment can't be made.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ripples of Undeath"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Savannah Lions",
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "life": {
+      "p0": 20
+     }
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Savannah Lions",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "pay-one-and-three-life",
+   "cr": [
+    "118.12",
+    "701.17"
+   ],
+   "why": "Mill three, pay {1} and 3 life, take one of the three into hand.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ripples of Undeath",
+      "Swamp"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Hill Giant",
+      "Island",
+      "Swamp"
+     ],
+     "life": 20
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "card": "p0:Hill Giant",
+       "zone": "hand"
+      },
+      {
+       "card": "p0:Grizzly Bears",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:Island",
+       "zone": "graveyard"
+      },
+      {
+       "life": {
+        "p0": 17
+       }
+      }
+     ]
+    }
+   ],
+   "expect": [],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "Pay 1 and 3 life"
+     ]
+    },
+    {
+     "kind": "any",
+     "pick": [
+      "p0:Swamp"
+     ]
+    },
+    {
+     "kind": "any",
+     "pick": [
+      "done"
+     ]
+    },
+    {
+     "kind": "any",
+     "pick": [
+      "p0:Hill Giant"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "declined",
+   "cr": [
+    "118.12",
+    "701.17"
+   ],
+   "why": "Not paying leaves the three cards in the graveyard and the life total as it was.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ripples of Undeath",
+      "Swamp"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Hill Giant",
+      "Island",
+      "Swamp"
+     ],
+     "life": 20
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "card": "p0:Hill Giant",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:Grizzly Bears",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:Island",
+       "zone": "graveyard"
+      },
+      {
+       "life": {
+        "p0": 20
+       }
+      }
+     ]
+    }
+   ],
+   "expect": [],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "Don't pay"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "no-mana-cant-pay",
+   "cr": [
+    "118.12",
+    "701.17"
+   ],
+   "why": "Without {1} the cost can't be paid: three cards milled, nothing returned.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ripples of Undeath"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Hill Giant",
+      "Island",
+      "Swamp"
+     ],
+     "life": 20
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "card": "p0:Hill Giant",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:Grizzly Bears",
+       "zone": "graveyard"
+      },
+      {
+       "life": {
+        "p0": 20
+       }
+      }
+     ]
+    }
+   ],
+   "expect": [],
+   "setup_answers": []
+  }
+ ]
+}

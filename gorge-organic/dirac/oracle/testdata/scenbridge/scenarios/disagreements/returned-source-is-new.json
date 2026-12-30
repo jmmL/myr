@@ -1,0 +1,200 @@
+{
+  "source": "recorded games where dirac and gorge disagreed, traced 26 Dec 2026 against the printed cards",
+  "scenarios": [
+    {
+      "name": "dreamtide-whale-blinked-with-its-sacrifice-waiting",
+      "cr": [
+        "400.7",
+        "702.63a"
+      ],
+      "why": "The vanishing sacrifice waits on the stack while the Whale is exiled and returned: the returned Whale is a new object and stays.",
+      "setup": {
+        "p0": {
+          "battlefield": [
+            "Dreamtide Whale",
+            "Distinguished Conjurer",
+            "Island"
+          ],
+          "counters": {
+            "Dreamtide Whale": {
+              "TIME": 1
+            }
+          },
+          "library": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "p1": {
+          "library": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "op": "pass_to",
+          "step": "main1",
+          "active": "p1"
+        },
+        {
+          "op": "pass_to",
+          "step": "main1",
+          "active": "p0"
+        },
+        {
+          "op": "pass_to",
+          "step": "main1",
+          "active": "p1"
+        },
+        {
+          "op": "pass_to",
+          "step": "upkeep",
+          "active": "p0"
+        },
+        {
+          "op": "pass",
+          "seat": 0
+        },
+        {
+          "op": "pass",
+          "seat": 1,
+          "expect": [
+            {
+              "stack_size": 1
+            },
+            {
+              "card": "p0:Dreamtide Whale",
+              "counters": {
+                "TIME": 0
+              }
+            }
+          ]
+        },
+        {
+          "op": "activate",
+          "seat": 0,
+          "card": "p0:Distinguished Conjurer",
+          "targets": [
+            "p0:Dreamtide Whale"
+          ],
+          "mana": "WWWWW"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "resolve"
+        }
+      ],
+      "expect": [
+        {
+          "card": "p0:Dreamtide Whale",
+          "zone": "battlefield"
+        },
+        {
+          "stack_size": 0
+        }
+      ]
+    },
+    {
+      "name": "hellspark-elemental-blinked-with-its-sacrifice-waiting",
+      "cr": [
+        "400.7"
+      ],
+      "why": "The end-step trigger sacrifices the Hellspark that made it. Cloudshift's returned card is a new object and stays.",
+      "setup": {
+        "p0": {
+          "battlefield": [
+            "Hellspark Elemental"
+          ],
+          "hand": [
+            "Cloudshift"
+          ],
+          "library": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "p1": {
+          "library": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "op": "pass_to",
+          "step": "end",
+          "active": "p0"
+        },
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p0:Cloudshift",
+          "targets": [
+            "p0:Hellspark Elemental"
+          ],
+          "mana": "W",
+          "expect": [
+            {
+              "stack_size": 2
+            }
+          ]
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "resolve"
+        }
+      ],
+      "expect": [
+        {
+          "card": "p0:Hellspark Elemental",
+          "zone": "battlefield"
+        },
+        {
+          "stack_size": 0
+        }
+      ]
+    }
+  ]
+}

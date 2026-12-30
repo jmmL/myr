@@ -1,0 +1,481 @@
+{
+ "card": "Unstable Amulet",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "destroyed-nothing-triggers",
+   "cr": [
+    "603.2"
+   ],
+   "why": "The Amulet has no leaves-the-battlefield ability.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Unstable Amulet"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Shatter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Shatter",
+     "mana": "RR",
+     "targets": [
+      "p0:Unstable Amulet"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "expect": [
+      {
+       "stack_size": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Unstable Amulet",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "left-in-response-still-replaces-the-first",
+   "cr": [
+    "607.2a",
+    "611.2a"
+   ],
+   "why": "The ability of the Amulet that left still exiles a card with that Amulet: the first card is no longer playable, the second is.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Unstable Amulet"
+     ],
+     "hand": [
+      "Boomerang"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 4
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": ""
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Unstable Amulet",
+     "ability": "Exile"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Unstable Amulet",
+     "ability": "Exile"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Boomerang",
+     "mana": "UU",
+     "targets": [
+      "p0:Unstable Amulet"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RRRR",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Hill Giant"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "flickered-in-response-still-replaces-the-first",
+   "cr": [
+    "400.7",
+    "607.2a"
+   ],
+   "why": "Flickered in response, the old Amulet's ability ends the old Amulet's permission, although a new Amulet is in play.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Unstable Amulet",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Ghostly Flicker"
+     ],
+     "library_top": [
+      "Savannah Lions",
+      "Hill Giant"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 4
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": ""
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Unstable Amulet",
+     "ability": "Exile"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Unstable Amulet",
+     "ability": "Exile"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ghostly Flicker",
+     "mana": "UUU",
+     "targets": [
+      "p0:Unstable Amulet",
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Savannah Lions"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RRRR",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Hill Giant"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "a-flickered-amulet-is-a-new-one",
+   "cr": [
+    "400.7",
+    "611.2a"
+   ],
+   "why": "Flickered between the two activations it is another artifact: both exiled cards stay playable.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Unstable Amulet",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Ghostly Flicker"
+     ],
+     "library_top": [
+      "Savannah Lions",
+      "Hill Giant"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 4
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": ""
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Unstable Amulet",
+     "ability": "Exile"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ghostly Flicker",
+     "mana": "UUU",
+     "targets": [
+      "p0:Unstable Amulet",
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Unstable Amulet",
+     "ability": "Exile"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Savannah Lions"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RRRR",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Hill Giant"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "an-opponents-exile-does-not-end-yours",
+   "cr": [
+    "611.2a",
+    "109.5"
+   ],
+   "why": "'Until YOU exile another card': the opponent who took the Amulet for a turn exiles a card with it, and yours stays playable.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Unstable Amulet"
+     ],
+     "library_top": [
+      "Savannah Lions"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Zealous Conscripts"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": ""
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Unstable Amulet",
+     "ability": "Exile"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Zealous Conscripts",
+     "mana": "RRRRR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 1,
+     "card": "p0:Unstable Amulet",
+     "ability": "Exile"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Savannah Lions"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

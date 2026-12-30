@@ -1,0 +1,7 @@
+# Play-surface census ratchet (exp 193 C). card<TAB>measured not-offered share<TAB>reason.
+# Since exp 249 a spot needs a menu that casts the card once its lands' mana floats, so targets and additional costs
+# are checked. Measured 23 Dec 2026, CENSUS_STEPS=6000, 316,673 spots: no card above the bar. The 29 cards listed before
+# (Eaten Alive 37%, Luminous Rebuke 18%, Goblin Negotiation 12% and others) had no legal target or an additional cost
+# they could not pay. What is left (199 spots, at most 5% of a card's) fits lands under Imprisoned in the Moon, read by
+# their printed colours.
+card	gap	reason

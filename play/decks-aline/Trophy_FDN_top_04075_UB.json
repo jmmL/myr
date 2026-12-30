@@ -1,0 +1,83 @@
+{
+  "name": "Trophy_FDN_top_04075_UB",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck ba09937fa06049af9c02fcbc761028bc:0, player win-rate bucket 0.64 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Abyssal Harvester",
+      "count": 1
+    },
+    {
+      "name": "Bake into a Pie",
+      "count": 3
+    },
+    {
+      "name": "Bigfin Bouncer",
+      "count": 1
+    },
+    {
+      "name": "Curator of Destinies",
+      "count": 2
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Elementalist Adept",
+      "count": 2
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 1
+    },
+    {
+      "name": "High-Society Hunter",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Nine-Lives Familiar",
+      "count": 1
+    },
+    {
+      "name": "Rune-Scarred Demon",
+      "count": 1
+    },
+    {
+      "name": "Rune-Sealed Wall",
+      "count": 2
+    },
+    {
+      "name": "Stab",
+      "count": 1
+    },
+    {
+      "name": "Strix Lookout",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    },
+    {
+      "name": "Tragic Banshee",
+      "count": 2
+    },
+    {
+      "name": "Vampire Nighthawk",
+      "count": 1
+    },
+    {
+      "name": "Zombify",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+ "_doc": "Every place where we are not on the latest stable release, or where a file names a version itself. why: the shown incompatibility. look_again: the date by which someone tries again; check.py and the weekly upgrade say so after it. files: paths (or patterns) that may still name a version.",
+ "limits": {
+  "sysroot_linux-64": {
+   "why": "The C library we build against, not one we run. 2.28 is the oldest PyTorch's own files ask for, so what we build starts on Kaggle's and Colab's machines; a newer one would not.",
+   "look_again": "2027-03-31"
+  },
+  "mac: coremltools": {
+   "why": "9.0 (Nov 2025) is the latest and has no build for Python 3.14 or 3.15, so Neural Engine exports need their own Python 3.13 environment.",
+   "look_again": "2027-01-31"
+  },
+  "npm:@types/node": {
+   "why": "Follows the Node version we run. Set to 24 while the Mac runs 26: goes when the web packages are next upgraded.",
+   "look_again": "2027-01-09"
+  },
+  "npm:typescript": {
+   "why": "typescript-eslint did not take TypeScript 7 on 26 Dec.",
+   "look_again": "2027-01-31"
+  }
+ },
+ "files": [
+  {
+   "paths": [
+    "organic/run_[0-9]*.sh",
+    "organic/cloud/modal_135.py",
+    "organic/cloud/modal_a5.py",
+    "organic/cloud/run_325.py",
+    "organic/cloud/run_human_native_294.sh",
+    "organic/cloud/kaggle_human_fit.sh"
+   ],
+   "why": "Scripts of single experiments that ran before 30 Dec. They keep what they ran with.",
+   "look_again": null
+  },
+  {
+   "paths": [
+    "tools/draftzero-eval/*",
+    "tools/mh3text/*",
+    "tools/direct_cards/known.tsv",
+    "tools/join/*"
+   ],
+   "why": "An outside bot's own environment, and test records.",
+   "look_again": null
+  },
+  {
+   "paths": [
+    "organic/cloud/kaggle/run_kaggle.py",
+    "organic/cloud/setup.sh",
+    "organic/cloud/modal_app.py",
+    "organic/cloud/modal_cpu.py",
+    "organic/cloud/colab_signin.py",
+    "organic/cloud/kaggle/cloud_check.sh"
+   ],
+   "why": "Kaggle, Colab and Modal still build and install by themselves. Next step of the upgrade.",
+   "look_again": "2027-01-04"
+  },
+  {
+   "paths": [
+    "organic/run_arena_*.sh",
+    "organic/run_next_engine.sh",
+    "organic/run_panic_replay.sh",
+    "play/switch-arena.sh",
+    "play/battlesphere.sh"
+   ],
+   "why": "Mac builds; they move with the engine, after the branches are joined on 31 Dec.",
+   "look_again": "2027-01-04"
+  },
+  {
+   "paths": [
+    ".claude/hooks/session-start.sh"
+   ],
+   "why": "Two editor helpers, installed at their latest version.",
+   "look_again": null
+  }
+ ]
+}

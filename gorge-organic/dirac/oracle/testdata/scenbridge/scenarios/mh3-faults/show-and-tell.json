@@ -1,0 +1,502 @@
+{
+ "card": "Show and Tell",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "show-tell-thalia",
+   "cr": [
+    "101.4",
+    "614.12"
+   ],
+   "why": "Thalia and the opponent's Bears enter together, so the Bears are untapped.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Show and Tell",
+      "Thalia, Heretic Cathar"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Show and Tell",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Thalia"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "battlefield",
+     "tapped": false
+    },
+    {
+     "card": "p0:Thalia, Heretic Cathar",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "show-tell-opponents-thalia",
+   "cr": [
+    "101.4",
+    "614.12"
+   ],
+   "why": "The same with the second chooser holding Thalia: the caster's Bears are untapped.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Show and Tell",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Thalia, Heretic Cathar"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Show and Tell",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Thalia"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "tapped": false
+    },
+    {
+     "card": "p1:Thalia, Heretic Cathar",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "show-tell-first-pick-sees-second-enter",
+   "cr": [
+    "101.4",
+    "603.6a"
+   ],
+   "why": "The caster's Soul Warden sees the opponent's creature, entering at the same time.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Show and Tell",
+      "Soul Warden"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Show and Tell",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Soul Warden"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21
+     }
+    }
+   ]
+  },
+  {
+   "name": "show-tell-second-pick-sees-first-enter",
+   "cr": [
+    "101.4",
+    "603.6a"
+   ],
+   "why": "The opponent's Soul Warden sees the caster's creature.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Show and Tell",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Soul Warden"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Show and Tell",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Soul Warden"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 21
+     }
+    }
+   ]
+  },
+  {
+   "name": "show-tell-two-wardens",
+   "cr": [
+    "101.4",
+    "603.6a"
+   ],
+   "why": "Each Soul Warden sees the other enter.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Show and Tell",
+      "Soul Warden"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Soul Warden"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Show and Tell",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Soul Warden"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Soul Warden"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21
+     }
+    },
+    {
+     "life": {
+      "p1": 21
+     }
+    }
+   ]
+  },
+  {
+   "name": "show-tell-opponent-declines",
+   "cr": [
+    "101.4"
+   ],
+   "why": "The opponent puts nothing; the caster's creature still enters.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Show and Tell",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Show and Tell",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": []
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "show-tell-caster-declines",
+   "cr": [
+    "101.4"
+   ],
+   "why": "The caster puts nothing; the opponent's creature still enters.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Show and Tell",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Show and Tell",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": []
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "show-tell-aura-cannot-take-a-co-entrant",
+   "cr": [
+    "101.4",
+    "303.4f"
+   ],
+   "why": "An Aura put in beside the only creature has nothing to enchant yet, so it stays in the hand.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Show and Tell",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Pacifism"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Show and Tell",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pacifism"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Pacifism",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "show-tell-aura-takes-the-creature-already-there",
+   "cr": [
+    "101.4",
+    "303.4f"
+   ],
+   "why": "The Aura can enchant only the creature already on the battlefield, so no host is asked for.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Show and Tell",
+      "Grizzly Bears"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Pacifism"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Show and Tell",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pacifism"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Pacifism",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

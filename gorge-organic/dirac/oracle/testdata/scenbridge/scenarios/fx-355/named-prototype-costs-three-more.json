@@ -1,0 +1,26 @@
+{
+ "card": "Disruptor Flute",
+ "family": "fx-355",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "named-prototype-costs-three-more",
+   "cr": ["201.4", "601.2f", "718.3"],
+   "why": "A prototyped spell keeps its card's name. Frogmyr Enforcer named, its prototype costs {3}{R}, {3} more for Disruptor Flute and {1} less for the one artifact: {5}{R}.",
+   "setup": {
+    "p0": {"hand": ["Disruptor Flute", "Frogmyr Enforcer"], "library": ["Island", "Island", "Island", "Island"]},
+    "p1": {"library": ["Forest", "Forest", "Forest", "Forest"]}
+   },
+   "steps": [
+    {"op": "cast", "seat": 0, "card": "p0:Disruptor Flute", "mana": "CCCCCCR"},
+    {"op": "resolve", "answers": [{"kind": "any", "pick": ["Frogmyr Enforcer"]}], "expect": [
+     {"pool": {"p0": "CCCCR"}},
+     {"offered": {"seat": 0, "kind": "cast", "card": "p0:Frogmyr Enforcer"}, "want": false}]},
+    {"op": "mana", "seat": 0, "mana": "C"},
+    {"op": "cast", "seat": 0, "card": "p0:Frogmyr Enforcer", "cast_mode": "prototype"},
+    {"op": "resolve"}
+   ],
+   "expect": [{"card": "p0:Frogmyr Enforcer", "zone": "battlefield", "pt": "2/2"}, {"pool": {"p0": ""}}]
+  }
+ ]
+}

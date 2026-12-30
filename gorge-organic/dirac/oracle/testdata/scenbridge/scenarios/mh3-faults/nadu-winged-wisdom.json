@@ -1,0 +1,96 @@
+{
+ "card": "Nadu, Winged Wisdom",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "echoes-does-not-raise-twice-each-turn",
+   "cr": [
+    "603.2d",
+    "113.3c"
+   ],
+   "why": "\"This ability triggers only twice each turn\" caps the additional times too. With three Echoes of Eternity the colourless Ornithopter's granted ability would trigger four times for the first Giant Growth: it triggers twice, and not at all for the second.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nadu, Winged Wisdom",
+      "Ornithopter",
+      "Echoes of Eternity",
+      "Echoes of Eternity",
+      "Echoes of Eternity"
+     ],
+     "hand": [
+      "Giant Growth",
+      "Giant Growth"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Craw Wurm",
+      "Giant Spider",
+      "Llanowar Elves",
+      "Savannah Lions"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth",
+     "mana": "G",
+     "targets": [
+      "p0:Ornithopter"
+     ],
+     "expect": [
+      {
+       "stack_size": 3
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": []
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth#2",
+     "mana": "G",
+     "targets": [
+      "p0:Ornithopter"
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Giant Spider",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "pt": "6/8"
+    }
+   ]
+  }
+ ]
+}

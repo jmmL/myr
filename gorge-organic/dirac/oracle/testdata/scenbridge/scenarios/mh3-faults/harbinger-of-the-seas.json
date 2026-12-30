@@ -1,0 +1,915 @@
+{
+ "card": "Harbinger of the Seas",
+ "family": "mh3-faults",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "citadel-loses-indestructible",
+   "cr": [
+    "305.7"
+   ],
+   "why": "A land given a basic land type loses its rules-text abilities; it stays an artifact.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas",
+      "Darksteel Citadel"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [],
+   "expect": [
+    {
+     "card": "p0:Darksteel Citadel",
+     "types": [
+      "Land",
+      "Island",
+      "Artifact"
+     ],
+     "no_keywords": [
+      "Indestructible"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a-tapland-comes-in-untapped-and-gains-nothing",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "Scoured Barrens loses 'enters tapped' and its enters trigger.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas"
+     ],
+     "hand": [
+      "Scoured Barrens"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Scoured Barrens"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": ""
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Scoured Barrens",
+     "tapped": false,
+     "types": [
+      "Land",
+      "Island"
+     ]
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-tapped-land-of-the-opponents-too",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "Every nonbasic land is an Island, the opponent's as well: Scoured Barrens enters untapped and gives no life.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Scoured Barrens"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "play",
+     "seat": 1,
+     "card": "p1:Scoured Barrens"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Scoured Barrens",
+     "zone": "battlefield",
+     "tapped": false,
+     "types": [
+      "Island"
+     ]
+    },
+    {
+     "life": {
+      "p1": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-shock-land-asks-no-life",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "Hallowed Fountain has no ability to pay for: no question, untapped, 20 life.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas"
+     ],
+     "hand": [
+      "Hallowed Fountain"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Hallowed Fountain"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hallowed Fountain",
+     "zone": "battlefield",
+     "tapped": false,
+     "types": [
+      "Island"
+     ],
+     "no_types": [
+      "Plains"
+     ]
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-land-that-enters-with-a-choice-makes-none",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "Secluded Courtyard's choice of a creature type is one of the abilities it doesn't have.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas"
+     ],
+     "hand": [
+      "Secluded Courtyard"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Secluded Courtyard"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Secluded Courtyard",
+     "zone": "battlefield",
+     "tapped": false,
+     "types": [
+      "Island"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a-fetched-tapped-land-stays-tapped",
+   "cr": [
+    "305.7"
+   ],
+   "why": "Evolving Wilds in play before Harbinger; the effect that puts a land onto the battlefield tapped is not the land's own: a basic found with Cultivate still enters tapped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas"
+     ],
+     "hand": [
+      "Cultivate"
+     ],
+     "library_top": [
+      "Forest",
+      "Plains"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cultivate",
+     "mana": "CCG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest",
+        "p0:Plains"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Forest",
+     "zone": "battlefield",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "another-permanents-effect-still-taps-it",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "Kismet's effect belongs to Kismet: the land enters tapped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas"
+     ],
+     "hand": [
+      "Scoured Barrens"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Kismet"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Scoured Barrens"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Scoured Barrens",
+     "zone": "battlefield",
+     "tapped": true
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "without-harbinger-it-enters-tapped",
+   "cr": [
+    "305.7"
+   ],
+   "why": "The control: tapped, one life.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Scoured Barrens"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Scoured Barrens"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Scoured Barrens",
+     "zone": "battlefield",
+     "tapped": true
+    },
+    {
+     "life": {
+      "p0": 21
+     }
+    }
+   ]
+  },
+  {
+   "name": "citadel-is-destroyed",
+   "cr": [
+    "305.7"
+   ],
+   "why": "Without indestructible Stone Rain destroys the Citadel.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas",
+      "Darksteel Citadel"
+     ],
+     "hand": [
+      "Stone Rain"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Stone Rain",
+     "mana": "CCR",
+     "targets": [
+      "p0:Darksteel Citadel"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Darksteel Citadel",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "gemstone-mine-enters-without-counters",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "no counters",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas"
+     ],
+     "hand": [
+      "Gemstone Mine"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Gemstone Mine"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Gemstone Mine",
+     "zone": "battlefield",
+     "tapped": false,
+     "types": [
+      "Island"
+     ],
+     "counters": {
+      "MINING": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "dark-depths-enters-without-counters",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "no counters",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas"
+     ],
+     "hand": [
+      "Dark Depths"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Dark Depths"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Dark Depths",
+     "zone": "battlefield",
+     "tapped": false,
+     "types": [
+      "Island"
+     ],
+     "counters": {
+      "ICE": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-harbinger-without-abilities-still-sets-land-types",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "shock under DD",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas",
+      "Dress Down"
+     ],
+     "hand": [
+      "Hallowed Fountain"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Hallowed Fountain"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hallowed Fountain",
+     "zone": "battlefield",
+     "tapped": false
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "humility-does-not-stop-the-land-types",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "Humility",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas",
+      "Humility"
+     ],
+     "hand": [
+      "Scoured Barrens"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Scoured Barrens"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Scoured Barrens",
+     "zone": "battlefield",
+     "tapped": false,
+     "types": [
+      "Island"
+     ]
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "blood-moon-and-a-land-enter-together",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "simultaneous",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Brilliant Restoration"
+     ],
+     "graveyard": [
+      "Blood Moon",
+      "Mistvault Bridge"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Brilliant Restoration",
+     "mana": "WWWWCCC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Mistvault Bridge",
+     "zone": "battlefield",
+     "tapped": true,
+     "types": [
+      "Mountain"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "harbinger-and-a-land-enter-together",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "both return together: Harbinger's effect does not exist yet; the land enters tapped",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas",
+      "Scoured Barrens"
+     ],
+     "hand": [
+      "Ghostly Flicker"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ghostly Flicker",
+     "mana": "UCC",
+     "targets": [
+      "p0:Harbinger of the Seas",
+      "p0:Scoured Barrens"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Scoured Barrens",
+     "zone": "battlefield",
+     "tapped": true,
+     "types": [
+      "Island"
+     ]
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "magus-of-the-moon-under-dress-down",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "Magus of the Moon",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Magus of the Moon",
+      "Dress Down"
+     ],
+     "hand": [
+      "Scoured Barrens"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Scoured Barrens"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Scoured Barrens",
+     "zone": "battlefield",
+     "tapped": false,
+     "types": [
+      "Mountain"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a-face-down-harbinger-sets-nothing",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "face-down Harbinger has no ability",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Soul Summons",
+      "Scoured Barrens"
+     ],
+     "library_top": [
+      "Harbinger of the Seas"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Soul Summons",
+     "mana": "WC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Scoured Barrens"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Scoured Barrens",
+     "zone": "battlefield",
+     "tapped": true
+    },
+    {
+     "life": {
+      "p0": 21
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-token-copy-of-a-tapland-enters-untapped",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "token copy of a tapland is an Island as it enters: untapped, no life",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas",
+      "Scoured Barrens"
+     ],
+     "hand": [
+      "Doppelgang"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Doppelgang",
+     "mana": "GUCCC",
+     "targets": [
+      "p0:Scoured Barrens"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 20
+     }
+    },
+    {
+     "card": "p0:token:Scoured Barrens#1",
+     "zone": "battlefield",
+     "tapped": false,
+     "types": [
+      "Island"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a-token-copy-of-vivid-crag-has-no-counters",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "counters",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas",
+      "Vivid Crag"
+     ],
+     "hand": [
+      "Doppelgang"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Doppelgang",
+     "mana": "GUCCC",
+     "targets": [
+      "p0:Vivid Crag"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Vivid Crag#1",
+     "zone": "battlefield",
+     "tapped": false,
+     "types": [
+      "Island"
+     ],
+     "counters": {
+      "CHARGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "vesuva-makes-no-choice",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "no copy",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas",
+      "Forest"
+     ],
+     "hand": [
+      "Vesuva"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Vesuva"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Vesuva",
+     "zone": "battlefield",
+     "tapped": false,
+     "types": [
+      "Island"
+     ],
+     "no_types": [
+      "Forest"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tolaria-mdfc",
+   "cr": [
+    "305.7",
+    "614.12"
+   ],
+   "why": "",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Harbinger of the Seas"
+     ],
+     "hand": [
+      "Malakir Rebirth"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Malakir Rebirth"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Malakir Rebirth",
+     "zone": "battlefield",
+     "tapped": false,
+     "types": [
+      "Island"
+     ]
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    }
+   ]
+  }
+ ]
+}

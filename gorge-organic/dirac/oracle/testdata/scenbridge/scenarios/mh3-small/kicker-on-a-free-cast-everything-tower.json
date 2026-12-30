@@ -1,0 +1,125 @@
+{
+ "card": "Burst Lightning",
+ "family": "payment",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "kicker-with-an-everything-tower-and-an-island",
+   "cr": [
+    "118.8"
+   ],
+   "why": "A kicked spell cast free by cascade: a Phyrexian Tower that is every land type makes one mana by itself, not two, beside its {T}, Sacrifice",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Island",
+      "Omo, Queen of Vesuva"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning",
+      "Burst Lightning",
+      "Burst Lightning",
+      "Burst Lightning",
+      "Burst Lightning",
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Omo, Queen of Vesuva"
+     ],
+     "defender": "p1",
+     "targets": [
+      "p0:Phyrexian Tower"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "kicker-with-a-tower-under-prismatic-omen",
+   "cr": [
+    "118.8"
+   ],
+   "why": "A kicked spell cast free by cascade: a Phyrexian Tower that is every land type makes one mana by itself, not two, beside its {T}, Sacrifice",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Ornithopter",
+      "Prismatic Omen",
+      "Wastes"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

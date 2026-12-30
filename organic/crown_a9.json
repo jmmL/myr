@@ -1,0 +1,19 @@
+{
+ "_doc": "Config keys that make model 1 (the baseline seat) play the a9 crown (CROWNED_BOT.md, crowned 2026-12-24, exp 305). The seat's network is organic/runs/305-crown-206/final/net.orgw. Merge into a match's Env config; model 0's entries are the challenger's (here: no opening rules, no look-ahead). opp_playout 56 is a9's cap (a8 had 64). Libraries as for crown_a8.json; look_cache_mb needs organic/liborganic-252.dylib or later.",
+ "open_rule": [
+  "",
+  "organic/runs/305-crown-206/final/open_rule_23bb195e9fd2.json"
+ ],
+ "bottom_rule": [
+  "",
+  "organic/runs/200-mulligan/bottom_fit/bottom_rule.json"
+ ],
+ "playout_look_tau": [
+  0.0,
+  0.03
+ ],
+ "playout_look_k": 1,
+ "opp_playout": 56,
+ "playout_cache_mb": 4,
+ "look_cache_mb": 4
+}

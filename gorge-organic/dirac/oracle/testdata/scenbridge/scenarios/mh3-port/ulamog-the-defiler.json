@@ -1,0 +1,82 @@
+{
+ "card": "Ulamog, the Defiler",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "annihilator-equals-counters",
+   "cr": [
+    "702.86a",
+    "613.4"
+   ],
+   "why": "With two +1/+1 counters Ulamog has annihilator 2: the defending player sacrifices two permanents.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ulamog, the Defiler"
+     ],
+     "counters": {
+      "Ulamog, the Defiler": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Island",
+      "Forest",
+      "Plains"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Ulamog, the Defiler"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "card": "p0:Ulamog, the Defiler",
+       "keywords": [
+        "Annihilator:X"
+       ]
+      },
+      {
+       "stack_size": 1
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Island",
+        "p1:Forest"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ulamog, the Defiler",
+     "pt": "9/9"
+    },
+    {
+     "graveyard_size": {
+      "p1": 2
+     }
+    },
+    {
+     "card": "p1:Plains",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

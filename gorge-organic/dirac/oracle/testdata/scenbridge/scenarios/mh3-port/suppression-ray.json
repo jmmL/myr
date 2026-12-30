@@ -1,0 +1,81 @@
+{
+ "card": "Suppression Ray",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "taps-all-and-stuns-paid-number",
+   "cr": [
+    "701.26",
+    "122.1d"
+   ],
+   "why": "Taps both opposing creatures; paying one {E} puts a stun counter on one of them.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Suppression Ray"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 1
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Savannah Lions"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Suppression Ray",
+     "mana": "WWWWW",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 1 energy"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "tapped": true,
+     "counters": {
+      "STUN": 1
+     }
+    },
+    {
+     "card": "p1:Savannah Lions",
+     "tapped": true
+    }
+   ]
+  }
+ ]
+}

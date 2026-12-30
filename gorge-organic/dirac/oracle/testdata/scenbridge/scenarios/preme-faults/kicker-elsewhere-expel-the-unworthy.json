@@ -1,0 +1,394 @@
+{
+ "card": "Expel the Unworthy",
+ "scenarios": [
+  {
+   "name": "kicked-with-laelia",
+   "cr": [
+    "118.8",
+    "702.33a"
+   ],
+   "why": "The same with Laelia's permission; the plain cast could only choose Laelia herself.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Laelia, the Blade Reforged"
+     ],
+     "library_top": [
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Laelia, the Blade Reforged"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CWCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Expel the Unworthy"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Expel the Unworthy",
+        "label": "Cast Expel the Unworthy (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Expel the Unworthy",
+        "label": "Cast Expel the Unworthy (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "targets": [
+      "p1:Craw Wurm"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Expel the Unworthy",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Laelia, the Blade Reforged",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "kicked-from-exile-takes-the-kicked-target",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "601.2c"
+   ],
+   "why": "Only the kicked version can choose a creature of mana value 6, so the plain cast has no legal target.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Expel the Unworthy",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "CCR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CWCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Expel the Unworthy"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Expel the Unworthy",
+        "label": "Cast Expel the Unworthy (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "targets": [
+      "p1:Craw Wurm"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Expel the Unworthy",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "kicked-target-when-cast-with-cascade",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b",
+    "601.2c",
+    "702.85a"
+   ],
+   "why": "The kicked spell cast with cascade can exile the creature of mana value 6; the plain one couldn't.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Wastes",
+      "Plains"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked"
+       ]
+      }
+     ],
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Expel the Unworthy",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "cascade-casts-it-kicked-when-only-the-kicked-target-exists",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "601.2b",
+    "601.2c",
+    "702.85a"
+   ],
+   "why": "Only the kicked spell has a target, so cascade may cast it, and only kicked.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Wastes",
+      "Plains"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Expel the Unworthy",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Plains",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "cascade-cannot-cast-it-with-no-target-and-no-kicker-mana",
+   "cr": [
+    "702.33a",
+    "601.2c",
+    "702.85a"
+   ],
+   "why": "With only a creature of mana value 6 and too little mana for the kicker, there is no legal way to cast it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Plains"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": []
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Expel the Unworthy",
+     "zone": "library"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+# ev-mh3-ral-monsoon-mage: Ral, Monsoon Mage, one ability too rare in ev-mh3-a, dealt beside cards that reach it
+# replay: kfuzz -synth std-mh3 -synth-with "$(kfuzz -list-synth | paste -sd,)" -focus dirac/support/focus/ev-mh3-ral-monsoon-mage.txt -seed 1 -first-pair 0 -pairs 150 -surface autopay|full -mulligans 0|1
+Ral, Monsoon Mage	Volt Charge;Contagion Clasp;Karn's Bastion;Steady Progress

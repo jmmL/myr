@@ -1,0 +1,142 @@
+{
+ "card": "Cursed Wombat",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "twenty-creatures-each-trigger-once",
+   "cr": [
+    "603.2h"
+   ],
+   "why": "Each permanent has its own once-a-turn ability. The Vanguard's trigger puts a counter on twenty creatures and each adds one more; the second Vanguard that turn adds one counter each and nothing extra.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Cursed Wombat"
+     ],
+     "hand": [
+      "Titans' Vanguard",
+      "Titans' Vanguard"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Titans' Vanguard",
+     "mana": "RGCCC"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Ornithopter",
+       "counters": {
+        "P1P1": 2
+       }
+      },
+      {
+       "card": "p0:Ornithopter#16",
+       "counters": {
+        "P1P1": 2
+       }
+      },
+      {
+       "card": "p0:Ornithopter#17",
+       "counters": {
+        "P1P1": 2
+       }
+      },
+      {
+       "card": "p0:Ornithopter#18",
+       "counters": {
+        "P1P1": 2
+       }
+      },
+      {
+       "card": "p0:Ornithopter#20",
+       "counters": {
+        "P1P1": 2
+       }
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Titans' Vanguard#2",
+     "mana": "RGCCC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ornithopter",
+     "pt": "3/5",
+     "counters": {
+      "P1P1": 3
+     }
+    },
+    {
+     "card": "p0:Ornithopter#16",
+     "pt": "3/5",
+     "counters": {
+      "P1P1": 3
+     }
+    },
+    {
+     "card": "p0:Ornithopter#17",
+     "pt": "3/5",
+     "counters": {
+      "P1P1": 3
+     }
+    },
+    {
+     "card": "p0:Ornithopter#18",
+     "pt": "3/5",
+     "counters": {
+      "P1P1": 3
+     }
+    },
+    {
+     "card": "p0:Ornithopter#20",
+     "pt": "3/5",
+     "counters": {
+      "P1P1": 3
+     }
+    },
+    {
+     "card": "p0:Titans' Vanguard",
+     "counters": {
+      "P1P1": 2
+     }
+    }
+   ]
+  }
+ ]
+}

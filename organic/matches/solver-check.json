@@ -1,0 +1,30 @@
+{
+ "_doc": "Safety check of the payment solver, on against off, with c1's settings and 355's start network, not c1's own (coordinator, 28 Dec 2026): is anything broken in searched play? Same network, search and opening rules on both sides. How to read it: shared/payment-solver/match/README.md. It cannot show that the two are equal.",
+ "new": "organic/bots/c1-solver.json",
+ "old": {
+  "fdn": "organic/bots/c1s.json",
+  "mh3": "organic/bots/c1s.json"
+ },
+ "mode": "search",
+ "sets": {
+  "fdn": {
+   "decks": "sealed",
+   "pairs": 300,
+   "seed": 37201
+  },
+  "mh3": {
+   "decks": "open",
+   "pairs": 300,
+   "seed": 37202
+  }
+ },
+ "looks": [
+  [
+   300,
+   1.96
+  ]
+ ],
+ "rule": "average",
+ "max_loss": 1.5,
+ "max_slower": 1.1
+}

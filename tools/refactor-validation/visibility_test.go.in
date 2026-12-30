@@ -1,0 +1,126 @@
+package organic
+
+import (
+	"os"
+	"slices"
+	"testing"
+
+	"github.com/adams-shaun/gorge/dirac"
+	"github.com/adams-shaun/gorge/dirac/kop"
+)
+
+type validationEvaluator struct {
+	net     *GoNet
+	scratch GoScratch
+	logits  []float32
+	value   float32
+}
+
+func (v *validationEvaluator) Eval(r Row, logits []float32) (float32, error) {
+	v.value = v.net.ForwardDeck(&v.scratch, r.TokF, r.TokI, r.NTok, r.GloF, r.GloI,
+		r.OptI, r.OptF, r.NOpt, r.DeckI, r.DeckN, logits)
+	v.logits = append(v.logits[:0], logits...)
+	return v.value, nil
+}
+
+// Construct the counterfactual through dirac, independently of the encoder's
+// rules. Compare only positions where the legal menu remained unchanged.
+func TestValidationRealHiddenSwaps(t *testing.T) {
+	const minSwaps = 256
+	decks := sampleDecks(t, 8)
+	e, b := newTestEnv(t, Config{Decks: decks, Batch: 8, Seed: 21460, Workers: 1})
+	net, err := LoadGoNet(os.Getenv("VALIDATION_NET"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	probe := &validationEvaluator{net: net}
+	arena, err := NewArena(ArenaConfig{Deck: decks[0], Greedy: true}, probe)
+	if err != nil {
+		t.Fatal(err)
+	}
+	choices := make([]int32, 8)
+	pool := dirac.NewForkPool()
+	var world dirac.State
+	world.UseForkPool(pool)
+	swaps := [2]int{}
+	for step := 0; step < 1500 && (swaps[0] < minSwaps || swaps[1] < minSwaps); step++ {
+		for i, sl := range e.slots {
+			choices[i] = 0
+			if b.Active[i] == 0 || b.NOpt[i] == 0 {
+				continue
+			}
+			choices[i] = int32(splitmix(uint64(step*8+i)) % uint64(b.NOpt[i]))
+			if sl.d.Kind != dirac.DkPriority || b.NOpt[i] < 2 || b.GloF[i*GloNF+8] != 0 {
+				continue
+			}
+			e.encodeAt(sl, &sl.s, &sl.d, i, &Stats{})
+			want, deck := e.rowHash(i), e.deckHash(i)
+			game, err := arena.NewGame(sl.m.tbl, 0, 21460)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var p dirac.Projection
+			sl.s.Project(&p)
+			pick, err := game.PickObserved(&p, &sl.d, nil, func(dirac.Obj) kop.KwMask { return 0 })
+			if err != nil {
+				t.Fatal(err)
+			}
+			logits, value := slices.Clone(probe.logits), probe.value
+			seat := sl.d.Player
+			for kind := range swaps {
+				if swaps[kind] >= minSwaps {
+					continue
+				}
+				rng := dirac.NewRand(uint64(step*8+i+1), uint64(kind+1))
+				world.CopyFrom(&sl.s)
+				if kind == 0 {
+					var hidden, after [256]dirac.CardID
+					n := world.HiddenCards(1-seat, hidden[:])
+					if n < 2 {
+						continue
+					}
+					cards := hidden
+					world.DealHidden(1-seat, &rng, cards[:n])
+					world.HiddenCards(1-seat, after[:])
+					if hidden == after {
+						continue
+					}
+				} else {
+					var before, after [256]dirac.CardID
+					world.HiddenCards(seat, before[:])
+					world.RedealOwnLibrary(seat, &rng)
+					world.HiddenCards(seat, after[:])
+					if before == after {
+						continue
+					}
+				}
+				var d dirac.Decision
+				world.StepInto(&d)
+				if d.Player != seat || d.Kind != sl.d.Kind || d.Sub != sl.d.Sub ||
+					!slices.Equal(d.Options[:d.N], sl.d.Options[:sl.d.N]) {
+					continue
+				}
+				e.encodeAt(sl, &world, &d, i, &Stats{})
+				if e.rowHash(i) != want || e.deckHash(i) != deck {
+					t.Fatalf("engine observation changed for swap type %d at step %d slot %d", kind, step, i)
+				}
+				world.Project(&p)
+				got, err := game.PickObserved(&p, &d, nil, func(dirac.Obj) kop.KwMask { return 0 })
+				if err != nil {
+					t.Fatal(err)
+				}
+				if got != pick || probe.value != value || !slices.Equal(probe.logits, logits) {
+					t.Fatalf("arena inference changed for swap type %d at step %d slot %d", kind, step, i)
+				}
+				swaps[kind]++
+			}
+		}
+		if err := e.Step(choices); err != nil {
+			t.Fatal(err)
+		}
+	}
+	t.Logf("opponent hidden-card swaps: %d, own library redeals: %d", swaps[0], swaps[1])
+	if swaps[0] < minSwaps || swaps[1] < minSwaps {
+		t.Fatal("insufficient coverage")
+	}
+}

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Bot Learns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE everyday learning: a patient workbook, question first, answer second
+   IDEA a study deck: every step is a card you must guess at before it turns over; policy is always red, value always blue
+   PICTURE the whole machine drawn large at the top (board -> numbers -> trunk -> two heads, with the teacher loop under it); each step then has its own live widget
+   COLOUR AND TYPE white ground, near-black ink, policy vermilion, value blue, highlighter yellow for "your turn"; Archivo wide 800 + Inter, JetBrains Mono only for real repo names
+   LAYOUT laptop: title then full-width machine, then sticky step list left and a 760px reading column; phone: title, machine stacked, steps in one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121317);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5a606e,#a4aab7);
+--line:light-dark(#e2e4e9,#2b2e37);--card:light-dark(#f5f6f8,#1b1d23);
+--pol:light-dark(#d4401b,#ff7c58);--polbg:light-dark(#fde9e3,#3a1f17);
+--val:light-dark(#2153d4,#7ea4ff);--valbg:light-dark(#e6edfd,#18233f);
+--hi:light-dark(#fff0a0,#3b3410);--ok:light-dark(#137a4b,#5fd39c);--no:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,54px)}
+h2{font-size:clamp(25px,3.2vw,34px);margin:.25em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .5em}
+p{margin:.7em 0}
+a{color:inherit}
+code,.mono{font:500 .88em "JetBrains Mono",ui-monospace,monospace;background:var(--card);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mut);max-width:62ch;margin:.8em 0 0}
+.pol{color:var(--pol)}.val{color:var(--val)}
+.hl{background:var(--hi);padding:0 .2em;border-radius:3px}
+/* hero machine */
+.machine{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}
+.tile{position:relative;display:block;text-decoration:none;border:1.5px solid var(--line);border-radius:14px;padding:14px 14px 12px;background:var(--bg);transition:border-color .15s,transform .15s}
+.tile:hover,.tile:focus-visible{border-color:var(--ink);transform:translateY(-2px);outline:none}
+.tile b{display:block;font-size:15px}
+.tile small{display:block;color:var(--mut);font-size:13.5px;line-height:1.4;margin-top:4px}
+.tile svg{display:block;width:100%;height:96px;margin-bottom:8px}
+.machine>.tile:not(:last-child)::after{content:"";position:absolute;top:50%;right:-27px;width:20px;height:2px;background:var(--ink)}
+.machine>.tile:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 5px);right:-28px;border:6px solid transparent;border-left-color:var(--ink);border-right:0}
+.heads{display:grid;gap:10px;position:relative}
+.heads .tile{padding:10px 12px}
+.heads .p{border-color:color-mix(in srgb,var(--pol) 45%,var(--line));background:var(--polbg)}
+.heads .v{border-color:color-mix(in srgb,var(--val) 45%,var(--line));background:var(--valbg)}
+.mini{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 8px;font-size:13px;align-items:center;margin-top:6px}
+.mini i{display:block;height:8px;border-radius:4px;background:var(--pol)}
+.meter{height:10px;border-radius:5px;background:color-mix(in srgb,var(--val) 18%,transparent);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--val);border-radius:5px}
+.loop{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--card)}
+.loop a{text-decoration:none;padding:7px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14.5px;font-weight:500}
+.loop a:hover{border-color:var(--ink)}
+.loop span{color:var(--mut);font-size:14px}
+@media(max-width:860px){.machine{grid-template-columns:minmax(0,1fr);gap:26px}
+.machine>.tile:not(:last-child)::after{top:auto;bottom:-20px;right:50%;width:2px;height:14px}
+.machine>.tile:not(:last-child)::before{top:auto;bottom:-24px;right:calc(50% - 5px);border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.tile svg{height:70px}}
+/* main */
+.main{display:grid;gap:40px}
+@media(min-width:1000px){.main{grid-template-columns:230px minmax(0,1fr)}}
+nav.steps{font-size:14.5px}
+nav.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav.steps a{display:flex;gap:10px;align-items:center;text-decoration:none;padding:6px 8px;border-radius:8px;color:var(--mut)}
+nav.steps a:hover{background:var(--card);color:var(--ink)}
+nav.steps a.on{color:var(--ink);font-weight:600;background:var(--card)}
+nav.steps .dot{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+nav.steps a.done .dot{background:var(--ok);border-color:var(--ok)}
+.navtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.navtop span{font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1.5px solid var(--ink);background:var(--bg);border-radius:999px;padding:8px 14px;font-size:14.5px;font-weight:600;min-height:40px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.small{padding:4px 10px;min-height:32px;font-size:13.5px;border-width:1px}
+@media(min-width:1000px){nav.steps{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}}
+@media(max-width:999px){nav.steps ol{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+.col{max-width:780px}
+section.step{padding:28px 0 36px;border-top:1px solid var(--line)}
+.kick{font-size:14px;color:var(--mut);font-weight:500;margin:0}
+/* the question card */
+.ask{background:var(--hi);border-radius:14px;padding:18px 18px 16px;margin:6px 0 18px}
+.ask>p:first-child{margin-top:0;font-weight:600;font-size:17.5px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;background:var(--bg);border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:10px;padding:10px 14px;min-height:44px;font-size:15.5px}
+.opts button:hover{border-color:var(--ink)}
+.opts button.right{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opts button.wrong{border-color:var(--no);box-shadow:inset 4px 0 0 var(--no)}
+.fb{margin:12px 0 0;font-size:15.5px}
+.fb strong.y{color:var(--ok)}.fb strong.n{color:var(--no)}
+/* answer, folded until a guess */
+.ans{position:relative}
+.ans.locked{max-height:150px;overflow:hidden}
+.ans.locked::after{content:"";position:absolute;inset:40px 0 0;background:linear-gradient(transparent,var(--bg) 80%)}
+.ans .peek{display:none}
+.ans.locked .peek{display:block;position:absolute;left:0;bottom:4px;z-index:2}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chips::before{content:"Words in this step";width:100%;font-size:13.5px;color:var(--mut)}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:13.5px}
+.chips button:hover{border-color:var(--ink)}
+.aside{border-left:3px solid var(--line);padding:2px 0 2px 14px;color:var(--mut);margin:14px 0}
+/* widgets */
+.lab{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:18px 0;background:var(--bg)}
+.lab>b:first-child{display:block;font-size:15px;margin-bottom:10px}
+.lab .note{font-size:13.5px;color:var(--mut);margin:10px 0 0}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14.5px;margin:6px 0}
+.row output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) 3.6em;gap:6px 10px;align-items:center;font-size:14.5px}
+.bars .t{height:16px;border-radius:4px;background:var(--card);overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--pol);border-radius:4px;transition:width .2s}
+.bars .t.v i{background:var(--val)}
+.bars span:nth-child(3n){text-align:right;font-variant-numeric:tabular-nums}
+.big{font:800 30px/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:600px){.split{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 4.2em}.row label{grid-column:1/-1}}
+.mat{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px 12px;padding:4px 10px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);font-variant-numeric:tabular-nums;font-size:15px;vertical-align:middle}
+.eq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 12px;font-size:15px}
+.vec{display:inline-grid;gap:2px;padding:4px 8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.fig{position:relative;height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13.5px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dots{position:relative;height:150px;margin:8px 16px 4px}
+.axis{position:absolute;left:0;right:0;bottom:22px;border-top:1px solid var(--mut)}
+.tick{position:absolute;bottom:0;font-size:13px;color:var(--mut);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.ci{position:absolute;height:3px;border-radius:2px}
+.ci::before{content:"";position:absolute;left:var(--c);top:-5px;width:13px;height:13px;border-radius:50%;background:inherit;transform:translateX(-50%)}
+.cilab{position:absolute;font-size:13px;white-space:nowrap;transform:translateY(-120%)}
+.verdict{font-weight:600;margin-top:8px}
+/* glossary */
+#gq{font:inherit;font-size:16px;width:100%;max-width:420px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#gq:focus{outline:2px solid var(--ink)}
+.gl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:0 18px;margin-top:14px}
+.gl dt,.gl dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+.gl dt{font-weight:600}
+.gl dd a{font-size:13.5px;color:var(--mut);white-space:nowrap}
+@media(max-width:600px){.gl{grid-template-columns:minmax(0,1fr)}.gl dt{border:0;padding-bottom:0}}
+.empty{color:var(--mut);padding:12px 0}
+footer{color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile,.bars .t i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <h1>How our Magic bot learns</h1>
+  <p class="lede">Twelve steps from a matrix multiply to an experiment verdict, covering every piece of jargon in <span class="mono">mtg-rl</span>. Each step opens with a question: guess first, then read on. Click any part of the machine to jump to it.</p>
+
+  <div class="machine">
+    <a class="tile" href="#s1">
+      <svg viewBox="0 0 200 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <rect x="6" y="6" width="188" height="84" rx="8" fill="var(--card)"/>
+        <g fill="var(--bg)" stroke="var(--mut)" stroke-width="1.5">
+          <rect x="22" y="14" width="26" height="34" rx="3"/><rect x="54" y="14" width="26" height="34" rx="3"/>
+          <rect x="120" y="14" width="26" height="34" rx="3" transform="rotate(90 133 31)"/>
+          <rect x="40" y="56" width="22" height="28" rx="3"/><rect x="66" y="56" width="22" height="28" rx="3"/><rect x="92" y="56" width="22" height="28" rx="3"/>
+        </g>
+        <g fill="var(--mut)"><rect x="150" y="58" width="22" height="28" rx="3" opacity=".35"/><rect x="154" y="54" width="22" height="28" rx="3" opacity=".6"/></g>
+        <text x="182" y="28" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="end">14</text>
+        <text x="182" y="46" font-size="15" font-weight="700" fill="var(--mut)" text-anchor="end">9</text>
+      </svg>
+      <b>Your view of the game</b><small>The board, your hand, life totals. Never their hand.</small>
+    </a>
+    <a class="tile" href="#s2">
+      <svg viewBox="0 0 200 96" aria-hidden="true">
+        <g font-family="JetBrains Mono,monospace" font-size="13" fill="var(--ink)">
+          <text x="30" y="20">14.0</text><text x="30" y="38">9.0</text><text x="30" y="56">3.0</text><text x="30" y="74">0.21</text><text x="30" y="92" fill="var(--mut)">…</text>
+          <text x="112" y="20">-0.4</text><text x="112" y="38">1.3</text><text x="112" y="56">0.0</text><text x="112" y="74">0.7</text><text x="112" y="92" fill="var(--mut)">…</text>
+        </g>
+        <path d="M22 6v86M78 6v86M104 6v86M160 6v86" stroke="var(--ink)" stroke-width="1.6"/>
+      </svg>
+      <b>Numbers</b><small>Features and card embeddings: the board as vectors.</small>
+    </a>
+    <a class="tile" href="#s3">
+      <svg viewBox="0 0 200 96" aria-hidden="true" id="trunkart"></svg>
+      <b>The trunk</b><small>Layers of weights: matrix multiply, then a bend. 64 numbers wide.</small>
+    </a>
+    <div class="heads">
+      <a class="tile p" href="#s5"><b class="pol">Policy head</b>
+        <div class="mini"><span>Attack</span><i style="width:100%"></i><span>52%</span><span>Cast bear</span><i style="width:60%"></i><span>31%</span><span>Pass</span><i style="width:33%"></i><span>17%</span></div>
+      </a>
+      <a class="tile v" href="#s5"><b class="val">Value head</b><small style="color:inherit">“I win from here about 62% of the time.”</small><div class="meter"><i style="width:62%"></i></div></a>
+    </div>
+  </div>
+
+  <div class="loop">
+    <span>Then, over and over:</span>
+    <a href="#s8">A teacher says what was right (search, or the game result)</a><span>→</span>
+    <a href="#s6">Loss: how wrong were we?</a><span>→</span>
+    <a href="#s7">Gradient step nudges every weight</a><span>→</span>
+    <a href="#s11">Judge strength by playing paired games</a>
+  </div>
+</div></header>
+
+<div class="band" style="padding-top:0"><div class="wrap main">
+  <nav class="steps" aria-label="Steps">
+    <div class="navtop"><span id="prog">0 of 12 answered</span><button class="btn small" id="revealall">Show all answers</button></div>
+    <ol id="navlist"></ol>
+  </nav>
+
+  <main class="col">
+
+<!-- 1 -->
+<section class="step" id="s1" data-t="The job">
+  <p class="kick">Step 1 of 12: the job</p>
+  <h2>What should a Magic-playing program hand back?</h2>
+  <div class="ask" data-a="b">
+    <p>The game engine pauses and asks the bot “what now?”. What is the most useful thing for the bot to return?</p>
+    <div class="opts">
+      <button data-k="a" data-f="Close, and it can do that. But one move throws information away. A score for every legal move lets you pick the top one, roll dice between good ones, or tell a search which moves to look at first.">The single best move</button>
+      <button data-k="b" data-f="Yes. “What to do” and “how am I doing” are the policy and the value. Nearly everything in this repo exists to make those two outputs better.">A preference for each legal move, plus a guess at who’s winning</button>
+      <button data-k="c" data-f="Too much. The game branches on hidden cards and on what the opponent does. The bot decides again at every decision point instead.">A full plan for the rest of the game</button>
+    </div>
+  </div>
+  <div class="ans">
+    <p>A game of Magic is a long chain of <b>decisions</b>: which land to play, what to cast, who attacks, who blocks. At each one the engine lists the legal <b>options</b> (the code calls them <b>candidates</b>). The bot’s whole job is a function:</p>
+    <p style="font-size:18px;text-align:center;margin:18px 0">situation → <span class="pol">probabilities over the options</span> + <span class="val">a win chance</span></p>
+    <p>The first output is the <b class="pol">policy</b>: “in situations like this, I play Attack 52% of the time.” The second is the <b class="val">value</b>: “from here, I win about 62% of the time.” The policy answers <i>what to do</i>; the value answers <i>how it’s going</i>. You’ll see why both are needed in steps 8 and 9.</p>
+    <p>The games are <b>FDN Limited</b>: 40-card decks built from the Foundations set, as in a draft. The rules engine is <b>gorge</b>; <b>dirac</b> is a faster engine with search built in, written in Go; <span class="mono">dplay</span> is the program that sits two <b>seats</b> down and plays games between them. The thing making choices is the <b>agent</b> (or bot, or player).</p>
+    <p>The <b>network</b> (or <b>net</b>, or <b>model</b>) is the part that turns a situation into those two outputs. Most of this page is about what’s inside it and how it improves.</p>
+    <div class="chips" data-w="decision|option / candidate|policy|value|agent / seat|engine|network / model|FDN Limited"></div>
+    <button class="btn peek">Show me anyway</button>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="step" id="s2" data-t="Board to numbers">
+  <p class="kick">Step 2 of 12: turning a board into numbers</p>
+  <h2>What is the network allowed to see?</h2>
+  <div class="ask" data-a="b">
+    <p>The engine knows the opponent’s hand and the order of both libraries. While training, should we feed those to the network?</p>
+    <div class="opts">
+      <button data-k="a" data-f="It would play brilliantly in training, then fall apart in any real game where those inputs aren’t there. It learns to lean on a crutch it won’t have.">Yes: more information, better decisions</button>
+      <button data-k="b" data-f="Right. Inputs hold only what a real player in that seat could see. There’s one loophole, explained below: hidden facts may be used as extra homework during training, never as inputs.">No: only what a real player in that seat could see</button>
+      <button data-k="c" data-f="Both are hidden from a real player. So is the opponent’s decklist, though you can infer some of it from what they’ve played.">The hand is fine, the library order isn’t</button>
+    </div>
+  </div>
+  <div class="ans">
+    <p>A network only eats numbers, in a list called a <b>vector</b>. Each number describing the situation is a <b>feature</b>. Some are obvious: my life 14, their life 9, cards in my hand 3, the turn number. This repo has 92 of these <b>dense</b> features.</p>
+    <p>Cards are harder. There are hundreds of different cards, and “card #1873” is not a meaningful quantity. The trick is an <b>embedding</b>: a big table with one row of 32 learned numbers per card. To feed in a card you look up its row.</p>
+    <div class="lab"><b>An embedding is just a matrix multiply</b>
+      <div class="eq"><span>one-hot for card 2</span><span class="vec"><span>0</span><span>1</span><span>0</span><span>0</span></span><span>×</span>
+        <span class="mat" style="grid-template-columns:repeat(3,auto)"><span>.2</span><span>-.1</span><span>.7</span><span style="background:var(--hi)">.9</span><span style="background:var(--hi)">.4</span><span style="background:var(--hi)">-.3</span><span>.0</span><span>.5</span><span>.1</span><span>-.6</span><span>.2</span><span>.8</span></span>
+        <span>=</span><span class="vec" style="grid-auto-flow:column"><span>.9</span><span>.4</span><span>-.3</span></span></div>
+      <p class="note">A one-hot vector is all zeros with a single 1. Multiplying by it picks out one row, so a lookup table and a matrix multiply are the same thing. The real table here has 16,384 rows of 32 numbers: 524,288 learned numbers, by far the biggest part of the network.</p>
+    </div>
+    <p>Your hand, your battlefield, their battlefield and the graveyards are each a <i>pile</i> of cards. The network turns each card into a vector, then adds them up (and takes the maximum of each number) per pile. Adding doesn’t care about order, so shuffling your hand doesn’t change the input. That design is called <b>DeepSets</b>.</p>
+    <p>This version of the board is the <b>redacted view</b>: everything the deciding player can legally see. Graveyards and exile are public; the opponent’s hand, both library orders and the opponent’s decklist are <b>hidden information</b>. Every evaluation runs <span class="mono">--check-hidden</span> to prove no hidden facts leaked in. The loophole: a training-only <b>auxiliary head</b> (step 5) may be asked to guess hidden facts as practice, as long as it’s cut off before the network plays.</p>
+    <div class="chips" data-w="vector|feature|embedding|one-hot|DeepSets|redacted view|hidden information|--check-hidden"></div>
+    <button class="btn peek">Show me anyway</button>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="step" id="s3" data-t="Weights and layers">
+  <p class="kick">Step 3 of 12: weights and layers</p>
+  <h2>What does one layer actually do?</h2>
+  <div class="ask" data-a="b">
+    <p>You stack two matrix multiplies with nothing in between: y = B(Ax). Compared with one matrix, how much more can this express?</p>
+    <div class="opts">
+      <button data-k="a" data-f="Tempting, but B times A is itself just one matrix, C = BA. Two stacked linear steps collapse into one.">About twice as much</button>
+      <button data-k="b" data-f="Exactly. B(Ax) = (BA)x, one matrix. Stacking only adds power if something non-linear sits between the multiplies. That something is the activation.">Nothing more: BA is just one matrix</button>
+      <button data-k="c" data-f="That’s true of deep networks, but only because of the bend between layers. Without it, any stack of matrices collapses to a single one.">Exponentially more</button>
+    </div>
+  </div>
+  <div class="ans">
+    <p>A <b>layer</b> is a matrix multiply, plus a shift, plus a bend:</p>
+    <p style="text-align:center;font-size:19px;margin:14px 0"><b>h = ReLU(W x + b)</b></p>
+    <p><b>W</b> is the <b>weight</b> matrix, <b>b</b> the <b>bias</b> vector, and <b>ReLU</b> (an <b>activation</b>) replaces negatives with 0. Each row of W is one <b>neuron</b>: a weighted vote over the inputs. Together, all the Ws and bs are the network’s <b>parameters</b>. People say “the weights” for all of them, and a <b>checkpoint</b> file (<span class="mono">model.dzgw</span>) is just these numbers saved to disk. Training (step 7) means adjusting them.</p>
+    <div class="lab" id="layerlab"><b>Try it: two neurons reading three features</b>
+      <div class="eq"><span>x =</span><span class="vec"><span>14</span><span>9</span><span>3</span></span><span style="color:var(--mut);font-size:14px">my life, their life, cards in hand</span></div>
+      <div id="wsl"></div>
+      <div class="eq" id="layerout"></div>
+      <p class="note">Neuron 1 has bias −5, neuron 2 has bias 0. Push a neuron below zero and ReLU flattens it to 0: that “off” switch is the bend that lets stacked layers draw curves instead of straight lines. Nobody sets these weights by hand; training finds them.</p>
+    </div>
+    <div class="chips" data-w="layer|weight|bias|parameters|ReLU / activation|neuron|checkpoint"></div>
+    <button class="btn peek">Show me anyway</button>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="step" id="s4" data-t="Width and architecture">
+  <p class="kick">Step 4 of 12: width, layers, architecture</p>
+  <h2>How big is the network, and what shape?</h2>
+  <div class="ask" data-a="b">
+    <p>Our trunk is 64 numbers wide. Make it 128 wide. How many more numbers does one square weight matrix inside it need?</p>
+    <div class="opts">
+      <button data-k="a" data-f="A 64×64 matrix has 4,096 entries; 128×128 has 16,384. Both sides double, so the count grows four times.">Twice as many</button>
+      <button data-k="b" data-f="Yes: width × width, so double the width and you get four times the numbers. That’s why “just make it wider” costs more than it sounds.">Four times as many</button>
+      <button data-k="c" data-f="The input and output both get longer, so the matrix connecting them grows in both directions.">The same; only the vectors get longer</button>
+    </div>
+  </div>
+  <div class="ans">
+    <p><b>Width</b> is the length of the vectors flowing through the network (64 here). <b>Depth</b>, or number of <b>layers</b>, is how many are stacked. A plain stack of “matrix, ReLU, matrix, ReLU” is an <b>MLP</b> (multi-layer perceptron). The <b>architecture</b> is the whole wiring diagram: which pieces exist and how they connect. Ours, in order:</p>
+    <table><tbody>
+      <tr><td><b>Embedding table</b></td><td>card ID → 32 numbers (step 2)</td></tr>
+      <tr><td><b>Pooling</b></td><td>sum and max over each pile of cards</td></tr>
+      <tr><td><b>Trunk</b></td><td>one <b>residual block</b> 64 wide: <span class="mono">x + W₂·ReLU(W₁·norm(x))</span></td></tr>
+      <tr><td><b class="pol">Policy head</b> and <b class="val">value head</b></td><td>small MLPs on top of the trunk (step 5)</td></tr>
+    </tbody></table>
+    <p>A <b>residual block</b> adds its result back onto its input (“x +”), so each block learns a correction rather than starting over, which makes deep stacks easier to train. <b>LayerNorm</b> (“norm”) rescales the vector so its numbers stay in a sensible range.</p>
+    <div class="lab"><b>Where the parameters are</b>
+      <div class="bars" id="parambars"></div>
+      <p class="note">Doubling the width took the trunk from about 70k to about 185k parameters, not 4×, because some pieces grow only in proportion to the width. Figures from experiment <span class="mono">019</span>.</p>
+    </div>
+    <p>More parameters means more <b>capacity</b>: the network can represent more complicated rules. It also costs speed. <b>netsimd</b> is hand-written fast code (SIMD <b>kernels</b>) that runs 64-wide networks inside the search; a 128-wide net falls back to slower generic code. Experiment <span class="mono">019</span> asked whether 128 wide beats 64 wide. Step 12 shows what it found.</p>
+    <p class="aside">Other architectures appear in the repo too: attention blocks (the transformer idea, where items look at each other) in <span class="mono">draft-zero</span>, and DraftZero’s <b>GNN</b> (graph neural network), which treats the board as a graph and serves as an outside opponent.</p>
+    <div class="chips" data-w="width|depth / layers|MLP|architecture|trunk|residual block|LayerNorm|capacity|netsimd|GNN"></div>
+    <button class="btn peek">Show me anyway</button>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="step" id="s5" data-t="Heads, logits, entropy">
+  <p class="kick">Step 5 of 12: heads</p>
+  <h2>Why does one trunk grow two heads?</h2>
+  <div class="ask" data-a="b">
+    <p>The <span class="pol">policy</span> and the <span class="val">value</span> both read the same trunk output. Why share, instead of training two separate networks?</p>
+    <div class="opts">
+      <button data-k="a" data-f="It does save some compute, but that’s a side benefit. The real reason is what the shared part learns.">Mainly to save memory</button>
+      <button data-k="b" data-f="Yes. Spotting lethal on board helps both “attack now” and “I’m winning”. Each head’s training signal teaches the trunk things the other head can use.">Knowing what to do and knowing who’s winning need the same understanding of the board</button>
+      <button data-k="c" data-f="There’s no such rule; plenty of systems use separate networks. Sharing is a choice, made because the two tasks overlap.">It’s required for the maths to work</button>
+    </div>
+  </div>
+  <div class="ans">
+    <p>A <b>head</b> is a small network on top of the trunk that produces one particular output.</p>
+    <p>The <b class="pol">policy head</b> looks at the trunk’s summary of the state together with each legal option, and gives each option a raw score called a <b>logit</b>. Scores can be any number, so <b>softmax</b> turns them into probabilities: raise <i>e</i> to each score, then divide by the total. The <b class="val">value head</b> gives one logit, and the <b>sigmoid</b> squashes it to between 0 and 1: the win chance.</p>
+    <div class="lab" id="smlab"><b>Try it: logits → softmax → a choice</b>
+      <div id="smsl"></div>
+      <div class="row"><label for="temp">Temperature</label><input type="range" id="temp" min="0.2" max="3" step="0.05" value="1"><output id="tempo"></output></div>
+      <div class="bars" id="smbars" style="margin-top:12px"></div>
+      <div class="ctl"><button class="btn small" id="greedy">Greedy pick</button><button class="btn small" id="samp">Sample 20 times</button><span id="smres" style="font-size:14.5px"></span></div>
+      <p class="note" id="entnote"></p>
+    </div>
+    <p>Two ways to turn probabilities into a move appear in every evaluation: <b>greedy</b> (always take the top option) and <b>sample</b> (roll weighted dice). <b>Temperature</b> divides the logits first: low makes the policy pickier, high makes it more random.</p>
+    <p><b>Entropy</b> measures how spread out the probabilities are: 0 when one option takes everything, ln(4) ≈ 1.39 when four options are equal. Watch it while training. In <span class="mono">sp1</span>, average entropy fell from 1.02 to 0.23: the policy got very sure of itself. Some certainty is learning; too much, too early, is <b>entropy collapse</b>, where it stops trying alternatives and stops improving.</p>
+    <p class="aside">Extra <b>auxiliary heads</b> can be bolted on for training only, predicting things like “which turn will the game end?” They make the trunk learn more about the game and are removed before play. Experiment <span class="mono">023</span> plans <b>oracle heads</b> that guess hidden facts this way, which is allowed because they never feed the decision.</p>
+    <div class="chips" data-w="head|logit|softmax|sigmoid|temperature|greedy / sample|entropy|entropy collapse|auxiliary head"></div>
+    <button class="btn peek">Show me anyway</button>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="step" id="s6" data-t="Loss">
+  <p class="kick">Step 6 of 12: loss</p>
+  <h2>How do you score “how wrong” as one number?</h2>
+  <div class="ask" data-a="a">
+    <p>The teacher says move A was right. Once the policy gave A 10%; another time it gave A 90%. Which deserves the bigger penalty, and by roughly how much?</p>
+    <div class="opts">
+      <button data-k="a" data-f="Yes. The penalty is −ln(probability given to the right answer): −ln 0.1 ≈ 2.30 against −ln 0.9 ≈ 0.11, about 20 times more. Confident mistakes are punished hardest.">The 10% case, about 20 times bigger</button>
+      <button data-k="b" data-f="A good penalty grows the less weight you gave the right answer. At 90% you were mostly right.">Both the same: either way it wasn’t 100%</button>
+      <button data-k="c" data-f="It’s the other way round: 10% on the right answer is far worse than 90%.">The 90% case</button>
+    </div>
+  </div>
+  <div class="ans">
+    <p>The <b>loss</b> is one number that says how far the network’s outputs are from the <b>targets</b> (the “right answers”, also called <b>labels</b>). Training means making it smaller.</p>
+    <div class="split">
+      <div class="lab" style="margin:0"><b class="pol">Policy loss: cross-entropy</b>
+        <table><thead><tr><th>Probability on right move</th><th class="n">−ln p</th></tr></thead><tbody>
+        <tr><td>0.90</td><td class="n">0.11</td></tr><tr><td>0.50</td><td class="n">0.69</td></tr><tr><td>0.10</td><td class="n">2.30</td></tr><tr><td>0.01</td><td class="n">4.61</td></tr></tbody></table>
+        <p class="note">When the target is itself a spread (search says 58/37/5), it’s the target-weighted average of −ln p.</p>
+      </div>
+      <div class="lab" style="margin:0"><b class="val">Value loss: binary cross-entropy</b>
+        <p style="margin-top:0">Same idea for a yes/no outcome. Predicted 62% win:</p>
+        <p>you won: −ln 0.62 = <b>0.48</b><br>you lost: −ln 0.38 = <b>0.97</b></p>
+        <p class="note">Total loss = policy loss + a weight × value loss.</p>
+      </div>
+    </div>
+    <h3>“Losses alarm; they never decide.”</h3>
+    <p>This is the repo’s first rule. Why not pick the network with the lowest loss? Because a low loss only means <i>the network copies its teacher well</i>. If the teacher is weak, a perfect copy is weak. If two experiments use different targets, their losses measure different things and can’t be compared. And in this repo, small differences in <b>holdout loss</b> (loss on positions held back from training) did not predict who wins games.</p>
+    <p>So losses are smoke alarms: if one shoots up or turns into NaN, something has <b>diverged</b> or broken. Decisions are made by playing games (steps 11 and 12). <b>Overfitting</b> is the classic case: a network memorises its training positions, its training loss keeps dropping, and it plays new ones worse.</p>
+    <div class="chips" data-w="loss|target / label|cross-entropy|binary cross-entropy|holdout loss|diverge|overfitting"></div>
+    <button class="btn peek">Show me anyway</button>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="step" id="s7" data-t="Training steps">
+  <p class="kick">Step 7 of 12: training</p>
+  <h2>How do half a million numbers all improve at once?</h2>
+  <div class="ask" data-a="b">
+    <p>You nudge one weight up a little and the loss goes up. Which way should you move that weight?</p>
+    <div class="opts">
+      <button data-k="a" data-f="That makes the loss worse. You want loss to go down.">Up, further</button>
+      <button data-k="b" data-f="Yes. That’s gradient descent: for every weight, find which direction raises the loss, and step the other way.">Down</button>
+      <button data-k="c" data-f="Moving it down should lower the loss, at least a little, so there’s something to gain.">Leave it alone</button>
+    </div>
+  </div>
+  <div class="ans">
+    <p>The <b>gradient</b> is, for every parameter at once, which way and how steeply the loss changes if you nudge it. <b>Backpropagation</b> computes all of them in one backward pass through the same matrix multiplies, using the chain rule. Then every weight takes a small <b>step</b> downhill:</p>
+    <p style="text-align:center;font-size:19px;margin:14px 0"><b>w ← w − learning rate × gradient</b></p>
+    <div class="lab" id="gdlab"><b>Try it: roll downhill on a loss curve</b>
+      <div class="fig" id="gdfig"><svg id="gdsvg" role="img" aria-label="Loss curve with the current weight marked"></svg></div>
+      <div class="row"><label for="lr">Learning rate</label><input type="range" id="lr" min="0.05" max="2.4" step="0.05" value="0.3"><output id="lro"></output></div>
+      <div class="row"><label for="mb">Minibatch size</label><input type="range" id="mb" min="0" max="6" step="1" value="6"><output id="mbo"></output></div>
+      <div class="ctl"><button class="btn small" id="gdstep">One step</button><button class="btn small" id="gdrun">20 steps</button><button class="btn small" id="gdreset">Reset</button><span id="gdinfo" style="font-size:14.5px"></span></div>
+      <p class="note">At 0.30 the ball usually settles in the left dip, a <b>local minimum</b>, and never finds the deeper valley; a bigger step can hop over the ridge. Too high a learning rate overshoots and bounces or blows up; too low crawls. Smaller minibatches give noisier gradients: the ball jitters. The curve is made up; real loss landscapes have half a million dimensions.</p>
+    </div>
+    <p>The <b>learning rate</b> sets the step size. The <b>optimizer</b> is the rule for taking steps: this repo uses <b>Adam</b>, which keeps a running average of recent gradients (momentum) and sizes each weight’s step separately. <b>AdamW</b> adds <b>weight decay</b>, a gentle pull of every weight toward zero. A <b>schedule</b> changes the learning rate over time.</p>
+    <p>Computing the exact gradient over every recorded decision is too slow, so each step uses a random <b>minibatch</b> (1,024 decisions in the PPO lane). The estimate is noisy; bigger minibatches are less noisy. One pass through all the current data is an <b>epoch</b>; PPO does 3 epochs per iteration. Experiment <span class="mono">017</span> tests exactly this: double the games and minibatch with the same number of steps, giving √2 less <b>gradient noise</b>. Does it help? <b>Gradient clipping</b> caps any single step so one freak batch can’t throw the weights far off.</p>
+    <div class="chips" data-w="gradient|backpropagation|learning rate|optimizer / Adam|weight decay|minibatch|epoch|gradient noise|gradient clipping"></div>
+    <button class="btn peek">Show me anyway</button>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="step" id="s8" data-t="Teacher 1: search">
+  <p class="kick">Step 8 of 12: where right answers come from, part one</p>
+  <h2>Can thinking ahead make a better teacher?</h2>
+  <div class="ask" data-a="b">
+    <p>The network gives a quick gut feeling. With extra thinking time, how could you turn that gut feeling into a <i>better</i> answer to train on?</p>
+    <div class="opts">
+      <button data-k="a" data-f="Experts help, but there aren’t millions of labelled FDN decisions, and the bot should eventually beat its teachers.">Ask expert players to label positions</button>
+      <button data-k="b" data-f="Yes. Simulate futures, guided by the network’s own hunches, and see which moves hold up. The result is better than the network alone, so the network can learn from it.">Look ahead: try moves in simulated futures and see how they turn out</button>
+      <button data-k="c" data-f="Training longer on the same targets only copies them more exactly. You need a target that’s better than the current network.">Just train for longer</button>
+    </div>
+  </div>
+  <div class="ans">
+    <p>This is the <b>gym</b> lane (<span class="mono">gym-az</span>): <b>AlphaZero</b>-style self-play. The teacher is <b>MCTS</b>, Monte Carlo Tree Search. Each <b>simulation</b> walks down a tree of possible futures. At each fork it prefers moves that have turned out well so far (their <b>Q</b>, average result) or that the policy likes but haven’t been tried much (the <b>prior</b>). <b>cpuct</b> sets the balance. At the end of the walk it asks the value head “who’s winning here?” and passes that answer back up the tree. The gate uses 100 simulations per decision.</p>
+    <div class="lab"><b>One decision, before and after 100 simulations</b>
+      <div class="scroll"><table><thead><tr><th>Option</th><th class="n">Prior (policy head)</th><th class="n">Visits</th><th class="n">Q (avg result)</th><th class="n">New target</th></tr></thead>
+      <tbody><tr><td>Attack with the 3/3</td><td class="n">0.45</td><td class="n">58</td><td class="n">0.61</td><td class="n"><b>0.58</b></td></tr>
+      <tr><td>Cast the bear</td><td class="n">0.35</td><td class="n">37</td><td class="n">0.57</td><td class="n"><b>0.37</b></td></tr>
+      <tr><td>Pass</td><td class="n">0.20</td><td class="n">5</td><td class="n">0.38</td><td class="n"><b>0.05</b></td></tr></tbody></table></div>
+      <p class="note">Illustrative numbers. Search found that passing is bad, though the gut feeling gave it 20%. Training pulls the policy toward the right-hand column.</p>
+    </div>
+    <p>Training the network to predict what the search concluded is <b>distillation</b>. A better network makes a better search, which makes better targets. One round of “play games with search, then train on them” is a <b>generation</b>: <span class="mono">g000</span> to <span class="mono">g011</span> in the 3-hour baseline.</p>
+    <p>The repo’s knobs here: the policy target can be raw visit shares (<span class="mono">visits</span>) or <span class="mono">cq</span> (“completed Q”, built from search’s value estimates for every legal move, even unvisited ones). The value target is <span class="mono">VALUE_BLEND</span> = 0.5: half the real game result, half the search’s own estimate. Arm 1 tried 0.0, pure game result, and was rejected (score 0.405 against the baseline). <b>PCR</b> gives a few decisions a deep search and most a cheap one.</p>
+    <p><b>Hidden cards complicate search</b>: you can’t simulate a future without knowing what’s in their hand. So the search <b>determinizes</b>: it guesses a full opponent deck from a <b>closed list</b> of real decks, weighted by a <b>belief</b> about which are likely. That belief currently uses only colours seen; experiment <span class="mono">022</span> plans to use the actual cards seen.</p>
+    <p>The catch is cost: about 2.87 CPU-seconds per game with 100-simulation search, against 0.025 without. <b>nonet</b> is the same search with no network (a flat prior and no learned value), kept as a reference opponent.</p>
+    <div class="chips" data-w="MCTS / search|simulation|prior|Q|cpuct|distillation|generation|cq|VALUE_BLEND|determinize / belief|nonet"></div>
+    <button class="btn peek">Show me anyway</button>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="step" id="s9" data-t="Teacher 2: results">
+  <p class="kick">Step 9 of 12: where right answers come from, part two</p>
+  <h2>If you only know who won, which moves get the credit?</h2>
+  <div class="ask" data-a="c">
+    <p>You win a 20-turn game in which you made about 200 decisions. With no search, which decisions should get credit?</p>
+    <div class="opts">
+      <button data-k="a" data-f="That’s what the simplest version does, and it works on average. But it’s noisy: a lucky win rewards the bad moves in it too. That’s why we need the tricks below.">All of them, equally</button>
+      <button data-k="b" data-f="The last move rarely won the game alone; an early land drop or trade may have mattered more.">Just the last one</button>
+      <button data-k="c" data-f="Yes, and “estimate” is the key word. The value head’s predictions let you ask how much better things went than expected, and that difference becomes the training signal.">The ones that actually changed your chances, which you can only estimate</button>
+    </div>
+  </div>
+  <div class="ans">
+    <p>This is the <b>exploit</b> lane (<span class="mono">exploit-pg</span>), which is <b>search-free</b>. The idea is <b>policy gradient</b>: after a win, make the moves you played a bit more likely; after a loss, a bit less. The final result is the <b>reward</b> (the <b>return</b>). Giving every move the game’s final result is <b>Monte Carlo</b> credit.</p>
+    <p>The improvement: subtract what the value head expected. The <b>advantage</b> = result − predicted win chance. A win you expected teaches little; a surprise win teaches a lot. The prediction used this way is a <b>baseline</b>, and it cuts the <b>variance</b> (the noisiness) of the signal a lot. <b>GAE</b> / <b>TD(λ)</b> go further, using the value’s changes turn by turn (planned in <span class="mono">sp3</span>).</p>
+    <div class="lab" id="ppolab"><b>Try it: how one move gets nudged</b>
+      <div class="row"><label for="vp">Value head said</label><input type="range" id="vp" min="0.02" max="0.98" step="0.01" value="0.62"><output id="vpo"></output></div>
+      <div class="row"><label for="pp">Old probability of the move</label><input type="range" id="pp" min="0.05" max="0.9" step="0.01" value="0.30"><output id="ppo"></output></div>
+      <div class="ctl"><button class="btn small" id="win" aria-pressed="true">Game won</button><button class="btn small" id="loss" aria-pressed="false">Game lost</button></div>
+      <div class="split" style="margin-top:12px">
+        <div><div class="big" id="adv"></div><div style="font-size:14px;color:var(--mut)">advantage = result − prediction</div></div>
+        <div><div class="big" id="newp"></div><div style="font-size:14px;color:var(--mut)" id="clipnote"></div></div>
+      </div>
+      <p class="note">A cartoon of one PPO update. The real update weighs thousands of moves together, but the clip works like this: the new probability can’t move outside 0.8× to 1.2× of the old one.</p>
+    </div>
+    <p><b>PPO</b> (Proximal Policy Optimisation) is the policy-gradient recipe used here. It limits how far one update can move the policy: the <b>clip</b> (0.2), plus a stop when the <b>KL divergence</b> (a measure of how different two probability distributions are) between old and new policy passes 0.02. The policy that played the games is the <b>behaviour policy</b>; PPO is <b>on-policy</b>, so it learns from games its current self just played. An <b>entropy bonus</b> (0.003) rewards keeping some randomness, against the collapse from step 5. <span class="mono">sp2</span> and <span class="mono">sp2b</span> tested <b>damping</b>: pulling the policy toward a slow-moving <b>EMA</b> copy of itself. Both were discarded.</p>
+    <p>Why bother without search? Cost. At about 0.025 CPU-s per game, the lane plays hundreds of thousands of games an hour, around 100 times cheaper per game than search. The name comes from its first goal, an <b>exploiter</b>: a policy trained to find the weak spots of one fixed opponent.</p>
+    <div class="chips" data-w="policy gradient|reward / return|Monte Carlo|advantage|baseline|variance|GAE / TD(λ)|PPO|clip|KL divergence|behaviour policy|entropy bonus|EMA|exploiter"></div>
+    <button class="btn peek">Show me anyway</button>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="step" id="s10" data-t="Self-play and checkpoints">
+  <p class="kick">Step 10 of 12: self-play and checkpoints</p>
+  <h2>Training made 400 versions. Which one do you keep?</h2>
+  <div class="ask" data-a="c">
+    <p>Every iteration saves a new set of weights. Which one should become “the” network?</p>
+    <div class="opts">
+      <button data-k="a" data-f="Often fine, but not guaranteed. Self-play can drift, collapse or plateau, so the latest version isn’t automatically the best.">The latest one</button>
+      <button data-k="b" data-f="That’s exactly what step 6 rules out: loss measures copying the teacher, not winning.">The one with the lowest loss</button>
+      <button data-k="c" data-f="Yes. Strength is measured only by playing: against the same frozen opponents, on the same deals, under the same rules.">Whichever wins most against a fixed yardstick</button>
+    </div>
+  </div>
+  <div class="ans">
+    <p>In <b>self-play</b> the network plays both seats, so its opponent improves as it does. The training loop repeats:</p>
+    <table><tbody>
+      <tr><td><b>Iteration</b></td><td>exploit lane: 1,000 games, then one PPO update. Named <span class="mono">i0250</span> and so on.</td></tr>
+      <tr><td><b>Generation</b></td><td>gym lane: a batch of search games, then a training round. <span class="mono">g000</span>–<span class="mono">g011</span>.</td></tr>
+      <tr><td><b>Checkpoint</b></td><td>a snapshot of the weights at that moment (<span class="mono">model.dzgw</span>).</td></tr>
+      <tr><td><b>Replay window</b></td><td>how much past data training reuses; the gym trains on the last 3 generations.</td></tr>
+    </tbody></table>
+    <p>Words for roles: the <b>incumbent</b> or <b>baseline</b> is the current best, the one to beat (<span class="mono">g011</span> from the 3-hour run). An <b>anchor</b> is a frozen checkpoint kept as a fixed opponent. A <b>challenger</b> is the new candidate.</p>
+    <p>Starting a run from an existing checkpoint is a <b>warm start</b>; starting from random weights is <b>from scratch</b>. A wider network can’t reuse 64-wide weights, which is why experiment <span class="mono">019</span> had to start from scratch.</p>
+    <p>A <b>plateau</b> is where the score stops improving. <span class="mono">sp1</span> averaged 0.542 over <span class="mono">i0150</span>–<span class="mono">i0200</span> and 0.553 over <span class="mono">i0200</span>–<span class="mono">i0250</span>, then levelled off. Every run needs a <b>plateau stop</b> so it doesn’t burn CPU after it has stopped learning.</p>
+    <p>Two ways to blend checkpoints: an <b>EMA</b> (exponential moving average) keeps a slowly updated average of the weights as training runs. A <b>checkpoint soup</b> (planned in <span class="mono">021</span>) simply averages the weights of several checkpoints from one run, which costs no training at all.</p>
+    <div class="chips" data-w="self-play|iteration|generation|checkpoint|replay window|incumbent / baseline|anchor|warm start|plateau|checkpoint soup"></div>
+    <button class="btn peek">Show me anyway</button>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="step" id="s11" data-t="Measuring strength">
+  <p class="kick">Step 11 of 12: strength</p>
+  <h2>When is 55–45 actually better?</h2>
+  <div class="ask" data-a="b">
+    <p>Bot A beats bot B 55 games to 45. Is A stronger?</p>
+    <div class="opts">
+      <button data-k="a" data-f="Maybe, but two evenly matched bots land at 55–45 or further apart fairly often over 100 games. Try it in the simulator below.">Yes, it won 55%</button>
+      <button data-k="b" data-f="Right. Over 100 games the 95% uncertainty is about ±10 points either way, so 55% is easily luck. You need many more games, or a cleverer design.">Can’t tell yet: luck alone often gives 55–45</button>
+      <button data-k="c" data-f="It might well be. You just can’t be confident either way from 100 games.">No, it’s too close to mean anything</button>
+    </div>
+  </div>
+  <div class="ans">
+    <p><b>Score</b> = (wins + ½ draws) ÷ games. 0.5 means equal. Magic is very luck-heavy (draws, mulligans, who goes first), so the repo uses <b>paired</b> games: every deal (same decks, same shuffles) is played twice with seats swapped. Luck that favours a seat cancels out. The pair results are recorded as <b>sweep / split / loss</b>; with half-points it becomes a five-way <b>pentanomial</b> count.</p>
+    <div class="lab" id="cilab"><b>Try it: how many pairs do you need?</b>
+      <div class="row"><label for="tp">True strength</label><input type="range" id="tp" min="0.45" max="0.65" step="0.005" value="0.55"><output id="tpo"></output></div>
+      <div class="row"><label for="np">Pairs played</label><input type="range" id="np" min="50" max="2000" step="50" value="50"><output id="npo"></output></div>
+      <div class="dots" id="cidots"></div>
+      <div class="ctl"><button class="btn small" id="sim">Play one match</button><button class="btn small" id="sim20">Play 20 matches</button><button class="btn small" id="simclr">Clear</button></div>
+      <p class="verdict" id="civerdict"></p>
+      <p class="note">Each dot is the score from one simulated match; the bar is the 95% <b>confidence interval</b> you’d report. Pairing shrinks it: for <span class="mono">g011</span>, ±0.0215 for independent games became ±0.0162 paired, about 25% narrower, and the bar uses that figure.</p>
+    </div>
+    <p>A <b>95% confidence interval</b> (<b>CI</b>), written 0.593 ± 0.016, is a range built so that 95 times in 100 it contains the true score. If the CI includes 0.5, you haven’t shown a difference. Halving its width takes four times the games.</p>
+    <p><b>SPRT</b> (sequential probability ratio test) plays pairs one at a time and stops as soon as the evidence is strong enough: ACCEPT (at least <span class="mono">min_gain</span> 0.02 better), REJECT, or INCONCLUSIVE if it hits 1,000 pairs. Arm 1’s <span class="mono">LLR=-3.308</span> crossed the reject line at −2.94 after 100 pairs.</p>
+    <h3>Fair fights</h3>
+    <p><b>Equal time</b> gives each seat the same milliseconds per decision, so a bigger, slower network can’t win just by thinking longer. The <b>field</b> is the fixed set of opponents: <b>nonet</b> (search without a network), <b>sbt</b> (gorge’s scripted tactical bot; it must stay at 0.59 or above, a <b>guardrail</b>), <b>bot</b> (the heuristic bot), the frozen <span class="mono">g011</span> anchor, and DraftZero’s <b>GNN</b> as an outside check. Modes: <b>search</b>, <b>sample</b>, <b>greedy</b>. A <b>stall</b> is a game that gets stuck; one stall voids the result.</p>
+    <h3>Don’t wear out the yardstick</h3>
+    <p>Test against the same deals often enough and you start choosing changes that suit those deals, overfitting by selection. So decks are split: <b>dev</b> (2,150 decks) for everyday screening, <b>confirm</b> (500) to re-check a keep on fresh deals, <b>sealed</b> (500) touched only for milestones. These are the train / validation / test sets of ML. The current best, <span class="mono">g011</span>, scores 0.593 ± 0.016 against nonet; the M1 goal is 0.650.</p>
+    <div class="chips" data-w="score|paired games|pentanomial|confidence interval|SPRT|equal time|field|guardrail|stall|dev / confirm / sealed"></div>
+    <button class="btn peek">Show me anyway</button>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="step" id="s12" data-t="Experiments and verdicts">
+  <p class="kick">Step 12 of 12: experiments</p>
+  <h2>Did the wider network help?</h2>
+  <div class="ask" data-a="c">
+    <p>A 128-wide arm scores 0.564. The unchanged 64-wide setup, run twice with different random seeds, scored 0.560 and 0.568. Verdict?</p>
+    <div class="opts">
+      <button data-k="a" data-f="It beats one control and loses to the other. The two identical controls differ from each other more than the new arm differs from their average.">Keep: it beat 0.560</button>
+      <button data-k="b" data-f="Discard needs evidence that it’s no better: a CI that rules out the gain you cared about. Here the CI only just fails to rule it out.">Discard: it lost to 0.568</button>
+      <button data-k="c" data-f="Yes, and this is the real result of experiment 019. The gain was +0.0001 ± 0.0114, inside the seed noise. Its upper end (+0.0115) only just missed the +0.01 discard line, so by the pre-stated rule: inconclusive.">Inconclusive: the difference is inside the noise between seeds</button>
+    </div>
+  </div>
+  <div class="ans">
+    <div class="lab"><b>Experiment 019: wider network, scored over i0160–i0210</b>
+      <div class="dots" id="ncdots" style="height:170px"></div>
+      <p class="note">Each arm’s mean with its 95% CI. The two 64-wide <b>controls</b> are the same code with different <b>seeds</b>; their gap shows how much noise a seed alone causes.</p>
+    </div>
+    <p>An <b>experiment</b> here has a strict shape, all logged in <span class="mono">experiments/INDEX.tsv</span>:</p>
+    <table><tbody>
+      <tr><td><b>Hypothesis</b> and <b>expected delta</b></td><td>written down <i>before</i> running (pre-registered), with a decision rule, so nobody moves the goalposts afterwards.</td></tr>
+      <tr><td><b>Arm</b></td><td>one variant, run side by side with the others on the same machine.</td></tr>
+      <tr><td><b>Control</b></td><td>an arm with nothing changed, to compare against.</td></tr>
+      <tr><td><b>One variable per arm</b></td><td>change two things and you can’t tell which mattered (<b>confounded</b>); <span class="mono">sp2</span> changed four.</td></tr>
+      <tr><td><b>Seed</b></td><td>the random number that fixes starting weights and shuffles. <b>Seed spread</b> is how much results vary by seed alone, about 0.014 here.</td></tr>
+      <tr><td><b>Budget</b></td><td>1.5 <b>wall-hours</b> (clock time) by default. <b>CPU-hours</b> count work: 8 workers for 1 hour is 8 CPU-hours.</td></tr>
+      <tr><td><b>Verdict</b></td><td><b>keep</b>, <b>discard</b>, <b>inconclusive</b>, <b>diagnostic</b> (a measurement, not a contest), <b>aborted</b> or <b>crash</b>. Failures get logged too, so nobody repeats them.</td></tr>
+    </tbody></table>
+    <p>Several agents (Neon, Opus, Astra, Codex, Claude) work in separate <b>lanes</b> on one machine. Because equal-time results depend on the CPU not being busy, heavy runs claim a <b>lock</b> in <span class="mono">experiments/LOCKS.tsv</span> first.</p>
+    <h3>The whole loop in one paragraph</h3>
+    <p>The board, as you see it, becomes numbers. Matrix multiplies with bends in between (the trunk) turn those numbers into an understanding of the position. Two heads read it: a <span class="pol">policy</span> over the legal moves and a <span class="val">value</span> for the win chance. A teacher, either search looking ahead or the game result corrected by the value’s expectation, says what would have been better. The loss measures the gap, and gradient steps shrink it. Many iterations produce checkpoints, and only paired games against a fixed field, with confidence intervals, decide which one is stronger.</p>
+    <div class="chips" data-w="hypothesis|arm|control|confounded|seed|wall-hours / CPU-hours|verdict|lane|lock"></div>
+    <button class="btn peek">Show me anyway</button>
+  </div>
+</section>
+
+<section class="step" id="words">
+  <h2>Every word, in one place</h2>
+  <input id="gq" type="search" placeholder="Search terms, e.g. entropy" aria-label="Search the glossary">
+  <dl class="gl" id="gl"></dl>
+</section>
+
+  </main>
+</div></div>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Built from this repository’s code and experiment reports as of 4 December 2026. Numbers marked illustrative are invented for teaching; the rest come from <span class="mono">experiments/</span>.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let saved={};try{saved=JSON.parse(localStorage.getItem('primer-ans')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('primer-ans',JSON.stringify(saved))}catch(e){}};
+
+/* trunk art */
+{const s=$('#trunkart');let h='';const cols=[30,100,170],ys=[14,30,46,62,78];
+for(let c=0;c<2;c++)for(const a of ys)for(const b of ys)h+=`<line x1="${cols[c]}" y1="${a}" x2="${cols[c+1]}" y2="${b}" stroke="var(--mut)" stroke-opacity=".28" stroke-width="1"/>`;
+for(const x of cols)for(const y of ys)h+=`<circle cx="${x}" cy="${y}" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>`;s.innerHTML=h}
+
+/* nav + quiz */
+const steps=$$('section.step[data-t]');
+$('#navlist').innerHTML=steps.map((s,i)=>`<li><a href="#${s.id}" data-id="${s.id}"><span class="dot"></span>${i+1}. ${esc(s.dataset.t)}</a></li>`).join('')+`<li><a href="#words" data-id="words"><span class="dot" style="border-style:dashed"></span>Glossary</a></li>`;
+const prog=()=>{const n=steps.filter(s=>saved[s.id]).length;$('#prog').textContent=`${n} of ${steps.length} answered`;
+  steps.forEach(s=>$(`nav a[data-id="${s.id}"]`).classList.toggle('done',!!saved[s.id]))};
+function answer(sec,k,quiet){const ask=sec.querySelector('.ask'),right=ask.dataset.a;
+  ask.querySelectorAll('.opts button').forEach(b=>{b.classList.remove('right','wrong');b.setAttribute('aria-pressed',b.dataset.k===k)});
+  const b=ask.querySelector(`button[data-k="${k}"]`);if(!b)return;b.classList.add(k===right?'right':'wrong');
+  let fb=ask.querySelector('.fb');if(!fb){fb=document.createElement('p');fb.className='fb';fb.setAttribute('aria-live','polite');ask.appendChild(fb)}
+  fb.innerHTML=(k===right?'':'<strong class="n">Not quite. </strong>')+esc(b.dataset.f)+(k===right?'':' Try another, or read on.');
+  sec.querySelector('.ans').classList.remove('locked');if(!quiet){saved[sec.id]=saved[sec.id]||k;save()}prog()}
+steps.forEach(sec=>{const ans=sec.querySelector('.ans');ans.classList.add('locked');
+  sec.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>answer(sec,b.dataset.k)));
+  ans.querySelector('.peek').addEventListener('click',()=>ans.classList.remove('locked'));
+  if(saved[sec.id])answer(sec,saved[sec.id],true)});
+$('#revealall').addEventListener('click',()=>$$('.ans').forEach(a=>a.classList.remove('locked')));
+prog();
+const navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){$$('nav.steps a').forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});
+[...steps,$('#words')].forEach(s=>navObs.observe(s));
+
+/* layer widget */
+{const W=[[0.3,-0.4,0.5],[-0.2,0.6,0.1]],B=[-5,0],x=[14,9,3],nm=['my life','their life','hand'];
+$('#wsl').innerHTML=W.map((r,i)=>r.map((w,j)=>`<div class="row"><label for="w${i}${j}">Neuron ${i+1} × ${nm[j]}</label><input type="range" id="w${i}${j}" min="-1" max="1" step="0.1" value="${w}"><output id="w${i}${j}o"></output></div>`).join('')).join('');
+const f=v=>(Math.round(v*10)/10).toFixed(1).replace('-0.0','0.0');
+const upd=()=>{W.forEach((r,i)=>r.forEach((_,j)=>{r[j]=+$(`#w${i}${j}`).value;$(`#w${i}${j}o`).textContent=f(r[j])}));
+  const z=W.map((r,i)=>r.reduce((a,w,j)=>a+w*x[j],0)+B[i]),h=z.map(v=>Math.max(0,v));
+  $('#layerout').innerHTML=`<span>W x + b =</span><span class="vec"><span>${f(z[0])}</span><span>${f(z[1])}</span></span><span>→ ReLU →</span><span class="vec" style="background:var(--hi)"><span>${f(h[0])}</span><span>${f(h[1])}</span></span>`+(h.some(v=>v===0)?`<span style="font-size:14px;color:var(--mut)">a neuron is switched off</span>`:'')};
+$$('#wsl input').forEach(i=>i.addEventListener('input',upd));upd()}
+
+/* parameter bars */
+{const P=[['Card embedding table',524288,'v'],['Trunk + heads, 64 wide',70000,''],['Trunk + heads, 128 wide',185000,'']],mx=524288;
+$('#parambars').innerHTML=P.map(([n,v,c])=>`<span>${n}</span><span class="t ${c}"><i style="width:${v/mx*100}%"></i></span><span>${v>=1e5?Math.round(v/1000)+'k':Math.round(v/1000)+'k'}</span>`).join('')}
+
+/* softmax widget */
+{const O=[['Attack',1.2],['Cast bear',0.7],['Play land',0.1],['Pass',-0.2]];
+$('#smsl').innerHTML=O.map(([n,v],i)=>`<div class="row"><label for="lg${i}">${n} logit</label><input type="range" id="lg${i}" min="-4" max="4" step="0.1" value="${v}"><output id="lg${i}o"></output></div>`).join('');
+let P=[];const upd=()=>{const T=+$('#temp').value;$('#tempo').textContent=T.toFixed(2);
+  const L=O.map((_,i)=>{const v=+$(`#lg${i}`).value;$(`#lg${i}o`).textContent=v.toFixed(1);return v/T});
+  const m=Math.max(...L),E=L.map(l=>Math.exp(l-m)),S=E.reduce((a,b)=>a+b);P=E.map(e=>e/S);
+  const H=-P.reduce((a,p)=>a+(p>0?p*Math.log(p):0),0);
+  $('#smbars').innerHTML=O.map(([n],i)=>`<span>${n}</span><span class="t"><i style="width:${P[i]*100}%"></i></span><span>${Math.round(P[i]*100)}%</span>`).join('');
+  $('#entnote').textContent=`Entropy ${H.toFixed(2)} out of a possible ${Math.log(4).toFixed(2)}. ${H<0.4?'Very sure of one move.':H>1.25?'Close to a coin toss between all four.':'Has favourites but keeps options open.'}`};
+$$('#smlab input').forEach(i=>i.addEventListener('input',()=>{upd();$('#smres').textContent=''}));
+$('#greedy').addEventListener('click',()=>{const i=P.indexOf(Math.max(...P));$('#smres').textContent=`Greedy always plays ${O[i][0]}.`});
+$('#samp').addEventListener('click',()=>{const c=O.map(()=>0);for(let k=0;k<20;k++){let r=Math.random(),i=0;while(i<3&&(r-=P[i])>0)i++;c[i]++}
+  $('#smres').textContent='Sampled: '+O.map(([n],i)=>`${n} ${c[i]}`).join(', ')});
+upd()}
+
+/* gradient descent widget */
+{const s=$('#gdsvg'),f=w=>0.22*(w-1.4)**2+0.35*Math.sin(2.2*w)+0.9,g=w=>0.44*(w-1.4)+0.77*Math.cos(2.2*w);
+const lo=-3,hi=5;let w=-2.4,trail=[w];const MB=[16,32,64,128,256,512,1024];
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const draw=()=>{const Wd=s.clientWidth,Ht=s.clientHeight,ml=8,mr=8,mt=14,mb=26;let ymin=1e9,ymax=-1e9;
+  for(let i=0;i<=200;i++){const y=f(lo+(hi-lo)*i/200);ymin=Math.min(ymin,y);ymax=Math.max(ymax,y)}
+  const X=v=>ml+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(Wd-ml-mr),Y=v=>mt+(ymax+0.2-Math.min(v,ymax+0.2))/(ymax+0.2-ymin)*(Ht-mt-mb);
+  let d='';for(let i=0;i<=200;i++){const v=lo+(hi-lo)*i/200;d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(f(v)).toFixed(1)}
+  const tr=trail.slice(-25).map(v=>`<circle cx="${X(v)}" cy="${Y(f(v))}" r="3" fill="var(--pol)" opacity=".35"/>`).join('');
+  const out=w<lo||w>hi;
+  s.innerHTML=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.2"/><line x1="${ml}" x2="${Wd-mr}" y1="${Ht-mb+6}" y2="${Ht-mb+6}" stroke="var(--line)"/>
+  <text x="${ml}" y="${Ht-6}" font-size="13" fill="var(--mut)">weight →</text><text x="${Wd-mr}" y="${Ht-6}" font-size="13" fill="var(--mut)" text-anchor="end">height = loss</text>${tr}
+  <circle cx="${X(w)}" cy="${Y(f(w))}" r="9" fill="var(--pol)" stroke="var(--bg)" stroke-width="2.5"/>`;
+  $('#gdinfo').textContent=out?'Diverged: the weight flew off the chart.':`loss ${f(w).toFixed(3)} after ${trail.length-1} steps`};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const step=()=>{if(Math.abs(w)>50)return;const lr=+$('#lr').value,b=MB[+$('#mb').value];w=w-lr*(g(w)+gauss()*2.2/Math.sqrt(b));trail.push(w)};
+const lab=()=>{$('#lro').textContent=(+$('#lr').value).toFixed(2);$('#mbo').textContent=MB[+$('#mb').value]};
+$('#lr').addEventListener('input',lab);$('#mb').addEventListener('input',lab);lab();
+$('#gdstep').addEventListener('click',()=>{step();draw()});
+let tm=null;$('#gdrun').addEventListener('click',()=>{clearInterval(tm);let k=0;const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(red){for(;k<20;k++)step();draw();return}tm=setInterval(()=>{step();draw();if(++k>=20)clearInterval(tm)},70)});
+$('#gdreset').addEventListener('click',()=>{clearInterval(tm);w=-2.4;trail=[w];draw()})}
+
+/* PPO widget */
+{let won=1;const upd=()=>{const v=+$('#vp').value,p=+$('#pp').value;$('#vpo').textContent=Math.round(v*100)+'%';$('#ppo').textContent=Math.round(p*100)+'%';
+  const A=won-v,prop=p*Math.exp(1.5*A),cl=Math.min(p*1.2,Math.max(p*0.8,prop));
+  $('#adv').textContent=(A>=0?'+':'')+A.toFixed(2);$('#adv').style.color=A>=0?'var(--ok)':'var(--no)';
+  $('#newp').textContent=`${Math.round(p*100)}% → ${Math.round(cl*100)}%`;
+  $('#clipnote').textContent=Math.abs(prop-cl)>1e-9?`new probability of this move (clipped; it wanted ${Math.round(prop*100)}%)`:'new probability of this move'};
+const setW=x=>{won=x;$('#win').setAttribute('aria-pressed',x===1);$('#loss').setAttribute('aria-pressed',x===0);
+  $('#win').style.cssText=x?'background:var(--ink);color:var(--bg)':'';$('#loss').style.cssText=x?'':'background:var(--ink);color:var(--bg)';upd()};
+$('#win').addEventListener('click',()=>setW(1));$('#loss').addEventListener('click',()=>setW(0));
+$('#vp').addEventListener('input',upd);$('#pp').addEventListener('input',upd);setW(1)}
+
+/* CI widget */
+{const box=$('#cidots'),lo=0.35,hi=0.75;let pts=[];
+const pos=v=>(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*100;
+const hw=(p,n)=>1.96*Math.sqrt(p*(1-p)/(2*n))*0.754;
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const draw=()=>{const p=+$('#tp').value,n=+$('#np').value,h=hw(p,n);$('#tpo').textContent=p.toFixed(3);$('#npo').textContent=n;
+  const ticks=[0.4,0.5,0.6,0.7].map(t=>`<span class="tick" style="left:${pos(t)}%">${t.toFixed(1)}</span>`).join('');
+  const dots=pts.map((q,i)=>`<span style="position:absolute;left:${pos(q)}%;top:${48+(i%6)*9}px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--val);opacity:.55"></span>`).join('');
+  box.innerHTML=`<div class="axis"></div>${ticks}<span style="position:absolute;left:${pos(0.5)}%;top:0;bottom:22px;border-left:2px dashed var(--mut)"></span>
+  <span class="cilab" style="left:${pos(p-h)}%;top:28px">${p.toFixed(3)} ± ${h.toFixed(3)}</span>
+  <span class="ci" style="left:${pos(p-h)}%;width:${pos(p+h)-pos(p-h)}%;top:36px;background:var(--pol);--c:${(pos(p)-pos(p-h))/(Math.max(0.01,pos(p+h)-pos(p-h)))*100}%"></span>${dots}`;
+  const hit=pts.filter(q=>Math.abs(q-0.5)>hw(q,n)).length;
+  $('#civerdict').textContent=(p-h>0.5?'With these numbers a real edge this size usually shows up clearly.':p+h<0.5?'Clearly worse: the whole interval is below 0.5.':'The interval straddles 0.5: you can’t yet tell this bot from an equal one.')+
+   (pts.length?` ${hit} of ${pts.length} simulated matches excluded 0.5.`:'')+` To see a 0.01 gain you need a half-width under 0.01: about ${Math.ceil((1.96*0.754/0.01)**2*p*(1-p)/2)} pairs.`};
+const sim=k=>{const p=+$('#tp').value,n=+$('#np').value,sd=hw(p,n)/1.96;for(let i=0;i<k;i++)pts.push(p+gauss()*sd);pts=pts.slice(-36);draw()};
+$('#tp').addEventListener('input',()=>{pts=[];draw()});$('#np').addEventListener('input',()=>{pts=[];draw()});
+$('#sim').addEventListener('click',()=>sim(1));$('#sim20').addEventListener('click',()=>sim(20));$('#simclr').addEventListener('click',()=>{pts=[];draw()});draw()}
+
+/* experiment 019 dot plot */
+{const A=[['64 wide, seed 1 (control)',0.5601,0.0094,'var(--mut)'],['64 wide, seed 2 (control)',0.5675,0.0093,'var(--mut)'],['128 wide, seed 1',0.5638,0.0093,'var(--pol)']],lo=0.54,hi=0.59;
+const pos=v=>(v-lo)/(hi-lo)*100;
+$('#ncdots').innerHTML='<div class="axis"></div>'+[0.54,0.55,0.56,0.57,0.58,0.59].map(t=>`<span class="tick" style="left:${pos(t)}%">${t.toFixed(2)}</span>`).join('')+
+ A.map(([n,m,h,c],i)=>`<span class="cilab" style="left:0;top:${30+i*40}px;color:${c==='var(--pol)'?'var(--pol)':'var(--ink)'}">${n}: ${m.toFixed(3)}</span><span class="ci" style="left:${pos(m-h)}%;width:${pos(m+h)-pos(m-h)}%;top:${34+i*40}px;background:${c};--c:50%"></span>`).join('')}
+
+/* glossary */
+const G=[
+['Activation / ReLU','The bend after a matrix multiply; ReLU turns negatives into 0. Without it, stacked layers collapse into one.','s3'],
+['Advantage','Game result minus what the value head predicted. Positive means it went better than expected.','s9'],
+['Agent / seat','The decision-maker, and the chair it sits in for one game.','s1'],
+['AlphaZero','Learn by self-play with search as teacher, distilling search back into the network.','s8'],
+['Anchor','A frozen checkpoint kept as a fixed opponent (g011).','s10'],
+['Architecture','The wiring diagram: which pieces the network has and how they connect.','s4'],
+['Arm','One variant in an experiment, run side by side with the others.','s12'],
+['Auxiliary head','An extra output trained only for practice, removed before play. May use hidden facts.','s5'],
+['Backpropagation','Computing every parameter’s gradient in one backward pass, with the chain rule.','s7'],
+['Baseline (RL)','A prediction subtracted from the result to make the learning signal less noisy.','s9'],
+['Baseline / incumbent','The current best network that a challenger must beat.','s10'],
+['Behaviour policy','The version of the policy that actually played the games being learned from.','s9'],
+['Belief / determinize','Guessing the hidden opponent deck so that search can simulate futures.','s8'],
+['Bias','The constant vector b added in each layer (h = ReLU(Wx + b)).','s3'],
+['Binary cross-entropy','Loss for a yes/no prediction such as the value head: −ln of the probability given to what happened.','s6'],
+['Capacity','How complicated a function a network can represent; grows with width and depth.','s4'],
+['Checkpoint','The weights saved at one moment in training (model.dzgw).','s10'],
+['Checkpoint soup','Averaging the weights of several checkpoints into one network.','s10'],
+['Clip (PPO)','Limit on how far one update can move a move’s probability (0.8× to 1.2×).','s9'],
+['Confidence interval (CI)','A range, written ± 0.016, built to contain the true value 95% of the time.','s11'],
+['Confounded','Two changes at once, so you can’t tell which one caused the effect.','s12'],
+['Control','An unchanged arm used for comparison.','s12'],
+['cpuct','Search knob: how much to trust the policy’s prior versus results found so far.','s8'],
+['cq','A policy target built from search’s value estimates for every legal move.','s8'],
+['Cross-entropy','Policy loss: −ln of the probability given to the target move (or target-weighted average).','s6'],
+['DeepSets','Turn each card into a vector, then sum or max per pile, so order doesn’t matter.','s2'],
+['Depth / layers','How many layers are stacked.','s4'],
+['dev / confirm / sealed','Deck splits: everyday screening, fresh re-check, milestone-only.','s11'],
+['Distillation','Training a network to reproduce what a stronger process (search) concluded.','s8'],
+['Diverge','Training going unstable: loss shoots up or becomes NaN.','s6'],
+['EMA','Exponential moving average: a slowly updated average copy of the weights.','s10'],
+['Embedding','A learned row of numbers per card ID; a one-hot vector times a matrix.','s2'],
+['Entropy','How spread out a probability distribution is; 0 means fully certain.','s5'],
+['Entropy bonus','A reward for staying a bit random, to keep exploring (0.003).','s9'],
+['Entropy collapse','The policy becoming certain too early and ceasing to improve.','s5'],
+['Epoch','One pass over all the current training data.','s7'],
+['Equal time','Each seat gets the same milliseconds per decision.','s11'],
+['Exploiter','A policy trained to beat one fixed opponent; the exploit lane’s namesake.','s9'],
+['Feature','One number describing the situation (life total, turn).','s2'],
+['Field','The fixed set of opponents used for judging: nonet, sbt, g011, and others.','s11'],
+['From scratch / warm start','Starting from random weights / from an existing checkpoint.','s10'],
+['GAE / TD(λ)','Credit assignment using the value head’s changes move by move, not just the final result.','s9'],
+['Generation','Gym lane: one round of search self-play plus training (g000–g011).','s10'],
+['GNN','Graph neural network; DraftZero’s architecture, used as an outside opponent.','s4'],
+['Gradient','For each parameter, the direction and steepness in which the loss changes.','s7'],
+['Gradient noise','Randomness in the gradient from using a small minibatch.','s7'],
+['Greedy / sample','Always take the top move / roll weighted dice.','s5'],
+['Guardrail','A minimum that must hold for any keep (sbt ≥ 0.59, no stalls).','s11'],
+['Head','A small network on top of the trunk producing one output.','s5'],
+['Hidden information','What the deciding player can’t see: opponent hand, library order, opponent decklist.','s2'],
+['Holdout loss','Loss on positions held back from training.','s6'],
+['Hypothesis','The pre-stated prediction and decision rule, written before running.','s12'],
+['Iteration','Exploit lane: 1,000 games plus one PPO update (i0250).','s10'],
+['KL divergence','How different two probability distributions are.','s9'],
+['Layer','h = ReLU(Wx + b): matrix multiply, shift, bend.','s3'],
+['LayerNorm','Rescales a vector so its numbers stay in a sensible range.','s4'],
+['Learning rate','The size of each gradient step.','s7'],
+['Lock / lane','A claim on CPU or files in LOCKS.tsv / one line of research.','s12'],
+['Logit','A raw score before softmax or sigmoid turns it into a probability.','s5'],
+['Loss','One number for how far outputs are from targets. Alarms on bugs; never picks winners.','s6'],
+['MCTS / search','Monte Carlo Tree Search: simulate futures guided by the network to find better moves.','s8'],
+['Minibatch','The random handful of records used to estimate one gradient step (1,024).','s7'],
+['MLP','A stack of matrix multiplies with ReLUs in between.','s4'],
+['Monte Carlo (credit)','Giving every move the game’s final result as its signal.','s9'],
+['netsimd','Hand-optimised code that runs 64-wide nets fast inside dirac.','s4'],
+['Network / model','The function from situation to policy and value; its parameters are what training changes.','s1'],
+['Neuron','One row of a weight matrix: a weighted vote over the inputs.','s3'],
+['nonet','The same search with no network; a reference opponent.','s8'],
+['One-hot','A vector of zeros with a single 1; times a matrix, it picks one row.','s2'],
+['Optimizer / Adam','The rule for turning gradients into steps; Adam adds momentum and a step size per weight.','s7'],
+['Overfitting','Memorising training data: training loss falls while real play gets worse.','s6'],
+['Paired games','Each deal played twice with seats swapped, to cancel luck.','s11'],
+['Parameters / weights','All the learned numbers (W and b in every layer, plus embeddings).','s3'],
+['Pentanomial','Five-way count of pair outcomes (0, ½, 1, 1½, 2 points).','s11'],
+['Plateau','Where the score stops improving; runs stop there.','s10'],
+['Policy','Probabilities over legal moves: what to do.','s1'],
+['Policy gradient','Make moves from good results more likely and moves from bad results less likely.','s9'],
+['PPO','Proximal Policy Optimisation: policy gradient with clipped, size-limited updates.','s9'],
+['Prior','The policy head’s probabilities, used by search to decide what to try first.','s8'],
+['Q','Average result found for a move during search.','s8'],
+['Redacted view','The state as the deciding player can legally see it.','s2'],
+['Replay window','How many past generations of data training reuses.','s10'],
+['Residual block','A block that adds its output back onto its input: x + f(x).','s4'],
+['Reward / return','The signal from the game, here win (1) or loss (0).','s9'],
+['Score','(wins + ½ draws) ÷ games; 0.5 means equal.','s11'],
+['Seed / seed spread','The random number fixing initial weights and shuffles / how much results vary by seed alone.','s12'],
+['Self-play','The network playing against itself to generate training games.','s10'],
+['Sigmoid','Squashes any number into 0–1; turns the value logit into a win chance.','s5'],
+['Simulation','One walk down the search tree, ending in a value estimate.','s8'],
+['Softmax','Turns logits into probabilities: raise e to each, divide by the total.','s5'],
+['SPRT','A test that plays pairs until it can say ACCEPT, REJECT or INCONCLUSIVE.','s11'],
+['Stall','A game that gets stuck; one voids a gate result.','s11'],
+['Target / label','The “right answer” the network is trained toward.','s6'],
+['Temperature','Divides logits before softmax: low means pickier, high more random.','s5'],
+['Trunk','The shared middle of the network, between inputs and heads.','s4'],
+['Value','Predicted win chance from here: how it’s going.','s1'],
+['VALUE_BLEND','Gym knob mixing the game result and the search’s estimate into the value target.','s8'],
+['Variance','How noisy a signal or estimate is from one sample to the next.','s9'],
+['Vector','An ordered list of numbers; what networks read and write.','s2'],
+['Verdict','keep, discard, inconclusive, diagnostic, aborted or crash.','s12'],
+['Wall-hours / CPU-hours','Clock time / clock time × CPU cores busy.','s12'],
+['Weight decay','A gentle pull of every weight toward zero (AdamW).','s7'],
+['Width','Length of the vectors inside the network (64 or 128).','s4']];
+const tnum=Object.fromEntries(steps.map((s,i)=>[s.id,i+1]));
+const renderG=q=>{q=(q||'').trim().toLowerCase();const r=G.filter(([t,d])=>!q||t.toLowerCase().includes(q)||d.toLowerCase().includes(q));
+  $('#gl').innerHTML=r.length?r.map(([t,d,s])=>`<dt>${esc(t)}</dt><dd>${esc(d)} <a href="#${s}">step ${tnum[s]}</a></dd>`).join(''):'<dd class="empty" style="grid-column:1/-1">No term matches that. Try a shorter word.</dd>'};
+$('#gq').addEventListener('input',e=>renderG(e.target.value));renderG('');
+$$('.chips').forEach(c=>{c.innerHTML=c.dataset.w.split('|').map(w=>`<button type="button">${esc(w)}</button>`).join('');
+  c.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const w=b.textContent.split(/ \/ | \(/)[0];$('#gq').value=w;renderG(w);$('#words').scrollIntoView()}))});
+}
+</script>
+</body>
+</html>

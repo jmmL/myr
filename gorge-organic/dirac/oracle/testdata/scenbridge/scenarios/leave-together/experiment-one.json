@@ -1,0 +1,132 @@
+{
+ "card": "Experiment One",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "goblin-destroyed-with-its-king-king-first",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3"
+   ],
+   "why": "The Goblin was 3/2 with the King, and both leave at once: it is remembered as 3/2, greater than 2 power.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Experiment One",
+      "Goblin King"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Reckless Spite"
+     ],
+     "counters": {
+      "Experiment One": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reckless Spite",
+     "mana": "BBC",
+     "targets": [
+      "p0:Goblin King",
+      "p0:Goblin Piker"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Experiment One",
+     "pt": "3/3"
+    }
+   ]
+  },
+  {
+   "name": "goblin-destroyed-with-its-king-goblin-first",
+   "cr": [
+    "702.100a",
+    "608.2h",
+    "704.3"
+   ],
+   "why": "The Goblin was 3/2 with the King, and both leave at once: it is remembered as 3/2, greater than 2 power.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Experiment One",
+      "Goblin King"
+     ],
+     "hand": [
+      "Goblin Piker",
+      "Reckless Spite"
+     ],
+     "counters": {
+      "Experiment One": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Piker",
+     "mana": "RC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reckless Spite",
+     "mana": "BBC",
+     "targets": [
+      "p0:Goblin Piker",
+      "p0:Goblin King"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Experiment One",
+     "pt": "3/3"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,586 @@
+# CardID index of the pool table, maintained by dirac/kgen: an id never moves.
+0	card	Abrade
+1	card	Abyssal Harvester
+2	card	Adventuring Gear
+3	card	Aegis Turtle
+4	card	Aetherize
+5	card	Affectionate Indrik
+6	card	Ajani's Pridemate
+7	card	Ajani, Caller of the Pride
+8	card	Akroma's Memorial
+9	card	Alesha, Who Laughs at Fate
+10	card	Ambush Wolf
+11	card	An Offer You Can't Refuse
+12	card	Angel of Finality
+13	card	Anthem of Champions
+14	card	Apothecary Stomper
+15	card	Arahbo, the First Fang
+16	card	Arbiter of Woe
+17	card	Arcane Epiphany
+18	card	Archmage of Runes
+19	card	Armasaur Guide
+20	card	Ashroot Animist
+21	card	Authority of the Consuls
+22	card	Axgard Cavalry
+23	card	Bake into a Pie
+24	card	Balmor, Battlemage Captain
+25	card	Banishing Light
+26	card	Banner of Kinship
+27	card	Battlesong Berserker
+28	card	Beast-Kin Ranger
+29	card	Bigfin Bouncer
+30	card	Billowing Shriekmass
+31	card	Bite Down
+32	card	Blanchwood Armor
+33	card	Blasphemous Edict
+34	card	Bloodfell Caves
+35	card	Bloodthirsty Conqueror
+36	card	Bloom Tender
+37	card	Blossoming Sands
+38	card	Boltwave
+39	card	Brass's Bounty
+40	card	Brazen Scourge
+41	card	Brineborn Cutthroat
+42	card	Broken Wings
+43	card	Bulk Up
+44	card	Burglar Rat
+45	card	Burnished Hart
+46	card	Burst Lightning
+47	card	Bushwhack
+48	card	Cackling Prowler
+49	card	Campus Guide
+50	card	Cat Collector
+51	card	Cathar Commando
+52	card	Celestial Armor
+53	card	Cephalid Inkmage
+54	card	Chandra, Flameshaper
+55	card	Claws Out
+56	card	Clinquant Skymage
+57	card	Condemn
+58	card	Consuming Aberration
+59	card	Courageous Goblin
+60	card	Crackling Cyclops
+61	card	Crypt Feaster
+62	card	Crystal Barricade
+63	card	Curator of Destinies
+64	card	Dauntless Veteran
+65	card	Day of Judgment
+66	card	Dazzling Angel
+67	card	Diregraf Ghoul
+68	card	Dismal Backwater
+69	card	Divine Resilience
+70	card	Doubling Season
+71	card	Dragon Trainer
+72	card	Drake Hatcher
+73	card	Drakuseth, Maw of Flames
+74	card	Dreadwing Scavenger
+75	card	Dwynen's Elite
+76	card	Dwynen, Gilt-Leaf Daen
+77	card	Eager Trufflesnout
+78	card	Eaten Alive
+79	card	Electroduplicate
+80	card	Elementalist Adept
+81	card	Elenda, Saint of Dusk
+82	card	Elfsworn Giant
+83	card	Elvish Archdruid
+84	card	Elvish Regrower
+85	card	Embercleave
+86	card	Empyrean Eagle
+87	card	Erudite Wizard
+88	card	Essence Scatter
+89	card	Etali, Primal Storm
+90	card	Evolving Wilds
+91	card	Exemplar of Light
+92	card	Exsanguinate
+93	card	Extravagant Replication
+94	card	Faebloom Trick
+95	card	Fake Your Own Death
+96	card	Fanatical Firebrand
+97	card	Felidar Savior
+98	card	Felling Blow
+99	card	Fiend Artisan
+100	card	Fiendish Panda
+101	card	Fiery Annihilation
+102	card	Firebrand Archer
+103	card	Firespitter Whelp
+104	card	Fishing Pole
+105	card	Flamewake Phoenix
+106	card	Fleeting Distraction
+107	card	Fleeting Flight
+108	card	Forest
+109	card	Frenzied Goblin
+110	card	Garruk's Uprising
+111	card	Genesis Wave
+112	card	Ghalta, Primal Hunger
+113	card	Giada, Font of Hope
+114	card	Giant Growth
+115	card	Gleaming Barrier
+116	card	Gnarlid Colony
+117	card	Goblin Boarders
+118	card	Goblin Bushwhacker
+119	card	Goblin Negotiation
+120	card	Goblin Surprise
+121	card	Goldvein Pick
+122	card	Good-Fortune Unicorn
+123	card	Gorehorn Raider
+124	card	Grappling Kraken
+125	card	Grim Tutor
+126	card	Grow from the Ashes
+127	card	Guarded Heir
+128	card	Gutless Plunderer
+129	card	Hare Apparent
+130	card	Healer's Hawk
+131	card	Heartfire Immolator
+132	card	Helpful Hunter
+133	card	Herald of Eternal Dawn
+134	card	Heraldic Banner
+135	card	Hero's Downfall
+136	card	Heroic Reinforcements
+137	card	Hidetsugu's Second Rite
+138	card	High Fae Trickster
+139	card	High-Society Hunter
+140	card	Homunculus Horde
+141	card	Hungry Ghoul
+142	card	Icewind Elemental
+143	card	Imprisoned in the Moon
+144	card	Incinerating Blast
+145	card	Infernal Vessel
+146	card	Infestation Sage
+147	card	Inspiration from Beyond
+148	card	Inspiring Call
+149	card	Inspiring Paladin
+150	card	Involuntary Employment
+151	card	Island
+152	card	Joust Through
+153	card	Juggernaut
+154	card	Jungle Hollow
+155	card	Kaito, Cunning Infiltrator
+156	card	Kellan, Planar Trailblazer
+157	card	Kiora, the Rising Tide
+158	card	Koma, World-Eater
+159	card	Krenko, Mob Boss
+160	card	Kykar, Zephyr Awakener
+161	card	Lathril, Blade of the Elves
+162	card	Leyline Axe
+163	card	Lightshell Duo
+164	card	Liliana, Dreadhorde General
+165	card	Llanowar Elves
+166	card	Loot, Exuberant Explorer
+167	card	Luminous Rebuke
+168	card	Lunar Insight
+169	card	Macabre Waltz
+170	card	Make Your Move
+171	card	Marauding Blight-Priest
+172	card	Meteor Golem
+173	card	Micromancer
+174	card	Midnight Snack
+175	card	Mild-Mannered Librarian
+176	card	Mischievous Mystic
+177	card	Mischievous Pup
+178	card	Mocking Sprite
+179	card	Mossborn Hydra
+180	card	Mountain
+181	card	Muldrotha, the Gravetide
+182	card	Needletooth Pack
+183	card	Nessian Hornbeetle
+184	card	Nine-Lives Familiar
+185	card	Niv-Mizzet, Visionary
+186	card	Omniscience
+187	card	Overrun
+188	card	Painful Quandary
+189	card	Paradise Druid
+190	card	Perforating Artist
+191	card	Phyrexian Arena
+192	card	Pilfer
+193	card	Plains
+194	card	Preposterous Proportions
+195	card	Prideful Parent
+196	card	Progenitus
+197	card	Quakestrider Ceratops
+198	card	Quick-Draw Katana
+199	card	Quilled Greatwurm
+200	card	Raise the Past
+201	card	Ravenous Amulet
+202	card	Reassembling Skeleton
+203	card	Reclamation Sage
+204	card	Refute
+205	card	Resolute Reinforcements
+206	card	Revenge of the Rats
+207	card	Rise of the Dark Realms
+208	card	Rite of the Dragoncaller
+209	card	Rogue's Passage
+210	card	Ruby, Daring Tracker
+211	card	Rugged Highlands
+212	card	Run Away Together
+213	card	Rune-Scarred Demon
+214	card	Rune-Sealed Wall
+215	card	Sanguine Syphoner
+216	card	Savannah Lions
+217	card	Scavenging Ooze
+218	card	Scoured Barrens
+219	card	Scrawling Crawler
+220	card	Searslicer Goblin
+221	card	Secluded Courtyard
+222	card	Seeker's Folly
+223	card	Seismic Rupture
+224	card	Self-Reflection
+225	card	Serra Angel
+226	card	Shivan Dragon
+227	card	Sire of Seven Deaths
+228	card	Skyknight Squire
+229	card	Skyship Buccaneer
+230	card	Slagstorm
+231	card	Slumbering Cerberus
+232	card	Snakeskin Veil
+233	card	Solemn Simulacrum
+234	card	Soul-Shackled Zombie
+235	card	Soulstone Sanctuary
+236	card	Sower of Chaos
+237	card	Spectral Sailor
+238	card	Sphinx of Forgotten Lore
+239	card	Sphinx's Tutelage
+240	card	Spinner of Souls
+241	card	Spitfire Lagac
+242	card	Squad Rallier
+243	card	Stab
+244	card	Strix Lookout
+245	card	Stroke of Midnight
+246	card	Stromkirk Bloodthief
+247	card	Strongbox Raider
+248	card	Sun-Blessed Healer
+249	card	Sure Strike
+250	card	Swamp
+251	card	Swiftblade Vindicator
+252	card	Swiftfoot Boots
+253	card	Swiftwater Cliffs
+254	card	Sylvan Scavenging
+255	card	Tatyova, Benthic Druid
+256	card	Temporal Manipulation
+257	card	Think Twice
+258	card	Thornwood Falls
+259	card	Thousand-Year Storm
+260	card	Thrill of Possibility
+261	card	Time Stop
+262	card	Tinybones, Bauble Burglar
+263	card	Tolarian Terror
+264	card	Tragic Banshee
+265	card	Tranquil Cove
+266	card	Treetop Snarespinner
+267	card	Twinblade Blessing
+268	card	Twinflame Tyrant
+269	card	Uncharted Voyage
+270	card	Valkyrie's Call
+271	card	Vampire Gourmand
+272	card	Vampire Nighthawk
+273	card	Vampire Soulcaller
+274	card	Vanguard Seraph
+275	card	Vengeful Bloodwitch
+276	card	Vivien Reid
+277	card	Wardens of the Cycle
+278	card	Wary Thespian
+279	card	Wildwood Scourge
+280	card	Wind-Scarred Crag
+281	card	Witness Protection
+282	card	Youthful Valkyrie
+283	card	Zimone, Paradox Sculptor
+284	card	Zombify
+285	card	Zul Ashur, Lich Lord
+286	card	name:Legitimate Businessperson
+287	token	b_1_1_rat
+288	token	b_2_2_zombie
+289	token	bg_1_1_insect_flying
+290	token	c_a_food_sac
+291	token	c_a_treasure_sac
+292	token	g_1_1_elf_warrior
+293	token	g_3_3_raccoon
+294	token	komas_coil
+295	token	r_1_1_goblin
+296	token	r_4_4_dragon_flying
+297	token	r_5_5_dragon_flying
+298	token	scion_of_the_deep
+299	token	u_1_1_faerie_flying
+300	token	u_1_1_fish
+301	token	u_2_1_ninja
+302	token	u_2_2_drake_flying
+303	token	w_1_1_cat
+304	token	w_1_1_human
+305	token	w_1_1_rabbit
+306	token	w_1_1_soldier
+307	token	w_1_1_spirit_flying
+308	token	w_2_2_cat
+309	token	w_3_3_knight
+310	card	Agate Assault
+311	card	Agate-Blade Assassin
+312	card	Alania's Pathmaker
+313	card	Alania, Divergent Storm
+314	card	Artist's Talent
+315	card	Azure Beastbinder
+316	card	Bakersbane Duo
+317	card	Bandit's Talent
+318	card	Bark-Knuckle Boxer
+319	card	Barkform Harvester
+320	card	Baylen, the Haymaker
+321	card	Bellowing Crier
+322	card	Beza, the Bounding Spring
+323	card	Blacksmith's Talent
+324	card	Blooming Blast
+325	card	Bonebind Orator
+326	card	Bonecache Overseer
+327	card	Brambleguard Captain
+328	card	Brambleguard Veteran
+329	card	Brave-Kin Duo
+330	card	Brazen Collector
+331	card	Brightblade Stoat
+332	card	Builder's Talent
+333	card	Bumbleflower's Sharepot
+334	card	Burrowguard Mentor
+335	card	Bushy Bodyguard
+336	card	Byway Barterer
+337	card	Cache Grab
+338	card	Calamitous Tide
+339	card	Camellia, the Seedmiser
+340	card	Caretaker's Talent
+341	card	Carrot Cake
+342	card	Cindering Cutthroat
+343	card	Clement, the Worrywort
+344	card	Clifftop Lookout
+345	card	Coiling Rebirth
+346	card	Conduct Electricity
+347	card	Consumed by Greed
+348	card	Corpseberry Cultivator
+349	card	Coruscation Mage
+350	card	Cruelclaw's Heist
+351	card	Crumb and Get It
+352	card	Curious Forager
+353	card	Daggerfang Duo
+354	card	Daring Waverider
+355	card	Darkstar Augur
+356	card	Dawn's Truce
+357	card	Dazzling Denial
+358	card	Dewdrop Cure
+359	card	Dire Downdraft
+360	card	Diresight
+361	card	Dour Port-Mage
+362	card	Downwind Ambusher
+363	card	Dragonhawk, Fate's Tempest
+364	card	Dreamdew Entrancer
+365	card	Driftgloom Coyote
+366	card	Druid of the Spade
+367	card	Early Winter
+368	card	Eddymurk Crab
+369	card	Eluge, the Shoreless Sea
+370	card	Emberheart Challenger
+371	card	Essence Channeler
+372	card	Fabled Passage
+373	card	Feather of Flight
+374	card	Fecund Greenshell
+375	card	Feed the Cycle
+376	card	Fell
+377	card	Festival of Embers
+378	card	Finch Formation
+379	card	Finneas, Ace Archer
+380	card	Fireglass Mentor
+381	card	Flamecache Gecko
+382	card	Flowerfoot Swordmaster
+383	card	For the Common Good
+384	card	Fountainport
+385	card	Fountainport Bell
+386	card	Frilled Sparkshooter
+387	card	Frogmite
+388	card	Galewind Moose
+389	card	Gev, Scaled Scorch
+390	card	Glarb, Calamity's Augur
+391	card	Glidedive Duo
+392	card	Gossip's Talent
+393	card	Harnesser of Storms
+394	card	Harvestrite Host
+395	card	Hazardroot Herbalist
+396	card	Hazel's Nocturne
+397	card	Head of the Homestead
+398	card	Heaped Harvest
+399	card	Heartfire Hero
+400	card	Hearthborn Battler
+401	card	Heirloom Epic
+402	card	Helga, Skittish Seer
+403	card	Hidden Grotto
+404	card	High Stride
+405	card	Hired Claw
+406	card	Hivespine Wolverine
+407	card	Hoarder's Overflow
+408	card	Honored Dreyleader
+409	card	Hop to It
+410	card	Hugs, Grisly Guardian
+411	card	Hunter's Talent
+412	card	Huskburster Swarm
+413	card	Innkeeper's Talent
+414	card	Into the Flood Maw
+415	card	Intrepid Rabbit
+416	card	Iridescent Vinelasher
+417	card	Jackdaw Savior
+418	card	Jolly Gerbils
+419	card	Junkblade Bruiser
+420	card	Kastral, the Windcrested
+421	card	Keen-Eyed Curator
+422	card	Kindlespark Duo
+423	card	Kindred Charge
+424	card	Kitnap
+425	card	Kitsa, Otterball Elite
+426	card	Knightfisher
+427	card	Ledger Shredder
+428	card	Lifecreed Duo
+429	card	Lilypad Village
+430	card	Lilysplash Mentor
+431	card	Long River Lurker
+432	card	Long River's Pull
+433	card	Longstalk Brawl
+434	card	Lumra, Bellow of the Woods
+435	card	Lunar Convocation
+436	card	Lupinflower Village
+437	card	Mabel's Mettle
+438	card	Mabel, Heir to Cragflame
+439	card	Maha, Its Feathers Night
+440	card	Manifold Mouse
+441	card	Might of the Meek
+442	card	Mind Drill Assailant
+443	card	Mind Spiral
+444	card	Mindwhisker
+445	card	Mistbreath Elder
+446	card	Mockingbird
+447	card	Moonrise Cleric
+448	card	Moonstone Harbinger
+449	card	Mouse Trapper
+450	card	Mudflat Village
+451	card	Muerra, Trash Tactician
+452	card	Nettle Guard
+453	card	Nightwhorl Hermit
+454	card	Nocturnal Hunger
+455	card	Oakhollow Village
+456	card	Osteomancer Adept
+457	card	Otterball Antics
+458	card	Overprotect
+459	card	Parting Gust
+460	card	Patchwork Banner
+461	card	Pawpatch Formation
+462	card	Pawpatch Recruit
+463	card	Pearl of Wisdom
+464	card	Peerless Recycling
+465	card	Persistent Marshstalker
+466	card	Pileated Provisioner
+467	card	Playful Shove
+468	card	Plumecreed Escort
+469	card	Plumecreed Mentor
+470	card	Polliwallop
+471	card	Pond Prophet
+472	card	Portent of Calamity
+473	card	Psychic Whorl
+474	card	Quaketusk Boar
+475	card	Rabbit Response
+476	card	Rabid Gnaw
+477	card	Raccoon Rallier
+478	card	Ral, Crackling Wit
+479	card	Rat Colony
+480	card	Ravine Raider
+481	card	Relentless Rats
+482	card	Repel Calamity
+483	card	Reptilian Recruiter
+484	card	Rockface Village
+485	card	Rottenmouth Viper
+486	card	Roughshod Duo
+487	card	Rust-Shield Rampager
+488	card	Ruthless Negotiation
+489	card	Salvation Swan
+490	card	Savor
+491	card	Sazacap's Brew
+492	card	Scales of Shale
+493	card	Scavenger's Talent
+494	card	Scrapshooter
+495	card	Season of Gathering
+496	card	Season of Loss
+497	card	Season of Weaving
+498	card	Season of the Bold
+499	card	Season of the Burrow
+500	card	Seasoned Warrenguard
+501	card	Seedglaive Mentor
+502	card	Seedpod Squire
+503	card	Shore Up
+504	card	Shoreline Looter
+505	card	Short Bow
+506	card	Shrike Force
+507	card	Sinister Monolith
+508	card	Skyskipper Duo
+509	card	Sonar Strike
+510	card	Spellgyre
+511	card	Splash Lasher
+512	card	Splash Portal
+513	card	Star Charter
+514	card	Starfall Invocation
+515	card	Starforged Sword
+516	card	Stargaze
+517	card	Starlit Soothsayer
+518	card	Starscape Cleric
+519	card	Starseer Mentor
+520	card	Steampath Charger
+521	card	Stickytongue Sentinel
+522	card	Stocking the Pantry
+523	card	Stormcatch Mentor
+524	card	Stormchaser's Talent
+525	card	Stormsplitter
+526	card	Sugar Coat
+527	card	Sunshower Druid
+528	card	Sunspine Lynx
+529	card	Sword of Fire and Ice
+530	card	Swords to Plowshares
+531	card	Sylvan Tutor
+532	card	Take Out the Trash
+533	card	Tangle Tumbler
+534	card	Teapot Slinger
+535	card	Tempest Angler
+536	card	Tender Wildguide
+537	card	The Infamous Cruelclaw
+538	card	Thistledown Players
+539	card	Thornplate Intimidator
+540	card	Thornvault Forager
+541	card	Thought Shucker
+542	card	Thought-Stalker Warlock
+543	card	Three Tree City
+544	card	Three Tree Mascot
+545	card	Three Tree Rootweaver
+546	card	Three Tree Scribe
+547	card	Thundertrap Trainer
+548	card	Tidecaller Mentor
+549	card	Toski, Bearer of Secrets
+550	card	Treeguard Duo
+551	card	Treetop Sentries
+552	card	Uncharted Haven
+553	card	Valley Flamecaller
+554	card	Valley Floodcaller
+555	card	Valley Mightcaller
+556	card	Valley Questcaller
+557	card	Valley Rally
+558	card	Valley Rotcaller
+559	card	Veteran Guardmouse
+560	card	Vinereap Mentor
+561	card	Vren, the Relentless
+562	card	Wandertale Mentor
+563	card	War Squeak
+564	card	Warren Elder
+565	card	Warren Warleader
+566	card	Waterspout Warden
+567	card	Wax-Wane Witness
+568	card	Wear Down
+569	card	Whiskerquill Scribe
+570	card	Whiskervale Forerunner
+571	card	Wick's Patrol
+572	card	Wick, the Whorled Mind
+573	card	Wildfire Howl
+574	card	Wishing Well
+575	card	Ygra, Eater of All
+576	card	Zoraline, Cosmos Caller
+577	token	b_1_1_bat_flying
+578	token	b_1_1_rat_relentless
+579	token	b_1_1_snail
+580	token	cragflame
+581	token	g_1_1_squirrel
+582	token	sword
+583	token	ur_1_1_otter_prowess
+584	token	w_0_4_wall_defender

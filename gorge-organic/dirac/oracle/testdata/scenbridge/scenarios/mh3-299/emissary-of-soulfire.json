@@ -1,0 +1,1827 @@
+{
+ "source": "exp 299: MH3 mismatches between dirac and gorge (see dirac/docs/scenario-bridge.md)",
+ "card": "",
+ "scenarios": [
+  {
+   "name": "second-counter-after-the-loss-restores-exalted",
+   "cr": [
+    "613.7c",
+    "613.1f",
+    "702.83a"
+   ],
+   "why": "A second exalted counter gives both its timestamp, newer than the loss: attacking alone, the Bear gets +1/+1 twice.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bear Cub"
+     ],
+     "hand": [
+      "Utter Insignificance",
+      "Emissary of Soulfire",
+      "Live Fast"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "mana": "WUU"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Live Fast",
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "ability": "Put an exalted counter",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Utter Insignificance",
+     "targets": [
+      "p0:Bear Cub"
+     ],
+     "mana": "UU"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "ability": "Put an exalted counter",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Bear Cub"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 2
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "1/1"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "3/3"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Bear Cub",
+     "pt": "3/3"
+    }
+   ]
+  },
+  {
+   "name": "counter-before-the-loss-grants-nothing",
+   "cr": [
+    "613.7c",
+    "613.1f",
+    "702.83a"
+   ],
+   "why": "The only exalted counter is older than Utter Insignificance: the ability it grants is lost.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bear Cub"
+     ],
+     "hand": [
+      "Utter Insignificance",
+      "Emissary of Soulfire",
+      "Live Fast"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "mana": "WUU"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Live Fast",
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "ability": "Put an exalted counter",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Utter Insignificance",
+     "targets": [
+      "p0:Bear Cub"
+     ],
+     "mana": "UU"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Bear Cub"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "1/1"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Bear Cub",
+     "pt": "1/1"
+    }
+   ]
+  },
+  {
+   "name": "no-counter-no-trigger",
+   "cr": [
+    "702.83a",
+    "113.2c",
+    "122.1b"
+   ],
+   "why": "No exalted counter, no exalted: nothing triggers.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emissary of Soulfire",
+      "Bear Cub"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Bear Cub"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Bear Cub",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "one-counter-one-trigger",
+   "cr": [
+    "702.83a",
+    "113.2c",
+    "122.1b"
+   ],
+   "why": "One exalted counter is one instance of exalted: one trigger.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emissary of Soulfire",
+      "Bear Cub"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "counters": {
+      "Bear Cub": {
+       "Exalted": 1
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Bear Cub"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "3/3"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Bear Cub",
+     "pt": "3/3"
+    }
+   ]
+  },
+  {
+   "name": "two-counters-two-triggers",
+   "cr": [
+    "702.83a",
+    "113.2c",
+    "122.1b"
+   ],
+   "why": "Each exalted counter is its own instance: two triggers, each +1/+1 as it resolves.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emissary of Soulfire",
+      "Bear Cub"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "counters": {
+      "Bear Cub": {
+       "Exalted": 2
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Bear Cub"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 2
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "3/3"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "4/4"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Bear Cub",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "two-counters-response-between-the-triggers",
+   "cr": [
+    "702.83a",
+    "113.2c",
+    "122.1b"
+   ],
+   "why": "The two triggers are separate objects: with one resolved and the other waiting, the Bear is 3/3 and Lightning Bolt kills it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emissary of Soulfire",
+      "Bear Cub"
+     ],
+     "hand": [
+      "Lightning Bolt"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "counters": {
+      "Bear Cub": {
+       "Exalted": 2
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Bear Cub"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 2
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "3/3"
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "targets": [
+      "p0:Bear Cub"
+     ],
+     "mana": "R",
+     "expect": [
+      {
+       "stack_size": 2
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Bear Cub",
+       "zone": "graveyard"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Bear Cub",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "counters-on-two-creatures-two-triggers",
+   "cr": [
+    "702.83a",
+    "113.2c",
+    "122.1b"
+   ],
+   "why": "A holder need not attack: the Bear attacks alone and each creature's counter triggers for it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emissary of Soulfire",
+      "Bear Cub",
+      "Gray Ogre"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "counters": {
+      "Bear Cub": {
+       "Exalted": 1
+      },
+      "Gray Ogre": {
+       "Exalted": 1
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Bear Cub"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 2
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      },
+      {
+       "card": "p0:Gray Ogre",
+       "pt": "2/2"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "3/3"
+      },
+      {
+       "card": "p0:Gray Ogre",
+       "pt": "2/2"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "4/4"
+      },
+      {
+       "card": "p0:Gray Ogre",
+       "pt": "2/2"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Bear Cub",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "printed-exalted-and-one-counter",
+   "cr": [
+    "702.83a",
+    "113.2c",
+    "122.1b"
+   ],
+   "why": "Printed exalted and a counter are two instances.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emissary of Soulfire",
+      "Akrasan Squire"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "counters": {
+      "Akrasan Squire": {
+       "Exalted": 1
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Akrasan Squire"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 2
+      },
+      {
+       "card": "p0:Akrasan Squire",
+       "pt": "1/1"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Akrasan Squire",
+       "pt": "2/2"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Akrasan Squire",
+       "pt": "3/3"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Akrasan Squire",
+     "pt": "3/3"
+    }
+   ]
+  },
+  {
+   "name": "printed-exalted-and-two-counters",
+   "cr": [
+    "702.83a",
+    "113.2c",
+    "122.1b"
+   ],
+   "why": "Printed exalted and two counters are three instances.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emissary of Soulfire",
+      "Akrasan Squire"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "counters": {
+      "Akrasan Squire": {
+       "Exalted": 2
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Akrasan Squire"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 3
+      },
+      {
+       "card": "p0:Akrasan Squire",
+       "pt": "1/1"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 2
+      },
+      {
+       "card": "p0:Akrasan Squire",
+       "pt": "2/2"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Akrasan Squire",
+       "pt": "3/3"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Akrasan Squire",
+       "pt": "4/4"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Akrasan Squire",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "two-attackers-no-trigger",
+   "cr": [
+    "702.83a",
+    "113.2c",
+    "122.1b"
+   ],
+   "why": "Neither creature attacks alone: two counters trigger nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emissary of Soulfire",
+      "Bear Cub",
+      "Gray Ogre"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "counters": {
+      "Bear Cub": {
+       "Exalted": 2
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Bear Cub",
+      "p0:Gray Ogre"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      },
+      {
+       "card": "p0:Gray Ogre",
+       "pt": "2/2"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Bear Cub",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "two-counters-before-the-loss-grant-nothing",
+   "cr": [
+    "613.7c",
+    "613.1f",
+    "702.83a",
+    "113.2c"
+   ],
+   "why": "Both counters are older than Utter Insignificance: both instances are lost.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bear Cub"
+     ],
+     "hand": [
+      "Utter Insignificance",
+      "Emissary of Soulfire",
+      "Live Fast"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "mana": "WUU"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Live Fast",
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "ability": "Put an exalted counter",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "counters": {
+        "Exalted": 1
+       }
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "ability": "Put an exalted counter",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "counters": {
+        "Exalted": 2
+       }
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Utter Insignificance",
+     "targets": [
+      "p0:Bear Cub"
+     ],
+     "mana": "UU"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "pt": "1/1"
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Bear Cub"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "1/1"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Bear Cub",
+     "pt": "1/1"
+    }
+   ]
+  },
+  {
+   "name": "one-counter-after-the-loss",
+   "cr": [
+    "613.7c",
+    "613.1f",
+    "702.83a",
+    "113.2c"
+   ],
+   "why": "A counter put on after the loss is newer than it: one instance.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bear Cub"
+     ],
+     "hand": [
+      "Utter Insignificance",
+      "Emissary of Soulfire"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "mana": "WUU"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Utter Insignificance",
+     "targets": [
+      "p0:Bear Cub"
+     ],
+     "mana": "UU"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "pt": "1/1"
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "ability": "Put an exalted counter",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "counters": {
+        "Exalted": 1
+       }
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Bear Cub"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "1/1"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Bear Cub",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "third-counter-after-the-loss-restores-all-three",
+   "cr": [
+    "613.7c",
+    "613.1f",
+    "702.83a",
+    "113.2c"
+   ],
+   "why": "Two counters, the loss, then a third: all three take the third's timestamp, so three instances.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bear Cub"
+     ],
+     "hand": [
+      "Utter Insignificance",
+      "Emissary of Soulfire",
+      "Live Fast",
+      "Live Fast"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "mana": "WUU"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Live Fast",
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Live Fast#2",
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "ability": "Put an exalted counter",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "counters": {
+        "Exalted": 1
+       }
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "ability": "Put an exalted counter",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "counters": {
+        "Exalted": 2
+       }
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Utter Insignificance",
+     "targets": [
+      "p0:Bear Cub"
+     ],
+     "mana": "UU"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "pt": "1/1"
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "ability": "Put an exalted counter",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "counters": {
+        "Exalted": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Bear Cub"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 3
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "1/1"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 2
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "3/3"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "4/4"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Bear Cub",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "counter-after-the-loss-leaves-printed-exalted-lost",
+   "cr": [
+    "613.7c",
+    "613.1f",
+    "702.83a",
+    "113.2c"
+   ],
+   "why": "The counter restores its own exalted only: the Squire's printed exalted stays lost.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Akrasan Squire"
+     ],
+     "hand": [
+      "Utter Insignificance",
+      "Emissary of Soulfire"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "mana": "WUU"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Utter Insignificance",
+     "targets": [
+      "p0:Akrasan Squire"
+     ],
+     "mana": "UU"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Akrasan Squire",
+       "pt": "1/1"
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "ability": "Put an exalted counter",
+     "targets": [
+      "p0:Akrasan Squire"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Akrasan Squire",
+       "counters": {
+        "Exalted": 1
+       }
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Akrasan Squire"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Akrasan Squire",
+       "pt": "1/1"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Akrasan Squire",
+       "pt": "2/2"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Akrasan Squire",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "attacker-that-left-and-came-back-is-not-pumped",
+   "cr": [
+    "702.83a",
+    "400.7"
+   ],
+   "why": "Distinguished Conjurer exiles the lone attacker and returns it with the Emissary's exalted trigger on the stack: the Bear is a new object that isn't attacking, so the trigger gives it nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emissary of Soulfire",
+      "Distinguished Conjurer",
+      "Bear Cub"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "counters": {
+      "Emissary of Soulfire": {
+       "Exalted": 1
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Bear Cub"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Distinguished Conjurer",
+     "ability": "Exile another target creature",
+     "targets": [
+      "p0:Bear Cub"
+     ],
+     "mana": "WWWWW",
+     "expect": [
+      {
+       "stack_size": 2
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "zone": "battlefield"
+      },
+      {
+       "stack_size": 2
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Bear Cub",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "attacker-with-the-counter-that-left-and-came-back-is-not-pumped",
+   "cr": [
+    "702.83a",
+    "400.7"
+   ],
+   "why": "The same with the counter on the attacker: the trigger's source has left too.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emissary of Soulfire",
+      "Distinguished Conjurer",
+      "Bear Cub"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "counters": {
+      "Bear Cub": {
+       "Exalted": 1
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Bear Cub"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Distinguished Conjurer",
+     "ability": "Exile another target creature",
+     "targets": [
+      "p0:Bear Cub"
+     ],
+     "mana": "WWWWW",
+     "expect": [
+      {
+       "stack_size": 2
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "zone": "battlefield"
+      },
+      {
+       "stack_size": 2
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Bear Cub",
+     "pt": "2/2"
+    }
+   ]
+  }
+ ]
+}

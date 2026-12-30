@@ -1,0 +1,101 @@
+{
+ "card": "Party Thrasher",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "sacrifice-finishes-a-convoked-kicker",
+   "cr": [
+    "601.2g",
+    "702.51a",
+    "702.33a"
+   ],
+   "why": "Party Thrasher gives the exiled Burst Lightning convoke: two creatures pay {2} of its kicker {4} and the Tower sacrifices Hill Giant for the rest.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Party Thrasher",
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Party Thrasher",
+     "mana": "CR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Party Thrasher",
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Phyrexian Tower"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Sacrifice"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 16
+     }
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

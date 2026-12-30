@@ -1,0 +1,66 @@
+{
+ "card": "Burnished Hart",
+ "family": "bot-settings",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "hart-leaves-the-swamp-for-stab",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "Hart costs {3} of four lands. One land can't cast Slagstorm, but the Swamp casts Stab, so the bot's payment keeps the Swamp.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains",
+      "Swamp",
+      "Mountain"
+     ],
+     "hand": [
+      "Burnished Hart",
+      "Stab",
+      "Slagstorm"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Burnished Hart"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Stab"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Swamp",
+     "tapped": false
+    },
+    {
+     "card": "p0:Mountain",
+     "tapped": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+{
+ "card": "Aether Revolt",
+ "family": "fx-355",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "a-borrowed-source-sacrificed-for-its-own-ability",
+   "cr": [
+    "113.7a",
+    "608.2h"
+   ],
+   "why": "p0 controls p1's Mogg Fanatic and sacrifices it: the source is judged as it last existed, a source p0 controlled, and a permanent p0 controlled has left. 1 damage plus 2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt"
+     ],
+     "hand": [
+      "Act of Treason"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Mogg Fanatic"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Act of Treason",
+     "mana": "CCR",
+     "targets": [
+      "p1:Mogg Fanatic"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p1:Mogg Fanatic",
+     "ability": "deals 1 damage",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 17
+     }
+    },
+    {
+     "card": "p1:Mogg Fanatic",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "a-returned-source-is-another-object",
+   "cr": [
+    "113.7a",
+    "400.7"
+   ],
+   "why": "p1 returns the sacrificed Fanatic under their control: p0's ability still comes from the one p0 controlled, 1 plus Torbran's 2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Torbran, Thane of Red Fell",
+      "Mogg Fanatic"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Grim Return"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Fanatic",
+     "ability": "deals 1 damage",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Grim Return",
+     "mana": "CCB",
+     "targets": [
+      "p0:Mogg Fanatic"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 20,
+      "p1": 17
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-source-that-returned-and-left-again",
+   "cr": [
+    "113.7a",
+    "400.7"
+   ],
+   "why": "p1 returns the Fanatic and sacrifices it too: p0's ability still comes from the one p0 controlled.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Torbran, Thane of Red Fell",
+      "Mogg Fanatic"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Grim Return"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Fanatic",
+     "ability": "deals 1 damage",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Grim Return",
+     "mana": "CCB",
+     "targets": [
+      "p0:Mogg Fanatic"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "activate",
+     "seat": 1,
+     "card": "p0:Mogg Fanatic",
+     "ability": "deals 1 damage",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 19,
+      "p1": 17
+     }
+    }
+   ]
+  },
+  {
+   "name": "the-owners-torbran-does-not-count",
+   "cr": [
+    "113.7a",
+    "608.2h"
+   ],
+   "why": "p0's borrowed Fanatic was a source p0 controlled: its owner's Torbran adds nothing.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Act of Treason"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Torbran, Thane of Red Fell",
+      "Mogg Fanatic"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Act of Treason",
+     "mana": "CCR",
+     "targets": [
+      "p1:Mogg Fanatic"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p1:Mogg Fanatic",
+     "ability": "deals 1 damage",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 19
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "card": "Charitable Levy",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "levy-taxes-the-bestowed-aura-not-the-creature",
+   "cr": [
+    "702.103b",
+    "601.2f"
+   ],
+   "why": "{3}{W} plus {1} for a noncreature spell; as a creature {1}{W} without tax. The bestowed cast puts a collection counter on Levy.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Charitable Levy",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Nyxborn Unicorn"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WW",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nyxborn Unicorn"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WW",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nyxborn Unicorn",
+        "label": "estow"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nyxborn Unicorn",
+        "label": "estow"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Unicorn",
+     "mana": "",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    },
+    {
+     "card": "p0:Charitable Levy",
+     "counters": {
+      "COLLECTION": 1
+     }
+    },
+    {
+     "pool": {
+      "p0": ""
+     }
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

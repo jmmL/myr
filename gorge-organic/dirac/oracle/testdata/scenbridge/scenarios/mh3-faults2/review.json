@@ -1,0 +1,1079 @@
+{
+ "card": "Twilight's Call",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "two-dev-both",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: two-dev-both",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant",
+      "Runeclaw Bear"
+     ],
+     "graveyard": [
+      "Mycoloth",
+      "Thunder-Thrash Elder"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant",
+        "Runeclaw Bear"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Runeclaw Bear",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "troll-devour-none",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: troll-devour-none",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "graveyard": [
+      "Mycoloth",
+      "Golgari Grave-Troll"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": []
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Golgari Grave-Troll",
+     "pt": "2/2"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "troll-heliod",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: troll-heliod",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "graveyard": [
+      "Heliod, God of the Sun",
+      "Golgari Grave-Troll"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": []
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Golgari Grave-Troll",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "troll-heliod-after",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: troll-heliod-after",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "graveyard": [
+      "Golgari Grave-Troll",
+      "Heliod, God of the Sun"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": []
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Golgari Grave-Troll",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "steel-troll",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: steel-troll",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "graveyard": [
+      "Golgari Grave-Troll",
+      "Grizzly Bears"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": []
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Golgari Grave-Troll",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "stale-floor",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: stale-floor",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call",
+      "Thunder-Thrash Elder"
+     ],
+     "graveyard": [
+      "Mycoloth",
+      "Grizzly Bears"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thunder-Thrash Elder",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "tax-delve",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: tax-delve",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trash the Town"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Teval, Arbiter of Virtue"
+     ],
+     "graveyard": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst",
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trash the Town",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "two +1/+1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Island",
+        "Island",
+        "Island",
+        "Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "A-two-dev",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: A-two-dev",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant",
+      "Runeclaw Bear"
+     ],
+     "graveyard": [
+      "Mycoloth",
+      "Thunder-Thrash Elder"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Runeclaw Bear"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Runeclaw Bear",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Mycoloth",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "A-two-dev-land-last",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: A-two-dev-land-last",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant",
+      "Runeclaw Bear"
+     ],
+     "graveyard": [
+      "Mycoloth",
+      "Thunder-Thrash Elder",
+      "Swamp"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Runeclaw Bear"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Runeclaw Bear",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Mycoloth",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "A-dev-none-then-dev",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: A-dev-none-then-dev",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "graveyard": [
+      "Mycoloth",
+      "Thunder-Thrash Elder",
+      "Swamp"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": []
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Mycoloth",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "A-one-dev-bear-before",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: A-one-dev-bear-before",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant",
+      "Runeclaw Bear"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Mycoloth",
+      "Thunder-Thrash Elder",
+      "Swamp"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Runeclaw Bear"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Runeclaw Bear",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Mycoloth",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "A-cross-seat-owner",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: A-cross-seat-owner",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "graveyard": [
+      "Mycoloth",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Runeclaw Bear"
+     ],
+     "graveyard": [
+      "Thunder-Thrash Elder",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Runeclaw Bear"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Runeclaw Bear",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "T-delve1",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: T-delve1",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trash the Town"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Teval, Arbiter of Virtue"
+     ],
+     "graveyard": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trash the Town",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "two +1/+1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Island",
+        "Island",
+        "Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "T-delve1-mana",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: T-delve1-mana",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trash the Town"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Teval, Arbiter of Virtue"
+     ],
+     "graveyard": [
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trash the Town",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "mana": "GG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "two +1/+1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Island",
+        "Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "T-improv-mana",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: T-improv-mana",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trash the Town"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "graveyard": []
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trash the Town",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "mana": "GG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "two +1/+1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "C-visionary",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: C-visionary",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "graveyard": [
+      "Elvish Visionary",
+      "Mycoloth"
+     ],
+     "library": [
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "C-visionary-none",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: C-visionary-none",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "graveyard": [
+      "Elvish Visionary",
+      "Mycoloth"
+     ],
+     "library": [
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": []
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "C-statuary-trample",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: C-statuary-trample",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trash the Town"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Inspiring Statuary"
+     ],
+     "graveyard": []
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trash the Town",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "trample"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "C-cultivate-delve-tax",
+   "cr": [
+    "608.2c",
+    "614.12"
+   ],
+   "why": "review of the batch 2 fixes: C-cultivate-delve-tax",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Cultivate"
+     ],
+     "battlefield": [
+      "Teval, Arbiter of Virtue"
+     ],
+     "graveyard": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cultivate",
+     "targets": [],
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Island",
+        "Island",
+        "Island"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

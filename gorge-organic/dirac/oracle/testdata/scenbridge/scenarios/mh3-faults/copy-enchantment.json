@@ -1,0 +1,90 @@
+{
+ "card": "Copy Enchantment",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "a-copied-fable-stays-in-exile",
+   "cr": [
+    "712.11a",
+    "707.2"
+   ],
+   "why": "Copy Enchantment isn't double-faced: after chapter III it stays in exile.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Copy Enchantment"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Fable of the Mirror-Breaker"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copy Enchantment",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Fable of the Mirror-Breaker"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Copy Enchantment",
+     "zone": "exile"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Reflection of Kiki-Jiki"
+     },
+     "eq": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "card": "Crabomination",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "emerge-from-artifact-reduced-by-mana-value",
+   "cr": [
+    "702.119b"
+   ],
+   "why": "Jalum Tome (3) reduces {5}{B}{B} to {2}{B}{B}.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Crabomination"
+     ],
+     "battlefield": [
+      "Jalum Tome"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "BBBB",
+     "cast_mode": "emerged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Jalum Tome"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Jalum Tome",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Crabomination",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "a-plain-creature-is-no-emerge-sacrifice",
+   "cr": [
+    "702.119b"
+   ],
+   "why": "Emerge from artifact: Centaur Courser (3) can't be sacrificed for it.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Crabomination"
+     ],
+     "battlefield": [
+      "Centaur Courser"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "BBBB"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Crabomination"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "artifact-creature-yes-plain-creature-no",
+   "cr": [
+    "702.119b"
+   ],
+   "why": "Ornithopter is an artifact creature with mana value 0 and may be sacrificed; Centaur Courser may not.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Crabomination"
+     ],
+     "battlefield": [
+      "Ornithopter",
+      "Centaur Courser"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "BBBBBBB",
+     "cast_mode": "emerged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Ornithopter"
+       ]
+      }
+     ],
+     "observe": {
+      "kind": "choose",
+      "has": [
+       "Ornithopter"
+      ],
+      "not": [
+       "Centaur Courser"
+      ]
+     }
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ornithopter",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Centaur Courser",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Crabomination",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "exiles-one-card-from-each-zone-free-cast",
+   "cr": [
+    "608.2g",
+    "601.2"
+   ],
+   "why": "The top card, the only graveyard card and one of two hand cards are exiled; Grizzly Bears is cast from among them for free. (Cast for its mana cost here; emerge has its own scenarios.)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Crabomination"
+     ],
+     "battlefield": [
+      "Jalum Tome"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Grizzly Bears"
+     ],
+     "graveyard": [
+      "Lightning Bolt"
+     ],
+     "hand": [
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1"
+       ]
+      },
+      {
+       "kind": "modes",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    },
+    {
+     "card": "p1:Lightning Bolt",
+     "zone": "exile"
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "exile",
+      "name": "Island"
+     },
+     "eq": 1
+    },
+    {
+     "hand_size": {
+      "p1": 1
+     }
+    },
+    {
+     "graveyard_size": {
+      "p1": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "declining-the-free-cast",
+   "cr": [
+    "608.2g"
+   ],
+   "why": "Declined, the exiled cards stay in exile; only the top card left the library.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Crabomination"
+     ],
+     "battlefield": [
+      "Jalum Tome"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Grizzly Bears",
+      "Centaur Courser"
+     ],
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1"
+       ]
+      },
+      {
+       "kind": "modes",
+       "pick": []
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "exile",
+      "name": ""
+     },
+     "eq": 2
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Lightning Bolt",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Centaur Courser",
+     "zone": "library"
+    }
+   ]
+  }
+ ]
+}

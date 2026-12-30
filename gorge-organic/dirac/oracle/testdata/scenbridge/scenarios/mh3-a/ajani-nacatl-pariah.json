@@ -1,0 +1,756 @@
+{
+ "card": "Ajani, Nacatl Pariah",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "enters-with-a-cat-warrior",
+   "cr": [
+    "603.6a",
+    "111.4"
+   ],
+   "why": "One 2/1 white Cat Warrior token.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Ajani, Nacatl Pariah"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ajani, Nacatl Pariah",
+     "mana": "CW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ajani, Nacatl Pariah",
+     "zone": "battlefield"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Cat Warrior",
+      "token": true
+     },
+     "eq": 1
+    },
+    {
+     "card": "p0:token:Cat Warrior",
+     "pt": "2/1",
+     "colours": "W",
+     "types": [
+      "Cat",
+      "Warrior"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "another-cat-dies-flip",
+   "cr": [
+    "603.2",
+    "712.14a"
+   ],
+   "why": "Savannah Lions is a Cat: Ajani may be exiled and returns as a planeswalker with loyalty 3.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ajani, Nacatl Pariah",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ajani, Nacatl Pariah",
+     "zone": "battlefield",
+     "types": [
+      "Planeswalker"
+     ],
+     "no_types": [
+      "Creature"
+     ],
+     "counters": {
+      "LOYALTY": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "declining-the-flip",
+   "cr": [
+    "603.5"
+   ],
+   "why": "The exile is optional: declined, Ajani stays a 1/2 creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ajani, Nacatl Pariah",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Savannah Lions",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Ajani, Nacatl Pariah",
+     "zone": "battlefield",
+     "types": [
+      "Creature"
+     ],
+     "no_types": [
+      "Planeswalker"
+     ],
+     "pt": "1/2"
+    }
+   ]
+  },
+  {
+   "name": "a-dying-bear-is-no-cat",
+   "cr": [
+    "603.2"
+   ],
+   "why": "Grizzly Bears dies: no trigger, Ajani stays a creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ajani, Nacatl Pariah",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Ajani, Nacatl Pariah",
+     "types": [
+      "Creature"
+     ],
+     "no_types": [
+      "Planeswalker"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "plus-two-counters-on-your-cats-only",
+   "cr": [
+    "606.4",
+    "122.1a"
+   ],
+   "why": "+2: Savannah Lions gets a +1/+1 counter; Grizzly Bears is no Cat and the opponent's Lions is not yours.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Savannah Lions",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Ajani, Nacatl Pariah",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Savannah Lions"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ajani, Nacatl Pariah",
+     "mana": "CW"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:token:Cat Warrior"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Ajani, Nacatl Pariah",
+       "types": [
+        "Planeswalker"
+       ],
+       "counters": {
+        "LOYALTY": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ajani, Nacatl Pariah",
+     "ability": "+1/+1 counter on each Cat"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ajani, Nacatl Pariah",
+     "counters": {
+      "LOYALTY": 5
+     }
+    },
+    {
+     "card": "p0:Savannah Lions",
+     "counters": {
+      "P1P1": 1
+     },
+     "pt": "3/2"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "counters": {
+      "P1P1": 0
+     }
+    },
+    {
+     "card": "p1:Savannah Lions",
+     "counters": {
+      "P1P1": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "zero-with-another-red-permanent",
+   "cr": [
+    "603.12",
+    "606.4"
+   ],
+   "why": "0: a Cat Warrior, then with Raging Goblin on your side damage equal to your two creatures, aimed when the reflexive ability goes on the stack.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Raging Goblin"
+     ],
+     "hand": [
+      "Ajani, Nacatl Pariah",
+      "Shock"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ajani, Nacatl Pariah",
+     "mana": "CW"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:token:Cat Warrior"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Ajani, Nacatl Pariah",
+       "types": [
+        "Planeswalker"
+       ],
+       "counters": {
+        "LOYALTY": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ajani, Nacatl Pariah",
+     "ability": "Create a 2/1 white Cat Warrior"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ajani, Nacatl Pariah",
+     "counters": {
+      "LOYALTY": 3
+     }
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Cat Warrior",
+      "token": true
+     },
+     "eq": 1
+    },
+    {
+     "life": {
+      "p1": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "zero-without-another-red-permanent",
+   "cr": [
+    "603.12"
+   ],
+   "why": "0 without another red permanent: only the token. Ajani himself is red and doesn't count.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Ajani, Nacatl Pariah",
+      "Shock"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ajani, Nacatl Pariah",
+     "mana": "CW"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:token:Cat Warrior"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Ajani, Nacatl Pariah",
+       "types": [
+        "Planeswalker"
+       ],
+       "counters": {
+        "LOYALTY": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ajani, Nacatl Pariah",
+     "ability": "Create a 2/1 white Cat Warrior"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Cat Warrior",
+      "token": true
+     },
+     "eq": 1
+    },
+    {
+     "life": {
+      "p1": 20
+     }
+    },
+    {
+     "card": "p0:Ajani, Nacatl Pariah",
+     "colours": "RW"
+    }
+   ]
+  },
+  {
+   "name": "minus-four-keeps-one-of-each-type",
+   "cr": [
+    "608.2d",
+    "701.21a"
+   ],
+   "why": "-4: the opponent keeps Grizzly Bears as their creature and Ornithopter as their artifact; Savannah Lions is sacrificed, the Forest is no nonland permanent. Ajani has one loyalty left (3+2-4).",
+   "setup": {
+    "p0": {
+     "battlefield": [],
+     "hand": [
+      "Ajani, Nacatl Pariah",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Savannah Lions",
+      "Ornithopter",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ajani, Nacatl Pariah",
+     "mana": "CW"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:token:Cat Warrior"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Ajani, Nacatl Pariah",
+       "types": [
+        "Planeswalker"
+       ],
+       "counters": {
+        "LOYALTY": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ajani, Nacatl Pariah",
+     "ability": "+1/+1 counter on each Cat"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ajani, Nacatl Pariah",
+     "ability": "Each opponent chooses"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p1:Ornithopter"
+       ],
+       "seat": 1
+      },
+      {
+       "kind": "choose",
+       "pick": [
+        "p1:Grizzly Bears"
+       ],
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Ornithopter",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Savannah Lions",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Forest",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Ajani, Nacatl Pariah",
+     "zone": "battlefield",
+     "counters": {
+      "LOYALTY": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "zero-after-ajani-is-gone",
+   "cr": [
+    "113.7a",
+    "603.12"
+   ],
+   "why": "Lightning Bolt destroys Ajani with the 0 ability on the stack: the ability still makes the Cat and still deals two damage, though the card in the graveyard is front face up.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Raging Goblin"
+     ],
+     "hand": [
+      "Ajani, Nacatl Pariah",
+      "Shock",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ajani, Nacatl Pariah",
+     "mana": "CW"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:token:Cat Warrior"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Ajani, Nacatl Pariah",
+       "types": [
+        "Planeswalker"
+       ],
+       "counters": {
+        "LOYALTY": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ajani, Nacatl Pariah",
+     "ability": "Create a 2/1 white Cat Warrior"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Ajani, Nacatl Pariah"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ajani, Nacatl Pariah",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Cat Warrior",
+      "token": true
+     },
+     "eq": 1
+    },
+    {
+     "life": {
+      "p1": 18
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "card": "Gravedig",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "no-creature-card-in-the-graveyard-no-entwine",
+   "cr": [
+    "702.42a",
+    "700.2a"
+   ],
+   "why": "Entwine chooses both modes; with no creature card in your graveyard the second mode has no legal target and can't be chosen, so only the plain spell can be cast. A creature card in the opponent's graveyard doesn't count.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Gravedig"
+     ],
+     "graveyard": [
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "graveyard": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "BCCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gravedig",
+        "label": "Cast Gravedig (entwined)"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gravedig",
+        "label": "Cast Gravedig"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "with-a-creature-card-entwine-does-both",
+   "cr": [
+    "702.42a",
+    "700.2a",
+    "702.42b"
+   ],
+   "why": "With a creature card in your graveyard both modes can be chosen: a Zombie and the card back in hand.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Gravedig"
+     ],
+     "graveyard": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "BCCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gravedig",
+        "label": "Cast Gravedig (entwined)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Gravedig",
+     "targets": [
+      "p0",
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "entwined"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Zombie Token",
+      "token": true
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "hand",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ]
+}

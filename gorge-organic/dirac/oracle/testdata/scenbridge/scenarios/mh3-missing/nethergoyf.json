@@ -1,0 +1,600 @@
+{
+ "card": "Nethergoyf",
+ "family": "mh3-missing",
+ "author": "Oracle text, Scryfall rulings of 2024-06-07 + CR",
+ "scenarios": [
+  {
+   "name": "no-cards-in-the-graveyard",
+   "cr": [
+    "604.3",
+    "704.5f"
+   ],
+   "why": "No card types: 0/1, and it survives.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Nethergoyf"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nethergoyf",
+     "mana": "B"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nethergoyf",
+     "zone": "battlefield",
+     "pt": "0/1"
+    }
+   ]
+  },
+  {
+   "name": "rare-card-types-count",
+   "cr": [
+    "205.2a",
+    "604.3"
+   ],
+   "why": "Ruling 2024-06-07: battle, kindred and planeswalker count. Invasion of Zendikar (battle), Bitterblossom (kindred enchantment) and Jace Beleren (planeswalker) show four types.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nethergoyf"
+     ],
+     "graveyard": [
+      "Invasion of Zendikar",
+      "Bitterblossom",
+      "Jace Beleren"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "card": "p0:Nethergoyf",
+     "pt": "4/5"
+    }
+   ]
+  },
+  {
+   "name": "supertypes-and-subtypes-do-not-count",
+   "cr": [
+    "205.2a",
+    "205.4a"
+   ],
+   "why": "Isamaru (legendary creature - Dog) and Swamp (basic land) are two card types.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nethergoyf"
+     ],
+     "graveyard": [
+      "Isamaru, Hound of Konda",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "card": "p0:Nethergoyf",
+     "pt": "2/3"
+    }
+   ]
+  },
+  {
+   "name": "another-nethergoyf-in-the-graveyard-counts",
+   "cr": [
+    "604.3"
+   ],
+   "why": "A second Nethergoyf in the graveyard is a creature card: 1/2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nethergoyf"
+     ],
+     "graveyard": [
+      "Nethergoyf"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Nethergoyf"
+     },
+     "eq": 1
+    },
+    {
+     "card": "p0:Nethergoyf#1",
+     "pt": "1/2"
+    }
+   ]
+  },
+  {
+   "name": "exiling-more-cards-than-needed",
+   "cr": [
+    "702.138a"
+   ],
+   "why": "\"Any number\": all five other cards may be exiled, leaving a 0/1.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Nethergoyf",
+      "Ornithopter",
+      "Lightning Bolt",
+      "Swamp",
+      "Divination",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nethergoyf",
+     "mana": "BBB",
+     "cast_mode": "escape",
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Ornithopter",
+        "p0:Lightning Bolt",
+        "p0:Swamp",
+        "p0:Divination",
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nethergoyf",
+     "zone": "battlefield",
+     "pt": "0/1"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile",
+      "name": ""
+     },
+     "eq": 5
+    },
+    {
+     "graveyard_size": {
+      "p0": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "escape-costs-its-tax-too",
+   "cr": [
+    "601.2f",
+    "702.138a"
+   ],
+   "why": "Ruling 2024-06-07: increases apply. Under Sphere of Resistance three mana are too few, four are enough.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Sphere of Resistance"
+     ],
+     "graveyard": [
+      "Nethergoyf",
+      "Ornithopter",
+      "Lightning Bolt",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "BBB",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nethergoyf"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Nethergoyf"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "no-escape-on-the-opponents-turn",
+   "cr": [
+    "307.1",
+    "702.138a"
+   ],
+   "why": "Ruling 2024-06-07: escape doesn't change when the card can be cast. In the opponent's upkeep Shock is offered, the escape isn't.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Nethergoyf",
+      "Ornithopter",
+      "Lightning Bolt",
+      "Swamp"
+     ],
+     "hand": [
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "BBR"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Shock"
+     },
+     "want": true
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Nethergoyf"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "not-castable-from-the-graveyard-for-its-mana-cost",
+   "cr": [
+    "601.3",
+    "702.138a"
+   ],
+   "why": "With four types but only {B}, nothing is offered from the graveyard; with {2}{B} the escape is.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Nethergoyf",
+      "Ornithopter",
+      "Lightning Bolt",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "B",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nethergoyf"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CC"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Nethergoyf"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "escapes-a-second-time",
+   "cr": [
+    "702.138a",
+    "400.7"
+   ],
+   "why": "Ruling 2024-06-07: after it dies it can escape again, if the graveyard still shows four types.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Nethergoyf",
+      "Ornithopter",
+      "Lightning Bolt",
+      "Swamp",
+      "Divination",
+      "Memnite",
+      "Forest",
+      "Pacifism"
+     ],
+     "hand": [
+      "Murder"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nethergoyf",
+     "mana": "BBB",
+     "cast_mode": "escape",
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Ornithopter",
+        "p0:Lightning Bolt",
+        "p0:Swamp"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "CBB",
+     "targets": [
+      "p0:Nethergoyf"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nethergoyf",
+     "mana": "BBB",
+     "cast_mode": "escape",
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Divination",
+        "p0:Memnite",
+        "p0:Forest"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Memnite",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Pacifism",
+     "zone": "graveyard"
+    },
+    {
+     "stack_size": 1
+    }
+   ]
+  },
+  {
+   "name": "escaped-spell-has-mana-value-one",
+   "cr": [
+    "202.3",
+    "702.138a"
+   ],
+   "why": "Ruling 2024-06-07: the escape cost doesn't change the mana value. Mental Misstep (mana value 1) can counter it.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Nethergoyf",
+      "Ornithopter",
+      "Lightning Bolt",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Mental Misstep"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nethergoyf",
+     "mana": "BBB",
+     "cast_mode": "escape",
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Ornithopter",
+        "p0:Lightning Bolt",
+        "p0:Swamp"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Mental Misstep",
+     "mana": "U",
+     "targets": [
+      "p0:Nethergoyf"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nethergoyf",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "krrik-pays-the-black-of-escape",
+   "cr": [
+    "118.9",
+    "702.138a"
+   ],
+   "why": "K'rrik: {B} in a cost may be paid with 2 life, the escape's {2}{B} included.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "K'rrik, Son of Yawgmoth"
+     ],
+     "graveyard": [
+      "Nethergoyf",
+      "Ornithopter",
+      "Lightning Bolt",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CC"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Nethergoyf"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "a-copy-counts-its-controllers-graveyard",
+   "cr": [
+    "707.2",
+    "604.3"
+   ],
+   "why": "Clone copies the ability, not the numbers: the opponent's copy counts the opponent's graveyard.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nethergoyf"
+     ],
+     "graveyard": [
+      "Swamp"
+     ],
+     "hand": [
+      "Clone"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Nethergoyf"
+     ],
+     "graveyard": [
+      "Ornithopter",
+      "Divination"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Clone",
+     "mana": "CCCU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Nethergoyf"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nethergoyf",
+     "pt": "1/2"
+    },
+    {
+     "card": "p1:Nethergoyf",
+     "pt": "3/4"
+    },
+    {
+     "card": "p0:Clone",
+     "pt": "1/2"
+    }
+   ]
+  }
+ ]
+}

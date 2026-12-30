@@ -1,0 +1,94 @@
+{
+ "card": "Rite of Replication",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "copies-made-together-do-not-count-each-other",
+   "cr": [
+    "614.12"
+   ],
+   "why": "CR 614.12: five copies of an opponent's Master Biomancer enter together, so none counts another.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Rite of Replication"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Master Biomancer"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rite of Replication",
+     "mana": "UUUUUUUUU",
+     "targets": [
+      "p1:Master Biomancer"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Master Biomancer#1",
+     "pt": "2/4"
+    },
+    {
+     "card": "p0:token:Master Biomancer#5",
+     "pt": "2/4"
+    }
+   ]
+  },
+  {
+   "name": "your-own-original-is-counted-the-copies-are-not",
+   "cr": [
+    "614.12"
+   ],
+   "why": "CR 614.12: only the Master Biomancer already in play is counted.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Master Biomancer"
+     ],
+     "hand": [
+      "Rite of Replication"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rite of Replication",
+     "mana": "UUUUUUUUU",
+     "targets": [
+      "p0:Master Biomancer"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Master Biomancer#1",
+     "pt": "4/6"
+    },
+    {
+     "card": "p0:token:Master Biomancer#5",
+     "pt": "4/6"
+    }
+   ]
+  }
+ ]
+}

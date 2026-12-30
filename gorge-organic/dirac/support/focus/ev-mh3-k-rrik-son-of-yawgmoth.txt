@@ -1,0 +1,5 @@
+# ev-mh3-k-rrik-son-of-yawgmoth: K'rrik, Son of Yawgmoth, held back in the first 150 pairs by another card's bad game
+# pairs 150 to 299: game 37 of the first 150 names him only as a bystander: Victimize returns a
+# Corrupted Shapeshifter that one engine shows tapped while its choice is pending and the other after it (an older card)
+# replay: kfuzz -synth std-mh3 -focus dirac/support/focus/ev-mh3-k-rrik-son-of-yawgmoth.txt -seed 1 -first-pair 150 -pairs 150 -surface autopay|full -mulligans 0|1
+K'rrik, Son of Yawgmoth

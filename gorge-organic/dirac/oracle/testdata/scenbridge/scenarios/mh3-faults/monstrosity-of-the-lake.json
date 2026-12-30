@@ -1,0 +1,80 @@
+{
+ "card": "Monstrosity of the Lake",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "each-of-those-creatures-includes-the-already-tapped",
+   "cr": [
+    "122.1d",
+    "608.2c"
+   ],
+   "why": "Its text stuns each creature the opponents control, tapped before or not.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Monstrosity of the Lake"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "tapped": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Monstrosity of the Lake",
+     "mana": "UUUUU"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "tapped": true,
+     "counters": {
+      "STUN": 1
+     }
+    },
+    {
+     "card": "p1:Hill Giant",
+     "tapped": true,
+     "counters": {
+      "STUN": 1
+     }
+    }
+   ]
+  }
+ ]
+}

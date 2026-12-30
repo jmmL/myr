@@ -1,0 +1,1 @@
+{"card": "Drannith Magistrate", "family": "mh3-faults", "author": "claude", "scenarios": [{"name": "drannith-face-down", "cr": ["712.11b"], "why": "review finding", "setup": {"p0": {"hand": ["Willbender"], "library": ["Island", "Island", "Island", "Island"]}, "p1": {"battlefield": ["Drannith Magistrate"]}}, "steps": [{"op": "mana", "seat": 0, "mana": "CCC"}], "expect": []}]}

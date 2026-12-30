@@ -1,0 +1,74 @@
+{
+ "card": "Rite of Replication",
+ "scenarios": [
+  {
+   "name": "copies-made-by-a-kicked-spell-are-not-kicked",
+   "cr": [
+    "702.33d",
+    "707.2"
+   ],
+   "why": "Gnarlid Colony asks whether it was kicked itself. The five tokens a kicked Rite of Replication makes were not, so they enter without counters.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Gnarlid Colony"
+     ],
+     "hand": [
+      "Rite of Replication"
+     ],
+     "library": [
+      "Forest",
+      "Island",
+      "Swamp",
+      "Mountain",
+      "Plains",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "library": [
+      "Forest",
+      "Island",
+      "Swamp",
+      "Mountain",
+      "Plains",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UUUUUUUUU"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rite of Replication",
+     "kicked": true,
+     "targets": [
+      "p0:Gnarlid Colony"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Gnarlid Colony"
+       },
+       "eq": 6
+      },
+      {
+       "card": "p0:Gnarlid Colony#2",
+       "pt": "2/2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

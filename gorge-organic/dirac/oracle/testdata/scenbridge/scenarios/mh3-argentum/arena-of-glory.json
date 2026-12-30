@@ -1,0 +1,416 @@
+{
+ "card": "Arena of Glory",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "no-mountain-enters-tapped",
+   "cr": [
+    "614.1c"
+   ],
+   "why": "Without a Mountain it enters tapped.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Arena of Glory"
+     ],
+     "battlefield": [
+      "Plains"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Arena of Glory"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Arena of Glory",
+     "zone": "battlefield",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "mountain-enters-untapped",
+   "cr": [
+    "614.1c"
+   ],
+   "why": "With a Mountain it enters untapped.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Arena of Glory"
+     ],
+     "battlefield": [
+      "Mountain"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Arena of Glory"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Arena of Glory",
+     "zone": "battlefield",
+     "tapped": false
+    }
+   ]
+  },
+  {
+   "name": "exerted-stays-tapped-for-one-untap-step",
+   "cr": [
+    "701.43a",
+    "502.3"
+   ],
+   "why": "Exerted, it stays tapped in your next untap step and untaps in the one after.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arena of Glory"
+     ],
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Arena of Glory",
+     "mana": "R",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": true
+      }
+     ],
+     "ability_index": 1
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": true
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "exerted-twice-still-one-untap-step",
+   "cr": [
+    "701.43b"
+   ],
+   "why": "Untapped by Voyaging Satyr and exerted again in the same turn: both effects end in the same untap step.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arena of Glory",
+      "Voyaging Satyr"
+     ],
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Arena of Glory",
+     "mana": "R",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": true
+      }
+     ],
+     "ability_index": 1
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Voyaging Satyr",
+     "ability": "Untap target land",
+     "targets": [
+      "p0:Arena of Glory"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": false
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Arena of Glory",
+     "mana": "R",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": true
+      }
+     ],
+     "ability_index": 1
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": true
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "exert-expires-although-already-untapped",
+   "cr": [
+    "701.43b"
+   ],
+   "why": "Untapped by Voyaging Satyr before your next untap step: the effect ends there with nothing to do. Tapped for mana that turn, the land untaps normally in the next one.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arena of Glory",
+      "Voyaging Satyr"
+     ],
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Arena of Glory",
+     "mana": "R",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": true
+      }
+     ],
+     "ability_index": 1
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Voyaging Satyr",
+     "ability": "Untap target land",
+     "targets": [
+      "p0:Arena of Glory"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": false
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": false
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Arena of Glory",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": true
+      }
+     ],
+     "ability_index": 0
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "plain-mana-gives-no-haste",
+   "cr": [
+    "106.6"
+   ],
+   "why": "{R} from the first ability pays for Grizzly Bears: no haste.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arena of Glory"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Arena of Glory",
+     "ability_index": 0
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "G"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "no_keywords": [
+      "Haste"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "exert-mana-gives-haste",
+   "cr": [
+    "106.6",
+    "701.43a"
+   ],
+   "why": "{R} from the exert ability pays for Grizzly Bears: haste.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arena of Glory"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Arena of Glory",
+     "mana": "R",
+     "expect": [
+      {
+       "card": "p0:Arena of Glory",
+       "tapped": true
+      }
+     ],
+     "ability_index": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "G"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "keywords": [
+      "Haste"
+     ]
+    }
+   ]
+  }
+ ]
+}

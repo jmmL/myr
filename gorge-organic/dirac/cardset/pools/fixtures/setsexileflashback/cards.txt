@@ -1,0 +1,12 @@
+# a flashback card first cast from exile and then flashed back the same turn
+# (dirac/oracle sets_exile_flashback_test.go TestSetsExileThenFlashback):
+# Party Thrasher exiles the top two cards and lets one be played, and grants
+# convoke to noncreature spells cast from exile only; the graveyard cast that
+# follows must not read the first cast's exile origin (exp 281)
+Party Thrasher
+Eviscerator's Insight
+Retrofitted Transmogrant
+Ornithopter
+Grizzly Bears
+Swamp
+Mountain

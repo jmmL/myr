@@ -1,0 +1,591 @@
+{
+ "card": "Eaten Alive",
+ "family": "mh3-faults",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "three-artifacts",
+   "cr": [
+    "601.2h",
+    "702.126a"
+   ],
+   "why": "{3}{B}{B}: BB floats, three artifacts pay {3}",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Grizzly Bears",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic",
+      "Tormod's Crypt"
+     ],
+     "hand": [
+      "Eaten Alive"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Eaten Alive",
+     "mana": "BB",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "{3}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone",
+        "p0:Fountain of Youth",
+        "p0:Darksteel Relic"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ],
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "three-artifacts-no-creature",
+   "cr": [
+    "601.2h",
+    "702.126a"
+   ],
+   "why": "the same with nothing to sacrifice: {3}{B} is the only additional cost",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic",
+      "Tormod's Crypt"
+     ],
+     "hand": [
+      "Eaten Alive"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Eaten Alive",
+     "mana": "BB",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "{3}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone",
+        "p0:Fountain of Youth",
+        "p0:Darksteel Relic"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ],
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "one-artifact-and-tower",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "one artifact and the Tower's sacrifice pay {3}",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Phyrexian Tower",
+      "Grizzly Bears",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic",
+      "Tormod's Crypt"
+     ],
+     "hand": [
+      "Eaten Alive"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Eaten Alive",
+     "mana": "BB",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "{3}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Phyrexian Tower"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Sacrifice"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ],
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "two-artifacts-and-tower-tap",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "two artifacts and the Tower's {C} pay {3}",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Phyrexian Tower",
+      "Grizzly Bears",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic",
+      "Tormod's Crypt"
+     ],
+     "hand": [
+      "Eaten Alive"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Eaten Alive",
+     "mana": "BB",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "{3}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone",
+        "p0:Fountain of Youth"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Phyrexian Tower"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ],
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "diamond-makes-the-black",
+   "cr": [
+    "601.2h",
+    "702.126a"
+   ],
+   "why": "one {B} floats: Charcoal Diamond must make the other, the other artifacts pay {3}",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Grizzly Bears",
+      "Charcoal Diamond",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic"
+     ],
+     "hand": [
+      "Eaten Alive"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Eaten Alive",
+     "mana": "B",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "{3}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone",
+        "p0:Fountain of Youth",
+        "p0:Darksteel Relic"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Charcoal Diamond"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ],
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "sacrifice-part-still-works",
+   "cr": [
+    "601.2h"
+   ],
+   "why": "sacrificing the creature costs {B} alone",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Grizzly Bears",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic",
+      "Tormod's Crypt"
+     ],
+     "hand": [
+      "Eaten Alive"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Eaten Alive",
+     "mana": "B",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "acrifice"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ],
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "the-tower-takes-an-artifact-creature",
+   "cr": [
+    "601.2b",
+    "601.2f-h",
+    "702.126a"
+   ],
+   "why": "{3}{B}{B}, {B} floats: two relics tap, Phyrexian Tower sacrifices Ornithopter for {B}{B}",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Phyrexian Tower",
+      "Ornithopter",
+      "Millstone",
+      "Fountain of Youth"
+     ],
+     "hand": [
+      "Eaten Alive"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Eaten Alive",
+     "mana": "B",
+     "targets": [
+      "p1:Craw Wurm"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "{3}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone",
+        "p0:Fountain of Youth"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Phyrexian Tower"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Sacrifice"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ornithopter",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

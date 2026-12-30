@@ -1,0 +1,192 @@
+{
+ "card": "Disa the Restless",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "milled-lhurgoyf-enters",
+   "cr": [
+    "603.2",
+    "701.17a"
+   ],
+   "why": "Tome Scour mills Tarmogoyf from your library: it enters. Barrowgoyf, in the graveyard already, stays.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Barrowgoyf"
+     ],
+     "library_top": [
+      "Tarmogoyf"
+     ],
+     "hand": [
+      "Disa the Restless",
+      "Tome Scour"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Disa the Restless",
+     "mana": "CCBRG"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Barrowgoyf",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Tome Scour",
+     "mana": "U",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Tarmogoyf",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Barrowgoyf",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "combat-damage-creates-one-tarmogoyf",
+   "cr": [
+    "603.2c",
+    "707.2"
+   ],
+   "why": "Two creatures deal combat damage to the player at once: one Tarmogoyf token.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Disa the Restless",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Disa the Restless",
+      "p0:Grizzly Bears"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "end-combat"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Tarmogoyf"
+     },
+     "eq": 1
+    },
+    {
+     "life": {
+      "p1": 13
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-lhurgoyf-that-dies-stays-in-the-graveyard",
+   "cr": [
+    "603.2"
+   ],
+   "why": "From the battlefield does not count: Tarmogoyf (0/1 in play with empty graveyards) dies to Shock and stays.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Disa the Restless",
+      "Tarmogoyf"
+     ],
+     "hand": [
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Tarmogoyf"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Tarmogoyf",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "a-milled-card-that-is-no-lhurgoyf-stays",
+   "cr": [
+    "603.2"
+   ],
+   "why": "The control: Grizzly Bears milled the same way stays.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Disa the Restless"
+     ],
+     "library_top": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Tome Scour"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Tome Scour",
+     "mana": "U",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

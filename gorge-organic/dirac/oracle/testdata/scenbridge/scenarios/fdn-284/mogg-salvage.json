@@ -1,0 +1,53 @@
+{
+ "card": "Mogg Salvage",
+ "family": "cost-modifier",
+ "oracle_sha": "1c1f44aff9d1",
+ "author": "Oracle + CR only",
+ "scenarios": [
+  {
+   "name": "condition-true-cast-without-paying",
+   "cr": [
+    "118.9",
+    "118.9b",
+    "601.2b"
+   ],
+   "why": "An opponent controls an Island (seat 1) and seat 0 controls a Mountain, so the condition holds and Mogg Salvage may be cast without paying its mana cost: with an empty pool it still resolves and destroys the artifact.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Mogg Salvage"
+     ],
+     "battlefield": [
+      "Mountain"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Island",
+      "Sol Ring"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Mogg Salvage",
+     "targets": [
+      "p1:Sol Ring"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Sol Ring",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ],
+ "source": "gorge-compliance scenarios/oracle/cost-modifier/mogg-salvage.json (exp 284 fix regression; see dirac/docs/scenario-bridge.md)"
+}

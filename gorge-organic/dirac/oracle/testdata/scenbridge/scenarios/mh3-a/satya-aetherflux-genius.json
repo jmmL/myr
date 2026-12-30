@@ -1,0 +1,280 @@
+{
+ "card": "Satya, Aetherflux Genius",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "attack-alone-still-gives-energy",
+   "cr": [
+    "115.6",
+    "122.1"
+   ],
+   "why": "No other creature to copy: you still get two energy, enough for Bespoke Battlewagon's two-energy ability and not for its three-energy one.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Bespoke Battlewagon"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Tap target creature"
+     },
+     "want": true
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Draw a card"
+     },
+     "want": false
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "",
+      "token": true
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "pay-energy-keeps-the-token",
+   "cr": [
+    "603.7",
+    "118.12",
+    "107.14"
+   ],
+   "why": "The copy has mana value 2 and the attack gave two energy: paying it keeps the token.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 2
+      }
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "declining-sacrifices-the-token",
+   "cr": [
+    "603.7",
+    "118.12",
+    "107.14"
+   ],
+   "why": "The controller may decline to pay: the token is sacrificed, the original stays.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 1
+      }
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Don't pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "too-little-energy-sacrifices-the-token",
+   "cr": [
+    "603.7",
+    "118.12",
+    "107.14"
+   ],
+   "why": "Hill Giant's mana value is 4, two energy can't pay it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Hill Giant"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Hill Giant"
+       },
+       "eq": 1
+      }
+     ],
+     "answers": []
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

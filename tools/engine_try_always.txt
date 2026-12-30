@@ -1,0 +1,3 @@
+# Go tests that tools/engine_try.py runs for every change: faults that got past the checks once.
+# One a line: <package> <test>  # the fault. Only tests of a few seconds. A board in the engine's scenario suite needs no line: all boards always run.
+./dirac/oracle/offerfuzz TestSavedFaultsStayFixed  # offered plays that crashed, stopped or were taken back; add a board to its testdata/faults.jsonl (Join the second MH3 merge, 27 Dec)

@@ -1,0 +1,488 @@
+{
+ "card": "Expressive Iteration",
+ "family": "mh3-faults",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "hand-bottom-exile-and-play-the-land",
+   "cr": [
+    "608.2c",
+    "305.1"
+   ],
+   "why": "Bears to hand, Hill Giant to the bottom, Mountain exiled and played this turn. Forest, the fourth card, is untouched and drawn next turn.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Expressive Iteration"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Mountain",
+      "Hill Giant",
+      "Forest",
+      "Swamp"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expressive Iteration",
+     "mana": "UR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Grizzly Bears",
+       "zone": "hand"
+      },
+      {
+       "card": "p0:Hill Giant",
+       "zone": "library"
+      },
+      {
+       "card": "p0:Mountain",
+       "zone": "exile"
+      },
+      {
+       "hand_size": {
+        "p0": 1
+       }
+      }
+     ]
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Mountain",
+     "expect": [
+      {
+       "card": "p0:Mountain",
+       "zone": "battlefield"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Forest",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Swamp",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Expressive Iteration",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "exiled-spell-costs-its-mana-this-turn-only",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "Bears exiled: not free, castable for {1}{G} this turn, not next turn.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Expressive Iteration"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Mountain",
+      "Hill Giant",
+      "Forest",
+      "Swamp"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expressive Iteration",
+     "mana": "UR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Mountain"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G",
+     "expect": [
+      {
+       "card": "p0:Grizzly Bears",
+       "zone": "exile"
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "exiled-spell-cast",
+   "cr": [
+    "601.3"
+   ],
+   "why": "Bears cast from exile.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Expressive Iteration"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Mountain",
+      "Hill Giant",
+      "Forest",
+      "Swamp"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expressive Iteration",
+     "mana": "UR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Mountain"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Mountain",
+     "zone": "library"
+    }
+   ]
+  },
+  {
+   "name": "exiled-land-needs-a-land-drop",
+   "cr": [
+    "305.2"
+   ],
+   "why": "A land was already played: the exiled Mountain can't be.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Expressive Iteration",
+      "Island"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Mountain",
+      "Hill Giant",
+      "Forest",
+      "Swamp"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Island"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expressive Iteration",
+     "mana": "UR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "play",
+        "card": "p0:Mountain"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Mountain",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "two-cards-in-the-library",
+   "cr": [
+    "609.3"
+   ],
+   "why": "Ruling: with two cards one goes to hand, one to the bottom, none is exiled.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Expressive Iteration",
+      "Leveler",
+      "Memory's Journey"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Leveler",
+     "mana": "CCCCC"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "library",
+        "name": ""
+       },
+       "eq": 0
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Memory's Journey",
+     "mana": "UU",
+     "targets": [
+      "p0",
+      "p0:Grizzly Bears",
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "library",
+        "name": ""
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expressive Iteration",
+     "mana": "UR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "library",
+        "name": ""
+       },
+       "eq": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "library"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile",
+      "name": "Grizzly Bears"
+     },
+     "eq": 0
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile",
+      "name": "Hill Giant"
+     },
+     "eq": 0
+    }
+   ]
+  }
+ ]
+}

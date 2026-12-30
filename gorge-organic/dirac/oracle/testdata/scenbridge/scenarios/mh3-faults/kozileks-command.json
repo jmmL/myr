@@ -1,0 +1,298 @@
+{
+ "card": "Kozilek's Command",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "a-land-dredged-back-first-stays-in-hand",
+   "cr": [
+    "400.7",
+    "608.2b"
+   ],
+   "why": "Dredged back before the exile, the land is a new object.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Necrobloom"
+     ],
+     "hand": [
+      "Kozilek's Command"
+     ],
+     "graveyard": [
+      "Forest",
+      "Island"
+     ],
+     "library_top": [
+      "Hill Giant",
+      "Hill Giant",
+      "Hill Giant",
+      "Hill Giant",
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kozilek's Command",
+     "mana": "CCC",
+     "targets": [
+      "p0",
+      "p0:Forest"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "scries",
+        "from graveyards"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "dredge"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Forest",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "both",
+   "cr": [
+    "400.7",
+    "608.2b"
+   ],
+   "why": "Dredged back before the exile, the land is a new object.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Necrobloom"
+     ],
+     "hand": [
+      "Kozilek's Command"
+     ],
+     "graveyard": [
+      "Forest",
+      "Island"
+     ],
+     "library_top": [
+      "Hill Giant",
+      "Hill Giant",
+      "Hill Giant",
+      "Hill Giant",
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kozilek's Command",
+     "mana": "CCCC",
+     "targets": [
+      "p0",
+      "p0:Forest",
+      "p0:Island"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "scries",
+        "from graveyards"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "dredge"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Forest",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "a-free-cast-has-no-creature-to-exile",
+   "cr": [
+    "700.2a",
+    "601.2b",
+    "107.3b"
+   ],
+   "why": "Cast free, X is 0, and no creature has mana value 0.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Omniscience",
+      "Sanguine Syphoner"
+     ],
+     "hand": [
+      "Kozilek's Command"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kozilek's Command",
+     "targets": [
+      "p0"
+     ],
+     "observe": {
+      "kind": "modes",
+      "has": [
+       "from graveyards",
+       "scries"
+      ],
+      "not": [
+       "creature with mana value"
+      ]
+     },
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "scries",
+        "from graveyards"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Kozilek's Command",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "two-mana-pays-only-x-zero",
+   "cr": [
+    "700.2a",
+    "601.2b",
+    "107.3b"
+   ],
+   "why": "Two mana leaves X at 0, below the only creature.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Kozilek's Command"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kozilek's Command",
+     "targets": [
+      "p0"
+     ],
+     "observe": {
+      "kind": "modes",
+      "has": [
+       "from graveyards",
+       "scries"
+      ],
+      "not": [
+       "creature with mana value"
+      ]
+     },
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "scries",
+        "from graveyards"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "0"
+       ]
+      }
+     ],
+     "mana": "CC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Kozilek's Command",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

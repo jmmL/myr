@@ -1,0 +1,72 @@
+{
+ "card": "Coram, the Undertaker",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "attack-mills-and-power-follows",
+   "cr": [
+    "611.3a",
+    "613.4c",
+    "701.17a"
+   ],
+   "why": "2/5 with Grizzly Bears in a graveyard. Attacking mills a card from each player, and the opponent's Hill Giant makes it 3/5.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Coram, the Undertaker"
+     ],
+     "graveyard": [
+      "Grizzly Bears"
+     ],
+     "library_top": [
+      "Island"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "card": "p0:Coram, the Undertaker",
+       "pt": "2/5"
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Coram, the Undertaker"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Island",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Coram, the Undertaker",
+     "pt": "3/5"
+    }
+   ]
+  }
+ ]
+}

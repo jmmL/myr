@@ -1,0 +1,250 @@
+{
+ "card": "Devourer of Destiny",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "cast-trigger-exiles-a-colored-permanent",
+   "cr": [
+    "601.2i",
+    "105.2"
+   ],
+   "why": "Cast for {5}{C}{C}: target permanent that is one or more colors is exiled. Ornithopter is colorless and is no target.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Devourer of Destiny"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Devourer of Destiny",
+     "mana": "CCCCCCC",
+     "targets": [
+      "p1:Grizzly Bears"
+     ],
+     "observe": {
+      "kind": "target",
+      "has": [
+       "Grizzly Bears"
+      ],
+      "not": [
+       "Ornithopter"
+      ]
+     }
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Devourer of Destiny",
+     "zone": "battlefield"
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "no"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "revealed-keep-one-exile-three",
+   "cr": [
+    "103.6",
+    "603.7"
+   ],
+   "why": "Revealed from the opening hand: at your first upkeep Forest is put back on top and the other three are exiled. Forest is the next card drawn; Devourer stays in hand.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Devourer of Destiny"
+     ],
+     "library_top": [
+      "Island",
+      "Swamp",
+      "Forest",
+      "Plains"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Forest",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Swamp",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Plains",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Devourer of Destiny",
+     "zone": "hand"
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "yes"
+     ]
+    },
+    {
+     "kind": "any",
+     "pick": [
+      "p0:Forest"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "revealed-keep-none",
+   "cr": [
+    "103.6",
+    "603.7"
+   ],
+   "why": "Revealed, none put back: all four are exiled.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Devourer of Destiny"
+     ],
+     "library_top": [
+      "Island",
+      "Swamp",
+      "Forest",
+      "Plains"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "card": "p0:Island",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Swamp",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Forest",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Plains",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Devourer of Destiny",
+     "zone": "hand"
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "yes"
+     ]
+    },
+    {
+     "kind": "any",
+     "pick": []
+    }
+   ]
+  },
+  {
+   "name": "not-revealed",
+   "cr": [
+    "103.6",
+    "603.7"
+   ],
+   "why": "Not revealed: the library is untouched.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Devourer of Destiny"
+     ],
+     "library_top": [
+      "Island",
+      "Swamp",
+      "Forest",
+      "Plains"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "card": "p0:Island",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Swamp",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Forest",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Plains",
+     "zone": "library"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile",
+      "name": ""
+     },
+     "eq": 0
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "no"
+     ]
+    }
+   ]
+  }
+ ]
+}

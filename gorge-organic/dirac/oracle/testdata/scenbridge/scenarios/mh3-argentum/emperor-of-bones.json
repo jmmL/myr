@@ -1,0 +1,249 @@
+{
+ "card": "Emperor of Bones",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "adapt-reanimates-until-the-end-step",
+   "cr": [
+    "701.46a",
+    "122.1h",
+    "603.7"
+   ],
+   "why": "Centaur Courser is exiled at the beginning of combat. Adapt 2 puts it onto the battlefield on your side with a finality counter and haste; at the end step it is sacrificed and, for the counter, exiled.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emperor of Bones"
+     ]
+    },
+    "p1": {
+     "graveyard": [
+      "Centaur Courser"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "begin-combat",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Centaur Courser"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Centaur Courser",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emperor of Bones",
+     "ability": "",
+     "mana": "BB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0",
+     "expect": [
+      {
+       "card": "p0:Emperor of Bones",
+       "pt": "4/4",
+       "counters": {
+        "P1P1": 2
+       }
+      },
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Centaur Courser"
+       },
+       "eq": 1
+      },
+      {
+       "card": "p1:Centaur Courser",
+       "zone": "battlefield",
+       "counters": {
+        "FINALITY": 1
+       },
+       "keywords": [
+        "Haste"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Centaur Courser",
+     "zone": "exile"
+    },
+    {
+     "graveyard_size": {
+      "p1": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-noncreature-card-stays-in-exile",
+   "cr": [
+    "603.2"
+   ],
+   "why": "Lightning Bolt is exiled and is no creature card: it stays in exile.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emperor of Bones"
+     ]
+    },
+    "p1": {
+     "graveyard": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "begin-combat",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Lightning Bolt"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Lightning Bolt",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emperor of Bones",
+     "ability": "",
+     "mana": "BB"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Emperor of Bones",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p1:Lightning Bolt",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "adapt-with-a-counter-does-nothing",
+   "cr": [
+    "701.46a"
+   ],
+   "why": "A +1/+1 counter is there already: adapt adds none, and Centaur Courser stays in exile.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emperor of Bones"
+     ],
+     "counters": {
+      "Emperor of Bones": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {
+     "graveyard": [
+      "Centaur Courser"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "begin-combat",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Centaur Courser"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Centaur Courser",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emperor of Bones",
+     "ability": "",
+     "mana": "BB"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Emperor of Bones",
+     "pt": "3/3",
+     "counters": {
+      "P1P1": 1
+     }
+    },
+    {
+     "card": "p1:Centaur Courser",
+     "zone": "exile"
+    }
+   ]
+  }
+ ]
+}

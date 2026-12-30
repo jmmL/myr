@@ -1,0 +1,95 @@
+{
+ "card": "Reckless Impulse",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "exiled-pathway-can-be-played-as-its-other-face",
+   "cr": [
+    "712.9"
+   ],
+   "why": "CR 712.9: a player playing a modal double-faced card chooses a face.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Reckless Impulse"
+     ],
+     "library_top": [
+      "Branchloft Pathway",
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reckless Impulse",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "play",
+        "card": "p0:Branchloft Pathway",
+        "label": "Boulderloft"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "exiled-pathway-can-be-played-as-its-front",
+   "cr": [
+    "712.9"
+   ],
+   "why": "CR 712.9.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Reckless Impulse"
+     ],
+     "library_top": [
+      "Branchloft Pathway",
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reckless Impulse",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Branchloft Pathway"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Branchloft Pathway",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

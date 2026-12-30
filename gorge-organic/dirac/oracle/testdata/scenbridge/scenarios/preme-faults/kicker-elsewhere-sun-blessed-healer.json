@@ -1,0 +1,102 @@
+{
+ "card": "Sun-Blessed Healer",
+ "scenarios": [
+  {
+   "name": "kicked-from-exile-returns-the-card",
+   "cr": [
+    "118.8",
+    "702.33a"
+   ],
+   "why": "The enters trigger sees the kicked cast from exile.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Sun-Blessed Healer",
+      "Forest",
+      "Forest"
+     ],
+     "graveyard": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "CCR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CWC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Sun-Blessed Healer"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Sun-Blessed Healer",
+        "label": "Cast Sun-Blessed Healer (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Sun-Blessed Healer",
+        "label": "Cast Sun-Blessed Healer (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Sun-Blessed Healer",
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Sun-Blessed Healer",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

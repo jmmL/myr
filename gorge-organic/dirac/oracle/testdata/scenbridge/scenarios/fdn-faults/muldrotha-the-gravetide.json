@@ -1,0 +1,542 @@
+{
+ "card": "Muldrotha, the Gravetide",
+ "family": "fdn-text",
+ "author": "claude",
+ "covers": {
+  "an-artifact-creature-first-as-the-artifact-then-a-creature": [
+   "Muldrotha, the Gravetide/1"
+  ],
+  "an-artifact-creature-first-as-the-creature-then-an-artifact": [
+   "Muldrotha, the Gravetide/1"
+  ],
+  "two-permissions-are-offered-in-the-same-order": [
+   "Muldrotha, the Gravetide/1"
+  ],
+  "bestowed-from-the-graveyard": [
+   "Muldrotha, the Gravetide/1"
+  ],
+  "bestow-uses-the-enchantment-permission": [
+   "Muldrotha, the Gravetide/1"
+  ],
+  "m-phoenix-lands-idle": [
+   "Muldrotha, the Gravetide/1"
+  ],
+  "lotus-two-mana": [
+   "Muldrotha, the Gravetide/1"
+  ],
+  "artifact-creature-kicked-beside-two-permissions": [
+   "Muldrotha, the Gravetide/1"
+  ],
+  "artifact-creature-as-the-artifact-beside-its-kicked-cast": [
+   "Muldrotha, the Gravetide/1"
+  ]
+ },
+ "scenarios": [
+  {
+   "name": "an-artifact-creature-first-as-the-artifact-then-a-creature",
+   "cr": [
+    "110.4"
+   ],
+   "why": "Ruling: you choose the type, so Ornithopter can be the artifact and Bears the creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest",
+      "Forest",
+      "Muldrotha, the Gravetide"
+     ],
+     "graveyard": [
+      "Ornithopter",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ornithopter",
+     "mana": "",
+     "cast_mode": "(Artifact)"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ornithopter",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "an-artifact-creature-first-as-the-creature-then-an-artifact",
+   "cr": [
+    "110.4"
+   ],
+   "why": "The same card as the creature leaves the artifact permission.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest",
+      "Forest",
+      "Muldrotha, the Gravetide"
+     ],
+     "graveyard": [
+      "Ornithopter",
+      "Sol Ring"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ornithopter",
+     "mana": "",
+     "cast_mode": "(Creature)"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Sol Ring",
+     "mana": "G"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ornithopter",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Sol Ring",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "two-permissions-are-offered-in-the-same-order",
+   "cr": [
+    "605.3a"
+   ],
+   "why": "Both engines list the permissions for one card in the same order.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ornithopter",
+      "Karador, Ghost Chieftain",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ],
+     "hand": [
+      "Unsummon",
+      "Unsummon",
+      "Muldrotha, the Gravetide"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Runeclaw Bear"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Muldrotha, the Gravetide",
+     "mana": "BGUGGG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG",
+     "cast_mode": "(Creature)"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon#2",
+     "mana": "U",
+     "targets": [
+      "p0:Karador, Ghost Chieftain"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Karador, Ghost Chieftain",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Runeclaw Bear",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "bestowed-from-the-graveyard",
+   "cr": [
+    "702.103a",
+    "118.9"
+   ],
+   "why": "Rulings: an alternative cost may be paid, and a card cast with bestow is an enchantment spell: after a creature, Nyxborn Rollicker bestowed on it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Muldrotha, the Gravetide"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Nyxborn Rollicker"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Rollicker",
+     "mana": "RC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "3/3"
+    },
+    {
+     "card": "p0:Nyxborn Rollicker",
+     "zone": "battlefield",
+     "types": [
+      "Aura"
+     ],
+     "no_types": [
+      "Creature"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bestow-uses-the-enchantment-permission",
+   "cr": [
+    "702.103a",
+    "118.9"
+   ],
+   "why": "The bestowed cast spends the enchantment permission: no second enchantment this turn.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Muldrotha, the Gravetide"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Nyxborn Rollicker",
+      "Anthem of Champions"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Rollicker",
+     "mana": "RC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GW",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Anthem of Champions"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "3/3"
+    },
+    {
+     "card": "p0:Nyxborn Rollicker",
+     "zone": "battlefield",
+     "types": [
+      "Aura"
+     ],
+     "no_types": [
+      "Creature"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "m-phoenix-lands-idle",
+   "cr": [
+    "601.2a"
+   ],
+   "why": "probe",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Muldrotha, the Gravetide",
+      "Grizzly Bears",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain"
+     ],
+     "graveyard": [
+      "Detective's Phoenix",
+      "Griptide",
+      "Griptide"
+     ],
+     "hand": []
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Detective's Phoenix",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "lotus-two-mana",
+   "cr": [
+    "601.2a"
+   ],
+   "why": "probe",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Muldrotha, the Gravetide",
+      "Muldrotha, the Gravetide",
+      "Mirror Gallery"
+     ],
+     "graveyard": [
+      "Lotus Bloom"
+     ],
+     "hand": []
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Lotus Bloom"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "artifact-creature-kicked-beside-two-permissions",
+   "cr": [
+    "601.2b",
+    "702.33a"
+   ],
+   "why": "The kicked cast is neither of the two plain ones, one a permission.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest",
+      "Forest",
+      "Muldrotha, the Gravetide"
+     ],
+     "graveyard": [
+      "Skyclave Sentinel",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Skyclave Sentinel",
+     "mana": "CCCCCCC",
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Skyclave Sentinel",
+     "zone": "battlefield",
+     "pt": "4/5"
+    }
+   ]
+  },
+  {
+   "name": "artifact-creature-as-the-artifact-beside-its-kicked-cast",
+   "cr": [
+    "601.2b",
+    "702.33a"
+   ],
+   "why": "With the kicker payable too, the plain cast as the artifact leaves the creature permission for Bears.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest",
+      "Forest",
+      "Muldrotha, the Gravetide"
+     ],
+     "graveyard": [
+      "Skyclave Sentinel",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Skyclave Sentinel",
+     "mana": "CCCCCCC",
+     "cast_mode": "(Artifact)"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Skyclave Sentinel",
+     "zone": "battlefield",
+     "pt": "2/3"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

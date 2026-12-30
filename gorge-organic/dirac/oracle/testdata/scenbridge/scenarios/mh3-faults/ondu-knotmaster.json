@@ -1,0 +1,1930 @@
+{
+ "card": "Ondu Knotmaster",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "glimpse-throw-a-line-then-knotmaster",
+   "cr": [
+    "715.3d"
+   ],
+   "why": "Adventure from exile, then the creature from exile.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Ondu Knotmaster",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ondu Knotmaster",
+     "mana": "WB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "adventure_alt"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Grizzly Bears",
+       "pt": "4/4",
+       "counters": {
+        "P1P1": 2
+       }
+      },
+      {
+       "card": "p0:Ondu Knotmaster",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ondu Knotmaster",
+     "mana": "WBCC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ondu Knotmaster",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Ondu Knotmaster",
+     "pt": "2/2"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "glimpse-main-half-still-castable",
+   "cr": [
+    "715.3"
+   ],
+   "why": "The ordinary creature cast is still there.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Ondu Knotmaster",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ondu Knotmaster",
+     "mana": "WBCC",
+     "cast_mode": "mayplay"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ondu Knotmaster",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "glimpse-wrong-colours",
+   "cr": [
+    "601.2h"
+   ],
+   "why": "Only white mana: no.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Ondu Knotmaster",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WW",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Ondu Knotmaster"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "B",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Ondu Knotmaster"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "glimpse-no-creature-no-throw",
+   "cr": [
+    "601.2c"
+   ],
+   "why": "No target, two mana: no cast.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Ondu Knotmaster",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WB",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Ondu Knotmaster"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "countered-adventure-goes-to-graveyard",
+   "cr": [
+    "715.3d"
+   ],
+   "why": "Countered: graveyard, not on an adventure.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Ondu Knotmaster",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Counterspell"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ondu Knotmaster",
+     "mana": "WB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "adventure_alt"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Counterspell",
+     "mana": "UU",
+     "targets": [
+      "p0:Ondu Knotmaster"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ondu Knotmaster",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "eladamri-no-throw-a-line",
+   "cr": [
+    "715.3a"
+   ],
+   "why": "Not a creature spell.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Eladamri, Korvecdal"
+     ],
+     "library_top": [
+      "Ondu Knotmaster"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WB",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Ondu Knotmaster"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Ondu Knotmaster"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "laelia-main2",
+   "cr": [
+    "715.3"
+   ],
+   "why": "In combat no, second main phase yes.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Laelia, the Blade Reforged",
+      "Grizzly Bears"
+     ],
+     "library_top": [
+      "Ondu Knotmaster"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Laelia, the Blade Reforged"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WB",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Ondu Knotmaster"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ondu Knotmaster",
+     "mana": "WB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "adventure_alt"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "insight-then-creature-is-mine",
+   "cr": [
+    "715.3d"
+   ],
+   "why": "I control the Adventure, so I may cast the creature later; any-type mana for the Adventure.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Bloodsoaked Insight"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Ondu Knotmaster",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "BBBBBBB",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Ondu Knotmaster",
+     "mana": "GG",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "adventure_alt"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Grizzly Bears",
+       "pt": "4/4",
+       "counters": {
+        "P1P1": 2
+       }
+      },
+      {
+       "card": "p1:Ondu Knotmaster",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WBCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Ondu Knotmaster"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Ondu Knotmaster"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Ondu Knotmaster"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "insight-then-not-the-owner",
+   "cr": [
+    "715.3d"
+   ],
+   "why": "The opponent, though the owner, may not cast it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Bloodsoaked Insight"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Ondu Knotmaster",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "BBBBBBB",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Ondu Knotmaster",
+     "mana": "WB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "adventure_alt"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "WBCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 1,
+        "kind": "cast",
+        "card": "p1:Ondu Knotmaster"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "raptor-two-energy-throw-a-line",
+   "cr": [
+    "715.3a"
+   ],
+   "why": "Mana value 2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Amped Raptor"
+     ],
+     "library_top": [
+      "Ondu Knotmaster"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amped Raptor",
+     "mana": "RC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p0:Ondu Knotmaster",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "raptor-throw-a-line-then-creature",
+   "cr": [
+    "715.3d"
+   ],
+   "why": "Then the creature from exile.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Amped Raptor"
+     ],
+     "library_top": [
+      "Ondu Knotmaster"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amped Raptor",
+     "mana": "RC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ondu Knotmaster",
+     "mana": "WBCC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p0:Ondu Knotmaster",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "raptor-four-energy-creature",
+   "cr": [
+    "715.3"
+   ],
+   "why": "Creature chosen.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Amped Raptor"
+     ],
+     "library_top": [
+      "Ondu Knotmaster"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amped Raptor",
+     "mana": "RC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Cast Ondu Knotmaster"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ondu Knotmaster",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "cascade-throw-a-line",
+   "cr": [
+    "702.85a"
+   ],
+   "why": "",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Ondu Knotmaster"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "GGCCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Throw a Line"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p0:Ondu Knotmaster",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "cascade-creature",
+   "cr": [
+    "702.85a"
+   ],
+   "why": "",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Ondu Knotmaster"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "GGCCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Cast Ondu Knotmaster"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ondu Knotmaster",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "cascade-no-target-creature-only",
+   "cr": [
+    "601.2c"
+   ],
+   "why": "No creature: no question.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Ondu Knotmaster"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "GGCCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ondu Knotmaster",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "crabomination-throw-a-line",
+   "cr": [
+    "715.3"
+   ],
+   "why": "",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Crabomination"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Ondu Knotmaster"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "BBCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Throw a Line"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p1:Ondu Knotmaster",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "crabomination-then-creature-is-the-casters",
+   "cr": [
+    "715.3d"
+   ],
+   "why": "",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Crabomination"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Ondu Knotmaster"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "BBCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Throw a Line"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Ondu Knotmaster",
+     "mana": "WBCC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Ondu Knotmaster"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "vizier-pays-for-an-opponents-knotmaster",
+   "cr": [
+    "715.3d",
+    "609.4b"
+   ],
+   "why": "I cast it, so it is a creature spell of mine: Vizier's any-type mana pays.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Vizier of the Menagerie"
+     ],
+     "hand": [
+      "Crabomination"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Ondu Knotmaster"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "BBCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Throw a Line"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GGGG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Ondu Knotmaster"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Ondu Knotmaster"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Ondu Knotmaster"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "crab-land",
+   "cr": [
+    "715.3"
+   ],
+   "why": "Only a spell may be cast: the Adventure of a land, never the land.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Crabomination"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Lindblum, Industrial Regency"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "BBCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Hero Token"
+     },
+     "eq": 0
+    },
+    {
+     "card": "p1:Lindblum, Industrial Regency",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "etali-land-only",
+   "cr": [
+    "715.3"
+   ],
+   "why": "As for Crabomination.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Etali, Primal Storm",
+      "Grizzly Bears"
+     ],
+     "library_top": [
+      "Lindblum, Industrial Regency"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Etali, Primal Storm"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Lindblum, Industrial Regency"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Lindblum, Industrial Regency",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "vw-one-choice",
+   "cr": [
+    "715.3"
+   ],
+   "why": "The question comes while the X spell resolves; its X still shows.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Villainous Wealth"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Ondu Knotmaster",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Villainous Wealth",
+     "mana": "BGUCCCC",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Ondu Knotmaster"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Throw"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "vw-one-choice-front",
+   "cr": [
+    "715.3"
+   ],
+   "why": "The same, choosing the creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Villainous Wealth"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Ondu Knotmaster",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Villainous Wealth",
+     "mana": "BGUCCCC",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Ondu Knotmaster"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Cast Ondu"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Ondu Knotmaster"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "etali-no-land-drop-left",
+   "cr": [
+    "715.3"
+   ],
+   "why": "No land play is needed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Etali, Primal Storm",
+      "Grizzly Bears"
+     ],
+     "library_top": [
+      "Lindblum, Industrial Regency"
+     ],
+     "hand": [
+      "Forest"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Forest"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Etali, Primal Storm"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Lindblum, Industrial Regency"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Lindblum, Industrial Regency",
+     "zone": "exile"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Wizard Token",
+      "token": true
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "queue-face-only-loses-target",
+   "cr": [
+    "715.3"
+   ],
+   "why": "Only Throw a Line is within the total; once it has no target the card stays in exile.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Villainous Wealth"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Altar's Reap",
+      "Ondu Knotmaster",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Villainous Wealth",
+     "mana": "BGUCCC",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Altar's Reap",
+        "p1:Ondu Knotmaster"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Ondu Knotmaster"
+     },
+     "eq": 0
+    },
+    {
+     "card": "p1:Ondu Knotmaster",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "queue-face-only-control",
+   "cr": [
+    "715.3"
+   ],
+   "why": "With a target left it is cast.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Villainous Wealth"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Altar's Reap",
+      "Ondu Knotmaster",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Villainous Wealth",
+     "mana": "BGUCCC",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Altar's Reap",
+        "p1:Ondu Knotmaster"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p1:Ondu Knotmaster",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "six-retrace-does-not-reach-the-adventure",
+   "cr": [
+    "715.3a",
+    "601.3e",
+    "702.81a"
+   ],
+   "why": "As Throw a Line it is a sorcery, and Six gives retrace to permanent cards only.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Six",
+      "Grizzly Bears"
+     ],
+     "graveyard": [
+      "Ondu Knotmaster // Throw a Line"
+     ],
+     "hand": [
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WB",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Ondu Knotmaster"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "six-retraces-the-creature-half-control",
+   "cr": [
+    "702.81a"
+   ],
+   "why": "The creature card has retrace.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Six",
+      "Grizzly Bears"
+     ],
+     "graveyard": [
+      "Ondu Knotmaster // Throw a Line"
+     ],
+     "hand": [
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ondu Knotmaster",
+     "mana": "WBCC",
+     "cast_mode": "retrace"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ondu Knotmaster // Throw a Line",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Forest",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "vortex-discovers-throw-a-line",
+   "cr": [
+    "701.57a",
+    "715.3a"
+   ],
+   "why": "The discovered card may be cast as its Adventure.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Monstrous Vortex",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Colossal Dreadmaw"
+     ],
+     "library": [
+      "Ondu Knotmaster",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Colossal Dreadmaw",
+     "mana": "GGCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Throw a Line"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ondu Knotmaster",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "vortex-discovers-knotmaster",
+   "cr": [
+    "701.57a",
+    "715.3a"
+   ],
+   "why": "Or as the creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Monstrous Vortex",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Colossal Dreadmaw"
+     ],
+     "library": [
+      "Ondu Knotmaster",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Colossal Dreadmaw",
+     "mana": "GGCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Ondu Knotmaster"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ondu Knotmaster",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

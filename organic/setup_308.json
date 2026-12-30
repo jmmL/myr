@@ -1,0 +1,31 @@
+{
+ "what": "Exp 308 on the new decks: the start, the engine, the deck lists and the package. The only file to change when one of them changes (run_308.sh reads it); then rehearse and have it reviewed.",
+ "box": "mtg-rl-box-308-bo1-a",
+ "start": "organic/runs/308-from-334/starts/A.pt",
+ "start_sha256": "5111247e62f9e926fcfefb963027b15fd336cbfb0b68ad1c05905a003f49623a",
+ "start_what": "exp 334's last network with its optimizer state",
+ "start_entropy": 0.26,
+ "engine": "organic/runs/308-engine/engine308.tgz",
+ "engine_sha256": "SET-ME",
+ "engine_lib": "SET-ME",
+ "lists": "organic/pools/bo1-dec27",
+ "train_flags": [
+  "--all-options",
+  "--keep-hand"
+ ],
+ "match_extra": {
+  "all_options": true,
+  "opp_all_options": true,
+  "keep_hand": [
+   true,
+   true
+  ]
+ },
+ "match_extra_a9": {
+  "all_options": true,
+  "keep_hand": [
+   true,
+   false
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "_doc": "Mac speed overlay for the a8 crown (2026-12-21, exp 252): merge over organic/crown_a8.json and run with ORGANIC_LIB=organic/liborganic-252.dylib (gorge claude/252-a8-speed f6f3f6d6cc; C forward is the darwin default). 2.48x [2.44, 2.71] faster per searched move than lib 214. Caches return stored outputs for identical network inputs (exact; exp 258 checks). Linux/Kaggle: keep lib 214 and crown_a8.json alone (C forward is slower there).",
+ "playout_batch": true,
+ "playout_cache_mb": 4,
+ "look_cache_mb": 4
+}

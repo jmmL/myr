@@ -1,0 +1,84 @@
+{
+ "name": "345 candidate",
+ "_doc": "The joint candidate for both crowns (exp 345): the average of 334's last five saves (7.0 to 8.0 million games; exp 341). Not c1 until it is crowned. Its opening rules are fitted to this network, one file for each set (exp 345, section 3). Its search settings are those of the plan it was crowned with, organic/matches/345-crown.json.",
+ "net": "organic/bots/345/avg5.orgw",
+ "net_sha256": "52ec412f4921a9653d0af0cf7104be8db658678490e8fe933c9f6bd9bef6cd17",
+ "worlds": {
+  "fdn": 56,
+  "mh3": 64
+ },
+ "rules": {
+  "fdn": {
+   "from": "organic/bots/345/fdn/rules.json"
+  },
+  "mh3": {
+   "from": "organic/bots/345/mh3/rules.json"
+  }
+ },
+ "search_settings": {
+  "fdn": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "unbiased_deal": true,
+   "opp_unbiased_deal": true,
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true
+  },
+  "mh3": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true
+  }
+ }
+}

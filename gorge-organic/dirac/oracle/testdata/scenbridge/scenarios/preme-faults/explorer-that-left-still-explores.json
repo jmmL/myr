@@ -1,0 +1,166 @@
+{
+ "card": "",
+ "scenarios": [
+  {
+   "name": "explorer-that-left-still-explores",
+   "cr": [
+    "701.44c"
+   ],
+   "why": "A creature that left the battlefield before it explores still explores; no counter is put on it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Merfolk Cave-Diver",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain"
+     ],
+     "hand": [
+      "Brazen Buccaneers",
+      "Brazen Buccaneers"
+     ],
+     "library_top": [
+      "Bear Cub",
+      "Plains"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Merfolk Cave-Diver",
+      "Mountain",
+      "Swamp"
+     ],
+     "hand": [
+      "Burst Lightning",
+      "Stab"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCR"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Brazen Buccaneers"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Brazen Buccaneers"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "R"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Burst Lightning",
+     "targets": [
+      "p0:Brazen Buccaneers"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "expect": [
+      {
+       "card": "p0:Brazen Buccaneers",
+       "zone": "graveyard"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Brazen Buccaneers"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "Put it into your graveyard"
+       ],
+       "seat": 0
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:Brazen Buccaneers",
+       "zone": "graveyard",
+       "counters": {
+        "+1/+1": 0
+       }
+      },
+      {
+       "card": "p0:Merfolk Cave-Diver",
+       "counters": {
+        "+1/+1": 0
+       }
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Merfolk Cave-Diver"
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Merfolk Cave-Diver",
+       "pt": "3/4"
+      },
+      {
+       "card": "p1:Merfolk Cave-Diver",
+       "pt": "2/4"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

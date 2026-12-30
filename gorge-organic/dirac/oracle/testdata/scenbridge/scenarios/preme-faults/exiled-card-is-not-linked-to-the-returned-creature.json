@@ -1,0 +1,204 @@
+{
+ "card": "Hoarding Dragon",
+ "scenarios": [
+  {
+   "name": "exiled-card-is-not-linked-to-the-returned-creature",
+   "cr": [
+    "400.7",
+    "607.2a"
+   ],
+   "why": "Blinking Hoarding Dragon ends its link to the exiled card: when the new Dragon dies, nothing is returned.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Plains",
+      "Plains"
+     ],
+     "hand": [
+      "Hoarding Dragon",
+      "Disenchant"
+     ],
+     "library_top": [
+      "Adventuring Gear"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Plains",
+      "Plains",
+      "Plains",
+      "Swamp",
+      "Swamp",
+      "Swamp"
+     ],
+     "hand": [
+      "Stasis Snare",
+      "Hero's Downfall"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCRR"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hoarding Dragon"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Adventuring Gear"
+       ],
+       "seat": 0
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Hoarding Dragon",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p0:Adventuring Gear",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "CWW"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Stasis Snare"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hoarding Dragon"
+       ],
+       "seat": 1
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Hoarding Dragon",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CW"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Disenchant",
+     "targets": [
+      "p1:Stasis Snare"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p1:Stasis Snare",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:Hoarding Dragon",
+       "zone": "battlefield"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Hoarding Dragon"
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ],
+       "seat": 0
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "CBB"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Hero's Downfall",
+     "targets": [
+      "p0:Hoarding Dragon"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Hoarding Dragon",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:Adventuring Gear",
+       "zone": "exile"
+      },
+      {
+       "hand_size": {
+        "p0": 0
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+  "name": "Trophy_FDN_top_31161_WUpB",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 700d93695be043859c20339f2f678bef:0, player win-rate bucket 0.60 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Aegis Turtle",
+      "count": 1
+    },
+    {
+      "name": "Arcane Epiphany",
+      "count": 1
+    },
+    {
+      "name": "Banishing Light",
+      "count": 1
+    },
+    {
+      "name": "Campus Guide",
+      "count": 1
+    },
+    {
+      "name": "Cat Collector",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Angel",
+      "count": 1
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Dreadwing Scavenger",
+      "count": 2
+    },
+    {
+      "name": "Empyrean Eagle",
+      "count": 2
+    },
+    {
+      "name": "Exemplar of Light",
+      "count": 1
+    },
+    {
+      "name": "Faebloom Trick",
+      "count": 1
+    },
+    {
+      "name": "Homunculus Horde",
+      "count": 1
+    },
+    {
+      "name": "Icewind Elemental",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "Luminous Rebuke",
+      "count": 2
+    },
+    {
+      "name": "Plains",
+      "count": 6
+    },
+    {
+      "name": "Prideful Parent",
+      "count": 1
+    },
+    {
+      "name": "Refute",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Squad Rallier",
+      "count": 1
+    },
+    {
+      "name": "Strix Lookout",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Uncharted Voyage",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ]
+}

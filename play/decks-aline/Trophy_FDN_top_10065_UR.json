@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_10065_UR",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck d976d3dbfa9f4eec8fbc6cfb436ccc3a:0, player win-rate bucket 0.60 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Axgard Cavalry",
+      "count": 1
+    },
+    {
+      "name": "Battlesong Berserker",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 1
+    },
+    {
+      "name": "Clinquant Skymage",
+      "count": 1
+    },
+    {
+      "name": "Erudite Wizard",
+      "count": 2
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 1
+    },
+    {
+      "name": "Extravagant Replication",
+      "count": 1
+    },
+    {
+      "name": "Faebloom Trick",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Firebrand",
+      "count": 1
+    },
+    {
+      "name": "Fiery Annihilation",
+      "count": 2
+    },
+    {
+      "name": "Gorehorn Raider",
+      "count": 3
+    },
+    {
+      "name": "Heartfire Immolator",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Mountain",
+      "count": 7
+    },
+    {
+      "name": "Niv-Mizzet, Visionary",
+      "count": 1
+    },
+    {
+      "name": "Refute",
+      "count": 1
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Strix Lookout",
+      "count": 1
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 2
+    },
+    {
+      "name": "Uncharted Voyage",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+{
+ "card": "Disruptor Flute",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "front-face-named-costs-three-more",
+   "cr": [
+    "201.4",
+    "601.2f"
+   ],
+   "why": "Spells with the chosen name cost {3} more: Stump Stomp ({1}{R/G}) needs five mana.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Disruptor Flute",
+      "Stump Stomp"
+     ],
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Disruptor Flute",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Stump Stomp"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Stump Stomp"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Stump Stomp"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "land-back-named-does-not-tax-the-front",
+   "cr": [
+    "201.4",
+    "712.8a"
+   ],
+   "why": "The spell has only its front face's name, so naming the land on the back adds nothing.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Disruptor Flute",
+      "Stump Stomp"
+     ],
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Disruptor Flute",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Burnwillow Clearing"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Stump Stomp"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "back-face-named-stops-its-abilities",
+   "cr": [
+    "201.4",
+    "712.8e",
+    "606.3"
+   ],
+   "why": "Tamiyo, Seasoned Scholar is the name of the transformed permanent: no loyalty ability can be activated.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Disruptor Flute",
+      "Divination"
+     ],
+     "battlefield": [
+      "Tamiyo, Inquisitive Student"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Disruptor Flute",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Tamiyo, Seasoned Scholar"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Divination",
+     "mana": "CCU"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Tamiyo, Seasoned Scholar"
+       },
+       "eq": 1
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "ability",
+        "card": "p0:Tamiyo, Inquisitive Student"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "front-face-named-leaves-the-back-alone",
+   "cr": [
+    "201.4",
+    "712.8e"
+   ],
+   "why": "The control: the transformed permanent no longer has the front face's name, so its loyalty abilities work.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Disruptor Flute",
+      "Divination"
+     ],
+     "battlefield": [
+      "Tamiyo, Inquisitive Student"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Disruptor Flute",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Tamiyo, Inquisitive Student"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Divination",
+     "mana": "CCU"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Tamiyo, Seasoned Scholar"
+       },
+       "eq": 1
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "ability",
+        "card": "p0:Tamiyo, Inquisitive Student"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

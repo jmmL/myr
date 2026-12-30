@@ -1,0 +1,198 @@
+{
+ "card": "Ulamog, the Defiler",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "cast-trigger-and-counters-from-exile",
+   "cr": [
+    "601.2i",
+    "614.12"
+   ],
+   "why": "The opponent has drawn once, so 39 cards are left: half, rounded up, is 20. Craw Wurm (mana value 6) is the greatest card in exile; Ulamog itself was on the stack.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Ulamog, the Defiler"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Craw Wurm",
+      "Craw Wurm",
+      "Craw Wurm",
+      "Craw Wurm",
+      "Craw Wurm",
+      "Craw Wurm",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0",
+     "expect": [
+      {
+       "count": {
+        "seat": 1,
+        "zone": "library",
+        "name": ""
+       },
+       "eq": 39
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ulamog, the Defiler",
+     "mana": "CCCCCCCCCC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "library",
+      "name": ""
+     },
+     "eq": 19
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "exile",
+      "name": ""
+     },
+     "eq": 20
+    },
+    {
+     "card": "p0:Ulamog, the Defiler",
+     "counters": {
+      "P1P1": 6
+     },
+     "pt": "13/13"
+    }
+   ]
+  },
+  {
+   "name": "blinked-it-counts-itself",
+   "cr": [
+    "614.12"
+   ],
+   "why": "Blinked, Ulamog (10) is itself a card in exile when the count is made, ahead of Craw Wurm (6).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ulamog, the Defiler"
+     ],
+     "hand": [
+      "Momentary Blink"
+     ]
+    },
+    "p1": {
+     "exile": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Momentary Blink",
+     "mana": "CW",
+     "targets": [
+      "p0:Ulamog, the Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ulamog, the Defiler",
+     "counters": {
+      "P1P1": 10
+     },
+     "pt": "17/17"
+    }
+   ]
+  },
+  {
+   "name": "annihilator-equals-its-counters",
+   "cr": [
+    "702.86a"
+   ],
+   "why": "Two +1/+1 counters: the defending player sacrifices two of four permanents.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ulamog, the Defiler"
+     ],
+     "counters": {
+      "Ulamog, the Defiler": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Ulamog, the Defiler"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Grizzly Bears",
+        "p1:Forest"
+       ],
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": ""
+     },
+     "eq": 2
+    }
+   ]
+  }
+ ]
+}

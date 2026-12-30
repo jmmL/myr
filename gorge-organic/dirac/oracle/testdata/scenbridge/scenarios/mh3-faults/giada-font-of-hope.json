@@ -1,0 +1,184 @@
+{
+ "card": "Giada, Font of Hope",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "two-angels-entering-together",
+   "cr": [
+    "614.12"
+   ],
+   "why": "Two Angels that enter together do not count each other: one counter each, for Giada.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Giada, Font of Hope"
+     ],
+     "hand": [
+      "Raise the Past"
+     ],
+     "graveyard": [
+      "Three Tree Mascot",
+      "Three Tree Mascot"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Raise the Past",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Three Tree Mascot",
+     "pt": "3/2"
+    },
+    {
+     "card": "p0:Three Tree Mascot#2",
+     "pt": "3/2"
+    }
+   ]
+  },
+  {
+   "name": "an-angel-in-play-counts-for-both",
+   "cr": [
+    "614.12"
+   ],
+   "why": "With Giada and an Angel already in play, each of the two entering Angels gets two counters.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Giada, Font of Hope",
+      "Three Tree Mascot"
+     ],
+     "hand": [
+      "Raise the Past"
+     ],
+     "graveyard": [
+      "Three Tree Mascot",
+      "Three Tree Mascot"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Raise the Past",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Three Tree Mascot#2",
+     "pt": "4/3"
+    },
+    {
+     "card": "p0:Three Tree Mascot#3",
+     "pt": "4/3"
+    }
+   ]
+  },
+  {
+   "name": "giada-entering-beside-an-angel-gives-nothing",
+   "cr": [
+    "614.12"
+   ],
+   "why": "Giada was not in play before the Angel entered with her.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Raise the Past"
+     ],
+     "graveyard": [
+      "Giada, Font of Hope",
+      "Three Tree Mascot"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Raise the Past",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Three Tree Mascot",
+     "pt": "2/1"
+    },
+    {
+     "card": "p0:Giada, Font of Hope",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "one-after-the-other-counts",
+   "cr": [
+    "614.12"
+   ],
+   "why": "Angels cast one after the other do count the earlier ones.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Giada, Font of Hope"
+     ],
+     "hand": [
+      "Three Tree Mascot",
+      "Three Tree Mascot"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Three Tree Mascot",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Three Tree Mascot#2",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Three Tree Mascot",
+     "pt": "3/2"
+    },
+    {
+     "card": "p0:Three Tree Mascot#2",
+     "pt": "4/3"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+  "name": "Trophy_FDN_top_18156_WU",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 88212b52dd9e462da3aac563c351541b:0, player win-rate bucket 0.64 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Bigfin Bouncer",
+      "count": 1
+    },
+    {
+      "name": "Divine Resilience",
+      "count": 1
+    },
+    {
+      "name": "Empyrean Eagle",
+      "count": 3
+    },
+    {
+      "name": "Faebloom Trick",
+      "count": 3
+    },
+    {
+      "name": "Felidar Savior",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 1
+    },
+    {
+      "name": "Hare Apparent",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 2
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 2
+    },
+    {
+      "name": "Icewind Elemental",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 6
+    },
+    {
+      "name": "Plains",
+      "count": 9
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Serra Angel",
+      "count": 1
+    },
+    {
+      "name": "Stroke of Midnight",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Uncharted Voyage",
+      "count": 1
+    },
+    {
+      "name": "Vanguard Seraph",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 2
+    }
+  ]
+}

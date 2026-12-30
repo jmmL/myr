@@ -1,0 +1,166 @@
+{
+ "set": "FDN",
+ "corpus": "766a56bb",
+ "sha256": "36cd29c663be1228e3e526a9dc052951771db3808ad4dc15b9419edb82287ad4",
+ "library_sha256": "70de6fa1a37bce99cf12c407689118fbe0ba720ad51d3849ea4eadddde6d05e9",
+ "card_tables_sha256": "777f3c0e91d34899e6c781a5ffcf220c0fc66386c0edc639f8a10e5ab73b6b9b",
+ "left_out": {
+  "sealed": 583,
+  "same list twice": 189,
+  "held-out list that is an old training deck": 10,
+  "refused against itself": 0
+ },
+ "train": {
+  "decks": 151189,
+  "drafts": 121625,
+  "copies_a_deck": {
+   "common": 14.912,
+   "uncommon": 7.135,
+   "rare": 2.222,
+   "mythic": 0.389
+  },
+  "players_win_rate": {
+   "50-55%": 0.351,
+   "55-60%": 0.204,
+   "60%+": 0.187,
+   "under 50%": 0.257,
+   "unknown": 0.001
+  },
+  "colours": {
+   "WB": 0.15,
+   "UB": 0.133,
+   "WU": 0.113,
+   "BR": 0.099,
+   "WG": 0.077,
+   "UR": 0.077,
+   "WR": 0.072,
+   "RG": 0.071,
+   "BG": 0.061,
+   "UG": 0.057,
+   "G": 0.017,
+   "W": 0.011
+  },
+  "mean_size": 40.1
+ },
+ "held": {
+  "decks": 16494,
+  "drafts": 13250,
+  "copies_a_deck": {
+   "common": 14.913,
+   "uncommon": 7.14,
+   "rare": 2.18,
+   "mythic": 0.389
+  },
+  "players_win_rate": {
+   "50-55%": 0.366,
+   "55-60%": 0.216,
+   "60%+": 0.155,
+   "under 50%": 0.262,
+   "unknown": 0.0
+  },
+  "colours": {
+   "WB": 0.148,
+   "UB": 0.13,
+   "WU": 0.112,
+   "BR": 0.098,
+   "UR": 0.082,
+   "WG": 0.077,
+   "WR": 0.07,
+   "RG": 0.068,
+   "BG": 0.066,
+   "UG": 0.057,
+   "G": 0.018,
+   "B": 0.01
+  },
+  "mean_size": 40.09
+ },
+ "all_decks_in_17lands": {
+  "decks": 168465,
+  "drafts": 135418,
+  "copies_a_deck": {
+   "common": 14.909,
+   "uncommon": 7.138,
+   "rare": 2.22,
+   "mythic": 0.39
+  },
+  "players_win_rate": {
+   "50-55%": 0.351,
+   "55-60%": 0.205,
+   "60%+": 0.187,
+   "under 50%": 0.257,
+   "unknown": 0.001
+  },
+  "colours": {
+   "WB": 0.15,
+   "UB": 0.132,
+   "WU": 0.113,
+   "BR": 0.099,
+   "UR": 0.078,
+   "WG": 0.077,
+   "WR": 0.072,
+   "RG": 0.071,
+   "BG": 0.062,
+   "UG": 0.057,
+   "G": 0.017,
+   "W": 0.011
+  },
+  "mean_size": 40.09
+ },
+ "booster_cards": 286,
+ "playable": 286,
+ "not_playable": [],
+ "playable_but_in_no_training_deck": [],
+ "fewest_training_decks": [
+  [
+   25,
+   "Omniscience"
+  ],
+  [
+   32,
+   "Brass's Bounty"
+  ],
+  [
+   65,
+   "Progenitus"
+  ],
+  [
+   88,
+   "Grim Tutor"
+  ],
+  [
+   352,
+   "Sphinx's Tutelage"
+  ],
+  [
+   372,
+   "Thousand-Year Storm"
+  ],
+  [
+   388,
+   "Goblin Bushwhacker"
+  ],
+  [
+   418,
+   "Bloom Tender"
+  ],
+  [
+   428,
+   "Akroma's Memorial"
+  ],
+  [
+   491,
+   "Paradise Druid"
+  ],
+  [
+   500,
+   "Fiend Artisan"
+  ],
+  [
+   505,
+   "Temporal Manipulation"
+  ]
+ ],
+ "under_half_as_often_as_real": [],
+ "random_match_ups": 20000,
+ "random_match_ups_refused": 0
+}

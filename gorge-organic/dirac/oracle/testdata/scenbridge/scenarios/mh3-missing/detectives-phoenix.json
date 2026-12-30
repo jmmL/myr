@@ -1,0 +1,950 @@
+{
+ "card": "Detective's Phoenix",
+ "family": "mh3-missing",
+ "author": "Oracle text, Scryfall rulings of 2024-06-07 + CR",
+ "scenarios": [
+  {
+   "name": "bestowed-from-hand-needs-evidence",
+   "cr": [
+    "702.103a",
+    "701.59b"
+   ],
+   "why": "From hand the bestow cost is also {R} and evidence 6. With mana value 5 in the graveyard and {R} nothing is offered.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ],
+     "hand": [
+      "Detective's Phoenix"
+     ],
+     "graveyard": [
+      "Hill Giant",
+      "Llanowar Elves"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Detective's Phoenix"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "bestowed-from-hand",
+   "cr": [
+    "702.103a",
+    "701.59a"
+   ],
+   "why": "From hand for {R} with Hill Giant and Grizzly Bears as evidence.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ],
+     "hand": [
+      "Detective's Phoenix"
+     ],
+     "graveyard": [
+      "Hill Giant",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix",
+     "mana": "R",
+     "cast_mode": "bestowed",
+     "targets": [
+      "p0:Llanowar Elves"
+     ],
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Hill Giant",
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Llanowar Elves",
+     "pt": "3/3",
+     "keywords": [
+      "Flying",
+      "Haste"
+     ]
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile",
+      "name": ""
+     },
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "name": "more-evidence-than-six",
+   "cr": [
+    "701.59a"
+   ],
+   "why": "\"6 or greater\": Hill Giant twice (8) may be exiled.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ],
+     "graveyard": [
+      "Detective's Phoenix",
+      "Hill Giant",
+      "Air Elemental"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix",
+     "mana": "R",
+     "cast_mode": "bestowed",
+     "targets": [
+      "p0:Llanowar Elves"
+     ],
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Hill Giant",
+        "p0:Air Elemental"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Llanowar Elves",
+     "pt": "3/3"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile",
+      "name": ""
+     },
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "name": "x-is-zero-in-the-graveyard",
+   "cr": [
+    "202.3e",
+    "701.59b"
+   ],
+   "why": "Endless One has mana value 0 in the graveyard: with Hill Giant and Llanowar Elves that is five.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ],
+     "graveyard": [
+      "Detective's Phoenix",
+      "Hill Giant",
+      "Llanowar Elves",
+      "Endless One"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Detective's Phoenix"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "other-phoenixes-are-evidence",
+   "cr": [
+    "701.59a"
+   ],
+   "why": "Two other Phoenixes (3 each) make six.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ],
+     "graveyard": [
+      "Detective's Phoenix",
+      "Detective's Phoenix",
+      "Detective's Phoenix"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Detective's Phoenix",
+      "label": "bestowed"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "no-creature-to-enchant",
+   "cr": [
+    "702.103a",
+    "601.2c"
+   ],
+   "why": "The bestowed spell needs a creature to target: with none it isn't offered, even with {2}{R}.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Detective's Phoenix",
+      "Hill Giant",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RRR"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Detective's Phoenix"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "an-opposing-creature-can-be-enchanted",
+   "cr": [
+    "702.103a",
+    "303.4a"
+   ],
+   "why": "Enchant creature: any creature, the opponent's too.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Detective's Phoenix",
+      "Hill Giant",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix",
+     "mana": "R",
+     "cast_mode": "bestowed",
+     "targets": [
+      "p1:Grizzly Bears"
+     ],
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Hill Giant",
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "pt": "4/4",
+     "keywords": [
+      "Flying"
+     ]
+    },
+    {
+     "card": "p0:Detective's Phoenix",
+     "no_types": [
+      "Creature"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cast-from-hand-as-a-creature",
+   "cr": [
+    "702.103a",
+    "702.10b"
+   ],
+   "why": "For {2}{R} it is a 2/2 creature with flying and haste that can attack at once.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Detective's Phoenix"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix",
+     "mana": "CCR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Detective's Phoenix"
+     ],
+     "defender": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Detective's Phoenix",
+     "pt": "2/2",
+     "types": [
+      "Creature",
+      "Enchantment"
+     ],
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "target-gone-it-enters-as-a-creature",
+   "cr": [
+    "702.103e",
+    "608.3b"
+   ],
+   "why": "Ruling 2024-06-07: Lightning Bolt kills the target in response, so the Phoenix enters as an enchantment creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ],
+     "graveyard": [
+      "Detective's Phoenix",
+      "Hill Giant",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix",
+     "mana": "R",
+     "cast_mode": "bestowed",
+     "targets": [
+      "p0:Llanowar Elves"
+     ],
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Hill Giant",
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Llanowar Elves"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Llanowar Elves",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Detective's Phoenix",
+     "zone": "battlefield",
+     "types": [
+      "Creature",
+      "Enchantment"
+     ],
+     "pt": "2/2",
+     "keywords": [
+      "Flying",
+      "Haste"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bestowed-spell-is-no-creature-spell",
+   "cr": [
+    "702.103b"
+   ],
+   "why": "Ruling 2024-06-07: the bestowed spell is an Aura, never a creature spell. Annul can target it, Essence Scatter can't.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ],
+     "graveyard": [
+      "Detective's Phoenix",
+      "Hill Giant",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Essence Scatter",
+      "Annul"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix",
+     "mana": "R",
+     "cast_mode": "bestowed",
+     "targets": [
+      "p0:Llanowar Elves"
+     ],
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Hill Giant",
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "CU"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 1,
+      "kind": "cast",
+      "card": "p1:Annul"
+     },
+     "want": true
+    },
+    {
+     "offered": {
+      "seat": 1,
+      "kind": "cast",
+      "card": "p1:Essence Scatter"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "creature-spell-can-be-scattered",
+   "cr": [
+    "702.103a"
+   ],
+   "why": "Cast for {2}{R} it is a creature spell: Essence Scatter can target it.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Detective's Phoenix"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Essence Scatter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix",
+     "mana": "CCR"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "CU"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 1,
+      "kind": "cast",
+      "card": "p1:Essence Scatter"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "blinked-aura-returns-as-a-creature",
+   "cr": [
+    "702.103b",
+    "400.7"
+   ],
+   "why": "Ruling 2024-06-07: put onto the battlefield other than by a bestowed cast it is a creature. Flicker returns it unattached.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ],
+     "graveyard": [
+      "Detective's Phoenix",
+      "Hill Giant",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Flicker"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix",
+     "mana": "R",
+     "cast_mode": "bestowed",
+     "targets": [
+      "p0:Llanowar Elves"
+     ],
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Hill Giant",
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flicker",
+     "mana": "CW",
+     "targets": [
+      "p0:Detective's Phoenix"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Detective's Phoenix",
+     "zone": "battlefield",
+     "types": [
+      "Creature",
+      "Enchantment"
+     ],
+     "pt": "2/2"
+    },
+    {
+     "card": "p0:Llanowar Elves",
+     "pt": "1/1"
+    }
+   ]
+  },
+  {
+   "name": "a-copy-of-the-creature-is-a-creature",
+   "cr": [
+    "707.2",
+    "702.103b"
+   ],
+   "why": "Clone of the Phoenix cast as a creature is a 2/2 flier with haste.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Detective's Phoenix"
+     ],
+     "hand": [
+      "Clone"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Clone",
+     "mana": "CCCU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Detective's Phoenix"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Clone",
+     "pt": "2/2",
+     "types": [
+      "Creature",
+      "Enchantment"
+     ],
+     "keywords": [
+      "Flying",
+      "Haste"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "coram-counts-the-phoenix-as-the-turns-spell",
+   "cr": [
+    "601.3b",
+    "702.103a"
+   ],
+   "why": "One spell each turn: Detective's Phoenix cast for {2}{R} through Coram uses it up, so the milled Hill Giant can't be cast.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Coram, the Undertaker"
+     ],
+     "hand": [
+      "Thought Scour",
+      "Thought Scour"
+     ],
+     "library_top": [
+      "Detective's Phoenix",
+      "Plains",
+      "Island",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Hill Giant",
+      "Plains"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thought Scour",
+     "mana": "U",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thought Scour#2",
+     "mana": "U",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCR",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Detective's Phoenix"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Hill Giant"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCRRR"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p1:Hill Giant"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "no-phoenix-after-corams-one-spell",
+   "cr": [
+    "601.3b",
+    "702.103a"
+   ],
+   "why": "One spell each turn: after the milled Hill Giant, the milled Phoenix can't be cast for {2}{R}; its own permission is for bestow only and there is no evidence.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Coram, the Undertaker"
+     ],
+     "hand": [
+      "Thought Scour",
+      "Thought Scour"
+     ],
+     "library_top": [
+      "Detective's Phoenix",
+      "Plains",
+      "Island",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Hill Giant",
+      "Plains"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thought Scour",
+     "mana": "U",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thought Scour#2",
+     "mana": "U",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCR",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Detective's Phoenix"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Hill Giant"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Hill Giant"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCRRR"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Detective's Phoenix"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "cast-through-muldrotha-for-its-mana-cost",
+   "cr": [
+    "601.3",
+    "702.103a"
+   ],
+   "why": "Muldrotha lets a permanent spell be cast from the graveyard for {2}{R}, with no evidence: a 2/2 creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Muldrotha, the Gravetide"
+     ],
+     "graveyard": [
+      "Detective's Phoenix"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix",
+     "mana": "CCR"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Detective's Phoenix",
+     "zone": "battlefield",
+     "pt": "2/2",
+     "types": [
+      "Creature",
+      "Enchantment"
+     ]
+    }
+   ]
+  }
+ ]
+}

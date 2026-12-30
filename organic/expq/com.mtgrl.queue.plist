@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template only (exp 171): NOT installed. Installing it is a separate decision; see experiments/171-CUTOVER-RUNBOOK.md
+     "Optional: launchd". Keeps the queue supervisor alive across crashes; a clean exit (drain/stop) stays stopped.
+     Install with: sed "s#__HOME__#$HOME#g" organic/expq/com.mtgrl.queue.plist > ~/Library/LaunchAgents/com.mtgrl.queue.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.mtgrl.queue</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__HOME__/Projects/mtg-rl/organic/expq/supervise.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__HOME__/Projects/mtg-rl</string>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Projects/mtg-rl/organic/runs/queue-v2/launchd.out</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Projects/mtg-rl/organic/runs/queue-v2/launchd.err</string>
+</dict>
+</plist>

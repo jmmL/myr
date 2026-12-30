@@ -1,0 +1,95 @@
+{
+ "card": "Phantasmal Image",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "cannot-copy-a-creature-entering-beside-it",
+   "cr": [
+    "614.12a"
+   ],
+   "why": "The Bears return together with the Image, so they are not there to be copied; the Image copies nothing and dies.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Raise the Past"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Phantasmal Image"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Raise the Past",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Phantasmal Image",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "copies-a-creature-that-was-there",
+   "cr": [
+    "614.12a"
+   ],
+   "why": "Hill Giant was in play before; the Bears returning with the Image are no choice.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "hand": [
+      "Raise the Past"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Phantasmal Image"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Raise the Past",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Phantasmal Image",
+     "pt": "3/3"
+    }
+   ]
+  }
+ ]
+}

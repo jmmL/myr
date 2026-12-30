@@ -1,0 +1,100 @@
+{
+  "source": "recorded games where dirac and gorge disagreed, traced 26 Dec 2026 against the printed cards",
+  "scenarios": [
+    {
+      "name": "flare-of-duplication-copies-an-overloaded-spell",
+      "cr": [
+        "702.96b",
+        "707.10c"
+      ],
+      "why": "An overloaded spell has no targets, so its copy offers none to choose anew: it too acts on each creature its controller controls.",
+      "setup": {
+        "p0": {
+          "hand": [
+            "Fangs of Kalonia"
+          ],
+          "battlefield": [
+            "Grizzly Bears"
+          ],
+          "library": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "p1": {
+          "battlefield": [
+            "Hill Giant"
+          ],
+          "hand": [
+            "Flare of Duplication"
+          ],
+          "library": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p0:Fangs of Kalonia",
+          "cast_mode": "overloaded",
+          "mana": "GGGGGG"
+        },
+        {
+          "op": "pass",
+          "seat": 0
+        },
+        {
+          "op": "cast",
+          "seat": 1,
+          "card": "p1:Flare of Duplication",
+          "targets": [
+            "p0:Fangs of Kalonia"
+          ],
+          "mana": "RRR"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "resolve"
+        }
+      ],
+      "expect": [
+        {
+          "card": "p0:Grizzly Bears",
+          "counters": {
+            "P1P1": 2
+          }
+        },
+        {
+          "card": "p1:Hill Giant",
+          "counters": {
+            "P1P1": 2
+          }
+        }
+      ]
+    }
+  ]
+}

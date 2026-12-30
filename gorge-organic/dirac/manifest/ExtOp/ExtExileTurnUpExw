@@ -1,0 +1,5 @@
+family: ExtOp
+name: ExtExileTurnUpExw
+value: 292
+status: active
+doc: SetState Mode$ TurnFaceUp Defined$ ExiledWith (The Creation of Avacyn's "turn the exiled card face up"): each card in exile that the resolving source exiled face down is turned face up in place (gorge effSetState's setStateExileTurnUp arm, events.ExileTurnFaceUp; foldExileTurnFaceUp clears FaceDown only, the ExiledWith link stays). The kernel clears the face bits of the osExw record and keeps the link. dirac/zone_exileturnup.go.

@@ -1,0 +1,186 @@
+{
+ "card": "Sphinx of Forgotten Lore",
+ "family": "fdn-faults",
+ "author": "claude",
+ "covers": {
+  "no-mana-cost-cannot-be-paid": [
+   "Sphinx of Forgotten Lore/1"
+  ],
+  "no-mana-cost-with-nothing-floating": [
+   "Sphinx of Forgotten Lore/1"
+  ],
+  "f-breach-vision": [
+   "Sphinx of Forgotten Lore/1"
+  ]
+ },
+ "scenarios": [
+  {
+   "name": "no-mana-cost-cannot-be-paid",
+   "cr": [
+    "118.6",
+    "702.34a"
+   ],
+   "why": "Ancestral Vision has no mana cost: the flashback cost can't be paid.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Sphinx of Forgotten Lore"
+     ],
+     "graveyard": [
+      "Ancestral Vision",
+      "Divination"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Sphinx of Forgotten Lore"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Ancestral Vision"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UUUUU",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Ancestral Vision"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ancestral Vision",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "no-mana-cost-with-nothing-floating",
+   "cr": [
+    "118.6"
+   ],
+   "why": "Nothing floating: Ancestral Vision must not be on the menu either (the engines cast it for nothing and draw three).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Sphinx of Forgotten Lore"
+     ],
+     "graveyard": [
+      "Ancestral Vision"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Sphinx of Forgotten Lore"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Ancestral Vision"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Ancestral Vision"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "f-breach-vision",
+   "cr": [
+    "118.6"
+   ],
+   "why": "probe",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Underworld Breach"
+     ],
+     "graveyard": [
+      "Ancestral Vision",
+      "Divination",
+      "Forest",
+      "Forest",
+      "Forest"
+     ],
+     "hand": []
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UUBBRRGGWW",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Ancestral Vision"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# ev-mh3-endurance: Endurance, held back in fx-mh3 and std-mh3 by other cards' bad games
+# pairs 150 to 299: game 71 of the first 150 names Endurance only as a bystander of
+# Bespoke Battlewagon animated twice around an Amphibian Downpour copy (CR 613.8c, a reading of
+# dependency order where gorge keeps the group's entry types)
+# replay: kfuzz -synth std-mh3 -focus dirac/support/focus/ev-mh3-endurance.txt -seed 1 -first-pair 150 -pairs 150 -surface autopay|full -mulligans 0|1
+Endurance

@@ -1,0 +1,140 @@
+{
+ "card": "Barbarian Ring",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "red-mana-costs-one-life",
+   "cr": [
+    "605.1a",
+    "120.3a"
+   ],
+   "why": "{T}: {R}, and 1 damage to you.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Barbarian Ring"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Barbarian Ring",
+     "ability": "Add {R}"
+    }
+   ],
+   "expect": [
+    {
+     "pool": {
+      "p0": "R"
+     }
+    },
+    {
+     "life": {
+      "p0": 19
+     }
+    },
+    {
+     "card": "p0:Barbarian Ring",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "six-cards-no-threshold",
+   "cr": [
+    "602.5",
+    "207.2c"
+   ],
+   "why": "Six cards in the graveyard: the ability can't be activated.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Barbarian Ring"
+     ],
+     "graveyard": [
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Barbarian Ring",
+      "label": "2 damage"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "seven-cards-two-damage",
+   "cr": [
+    "602.5",
+    "207.2c"
+   ],
+   "why": "Seven cards: {R}, {T} and the land itself for 2 damage. The damage is not dealt to you.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Barbarian Ring"
+     ],
+     "graveyard": [
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Barbarian Ring",
+     "ability": "2 damage",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ],
+     "expect": [
+      {
+       "card": "p0:Barbarian Ring",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 20,
+      "p1": 18
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "card": "The Necrobloom",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "landfall-plant",
+   "cr": [
+    "207.2c",
+    "603.2"
+   ],
+   "why": "Two land names: a 0/1 Plant.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "The Necrobloom"
+     ],
+     "hand": [
+      "Plains"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Plains"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Plant",
+      "token": true
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Zombie",
+      "token": true
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "landfall-zombie-with-seven-names",
+   "cr": [
+    "207.2c",
+    "614.1a"
+   ],
+   "why": "Seven lands with different names: a 2/2 Zombie instead.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Island",
+      "Swamp",
+      "Mountain",
+      "Forest",
+      "Terramorphic Expanse",
+      "The Necrobloom"
+     ],
+     "hand": [
+      "Evolving Wilds"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Evolving Wilds"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Zombie",
+      "token": true
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Plant",
+      "token": true
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "lands-in-graveyard-have-dredge-two",
+   "cr": [
+    "702.52a"
+   ],
+   "why": "Dredging Forest replaces the draw of the draw step: two cards are milled and Forest returns to hand.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Necrobloom"
+     ],
+     "graveyard": [
+      "Forest",
+      "Grizzly Bears"
+     ],
+     "library_top": [
+      "Plains",
+      "Island",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "draw",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "modes",
+       "pick": [
+        "Dredge 2 (mill, then return Forest"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Forest",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Plains",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Swamp",
+     "zone": "library"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"card": "Experimental Frenzy", "family": "mh3-faults", "author": "claude", "scenarios": [{"name": "frenzy-face-down", "cr": ["712.11b"], "why": "review finding", "setup": {"p0": {"battlefield": ["Experimental Frenzy"], "hand": ["Willbender"], "library": ["Island", "Island", "Island", "Island"]}, "p1": {}}, "steps": [{"op": "mana", "seat": 0, "mana": "CCC"}], "expect": []}]}

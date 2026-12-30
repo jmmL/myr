@@ -1,0 +1,62 @@
+{
+ "source": "exp 299: MH3 mismatches between dirac and gorge (see dirac/docs/scenario-bridge.md)",
+ "card": "",
+ "scenarios": [
+  {
+   "name": "corrupted-shapeshifter-returns-tapped",
+   "cr": [
+    "110.5b",
+    "614.12"
+   ],
+   "why": "Victimize returns both creatures tapped, also one that asks an as-enters choice. gorge taps it only after the choice (both end tapped), so the baseline holds it as diverges.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bear Cub"
+     ],
+     "graveyard": [
+      "Corrupted Shapeshifter",
+      "Wind Drake"
+     ],
+     "hand": [
+      "Victimize"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Victimize",
+     "targets": [
+      "p0:Corrupted Shapeshifter",
+      "p0:Wind Drake"
+     ],
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "0/12"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "tapped": true
+    },
+    {
+     "card": "p0:Wind Drake",
+     "tapped": true
+    }
+   ]
+  }
+ ]
+}

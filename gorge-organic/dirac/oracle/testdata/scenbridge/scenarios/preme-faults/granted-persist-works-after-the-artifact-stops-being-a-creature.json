@@ -1,0 +1,165 @@
+{
+ "card": "Cauldron of Souls",
+ "scenarios": [
+  {
+   "name": "granted-persist-works-after-the-artifact-stops-being-a-creature",
+   "cr": [
+    "702.79a"
+   ],
+   "why": "A creature given persist keeps it when it stops being a creature, and returns when it is put into a graveyard.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Galvanizing Sawship",
+      "Cauldron of Souls",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ],
+     "graveyard": [
+      "Quilled Greatwurm"
+     ],
+     "counters": {
+      "Galvanizing Sawship": {
+       "CHARGE": 6
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Plains",
+      "Plains"
+     ],
+     "hand": [
+      "Disenchant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Cauldron of Souls",
+     "ability_index": 0,
+     "targets": [
+      "p0:Galvanizing Sawship"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Galvanizing Sawship",
+       "types": [
+        "Artifact",
+        "Creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCCGG"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Quilled Greatwurm"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Quilled Greatwurm",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p0:Galvanizing Sawship",
+       "zone": "battlefield",
+       "types": [
+        "Artifact",
+        "Spacecraft"
+       ],
+       "counters": {
+        "+1/+1": 0
+       },
+       "no_keywords": [
+        "flying",
+        "haste"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "CW"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Disenchant",
+     "targets": [
+      "p0:Galvanizing Sawship"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "expect": [
+      {
+       "card": "p0:Galvanizing Sawship",
+       "zone": "graveyard"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Galvanizing Sawship"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Galvanizing Sawship",
+       "zone": "battlefield",
+       "types": [
+        "Artifact",
+        "Spacecraft"
+       ],
+       "counters": {
+        "-1/-1": 1
+       },
+       "no_keywords": [
+        "flying",
+        "haste"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

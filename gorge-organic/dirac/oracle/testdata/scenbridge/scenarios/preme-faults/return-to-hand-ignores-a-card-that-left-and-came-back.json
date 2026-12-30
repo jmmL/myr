@@ -1,0 +1,245 @@
+{
+ "card": "Immortal Phoenix",
+ "scenarios": [
+  {
+   "name": "return-to-hand-ignores-a-card-that-left-and-came-back",
+   "cr": [
+    "400.7"
+   ],
+   "why": "Immortal Phoenix's return-to-hand ability finds nothing once the card has been back on the battlefield, even if it is in the graveyard again.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Immortal Phoenix",
+      "Swamp"
+     ],
+     "hand": [
+      "Undying Malice"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Mountain",
+      "Mountain",
+      "Island",
+      "Island",
+      "Swamp"
+     ],
+     "hand": [
+      "Abrade",
+      "Eaten by Piranhas",
+      "Stab"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "B"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Undying Malice",
+     "targets": [
+      "p0:Immortal Phoenix"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "CR"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Abrade",
+     "targets": [
+      "p0:Immortal Phoenix"
+     ],
+     "answers": [
+      {
+       "kind": "modes",
+       "pick": [
+        "deals 3 damage to target creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "answers": [
+      {
+       "kind": "trigger_order",
+       "pick": [
+        "When CARDNAME dies, return it to its owner's hand",
+        "return it to the battlefield tapped"
+       ],
+       "seat": 0
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Immortal Phoenix",
+       "zone": "graveyard"
+      },
+      {
+       "stack_size": 2
+      },
+      {
+       "trigger_on_stack": "p0:Immortal Phoenix"
+      },
+      {
+       "trigger_on_stack": "p0:Immortal Phoenix"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Immortal Phoenix",
+       "zone": "battlefield",
+       "counters": {
+        "+1/+1": 1
+       },
+       "pt": "6/4"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Immortal Phoenix"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "CU"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Eaten by Piranhas",
+     "targets": [
+      "p0:Immortal Phoenix"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "expect": [
+      {
+       "card": "p1:Eaten by Piranhas",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p0:Immortal Phoenix",
+       "zone": "battlefield",
+       "pt": "2/2",
+       "no_keywords": [
+        "flying"
+       ]
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Immortal Phoenix"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "B"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Stab",
+     "targets": [
+      "p0:Immortal Phoenix"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "expect": [
+      {
+       "card": "p0:Immortal Phoenix",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p1:Eaten by Piranhas",
+       "zone": "graveyard"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Immortal Phoenix"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Immortal Phoenix",
+       "zone": "graveyard"
+      },
+      {
+       "hand_size": {
+        "p0": 0
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

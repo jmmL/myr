@@ -1,0 +1,11 @@
+{
+ "_doc": "No search, 10,000 pairs a set: a quick screen of a joint network against today's bots' networks, on both sets. Copy and set new seeds.",
+ "new": "organic/bots/mh3-k2.json",
+ "old": {"fdn": "organic/bots/a9.json", "mh3": "organic/bots/mh3-k2.json"},
+ "mode": "raw",
+ "opening_rules": false,
+ "deciding": false,
+ "sets": {"fdn": {"decks": "open", "pairs": 10000, "seed": 31401}, "mh3": {"decks": "open", "pairs": 10000, "seed": 31402}},
+ "looks": [[10000, 1.96]],
+ "rule": null
+}

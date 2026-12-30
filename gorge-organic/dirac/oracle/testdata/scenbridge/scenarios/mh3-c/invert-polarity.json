@@ -1,0 +1,499 @@
+{
+ "card": "Invert Polarity",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "flip-won-new-target",
+   "cr": [
+    "705.2",
+    "115.7d",
+    "112.2"
+   ],
+   "why": "Won (the two searches set the run's coin): you control the opponent's Lightning Bolt and aim it at them. It goes to its owner's graveyard.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Evolving Wilds",
+      "Evolving Wilds"
+     ],
+     "hand": [
+      "Invert Polarity"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Evolving Wilds",
+     "ability": "Search"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Evolving Wilds#2",
+     "ability": "Search"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Invert Polarity",
+     "mana": "UUR",
+     "targets": [
+      "p1:Lightning Bolt"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 20,
+      "p1": 17
+     }
+    },
+    {
+     "card": "p1:Lightning Bolt",
+     "zone": "graveyard"
+    },
+    {
+     "graveyard_size": {
+      "p0": 3,
+      "p1": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "flip-won-target-kept",
+   "cr": [
+    "705.2",
+    "115.7d"
+   ],
+   "why": "Won, target kept: the Bolt still hits you.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Evolving Wilds",
+      "Evolving Wilds"
+     ],
+     "hand": [
+      "Invert Polarity"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Evolving Wilds",
+     "ability": "Search"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Evolving Wilds#2",
+     "ability": "Search"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Invert Polarity",
+     "mana": "UUR",
+     "targets": [
+      "p1:Lightning Bolt"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 17,
+      "p1": 20
+     }
+    },
+    {
+     "card": "p1:Lightning Bolt",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "flip-won-permanent-spell",
+   "cr": [
+    "705.2",
+    "110.2a"
+   ],
+   "why": "Won: the opponent's Grizzly Bears spell is yours, so the Bears enter under your control.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Evolving Wilds",
+      "Evolving Wilds"
+     ],
+     "hand": [
+      "Invert Polarity"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Grizzly Bears"
+     ],
+     "library": [
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Evolving Wilds",
+     "ability": "Search"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Evolving Wilds#2",
+     "ability": "Search"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Invert Polarity",
+     "mana": "UUR",
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "flip-lost-countered",
+   "cr": [
+    "705.2",
+    "701.6a"
+   ],
+   "why": "Lost: the Bolt is countered.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Invert Polarity"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Invert Polarity",
+     "mana": "UUR",
+     "targets": [
+      "p1:Lightning Bolt"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 20,
+      "p1": 20
+     }
+    },
+    {
+     "card": "p1:Lightning Bolt",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "flip-won-the-number-of-targets-stays",
+   "cr": [
+    "115.7d",
+    "115.7f"
+   ],
+   "why": "Official ruling: a spell with a variable number of targets keeps the number it has. Twin Bolt was cast on one player for all 2 damage; it is aimed at its caster instead, and its caster's Hill Giant can't be added.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Evolving Wilds",
+      "Evolving Wilds"
+     ],
+     "hand": [
+      "Invert Polarity"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Twin Bolt"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Evolving Wilds",
+     "ability": "Search"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Evolving Wilds#2",
+     "ability": "Search"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Twin Bolt",
+     "mana": "RR",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Invert Polarity",
+     "mana": "UUR",
+     "targets": [
+      "p1:Twin Bolt"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 20,
+      "p1": 18
+     }
+    },
+    {
+     "card": "p1:Twin Bolt",
+     "zone": "graveyard"
+    },
+    {
+     "graveyard_size": {
+      "p0": 3,
+      "p1": 1
+     }
+    },
+    {
+     "card": "p1:Hill Giant",
+     "zone": "battlefield",
+     "damage": 0
+    }
+   ]
+  }
+ ]
+}

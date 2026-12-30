@@ -1,0 +1,27 @@
+{
+ "card": "Volatile Stormdrake",
+ "family": "fx-355",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "stormdrake-takes-an-eternalized-token-for-no-energy",
+   "cr": ["202.3a", "702.129a"],
+   "why": "An eternalized Fanatic of Rhonas has no mana cost, so its mana value is 0: Volatile Stormdrake's controller keeps it for {E} equal to 0 and still has the four {E}.",
+   "setup": {
+    "p0": {"graveyard": ["Fanatic of Rhonas"], "library": ["Island", "Island", "Island", "Island"]},
+    "p1": {"hand": ["Volatile Stormdrake"], "library": ["Island", "Island", "Island", "Island"]}
+   },
+   "steps": [
+    {"op": "activate", "seat": 0, "card": "p0:Fanatic of Rhonas", "ability": "", "mana": "CCGG"},
+    {"op": "resolve"},
+    {"op": "pass_to", "step": "main1", "active": "p1"},
+    {"op": "cast", "seat": 1, "card": "p1:Volatile Stormdrake", "mana": "CU"},
+    {"op": "resolve", "answers": [{"kind": "target", "pick": ["p0:token:Fanatic of Rhonas"]}, {"kind": "any", "pick": ["yes"]}]}
+   ],
+   "expect": [
+    {"count": {"seat": 1, "zone": "battlefield", "name": "Fanatic of Rhonas"}, "eq": 1},
+    {"count": {"seat": 0, "zone": "battlefield", "name": "Volatile Stormdrake"}, "eq": 1}
+   ]
+  }
+ ]
+}

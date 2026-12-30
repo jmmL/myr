@@ -1,0 +1,115 @@
+{
+ "card": "Ruthless Technomancer",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "treasures-for-the-wurm",
+   "cr": [
+    "608.2h"
+   ],
+   "why": "The sacrificed Craw Wurm had power 6, so six Treasures are made.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Ruthless Technomancer"
+     ]
+    },
+    "p1": {
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ruthless Technomancer",
+     "mana": "CCCB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Treasure Token"
+     },
+     "eq": 6
+    }
+   ]
+  },
+  {
+   "name": "treasures-after-kalitas-exiles-the-wurm",
+   "cr": [
+    "608.2h"
+   ],
+   "why": "Kalitas exiles the sacrificed Craw Wurm and makes a Zombie, and Soul Warden's trigger remembers the Zombie; the Wurm's last-known power, 6, still sets the number of Treasures.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Ruthless Technomancer"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Kalitas, Traitor of Ghet",
+      "Soul Warden"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ruthless Technomancer",
+     "mana": "CCCB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Treasure Token"
+     },
+     "eq": 6
+    }
+   ]
+  }
+ ]
+}

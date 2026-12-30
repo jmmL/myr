@@ -1,0 +1,3 @@
+# name	regular expression over "class: signature"; delete a line with the fix of its fault
+# (starting-graveyard-...: only a board the fuzzer deals; a card dealt into the graveyard with both permanents out has two replacements to order)
+starting-graveyard-beside-two-necrodominance	^stall: game stops replleave at the start$

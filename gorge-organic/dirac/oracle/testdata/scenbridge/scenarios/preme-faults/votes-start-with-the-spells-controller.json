@@ -1,0 +1,95 @@
+{
+ "card": "Council's Judgment",
+ "scenarios": [
+  {
+   "name": "votes-start-with-the-spells-controller",
+   "cr": [
+    "101.4",
+    "701.38a"
+   ],
+   "why": "The card says 'Starting with you', so its controller votes first even on another player's turn.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Vedalken Orrery"
+     ],
+     "hand": [
+      "Council's Judgment"
+     ],
+     "library": [
+      "Forest",
+      "Island",
+      "Swamp",
+      "Mountain",
+      "Plains",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Savannah Lions",
+      "Hill Giant"
+     ],
+     "library": [
+      "Forest",
+      "Island",
+      "Swamp",
+      "Mountain",
+      "Plains",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CWW"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Council's Judgment"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "p1:Savannah Lions"
+       ]
+      },
+      {
+       "kind": "any",
+       "seat": 1,
+       "pick": [
+        "p1:Savannah Lions"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Savannah Lions",
+       "zone": "exile"
+      },
+      {
+       "card": "p1:Hill Giant",
+       "zone": "battlefield"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

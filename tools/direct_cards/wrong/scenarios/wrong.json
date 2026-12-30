@@ -1,0 +1,269 @@
+{
+ "card": "Lightning Bolt",
+ "family": "must-not-pass",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "bolt-gains-life",
+   "cr": [
+    "100.1"
+   ],
+   "why": "Bolt takes the opponent to 17, not 23.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 23
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-fetch-land-is-shut-off",
+   "cr": [
+    "100.1"
+   ],
+   "why": "Nothing stops Wooded Foothills.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wooded Foothills"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Wooded Foothills"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "safekeeper-gives-no-shroud",
+   "cr": [
+    "100.1"
+   ],
+   "why": "It does.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Sylvan Safekeeper",
+      "Forest",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Sylvan Safekeeper",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "no_keywords": [
+      "Shroud"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "giant-cannot-block-bears",
+   "cr": [
+    "100.1"
+   ],
+   "why": "It can; asked before blocks.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Grizzly Bears"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "can_block": {
+        "blocker": "p1:Hill Giant",
+        "attacker": "p0:Grizzly Bears"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "elves-make-no-mana",
+   "cr": [
+    "100.1"
+   ],
+   "why": "They do; the bot's menu can't tell.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Llanowar Elves"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "wrong-life-then-a-mana-ability",
+   "cr": [
+    "100.1"
+   ],
+   "why": "The wrong life total must not hide behind a step this runner can't do.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "",
+     "expect": [
+      {
+       "life": {
+        "p1": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Llanowar Elves",
+     "ability": "Add"
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "answer-nobody-asked-for",
+   "cr": [
+    "100.1"
+   ],
+   "why": "Shock asks nothing as it resolves.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Shock"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

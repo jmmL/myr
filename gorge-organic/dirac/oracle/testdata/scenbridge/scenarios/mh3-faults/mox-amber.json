@@ -1,0 +1,178 @@
+{
+ "card": "Mox Amber",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "mox-amber-after-legend-convokes",
+   "cr": [
+    "601.2g",
+    "702.51a"
+   ],
+   "why": "Kari Zev, tapped for convoke, is still a red legend you control, so Mox Amber makes {R}",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Kari Zev, Skyship Raider",
+      "Hill Giant",
+      "Mox Amber"
+     ],
+     "hand": [
+      "Stoke the Flames"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Stoke the Flames",
+     "mana": "CC",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Kari Zev, Skyship Raider"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Mox Amber"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Mox Amber",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "mox-amber-after-legend-improvises",
+   "cr": [
+    "601.2g",
+    "702.126a"
+   ],
+   "why": "Breya, tapped for improvise, is still a legendary creature you control, so Mox Amber makes the last mana of {5}{U}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Breya, Etherium Shaper",
+      "Ornithopter",
+      "Ornithopter",
+      "Mox Amber"
+     ],
+     "hand": [
+      "Kappa Cannoneer"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kappa Cannoneer",
+     "mana": "UC",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Breya, Etherium Shaper",
+        "p0:Ornithopter",
+        "p0:Ornithopter#2"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Mox Amber",
+     "tapped": true
+    },
+    {
+     "card": "p0:Breya, Etherium Shaper",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "mox-amber-no-legend",
+   "cr": [
+    "601.2g",
+    "702.126a"
+   ],
+   "why": "Without a legend Mox Amber makes nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Memnite",
+      "Ornithopter",
+      "Ornithopter",
+      "Mox Amber"
+     ],
+     "hand": [
+      "Kappa Cannoneer"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kappa Cannoneer",
+     "mana": "UC",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Memnite",
+        "p0:Ornithopter",
+        "p0:Ornithopter#2"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 0
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

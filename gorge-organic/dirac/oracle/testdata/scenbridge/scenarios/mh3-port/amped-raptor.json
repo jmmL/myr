@@ -1,0 +1,64 @@
+{
+ "card": "Amped Raptor",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "cast-from-hand-casts-exiled-bolt-for-energy",
+   "cr": [
+    "603.2",
+    "118.9",
+    "601.2"
+   ],
+   "why": "Cast from hand: enters, two {E}, exile until a nonland card (Island is skipped, Lightning Bolt stops it), cast Bolt for {E} equal to its mana value 1.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Amped Raptor"
+     ],
+     "library_top": [
+      "Island",
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amped Raptor",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 17
+     }
+    },
+    {
+     "card": "p0:Lightning Bolt",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "exile"
+    }
+   ]
+  }
+ ]
+}

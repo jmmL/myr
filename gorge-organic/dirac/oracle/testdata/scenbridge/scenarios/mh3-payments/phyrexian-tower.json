@@ -1,0 +1,923 @@
+{
+ "card": "Phyrexian Tower",
+ "family": "mh3-payments",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "two-black-pay-a-tax-as-a-spell-resolves",
+   "cr": [
+    "605.3a",
+    "118.12a",
+    "701.21a"
+   ],
+   "why": "Quench asks for {2}: the Tower sacrifices Ornithopter for {B}{B}, so Grizzly Bears resolves.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Quench"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Quench",
+     "mana": "UU",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Phyrexian Tower"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "the-player-chooses-the-creature",
+   "cr": [
+    "605.3a",
+    "118.12a",
+    "701.21a"
+   ],
+   "why": "Two creatures: the player picks which one the Tower sacrifices.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Ornithopter",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Quench"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Quench",
+     "mana": "UU",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Tap Phyrexian Tower"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Add BB"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "the-tax-may-be-declined",
+   "cr": [
+    "605.3a",
+    "118.12a",
+    "701.21a"
+   ],
+   "why": "Paying is a choice: declined, Grizzly Bears is countered and no creature is sacrificed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Quench"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Quench",
+     "mana": "UU",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Don't pay"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "no-creature-to-sacrifice",
+   "cr": [
+    "605.3a",
+    "118.12a",
+    "701.21a"
+   ],
+   "why": "The Tower alone makes {C}: the tax of {2} can't be paid.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Quench"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Quench",
+     "mana": "UU",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        ""
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "lands-that-pay-spare-the-creature",
+   "cr": [
+    "605.3a",
+    "118.12a",
+    "701.21a"
+   ],
+   "why": "Tower's {C} and a Wastes pay {2}: nothing has to be sacrificed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Wastes",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Quench"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Quench",
+     "mana": "UU",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "a-land-and-two-black-pay-three",
+   "cr": [
+    "605.3a",
+    "118.12a",
+    "701.21a"
+   ],
+   "why": "Mana Leak asks for {3}: Wastes makes {C}, the Tower {B}{B}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Wastes",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Mana Leak"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Mana Leak",
+     "mana": "UU",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "one-creature-pays-one-sacrifice",
+   "cr": [
+    "605.3a",
+    "118.12a",
+    "701.21a"
+   ],
+   "why": "Mana Leak asks for {3}: the Tower taps for {C}, Ashnod's Altar sacrifices the only creature for {C}{C}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Ashnod's Altar",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Mana Leak"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Mana Leak",
+     "mana": "UU",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "one-creature-is-not-sacrificed-twice",
+   "cr": [
+    "605.3a",
+    "118.12a",
+    "701.21a"
+   ],
+   "why": "{4} would take two sacrifices, and there is one creature: only declining is offered.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Ashnod's Altar",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Convolute"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Convolute",
+     "mana": "UCC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        ""
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "an-altar-pays-with-two-creatures",
+   "cr": [
+    "605.3a",
+    "118.12a",
+    "701.21a"
+   ],
+   "why": "Convolute asks for {4}: Ashnod's Altar sacrifices both creatures.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ashnod's Altar",
+      "Ornithopter",
+      "Memnite"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Convolute"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Convolute",
+     "mana": "UCC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Memnite",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "a-mana-creature-taps-then-is-sacrificed",
+   "cr": [
+    "605.3a",
+    "118.12a",
+    "701.21a"
+   ],
+   "why": "Mana Leak asks for {3}: Llanowar Elves taps for {G} and is then the Tower's creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Llanowar Elves"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Mana Leak"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Mana Leak",
+     "mana": "UU",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Llanowar Elves",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "ward-is-paid-with-two-black",
+   "cr": [
+    "702.21a",
+    "605.3a"
+   ],
+   "why": "Ward {2}: the Tower sacrifices Ornithopter, Lightning Bolt resolves and kills the 3/1.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Waterfall Aerialist"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Waterfall Aerialist"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Waterfall Aerialist",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "ward-the-player-chooses-the-creature",
+   "cr": [
+    "702.21a",
+    "605.3a"
+   ],
+   "why": "Ward {2} with two creatures: the player picks the one the Tower sacrifices.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Ornithopter",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Waterfall Aerialist"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Waterfall Aerialist"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Tap Phyrexian Tower"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Add BB"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Waterfall Aerialist",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "ward-lands-that-pay-spare-the-creature",
+   "cr": [
+    "702.21a",
+    "605.3a"
+   ],
+   "why": "Ward {2}: the Tower's {C} and a Wastes pay it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Wastes",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Waterfall Aerialist"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Waterfall Aerialist"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Waterfall Aerialist",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

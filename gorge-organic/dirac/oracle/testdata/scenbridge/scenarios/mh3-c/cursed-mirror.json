@@ -1,0 +1,205 @@
+{
+ "card": "Cursed Mirror",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "copies-corrupted-shapeshifter-with-haste",
+   "cr": [
+    "707.5",
+    "707.9b",
+    "614.12"
+   ],
+   "why": "Cursed Mirror copies the 2/5 with vigilance and chooses the 3/3 with flying. Official ruling: two copy effects apply; the permanent has the abilities from both and the power and toughness of the last one. The copy's haste stays too.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Cursed Mirror"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Corrupted Shapeshifter"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cursed Mirror",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 3/3 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Cursed Mirror",
+     "zone": "battlefield",
+     "pt": "3/3",
+     "keywords": [
+      "Haste",
+      "Flying",
+      "Vigilance"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "corrupted-shapeshifter-copy-ends",
+   "cr": [
+    "707.9b",
+    "514.2"
+   ],
+   "why": "At end of turn it is an artifact again: the choice belonged to the copied values.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Cursed Mirror"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Corrupted Shapeshifter"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cursed Mirror",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 3/3 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Cursed Mirror",
+     "zone": "battlefield",
+     "types": [
+      "Artifact"
+     ],
+     "no_types": [
+      "Creature"
+     ]
+    }
+   ]
+  }
+ ]
+}

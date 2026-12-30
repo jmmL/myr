@@ -1,0 +1,500 @@
+{
+ "card": "Herigast, Erupting Nullkite",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "empty-hand-still-draws-three",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "Ruling: you may choose to exile your hand with no cards in it, and still draw three.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Herigast, Erupting Nullkite"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Herigast, Erupting Nullkite",
+     "mana": "CCCCCCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Herigast, Erupting Nullkite",
+     "zone": "battlefield"
+    },
+    {
+     "hand_size": {
+      "p0": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "herigast-pays-its-own-grant",
+   "cr": [
+    "702.119a",
+    "601.2b"
+   ],
+   "why": "Ruling: you can sacrifice Herigast itself to the emerge it grants. Craw Wurm's {4}{G}{G} less 9 is {G}{G}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite"
+     ],
+     "hand": [
+      "Craw Wurm"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Craw Wurm",
+     "mana": "GG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Herigast, Erupting Nullkite"
+       ]
+      }
+     ],
+     "cast_mode": "emerged"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Herigast, Erupting Nullkite",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "creature-with-mana-value-zero",
+   "cr": [
+    "702.119a",
+    "202.3"
+   ],
+   "why": "Ruling: a creature with mana value 0 may be sacrificed and reduces nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Ornithopter"
+       ]
+      }
+     ],
+     "cast_mode": "emerged"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ornithopter",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "the-opponents-spells-have-no-emerge",
+   "cr": [
+    "109.5"
+   ],
+   "why": "Each creature spell YOU cast: with a Centaur Courser to sacrifice and {G}{G}{G}, exactly the emerge price, the opponent is still not offered Craw Wurm.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Centaur Courser"
+     ],
+     "hand": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "GGG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 1,
+        "kind": "cast",
+        "card": "p1:Craw Wurm"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "your-own-spell-has-emerge-at-that-price",
+   "cr": [
+    "702.119a"
+   ],
+   "why": "The control for the scenario above: Herigast's controller, with the same creature, card and mana, is offered it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Centaur Courser"
+     ],
+     "hand": [
+      "Craw Wurm"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Craw Wurm",
+     "mana": "GGG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Centaur Courser"
+       ]
+      }
+     ],
+     "cast_mode": "emerged"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Centaur Courser",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "delved-cards-count-toward-the-sacrifice",
+   "cr": [
+    "601.2f",
+    "702.66a",
+    "702.119a"
+   ],
+   "why": "Gurmag Angler {6}{B}: emerge sacrificing Grizzly Bears takes 2 off, four delved cards the other 4, so {B} pays it (delve applies to the total cost, reductions included).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Gurmag Angler"
+     ],
+     "graveyard": [
+      "Shock",
+      "Shock",
+      "Shock",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "B",
+     "expect": []
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Gurmag Angler",
+     "cast_mode": "emerged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Shock",
+        "p0:Shock#2",
+        "p0:Shock#3",
+        "p0:Shock#4"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Gurmag Angler"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "two-delved-cards-and-floating-mana",
+   "cr": [
+    "601.2f",
+    "702.66a",
+    "702.119a"
+   ],
+   "why": "As above with two cards delved and {C}{C}{B}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Gurmag Angler"
+     ],
+     "graveyard": [
+      "Shock",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCB",
+     "expect": []
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Gurmag Angler",
+     "cast_mode": "emerged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Shock",
+        "p0:Shock#2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Gurmag Angler"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "the-granted-emerge-beside-the-printed-one",
+   "cr": [
+    "702.119a",
+    "118.9a"
+   ],
+   "why": "Official ruling: a spell with more than one emerge cost may be cast for any one of them. Crabomination ({4}{B}{B}, emerge from artifact {5}{B}{B}) takes Herigast's grant: Craw Wurm (mana value 6), no artifact, pays the generic part and {B}{B} the rest.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Crabomination"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "BB",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ],
+     "cast_mode": "emerged_grant_2"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Crabomination",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "the-printed-emerge-beside-the-granted-one",
+   "cr": [
+    "702.119b",
+    "118.9a"
+   ],
+   "why": "Official ruling: a spell with more than one emerge cost may be cast for any one of them. Beside Herigast, Crabomination is cast for its printed emerge from artifact {5}{B}{B}: Bonesplitter is an artifact and no creature, so the grant can't take it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Meteor Golem",
+      "Bonesplitter"
+     ],
+     "hand": [
+      "Crabomination"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "BBBBBB",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Bonesplitter"
+       ]
+      }
+     ],
+     "cast_mode": "emerged"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Crabomination",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Bonesplitter",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Meteor Golem",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

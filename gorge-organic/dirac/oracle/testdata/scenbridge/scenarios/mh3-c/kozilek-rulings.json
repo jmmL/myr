@@ -1,0 +1,262 @@
+{
+ "card": "Kozilek, the Broken Reality",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "one-card-in-hand-manifests-one",
+   "cr": [
+    "701.40a"
+   ],
+   "why": "Ruling: a player with one card manifests that card. One card manifested, one card drawn.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Kozilek, the Broken Reality",
+      "Grizzly Bears"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kozilek, the Broken Reality",
+     "mana": "CCCCCCCCC",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "5/4"
+    },
+    {
+     "hand_size": {
+      "p0": 1,
+      "p1": 1
+     }
+    },
+    {
+     "card": "p1:Shock",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "only-your-other-colorless-creatures",
+   "cr": [
+    "613.4c",
+    "105.2c"
+   ],
+   "why": "Other colorless creatures you control get +3/+2: not itself, not a coloured one, not the opponent's.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Kozilek, the Broken Reality",
+      "Ornithopter",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Kozilek, the Broken Reality",
+     "zone": "battlefield",
+     "pt": "9/9"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "battlefield",
+     "pt": "3/4"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "2/2"
+    },
+    {
+     "card": "p1:Ornithopter",
+     "zone": "battlefield",
+     "pt": "0/2"
+    }
+   ]
+  },
+  {
+   "name": "countered-the-manifests-still-happen",
+   "cr": [
+    "112.7a",
+    "701.40a"
+   ],
+   "why": "Ruling: the cast trigger resolves even if Kozilek is countered.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Kozilek, the Broken Reality",
+      "Grizzly Bears"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Counterspell"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kozilek, the Broken Reality",
+     "mana": "CCCCCCCCC",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Counterspell",
+     "mana": "UU",
+     "targets": [
+      "p0:Kozilek, the Broken Reality"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Kozilek, the Broken Reality",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "2/2"
+    },
+    {
+     "hand_size": {
+      "p0": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-manifested-card-is-colorless-and-gets-the-bonus",
+   "cr": [
+    "701.40a",
+    "708.2a"
+   ],
+   "why": "Official ruling: a manifested card is a colorless 2/2 creature, so under Kozilek the manifested Grizzly Bears are 5/4.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Kozilek, the Broken Reality",
+      "Grizzly Bears"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kozilek, the Broken Reality",
+     "mana": "CCCCCCCCC",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "5/4"
+    },
+    {
+     "hand_size": {
+      "p0": 1
+     }
+    }
+   ]
+  }
+ ]
+}

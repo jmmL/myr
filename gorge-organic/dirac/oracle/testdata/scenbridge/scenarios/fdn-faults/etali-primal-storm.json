@@ -1,0 +1,399 @@
+{
+ "card": "Etali, Primal Storm",
+ "family": "fdn-faults",
+ "author": "claude",
+ "covers": {
+  "r2-twincast-copies-the-first-spell": [
+   "Etali, Primal Storm/1"
+  ],
+  "r2-counterspell-can-target-the-first-spell": [
+   "Etali, Primal Storm/1"
+  ],
+  "r2-twincast-copies-the-first-spell-wrong-order": [
+   "Etali, Primal Storm/1"
+  ],
+  "r2-counterspell-can-target-the-first-spell-wrong-order": [
+   "Etali, Primal Storm/1"
+  ],
+  "e-turn-aside": [
+   "Etali, Primal Storm/1"
+  ],
+  "e-reprieve-idle": [
+   "Etali, Primal Storm/1"
+  ]
+ },
+ "scenarios": [
+  {
+   "name": "r2-twincast-copies-the-first-spell",
+   "cr": [
+    "608.2g",
+    "707.10"
+   ],
+   "why": "Ruling: cast Lightning Strike, then Twincast targeting it: 6 damage.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Etali, Primal Storm"
+     ],
+     "library_top": [
+      "Twincast"
+     ],
+     "hand": []
+    },
+    "p1": {
+     "library_top": [
+      "Lightning Strike"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Etali, Primal Storm"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Lightning Strike",
+        "Twincast"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Lightning Strike"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 14
+     }
+    },
+    {
+     "card": "p0:Twincast",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Lightning Strike",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "r2-counterspell-can-target-the-first-spell",
+   "cr": [
+    "608.2g"
+   ],
+   "why": "The same ruling with another card: their Lightning Strike is cast, then Counterspell may target it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Etali, Primal Storm"
+     ],
+     "library_top": [
+      "Counterspell"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Lightning Strike"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Etali, Primal Storm"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Lightning Strike",
+        "Counterspell"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Lightning Strike"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 20
+     }
+    },
+    {
+     "card": "p0:Counterspell",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Lightning Strike",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "r2-twincast-copies-the-first-spell-wrong-order",
+   "cr": [
+    "608.2g",
+    "707.10"
+   ],
+   "why": "Ruling: cast Lightning Strike, then Twincast targeting it: 6 damage.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Etali, Primal Storm"
+     ],
+     "library_top": [
+      "Twincast"
+     ],
+     "hand": []
+    },
+    "p1": {
+     "library_top": [
+      "Lightning Strike"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Etali, Primal Storm"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Twincast",
+        "Lightning Strike"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 17
+     }
+    }
+   ]
+  },
+  {
+   "name": "r2-counterspell-can-target-the-first-spell-wrong-order",
+   "cr": [
+    "608.2g"
+   ],
+   "why": "The same ruling with another card: their Lightning Strike is cast, then Counterspell may target it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Etali, Primal Storm"
+     ],
+     "library_top": [
+      "Counterspell"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Lightning Strike"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Etali, Primal Storm"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Counterspell",
+        "Lightning Strike"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 17
+     }
+    }
+   ]
+  },
+  {
+   "name": "e-turn-aside",
+   "cr": [
+    "608.2g"
+   ],
+   "why": "probe",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Etali, Primal Storm"
+     ],
+     "library_top": [
+      "Turn Aside"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Lightning Strike"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Etali, Primal Storm"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Lightning Strike"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 17
+     }
+    }
+   ]
+  },
+  {
+   "name": "e-reprieve-idle",
+   "cr": [
+    "608.2g"
+   ],
+   "why": "probe",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Etali, Primal Storm"
+     ],
+     "library_top": [
+      "Reprieve"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Lightning Strike"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Etali, Primal Storm"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Lightning Strike"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 17
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "card": "Cursed Wombat",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "echoes-does-not-raise-once-each-turn",
+   "cr": [
+    "603.2d",
+    "113.3c"
+   ],
+   "why": "\"This ability triggers only once each turn\" leaves no additional time for Echoes of Eternity: the colourless Ornithopter gets one counter from the spell and one from its granted ability.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Cursed Wombat",
+      "Ornithopter",
+      "Echoes of Eternity"
+     ],
+     "hand": [
+      "Battlegrowth"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Battlegrowth",
+     "mana": "G",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ornithopter",
+     "pt": "2/4"
+    }
+   ]
+  },
+  {
+   "name": "two-wombats-give-two-abilities",
+   "cr": [
+    "603.2d",
+    "113.2c"
+   ],
+   "why": "Each Cursed Wombat gives its own ability, each with its own once each turn: two triggers, whatever Echoes of Eternity adds. One counter from the spell and one from each ability.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Cursed Wombat",
+      "Cursed Wombat",
+      "Ornithopter",
+      "Echoes of Eternity"
+     ],
+     "hand": [
+      "Battlegrowth"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Battlegrowth",
+     "mana": "G",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ornithopter",
+     "pt": "3/5"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,343 @@
+{
+ "card": "Cayth, Famed Mechanist",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "creature-gone-makes-a-servo",
+   "cr": [
+    "702.123a"
+   ],
+   "why": "Ruling: if the counter cannot be put on the creature, you just create a Servo.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Cayth, Famed Mechanist"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Servo"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Servo",
+      "token": true
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "creature-gone-counter-chosen-makes-a-servo-too",
+   "cr": [
+    "702.123a"
+   ],
+   "why": "The same with the counter chosen: none can be put, so a Servo is created.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Cayth, Famed Mechanist"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "counter"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Servo",
+      "token": true
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "tokens-do-not-have-fabricate",
+   "cr": [
+    "702.123a",
+    "111.1"
+   ],
+   "why": "Other NONTOKEN creatures: a Servo entering makes no second fabricate.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Cayth, Famed Mechanist"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Servo"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Servo",
+      "token": true
+     },
+     "eq": 1
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "proliferate-mode",
+   "cr": [
+    "701.34a"
+   ],
+   "why": "Choose one: proliferate puts another counter on a chosen permanent.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Cayth, Famed Mechanist",
+      "Grizzly Bears"
+     ],
+     "counters": {
+      "Grizzly Bears": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Cayth, Famed Mechanist",
+     "ability": "",
+     "mana": "CC",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Proliferate"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "populate-mode",
+   "cr": [
+    "701.36a",
+    "707.2"
+   ],
+   "why": "Choose one: populate copies a creature token you control. The Servo made by fabricate becomes two; the copy is a token, so it has no fabricate.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Cayth, Famed Mechanist"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Servo"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Cayth, Famed Mechanist",
+     "ability": "",
+     "mana": "CC",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Populate"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Servo",
+      "token": true
+     },
+     "eq": 2
+    },
+    {
+     "card": "p0:Cayth, Famed Mechanist",
+     "zone": "battlefield",
+     "tapped": true
+    }
+   ]
+  }
+ ]
+}

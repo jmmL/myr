@@ -1,0 +1,151 @@
+{
+ "card": "Eladamri, Korvecdal",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "a-land-creature-on-top-cannot-be-played",
+   "cr": [
+    "601.1a",
+    "305.1"
+   ],
+   "why": "Ruling: a land card is never cast, so Dryad Arbor cannot be played from the top.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Eladamri, Korvecdal"
+     ],
+     "library_top": [
+      "Dryad Arbor"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "play",
+        "card": "p0:Dryad Arbor"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Dryad Arbor"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "a-creature-card-on-top-is-offered",
+   "cr": [
+    "601.3"
+   ],
+   "why": "The control for the scenario above: a creature card on top, the same mana.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Eladamri, Korvecdal"
+     ],
+     "library_top": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "summoning-sick-creatures-pay",
+   "cr": [
+    "602.5a",
+    "302.6"
+   ],
+   "why": "The two creatures are tapped without the tap symbol, so they may have just arrived.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Eladamri, Korvecdal"
+     ],
+     "hand": [
+      "Ornithopter",
+      "Ornithopter",
+      "Craw Wurm"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ornithopter"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ornithopter#2"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Eladamri, Korvecdal",
+     "ability": "Reveal",
+     "mana": "G"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

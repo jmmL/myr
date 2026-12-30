@@ -1,0 +1,107 @@
+{
+ "card": "Flametongue Yearling",
+ "family": "rules",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "multikicked-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "CR 702.126a: improvise taps pay an additional cost as the rest of the total cost",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Flametongue Yearling"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flametongue Yearling",
+     "cast_mode": "multikicked",
+     "mana": "RR",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay multikicker once"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Flametongue Yearling",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "expel-kicked-target-priced-short",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "CR 702.126a: improvise taps pay an additional cost as the rest of the total cost",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Expel the Unworthy"
+     ],
+     "battlefield": [
+      "Plains",
+      "Plains",
+      "Inspiring Statuary",
+      "Mind Stone"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Esior, Wardwing Familiar"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WW"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "kind": "cast",
+      "card": "p0:Expel the Unworthy"
+     },
+     "want": true
+    }
+   ]
+  }
+ ]
+}

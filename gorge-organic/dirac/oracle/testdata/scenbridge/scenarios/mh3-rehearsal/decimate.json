@@ -1,0 +1,119 @@
+{
+ "card": "Decimate",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "decimate-swat",
+   "cr": [
+    "115.7d"
+   ],
+   "why": "One link's target changes, the other link keeps the same permanent.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Decimate",
+      "Island"
+     ],
+     "battlefield": [
+      "Glorious Anthem"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Sol Ring",
+      "Nyxborn Wolf",
+      "Forest"
+     ],
+     "hand": [
+      "Deflecting Swat"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Decimate",
+     "mana": "CCRG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Sol Ring"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Nyxborn Wolf"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Nyxborn Wolf"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Forest"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Deflecting Swat",
+     "targets": [
+      "p0:Decimate"
+     ],
+     "mana": "CCR"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": []
+      },
+      {
+       "kind": "choose",
+       "pick": []
+      },
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Glorious Anthem"
+       ]
+      },
+      {
+       "kind": "choose",
+       "pick": []
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Glorious Anthem",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

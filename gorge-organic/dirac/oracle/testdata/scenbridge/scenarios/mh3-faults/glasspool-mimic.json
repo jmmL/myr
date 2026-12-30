@@ -1,0 +1,86 @@
+{
+ "card": "Glasspool Mimic",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "a-modal-dfc-clone-of-tamiyo-returns-as-its-back-face",
+   "cr": [
+    "712.1",
+    "712.11a"
+   ],
+   "why": "Glasspool Mimic is a modal double-faced card, so it can be put onto the battlefield transformed: exiled as a copy of Tamiyo (your own), it returns with its back face up, Glasspool Shore, which enters tapped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Tamiyo, Inquisitive Student",
+      "Island"
+     ],
+     "hand": [
+      "Glasspool Mimic",
+      "Ancestral Recall"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glasspool Mimic",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Tamiyo, Inquisitive Student"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Glasspool Mimic"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ancestral Recall",
+     "mana": "U",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Glasspool Shore"
+     },
+     "eq": 1
+    },
+    {
+     "card": "p0:Glasspool Mimic",
+     "tapped": true,
+     "types": [
+      "Land"
+     ]
+    }
+   ]
+  }
+ ]
+}

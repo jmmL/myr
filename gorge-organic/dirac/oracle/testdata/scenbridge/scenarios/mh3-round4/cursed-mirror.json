@@ -1,0 +1,111 @@
+{
+ "card": "Cursed Mirror",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "copy-of-a-creature-with-counters-under-branching-evolution",
+   "cr": [
+    "614.1c",
+    "616.1f",
+    "707.5"
+   ],
+   "why": "Cursed Mirror enters as Faithful Watchdog, a creature, so its three +1/+1 counters are doubled: six.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Branching Evolution"
+     ],
+     "hand": [
+      "Cursed Mirror"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Faithful Watchdog"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cursed Mirror",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Faithful Watchdog"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Cursed Mirror",
+     "pt": "6/6",
+     "counters": {
+      "P1P1": 6
+     }
+    }
+   ]
+  },
+  {
+   "name": "declined-no-counters-under-branching-evolution",
+   "cr": [
+    "614.12"
+   ],
+   "why": "Declined: a plain artifact with no counters.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Branching Evolution"
+     ],
+     "hand": [
+      "Cursed Mirror"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Faithful Watchdog"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cursed Mirror",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Enter as itself"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Cursed Mirror"
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ]
+}

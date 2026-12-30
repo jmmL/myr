@@ -1,0 +1,75 @@
+{
+ "card": "Arna Kenner\u00fcd, Skycaptain",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "copy-of-bestowed-unicorn-token-is-a-creature",
+   "cr": [
+    "707.2",
+    "702.103f",
+    "303.4i"
+   ],
+   "why": "Bestow isn't copied: the token is not an Aura, Bears gets one +2/+2 only.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arna Kenner\u00fcd, Skycaptain",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Nyxborn Unicorn"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Unicorn",
+     "mana": "WWWW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Grizzly Bears"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    },
+    {
+     "card": "p0:token:Nyxborn Unicorn",
+     "pt": "2/2",
+     "no_types": [
+      "Aura"
+     ],
+     "types": [
+      "Unicorn"
+     ]
+    },
+    {
+     "card": "p0:Nyxborn Unicorn",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

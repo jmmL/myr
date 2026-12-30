@@ -1,0 +1,2008 @@
+{
+ "card": "Gather Courage",
+ "family": "rev",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "review-trin-courage-3bears",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (trin-courage-3bears)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Gather Courage"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Trinisphere"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Gather Courage"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-trin-courage-2bears-G",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (trin-courage-2bears-G)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Gather Courage"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Trinisphere"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Gather Courage"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-trin-courage-2bears",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (trin-courage-2bears)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Gather Courage"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Trinisphere"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Gather Courage"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-trin-courage-3thopters-G",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (trin-courage-3thopters-G)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Gather Courage"
+     ],
+     "battlefield": [
+      "Ornithopter",
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Trinisphere"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Gather Courage"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-yawg",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (yawg)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Yawgmoth's Will"
+     ],
+     "battlefield": [
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "graveyard": [
+      "Meeting of Minds"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Yawgmoth's Will",
+     "mana": "CCCB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Meeting of Minds"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-elves-thorn-short",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (elves-thorn-short)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Scatter the Seeds"
+     ],
+     "battlefield": [
+      "Llanowar Elves",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Scatter the Seeds"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-elves-nothorn-short",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (elves-nothorn-short)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Scatter the Seeds"
+     ],
+     "battlefield": [
+      "Llanowar Elves",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Scatter the Seeds"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-moxstat-thorn-short",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (moxstat-thorn-short)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Cultivate"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Cultivate"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-moxstat-nothorn-short",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (moxstat-nothorn-short)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Cultivate"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Cultivate"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-edgewalker-ok",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (edgewalker-ok)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Loxodon Restorer"
+     ],
+     "battlefield": [
+      "Edgewalker",
+      "Savannah Lions",
+      "Savannah Lions"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Sphere of Resistance"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCC"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Loxodon Restorer"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-edgewalker-short",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (edgewalker-short)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Loxodon Restorer"
+     ],
+     "battlefield": [
+      "Edgewalker",
+      "Savannah Lions",
+      "Savannah Lions"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Sphere of Resistance"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CC"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Loxodon Restorer"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-cruise-ok",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (cruise-ok)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Treasure Cruise"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Treasure Cruise"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-cruise-short",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (cruise-short)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Treasure Cruise"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Treasure Cruise"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-gutshot",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (gutshot)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Gut Shot"
+     ],
+     "battlefield": [
+      "Inspiring Statuary"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Gut Shot"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-procession",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (procession)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Spectral Procession"
+     ],
+     "battlefield": [
+      "Inspiring Statuary"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WWW"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Spectral Procession"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-procession-short",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (procession-short)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Spectral Procession"
+     ],
+     "battlefield": [
+      "Inspiring Statuary"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WW"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Spectral Procession"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-electromancer-ok",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (electromancer-ok)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Cultivate"
+     ],
+     "battlefield": [
+      "Goblin Electromancer",
+      "Inspiring Statuary",
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Cultivate"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-electromancer-short",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (electromancer-short)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Cultivate"
+     ],
+     "battlefield": [
+      "Goblin Electromancer",
+      "Inspiring Statuary"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Cultivate"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-transmsg",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (transmsg)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Transcendent Message"
+     ],
+     "battlefield": [
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UUUU"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Transcendent Message"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-transmsg-short",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (transmsg-short)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Transcendent Message"
+     ],
+     "battlefield": []
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UUUU"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Transcendent Message"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-march",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (march)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "March of the Multitudes"
+     ],
+     "battlefield": [
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GWW"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:March of the Multitudes"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-ephemeral-trin",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (ephemeral-trin)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Ephemeral Shields"
+     ],
+     "battlefield": [
+      "Savannah Lions",
+      "Savannah Lions",
+      "Savannah Lions"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Trinisphere"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Ephemeral Shields"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-favor-trin-red",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (favor-trin-red)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Crowd's Favor"
+     ],
+     "battlefield": [
+      "Raging Goblin"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Trinisphere"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CC"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Crowd's Favor"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-rag-theirs",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (rag-theirs)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ragavan, Nimble Pilferer"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Meeting of Minds"
+     ],
+     "battlefield": [
+      "Thorn of Amethyst",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "tapped": []
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Ragavan, Nimble Pilferer"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "decision": "blockers"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p1:Meeting of Minds"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-gutshot-C",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (gutshot-C)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Gut Shot"
+     ],
+     "battlefield": []
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Gut Shot"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-gutshot-nothorn",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (gutshot-nothorn)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Gut Shot"
+     ],
+     "battlefield": []
+    },
+    "p1": {}
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Gut Shot"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-dismember",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (dismember)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Dismember"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Dismember"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-gutshot-cast",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (gutshot-cast)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Gut Shot"
+     ],
+     "battlefield": [
+      "Inspiring Statuary"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Gut Shot",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 18,
+      "p1": 19
+     }
+    }
+   ]
+  },
+  {
+   "name": "review-procession-cast",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (procession-cast)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Spectral Procession"
+     ],
+     "battlefield": [
+      "Inspiring Statuary"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Spectral Procession",
+     "mana": "WWW",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Spectral Procession",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "review-yawg-cast",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (yawg-cast)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Yawgmoth's Will"
+     ],
+     "battlefield": [
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "graveyard": [
+      "Meeting of Minds"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Yawgmoth's Will",
+     "mana": "CCCB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Meeting of Minds",
+     "mana": "UC",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "review-rag-theirs5",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (rag-theirs5)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ragavan, Nimble Pilferer"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Meeting of Minds"
+     ],
+     "battlefield": [
+      "Thorn of Amethyst",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Ragavan, Nimble Pilferer"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p1:Meeting of Minds"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-rag-theirs5U",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (rag-theirs5U)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ragavan, Nimble Pilferer"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Meeting of Minds"
+     ],
+     "battlefield": [
+      "Thorn of Amethyst",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Ragavan, Nimble Pilferer"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p1:Meeting of Minds"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-rag-full",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (rag-full)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ragavan, Nimble Pilferer"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Meeting of Minds"
+     ],
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Ragavan, Nimble Pilferer"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UCCCC"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p1:Meeting of Minds"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-rag-full5",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (rag-full5)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ragavan, Nimble Pilferer"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Meeting of Minds"
+     ],
+     "battlefield": [
+      "Thorn of Amethyst",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Ragavan, Nimble Pilferer"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UCCCC"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p1:Meeting of Minds"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-spree-2art",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (spree-2art)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trash the Town"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Inspiring Statuary",
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Trash the Town"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-spree-trin",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (spree-trin)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trash the Town"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Inspiring Statuary",
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Trinisphere"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Trash the Town"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "review-spree-trin-short",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (spree-trin-short)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trash the Town"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Inspiring Statuary"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Trinisphere"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Trash the Town"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-c-fireball-trin",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (c-fireball-trin)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Fireball"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Trinisphere"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fireball",
+     "targets": [
+      "p1"
+     ],
+     "mana": "R",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Fireball",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "review-c-blaze-trin",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (c-blaze-trin)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Blaze"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Trinisphere"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Blaze",
+     "targets": [
+      "p1"
+     ],
+     "mana": "R",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Blaze",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "review-c-blaze-thorn",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (c-blaze-thorn)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Blaze"
+     ],
+     "battlefield": [
+      "Inspiring Statuary"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Blaze",
+     "targets": [
+      "p1"
+     ],
+     "mana": "R",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Blaze",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "review-c-transmsg",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (c-transmsg)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Transcendent Message"
+     ],
+     "battlefield": [
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Transcendent Message",
+     "targets": [],
+     "mana": "UUUU",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Transcendent Message",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "review-c-electro",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (c-electro)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Cultivate"
+     ],
+     "battlefield": [
+      "Goblin Electromancer",
+      "Inspiring Statuary",
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cultivate",
+     "targets": [],
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Cultivate",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "review-reconf",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (reconf)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Cultivate"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Lizard Blades"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Cultivate"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "review-c-edge2",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (c-edge2)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Loxodon Restorer"
+     ],
+     "battlefield": [
+      "Edgewalker",
+      "Savannah Lions",
+      "Savannah Lions"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Sphere of Resistance"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Loxodon Restorer",
+     "targets": [],
+     "mana": "CCC",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Tap Edgewalker for W",
+        "Tap Savannah Lions for 1",
+        "Tap Savannah Lions for 1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Loxodon Restorer",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "review-cruise3",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (cruise3)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Treasure Cruise"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Treasure Cruise",
+     "mana": "U",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Grizzly Bears",
+        "Grizzly Bears",
+        "Grizzly Bears",
+        "Grizzly Bears",
+        "Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "hand_size": {
+      "p0": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "review-spree-abort1",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "CR 601.2f, 702.51a, 702.126a: convoke and improvise taps pay the total cost (spree-abort1)",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trash the Town"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Inspiring Statuary"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trash the Town"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Trash the Town"
+     },
+     "want": true
+    }
+   ]
+  }
+ ]
+}

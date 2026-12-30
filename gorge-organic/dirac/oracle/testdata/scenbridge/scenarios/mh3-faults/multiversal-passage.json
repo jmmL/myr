@@ -1,0 +1,81 @@
+{
+ "card": "Multiversal Passage",
+ "family": "mh3-faults",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "an-opponents-passage-does-not-stop-the-choices",
+   "cr": [
+    "614.1c",
+    "614.12"
+   ],
+   "why": "Each Passage sets only its own land types, so a second one still asks for a type and for 2 life.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Multiversal Passage"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Multiversal Passage"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Multiversal Passage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Island"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "play",
+     "seat": 1,
+     "card": "p1:Multiversal Passage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Forest"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 18,
+      "p1": 18
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "_doc": "Written by `match_sets.py resolve --bot organic/bots/c1.json --write`; never edit it. What c1 plays with, one seat, on each set, as the evaluator plays it. Battlesphere must play the same. playout: imagined games an option.",
+ "name": "c1",
+ "bot_file": "organic/bots/c1.json",
+ "sets": {
+  "fdn": {
+   "files": {
+    "net": {
+     "path": "organic/bots/345/avg5.orgw",
+     "sha256": "52ec412f4921a9653d0af0cf7104be8db658678490e8fe933c9f6bd9bef6cd17"
+    },
+    "open_rule": {
+     "path": "organic/bots/345/fdn/open_rule_7a0209b3c59a.json",
+     "sha256": "7a0209b3c59a69e46aac7c8e21312a892c1dd9cd925ba11eb0cebba93c3e983c"
+    },
+    "bottom_rule": {
+     "path": "organic/runs/200-mulligan/bottom_fit/bottom_rule.json",
+     "sha256": "0193ebe86bd87ce5a85214f55aea9b4230cf39bbfe46e75ef0bce8d0f69bd68d"
+    }
+   },
+   "imagined_opponents": {
+    "lists": [
+     "organic/imagined/fdn.tsv.gz"
+    ],
+    "split": "train"
+   },
+   "settings": {
+    "all_options": true,
+    "cache_key128": true,
+    "keep_hand": true,
+    "look_ext": true,
+    "look_ext_combat_cap": 4,
+    "look_ext_rule": {
+     "priority": 0.95,
+     "attackers": 0.95,
+     "blockers": 0.95,
+     "target": 0.95,
+     "modes": 0,
+     "choose": 0.95,
+     "trig-order": 0
+    },
+    "opp_belief": 28366,
+    "playout": 56,
+    "playout_cap": 16,
+    "playout_depth": 40,
+    "playout_drop_z": 2,
+    "playout_look_k": 1,
+    "playout_look_tau": 0.03,
+    "playout_max_asks": 10000,
+    "playout_stop_eq": 0.005,
+    "playout_stop_step": 8,
+    "playout_stop_z": 2.0,
+    "playout_tau": 0.0067,
+    "playout_turns": 2,
+    "unbiased_deal": true
+   },
+   "without_search": {
+    "keep_hand": true,
+    "all_options": true
+   }
+  },
+  "mh3": {
+   "files": {
+    "net": {
+     "path": "organic/bots/345/avg5.orgw",
+     "sha256": "52ec412f4921a9653d0af0cf7104be8db658678490e8fe933c9f6bd9bef6cd17"
+    },
+    "open_rule": {
+     "path": "organic/bots/345/mh3/open_rule_529b07f12a67.json",
+     "sha256": "529b07f12a67cb56c5c19f1dd73e8bd7a55b4dc32cf4dcc4c8a6f2717ddd2d1a"
+    },
+    "bottom_rule": {
+     "path": "organic/runs/200-mulligan/bottom_fit/bottom_rule.json",
+     "sha256": "0193ebe86bd87ce5a85214f55aea9b4230cf39bbfe46e75ef0bce8d0f69bd68d"
+    }
+   },
+   "imagined_opponents": {
+    "lists": [
+     "organic/imagined/mh3.tsv.gz",
+     "organic/imagined/fdn.tsv.gz"
+    ],
+    "split": "train"
+   },
+   "settings": {
+    "all_options": true,
+    "cache_key128": true,
+    "keep_hand": true,
+    "look_ext": true,
+    "look_ext_combat_cap": 4,
+    "look_ext_rule": {
+     "priority": 0.95,
+     "attackers": 0.95,
+     "blockers": 0.95,
+     "target": 0.95,
+     "modes": 0,
+     "choose": 0.95,
+     "trig-order": 0
+    },
+    "opp_belief": 28366,
+    "panic_stop_frac": 0.02,
+    "playout": 64,
+    "playout_cap": 16,
+    "playout_depth": 40,
+    "playout_drop_z": 2,
+    "playout_look_k": 1,
+    "playout_look_tau": 0.03,
+    "playout_max_asks": 10000,
+    "playout_stop_eq": 0.005,
+    "playout_stop_step": 8,
+    "playout_stop_z": 2.0,
+    "playout_tau": 0.0067,
+    "playout_turns": 2,
+    "seen_worlds": true,
+    "stall_skip": true,
+    "unbiased_deal": true
+   },
+   "without_search": {
+    "keep_hand": true,
+    "all_options": true
+   }
+  }
+ }
+}

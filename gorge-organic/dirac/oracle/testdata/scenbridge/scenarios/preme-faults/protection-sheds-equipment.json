@@ -1,0 +1,72 @@
+{
+ "card": "Guildscorn Ward",
+ "scenarios": [
+  {
+   "name": "protection-sheds-equipment",
+   "cr": [
+    "702.16d",
+    "704.5n"
+   ],
+   "why": "A creature that gains protection from an Equipment's quality becomes unequipped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bear Cub",
+      "Behemoth Sledge"
+     ],
+     "hand": [
+      "Guildscorn Ward"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCC"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Behemoth Sledge",
+     "ability": "Equip",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "pt": "4/4"
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Guildscorn Ward",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

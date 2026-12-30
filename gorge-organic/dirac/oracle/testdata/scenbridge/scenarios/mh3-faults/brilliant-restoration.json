@@ -1,0 +1,47 @@
+{
+ "card": "Brilliant Restoration",
+ "family": "mh3-faults",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "maskwood-nexus-makes-no-angel-of-a-card-beside-it",
+   "cr": [
+    "614.12"
+   ],
+   "why": "Maskwood Nexus enters with Ornithopter: no Angel yet",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Giada, Font of Hope"
+     ],
+     "hand": [
+      "Brilliant Restoration"
+     ],
+     "graveyard": [
+      "Maskwood Nexus",
+      "Ornithopter"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Brilliant Restoration",
+     "mana": "WWWWWWW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ornithopter",
+     "pt": "0/2"
+    }
+   ]
+  }
+ ]
+}

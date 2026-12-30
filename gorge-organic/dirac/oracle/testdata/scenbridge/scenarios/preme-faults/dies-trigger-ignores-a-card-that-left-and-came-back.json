@@ -1,0 +1,169 @@
+{
+ "card": "Fell Horseman",
+ "scenarios": [
+  {
+   "name": "dies-trigger-ignores-a-card-that-left-and-came-back",
+   "cr": [
+    "400.7"
+   ],
+   "why": "A card that left the graveyard and returned before its dies ability resolves is a new object, so it stays there.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Fell Horseman",
+      "Corpse Hauler",
+      "Swamp",
+      "Swamp",
+      "Swamp",
+      "Mountain",
+      "Mountain"
+     ],
+     "hand": [
+      "Thrill of Possibility",
+      "Savannah Lions"
+     ],
+     "library_top": [
+      "Plains",
+      "Plains",
+      "Plains"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Swamp",
+      "Swamp",
+      "Swamp"
+     ],
+     "hand": [
+      "Hero's Downfall"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "CBB"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Hero's Downfall",
+     "targets": [
+      "p0:Fell Horseman"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "expect": [
+      {
+       "card": "p0:Fell Horseman",
+       "zone": "graveyard"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Fell Horseman"
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Corpse Hauler",
+     "ability_index": 0,
+     "targets": [
+      "p0:Fell Horseman"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Corpse Hauler",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:Fell Horseman",
+       "zone": "hand"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Fell Horseman"
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CR"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thrill of Possibility",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Fell Horseman"
+       ],
+       "seat": 0
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Fell Horseman",
+       "zone": "graveyard"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Fell Horseman"
+      },
+      {
+       "hand_size": {
+        "p0": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Fell Horseman",
+       "zone": "graveyard"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

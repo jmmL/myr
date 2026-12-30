@@ -1,0 +1,505 @@
+{
+ "card": "Expel the Unworthy",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "kicked-expel-on-crook-copy-gains-the-copied-mana-value",
+   "cr": [
+    "707.2",
+    "608.2h",
+    "202.3"
+   ],
+   "why": "Copycrook (MV 4) copying Grizzly Bears has mana value 2: kicked Expel gains 2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Copycrook",
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "mana": "WWWWW",
+     "targets": [
+      "p0:Copycrook"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Copycrook",
+     "zone": "exile"
+    },
+    {
+     "life": {
+      "p0": 22
+     }
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "kicked-expel-on-prototyped-enforcer-gains-4",
+   "cr": [
+    "718.3b",
+    "608.2h"
+   ],
+   "why": "A prototyped Enforcer has mana value 4 on the battlefield, 7 in exile: its controller gains 4.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Frogmyr Enforcer",
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "RRRR",
+     "cast_mode": "prototype"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "mana": "WWWWW",
+     "targets": [
+      "p0:Frogmyr Enforcer"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "exile"
+    },
+    {
+     "life": {
+      "p0": 24
+     }
+    }
+   ]
+  },
+  {
+   "name": "expel-on-copycrook-wurm-gives-6",
+   "cr": [
+    "608.2h",
+    "707.2"
+   ],
+   "why": "Mana value as it last existed (copy of Craw Wurm = 6), not Copycrook's 4.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Copycrook",
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "mana": "WWWWW",
+     "targets": [
+      "p0:Copycrook"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Copycrook",
+     "zone": "exile"
+    },
+    {
+     "life": {
+      "p0": 26
+     }
+    }
+   ]
+  },
+  {
+   "name": "expel-on-token-copy-check-copycrook-on-opp-side",
+   "cr": [
+    "608.2h",
+    "707.2"
+   ],
+   "why": "Opponent's Copycrook copying my Wurm: its controller gains 6.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Copycrook"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "mana": "WWWWW",
+     "targets": [
+      "p1:Copycrook"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Copycrook",
+     "zone": "exile"
+    },
+    {
+     "life": {
+      "p1": 26
+     }
+    }
+   ]
+  },
+  {
+   "name": "expel-on-manifested-card-gains-0",
+   "cr": [
+    "708.2a",
+    "202.3b"
+   ],
+   "why": "Face-down creature has mana value 0, also as last known: gain 0 (only Breathe's 0 from the green Bears: 1).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Guardian of the Forgotten",
+      "Grizzly Bears",
+      "Swamp",
+      "Plains"
+     ],
+     "counters": {
+      "Grizzly Bears": {
+       "P1P1": 1
+      }
+     },
+     "hand": [
+      "Breathe Your Last",
+      "Expel the Unworthy"
+     ],
+     "library_top": [
+      "Faithful Watchdog"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "mana": "WW",
+     "targets": [
+      "p0:Faithful Watchdog"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21
+     }
+    }
+   ]
+  },
+  {
+   "name": "expel-on-mirror-wurm-gives-6",
+   "cr": [
+    "608.2h",
+    "707.2"
+   ],
+   "why": "Cursed Mirror as Craw Wurm has mana value 6; the card has 3.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Cursed Mirror",
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cursed Mirror",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "mana": "WWWWW",
+     "targets": [
+      "p0:Cursed Mirror"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Cursed Mirror",
+     "zone": "exile"
+    },
+    {
+     "life": {
+      "p0": 26
+     }
+    }
+   ]
+  },
+  {
+   "name": "plain-kicked-hill-giant",
+   "cr": [
+    "202.3"
+   ],
+   "why": "A plain creature: its own 4.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "mana": "WWWWW",
+     "targets": [
+      "p1:Hill Giant"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 24
+     }
+    }
+   ]
+  },
+  {
+   "name": "plain-kicked-control",
+   "cr": [
+    "202.3"
+   ],
+   "why": "Craw Wurm 6.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "mana": "WWWWW",
+     "targets": [
+      "p1:Craw Wurm"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 26
+     }
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

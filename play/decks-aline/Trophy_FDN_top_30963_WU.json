@@ -1,0 +1,107 @@
+{
+  "name": "Trophy_FDN_top_30963_WU",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck f665b4e565b84b8a851f736b6cdcc14c:0, player win-rate bucket 0.60 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Ajani, Caller of the Pride",
+      "count": 1
+    },
+    {
+      "name": "Angel of Finality",
+      "count": 1
+    },
+    {
+      "name": "Banishing Light",
+      "count": 1
+    },
+    {
+      "name": "Brineborn Cutthroat",
+      "count": 1
+    },
+    {
+      "name": "Claws Out",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Angel",
+      "count": 1
+    },
+    {
+      "name": "Empyrean Eagle",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Distraction",
+      "count": 2
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 1
+    },
+    {
+      "name": "Homunculus Horde",
+      "count": 1
+    },
+    {
+      "name": "Icewind Elemental",
+      "count": 1
+    },
+    {
+      "name": "Imprisoned in the Moon",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Joust Through",
+      "count": 1
+    },
+    {
+      "name": "Kiora, the Rising Tide",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 7
+    },
+    {
+      "name": "Resolute Reinforcements",
+      "count": 1
+    },
+    {
+      "name": "Rogue's Passage",
+      "count": 1
+    },
+    {
+      "name": "Run Away Together",
+      "count": 2
+    },
+    {
+      "name": "Spectral Sailor",
+      "count": 2
+    },
+    {
+      "name": "Squad Rallier",
+      "count": 1
+    },
+    {
+      "name": "Strix Lookout",
+      "count": 1
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ]
+}

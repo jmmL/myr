@@ -1,0 +1,695 @@
+{
+ "set": "BLB",
+ "corpus": "766a56bb",
+ "sha256": "ce8d6ed7d34450b1f8ee0fab43ad68f701ee6fc673a04a6a11c77f7871ce2038",
+ "library_sha256": "bd629f0383aaaa9e25876df13ff672a076ccaf71246bbfaecc8a1bdc0232d69a",
+ "card_tables_sha256": "d2ab0f9350ca383605f6820d6dabdfbf76b92b89c1a8879881bca4b173ea5d26",
+ "left_out": {
+  "same list twice": 213,
+  "refused against itself": 0
+ },
+ "train": {
+  "decks": 176176,
+  "drafts": 144097,
+  "copies_a_deck": {
+   "common": 29.582,
+   "uncommon": 7.944,
+   "rare": 2.157,
+   "mythic": 0.4
+  },
+  "players_win_rate": {
+   "50-55%": 0.333,
+   "55-60%": 0.206,
+   "60%+": 0.193,
+   "under 50%": 0.267,
+   "unknown": 0.001
+  },
+  "colours": {
+   "BG": 0.161,
+   "WG": 0.142,
+   "UG": 0.117,
+   "WB": 0.11,
+   "WR": 0.098,
+   "BR": 0.085,
+   "RG": 0.069,
+   "UB": 0.066,
+   "UR": 0.047,
+   "WU": 0.036,
+   "UBG": 0.016,
+   "WBG": 0.01
+  },
+  "mean_size": 40.08
+ },
+ "held": {
+  "decks": 19478,
+  "drafts": 15943,
+  "copies_a_deck": {
+   "common": 29.597,
+   "uncommon": 7.928,
+   "rare": 2.161,
+   "mythic": 0.398
+  },
+  "players_win_rate": {
+   "50-55%": 0.334,
+   "55-60%": 0.21,
+   "60%+": 0.189,
+   "under 50%": 0.265,
+   "unknown": 0.001
+  },
+  "colours": {
+   "BG": 0.154,
+   "WG": 0.139,
+   "UG": 0.12,
+   "WB": 0.116,
+   "WR": 0.097,
+   "BR": 0.086,
+   "RG": 0.071,
+   "UB": 0.064,
+   "UR": 0.045,
+   "WU": 0.034,
+   "UBG": 0.015,
+   "WBG": 0.009
+  },
+  "mean_size": 40.08
+ },
+ "all_decks_in_17lands": {
+  "decks": 195867,
+  "drafts": 160150,
+  "copies_a_deck": {
+   "common": 29.583,
+   "uncommon": 7.942,
+   "rare": 2.157,
+   "mythic": 0.4
+  },
+  "players_win_rate": {
+   "50-55%": 0.333,
+   "55-60%": 0.206,
+   "60%+": 0.193,
+   "under 50%": 0.267,
+   "unknown": 0.001
+  },
+  "colours": {
+   "BG": 0.16,
+   "WG": 0.142,
+   "UG": 0.117,
+   "WB": 0.11,
+   "WR": 0.098,
+   "BR": 0.085,
+   "RG": 0.069,
+   "UB": 0.065,
+   "UR": 0.047,
+   "WU": 0.035,
+   "UBG": 0.015,
+   "WBG": 0.01
+  },
+  "mean_size": 40.08
+ },
+ "booster_cards": 276,
+ "playable": 259,
+ "not_playable": [
+  "Alania, Divergent Storm",
+  "Artist's Talent",
+  "Bandit's Talent",
+  "Coiling Rebirth",
+  "Eluge, the Shoreless Sea",
+  "Festival of Embers",
+  "Glarb, Calamity's Augur",
+  "Heirloom Epic",
+  "Kindred Charge",
+  "Kitnap",
+  "Portent of Calamity",
+  "Rottenmouth Viper",
+  "Season of Weaving",
+  "Season of the Bold",
+  "Season of the Burrow",
+  "The Infamous Cruelclaw",
+  "Whiskervale Forerunner"
+ ],
+ "playable_but_in_no_training_deck": [],
+ "fewest_training_decks": [
+  [
+   4,
+   "Frogmite"
+  ],
+  [
+   9,
+   "Relentless Rats"
+  ],
+  [
+   104,
+   "Rat Colony"
+  ],
+  [
+   145,
+   "Sylvan Tutor"
+  ],
+  [
+   160,
+   "Secluded Courtyard"
+  ],
+  [
+   668,
+   "Ledger Shredder"
+  ],
+  [
+   679,
+   "Swords to Plowshares"
+  ],
+  [
+   688,
+   "Wishing Well"
+  ],
+  [
+   712,
+   "Toski, Bearer of Secrets"
+  ],
+  [
+   721,
+   "Stormsplitter"
+  ],
+  [
+   802,
+   "Sword of Fire and Ice"
+  ],
+  [
+   830,
+   "Wear Down"
+  ]
+ ],
+ "under_half_as_often_as_real": [],
+ "random_match_ups": 20000,
+ "random_match_ups_refused": 100,
+ "refused_pairs": [
+  [
+   "1 Agate Assault|1 Alania's Pathmaker|1 Blooming Blast|2 Brambleguard Veteran|1 Bushy Bodyguard|1 Byway Barterer|1 Corpseberry Cultivator|9 Forest|1 Frilled Sparkshooter|1 Galewind Moose|1 Junkblade Bruiser|1 Longstalk Brawl|8 Mountain|1 Overprotect|1 Polliwallop|1 Roughshod Duo|1 Season of Gathering|1 Stickytongue Sentinel|1 Take Out the Trash|1 Thornvault Forager|2 Three Tree Rootweaver|1 Wandertale Mentor|1 Wildfire Howl",
+   "1 Crumb and Get It|1 Daring Waverider|1 Dire Downdraft|1 Driftgloom Coyote|1 Finch Formation|3 Forest|1 Helga, Skittish Seer|6 Island|1 Lilypad Village|1 Lilysplash Mentor|1 Mind Spiral|1 Mockingbird|1 Nettle Guard|6 Plains|1 Plumecreed Escort|1 Plumecreed Mentor|1 Pond Prophet|1 Run Away Together|1 Salvation Swan|1 Seedpod Squire|1 Shore Up|1 Starfall Invocation|1 Stormchaser's Talent|1 Thought Shucker|1 Toski, Bearer of Secrets|1 Uncharted Haven|1 Valley Floodcaller|1 Veteran Guardmouse|1 Warren Elder"
+  ],
+  [
+   "1 Agate Assault|1 Bakersbane Duo|1 Bark-Knuckle Boxer|1 Baylen, the Haymaker|1 Burrowguard Mentor|1 Bushy Bodyguard|2 Carrot Cake|1 Druid of the Spade|7 Forest|1 Harvestrite Host|1 High Stride|1 Hop to It|1 Hunter's Talent|2 Jolly Gerbils|1 Lifecreed Duo|1 Longstalk Brawl|3 Mountain|1 Pawpatch Formation|7 Plains|1 Sazacap's Brew|1 Seasoned Warrenguard|1 Tangle Tumbler|1 Thistledown Players|1 Warren Elder",
+   "1 Bakersbane Duo|1 Blooming Blast|1 Byway Barterer|1 Dour Port-Mage|1 Eddymurk Crab|6 Forest|1 Galewind Moose|1 Heaped Harvest|1 Hearthborn Battler|1 Hidden Grotto|6 Island|1 Longstalk Brawl|1 Mind Spiral|4 Mountain|1 Run Away Together|1 Shoreline Looter|1 Splash Lasher|1 Stickytongue Sentinel|1 Sugar Coat|1 Sunshower Druid|1 Sunspine Lynx|1 Thornvault Forager|1 Three Tree Rootweaver|2 Three Tree Scribe|1 Thundertrap Trainer|1 Treeguard Duo"
+  ],
+  [
+   "1 Agate Assault|1 Banishing Light|1 Baylen, the Haymaker|1 Bumbleflower's Sharepot|1 Clifftop Lookout|7 Forest|3 Harvestrite Host|1 Hazardroot Herbalist|2 Head of the Homestead|1 Honored Dreyleader|1 Hop to It|1 Mistbreath Elder|4 Mountain|1 Pawpatch Formation|5 Plains|1 Steampath Charger|1 Stickytongue Sentinel|2 Sunshower Druid|1 Three Tree City|2 Three Tree Scribe|1 Treetop Sentries|1 Warren Elder",
+   "2 Alania's Pathmaker|1 Bakersbane Duo|1 Bark-Knuckle Boxer|1 Brambleguard Captain|1 Conduct Electricity|1 Druid of the Spade|7 Forest|1 Hazardroot Herbalist|1 Heaped Harvest|1 Heartfire Hero|1 Hugs, Grisly Guardian|1 Junkblade Bruiser|1 Keen-Eyed Curator|1 Longstalk Brawl|1 Might of the Meek|8 Mountain|2 Oakhollow Village|1 Overprotect|1 Stickytongue Sentinel|2 Take Out the Trash|1 Thornvault Forager|1 Three Tree Rootweaver|2 Treeguard Duo|1 Wandertale Mentor"
+  ],
+  [
+   "1 Agate Assault|1 Blacksmith's Talent|1 Brambleguard Captain|1 Cindering Cutthroat|1 Emberheart Challenger|2 Flamecache Gecko|7 Forest|1 High Stride|1 Hivespine Wolverine|1 Might of the Meek|8 Mountain|1 Oakhollow Village|1 Quaketusk Boar|1 Rabid Gnaw|1 Raccoon Rallier|1 Rockface Village|2 Roughshod Duo|1 Rust-Shield Rampager|1 Short Bow|1 Stickytongue Sentinel|1 Sunshower Druid|1 Take Out the Trash|1 Thornvault Forager|1 Three Tree Scribe|1 Whiskerquill Scribe",
+   "1 Bakersbane Duo|1 Baylen, the Haymaker|1 Bumbleflower's Sharepot|2 Burrowguard Mentor|1 Camellia, the Seedmiser|1 Feed the Cycle|6 Forest|1 Fountainport Bell|1 Head of the Homestead|1 Hidden Grotto|1 Innkeeper's Talent|1 Intrepid Rabbit|1 Jackdaw Savior|1 Keen-Eyed Curator|1 Lupinflower Village|1 Pawpatch Formation|4 Plains|3 Seedpod Squire|4 Swamp|1 Thought-Stalker Warlock|2 Three Tree Mascot|1 Treeguard Duo|1 Treetop Sentries|1 Uncharted Haven|1 Vinereap Mentor"
+  ],
+  [
+   "1 Agate Assault|1 Blacksmith's Talent|1 Brambleguard Captain|1 Cindering Cutthroat|1 Emberheart Challenger|2 Flamecache Gecko|7 Forest|1 High Stride|1 Hivespine Wolverine|1 Might of the Meek|8 Mountain|1 Oakhollow Village|1 Quaketusk Boar|1 Rabid Gnaw|1 Raccoon Rallier|1 Rockface Village|2 Roughshod Duo|1 Rust-Shield Rampager|1 Short Bow|1 Stickytongue Sentinel|1 Sunshower Druid|1 Take Out the Trash|1 Thornvault Forager|1 Three Tree Scribe|1 Whiskerquill Scribe",
+   "2 Banishing Light|2 Brambleguard Veteran|1 Brave-Kin Duo|1 Dewdrop Cure|5 Forest|1 Galewind Moose|1 Head of the Homestead|1 Helga, Skittish Seer|1 Island|1 Lifecreed Duo|1 Lilypad Village|1 Lupinflower Village|1 Moonrise Cleric|1 Nettle Guard|1 Oakhollow Village|2 Pileated Provisioner|6 Plains|1 Pond Prophet|1 Repel Calamity|1 Rust-Shield Rampager|1 Seasoned Warrenguard|1 Sonar Strike|1 Star Charter|1 Three Tree Mascot|1 Three Tree Rootweaver|2 Uncharted Haven|1 Wax-Wane Witness"
+  ],
+  [
+   "1 Agate Assault|2 Bakersbane Duo|1 Brambleguard Veteran|1 Cache Grab|1 Curious Forager|2 Dreamdew Entrancer|1 Druid of the Spade|1 Finch Formation|8 Forest|1 Head of the Homestead|1 Hidden Grotto|1 Hivespine Wolverine|5 Island|1 Junkblade Bruiser|3 Mountain|1 Plumecreed Escort|1 Polliwallop|1 Scrapshooter|1 Splash Lasher|2 Stickytongue Sentinel|1 Take Out the Trash|1 Thornvault Forager|1 Three Tree Mascot|1 Three Tree Rootweaver",
+   "1 Banishing Light|1 Clement, the Worrywort|1 Curious Forager|1 Dazzling Denial|1 Dreamdew Entrancer|9 Forest|2 Head of the Homestead|6 Island|1 Kastral, the Windcrested|2 Lilysplash Mentor|1 Longstalk Brawl|1 Overprotect|2 Plains|2 Polliwallop|2 Pond Prophet|1 Splash Portal|1 Stickytongue Sentinel|2 Sunshower Druid|2 Three Tree Rootweaver|1 Treeguard Duo"
+  ],
+  [
+   "1 Agate Assault|2 Bakersbane Duo|1 Brambleguard Veteran|1 Cache Grab|1 Curious Forager|2 Dreamdew Entrancer|1 Druid of the Spade|1 Finch Formation|8 Forest|1 Head of the Homestead|1 Hidden Grotto|1 Hivespine Wolverine|5 Island|1 Junkblade Bruiser|3 Mountain|1 Plumecreed Escort|1 Polliwallop|1 Scrapshooter|1 Splash Lasher|2 Stickytongue Sentinel|1 Take Out the Trash|1 Thornvault Forager|1 Three Tree Mascot|1 Three Tree Rootweaver",
+   "2 Bellowing Crier|2 Dire Downdraft|1 Fecund Greenshell|1 Finch Formation|7 Forest|1 Heaped Harvest|1 Helga, Skittish Seer|7 Island|2 Lilysplash Mentor|1 Longstalk Brawl|1 Overprotect|2 Plains|1 Polliwallop|1 Pond Prophet|1 Run Away Together|1 Skyskipper Duo|1 Splash Lasher|2 Splash Portal|2 Sunshower Druid|1 Three Tree City|1 Three Tree Scribe|1 Waterspout Warden"
+  ],
+  [
+   "1 Agate-Blade Assassin|1 Bakersbane Duo|1 Bonecache Overseer|1 Bumbleflower's Sharepot|1 Clement, the Worrywort|1 Consumed by Greed|7 Forest|1 Fountainport Bell|1 Hazel's Nocturne|2 Island|1 Junkblade Bruiser|1 Lilysplash Mentor|1 Longstalk Brawl|1 Mudflat Village|3 Nocturnal Hunger|1 Oakhollow Village|1 Rust-Shield Rampager|1 Savor|2 Stickytongue Sentinel|2 Sunshower Druid|5 Swamp|1 Three Tree Rootweaver|1 Three Tree Scribe|1 Treeguard Duo|1 Treetop Sentries",
+   "2 Bakersbane Duo|2 Bonebind Orator|1 Camellia, the Seedmiser|1 Clifftop Lookout|2 Corpseberry Cultivator|2 Daggerfang Duo|1 Downwind Ambusher|1 Early Winter|8 Forest|1 Honored Dreyleader|1 Huskburster Swarm|1 Iridescent Vinelasher|1 Mudflat Village|2 Nocturnal Hunger|1 Pawpatch Recruit|1 Ruthless Negotiation|8 Swamp|1 Tender Wildguide|1 Thornvault Forager|1 Treetop Sentries|1 Wick's Patrol"
+  ],
+  [
+   "1 Agate-Blade Assassin|1 Bakersbane Duo|1 Brambleguard Veteran|1 Corpseberry Cultivator|1 Cruelclaw's Heist|1 Daggerfang Duo|2 Early Winter|1 Fell|9 Forest|2 Heaped Harvest|1 Honored Dreyleader|1 Moonstone Harbinger|1 Nocturnal Hunger|1 Polliwallop|1 Rust-Shield Rampager|1 Scales of Shale|1 Scavenger's Talent|1 Stargaze|8 Swamp|1 Thornvault Forager|1 Three Tree Scribe|1 Treetop Sentries|1 Valley Mightcaller",
+   "1 Banishing Light|2 Driftgloom Coyote|7 Forest|1 Hazardroot Herbalist|2 Head of the Homestead|1 Helga, Skittish Seer|1 Hidden Grotto|1 Hivespine Wolverine|1 Intrepid Rabbit|1 Island|1 Longstalk Brawl|2 Nettle Guard|1 Pawpatch Recruit|1 Pileated Provisioner|7 Plains|1 Rabbit Response|1 Salvation Swan|1 Sonar Strike|1 Stocking the Pantry|1 Tangle Tumbler|1 Thistledown Players|2 Treeguard Duo|1 Uncharted Haven|1 Valley Questcaller"
+  ],
+  [
+   "1 Agate-Blade Assassin|2 Daggerfang Duo|1 Druid of the Spade|1 Fecund Greenshell|1 Fell|9 Forest|1 Glidedive Duo|2 Head of the Homestead|1 Hunter's Talent|1 Longstalk Brawl|1 Mistbreath Elder|1 Moonrise Cleric|1 Nocturnal Hunger|1 Overprotect|1 Ravine Raider|2 Savor|1 Starscape Cleric|8 Swamp|1 Thornplate Intimidator|1 Thornvault Forager|1 Treeguard Duo|1 Treetop Sentries",
+   "1 Azure Beastbinder|2 Bakersbane Duo|1 Bushy Bodyguard|2 Cache Grab|1 Clement, the Worrywort|1 Corpseberry Cultivator|1 Curious Forager|1 Dreamdew Entrancer|1 Druid of the Spade|2 Fell|8 Forest|1 Hivespine Wolverine|1 Hunter's Talent|8 Island|2 Mindwhisker|1 Patchwork Banner|1 Polliwallop|1 Season of Gathering|1 Skyskipper Duo|1 Swamp|2 Three Tree Rootweaver"
+  ],
+  [
+   "1 Agate-Blade Assassin|2 Daggerfang Duo|1 Druid of the Spade|1 Fecund Greenshell|1 Fell|9 Forest|1 Glidedive Duo|2 Head of the Homestead|1 Hunter's Talent|1 Longstalk Brawl|1 Mistbreath Elder|1 Moonrise Cleric|1 Nocturnal Hunger|1 Overprotect|1 Ravine Raider|2 Savor|1 Starscape Cleric|8 Swamp|1 Thornplate Intimidator|1 Thornvault Forager|1 Treeguard Duo|1 Treetop Sentries",
+   "1 Clement, the Worrywort|1 Curious Forager|1 Dazzling Denial|8 Forest|1 Galewind Moose|1 Heaped Harvest|1 Hidden Grotto|8 Island|1 Lightshell Duo|1 Longstalk Brawl|1 Lumra, Bellow of the Woods|1 Mockingbird|1 Pawpatch Formation|1 Pond Prophet|2 Shore Up|2 Shoreline Looter|1 Skyskipper Duo|2 Splash Portal|1 Stickytongue Sentinel|2 Sugar Coat|2 Valley Floodcaller"
+  ],
+  [
+   "1 Alania's Pathmaker|1 Bakersbane Duo|1 Baylen, the Haymaker|1 Brightblade Stoat|1 Builder's Talent|1 Byway Barterer|1 Conduct Electricity|1 Emberheart Challenger|4 Forest|1 Frilled Sparkshooter|1 Hunter's Talent|1 Jolly Gerbils|1 Junkblade Bruiser|1 Might of the Meek|5 Mountain|1 Muerra, Trash Tactician|5 Plains|1 Raccoon Rallier|1 Repel Calamity|1 Rockface Village|1 Roughshod Duo|1 Shrike Force|1 Sonar Strike|1 Three Tree Rootweaver|2 Uncharted Haven|1 Valley Rally|1 War Squeak|1 Whiskerquill Scribe",
+   "2 Agate Assault|1 Brambleguard Captain|1 Brambleguard Veteran|9 Forest|2 Frilled Sparkshooter|1 Galewind Moose|1 Innkeeper's Talent|1 Longstalk Brawl|7 Mountain|1 Peerless Recycling|1 Rabid Gnaw|1 Rockface Village|1 Roughshod Duo|1 Sazacap's Brew|1 Stickytongue Sentinel|1 Thornvault Forager|1 Three Tree Rootweaver|2 Treeguard Duo|1 Valley Rally|1 Veteran Guardmouse|2 Wandertale Mentor|1 Whiskerquill Scribe"
+  ],
+  [
+   "1 Alania's Pathmaker|1 Bakersbane Duo|1 Baylen, the Haymaker|1 Bumbleflower's Sharepot|5 Carrot Cake|1 Druid of the Spade|1 Feather of Flight|5 Forest|1 Fountainport Bell|1 Hazardroot Herbalist|2 Head of the Homestead|1 Hidden Grotto|1 Hop to It|2 Mountain|1 Muerra, Trash Tactician|1 Pileated Provisioner|6 Plains|1 Rust-Shield Rampager|1 Stickytongue Sentinel|2 Take Out the Trash|1 Tangle Tumbler|1 Tender Wildguide|2 Uncharted Haven",
+   "1 Bakersbane Duo|2 Bonebind Orator|1 Bonecache Overseer|1 Clifftop Lookout|2 Druid of the Spade|1 Early Winter|8 Forest|1 Glidedive Duo|1 High Stride|1 Honored Dreyleader|1 Innkeeper's Talent|1 Nocturnal Hunger|1 Pawpatch Formation|1 Ruthless Negotiation|1 Savor|1 Scavenger's Talent|1 Starlit Soothsayer|8 Swamp|1 Thornplate Intimidator|1 Thornvault Forager|1 Thought-Stalker Warlock|1 Three Tree Rootweaver|1 Three Tree Scribe|1 Vinereap Mentor"
+  ],
+  [
+   "1 Alania's Pathmaker|1 Brambleguard Captain|1 Corpseberry Cultivator|1 Flamecache Gecko|8 Forest|1 Harnesser of Storms|1 Heartfire Hero|1 Hearthborn Battler|1 Hired Claw|1 Junkblade Bruiser|2 Kindlespark Duo|1 Might of the Meek|9 Mountain|1 Rust-Shield Rampager|2 Steampath Charger|2 Take Out the Trash|1 Thornvault Forager|1 Three Tree Rootweaver|1 Treeguard Duo|1 Valley Rally|2 Wandertale Mentor",
+   "1 Calamitous Tide|1 Clement, the Worrywort|1 Dire Downdraft|1 Fabled Passage|9 Forest|8 Island|2 Lilysplash Mentor|2 Long River Lurker|1 Long River's Pull|2 Polliwallop|2 Pond Prophet|1 Run Away Together|2 Shore Up|1 Shoreline Looter|2 Skyskipper Duo|1 Stickytongue Sentinel|4 Sunshower Druid|1 Three Tree Rootweaver|2 Treeguard Duo"
+  ],
+  [
+   "1 Azure Beastbinder|1 Bellowing Crier|1 Dazzling Denial|7 Forest|1 Hidden Grotto|1 Hunter's Talent|1 Innkeeper's Talent|8 Island|1 Lightshell Duo|2 Lilysplash Mentor|1 Longstalk Brawl|1 Mind Spiral|1 Mindwhisker|1 Overprotect|1 Pearl of Wisdom|1 Run Away Together|1 Shoreline Looter|2 Splash Lasher|1 Sunshower Druid|1 Three Tree City|1 Three Tree Mascot|1 Three Tree Rootweaver|3 Waterspout Warden",
+   "2 Bakersbane Duo|1 Barkform Harvester|1 Bonecache Overseer|2 Cache Grab|1 Clifftop Lookout|1 Consumed by Greed|1 Corpseberry Cultivator|1 Diresight|1 Druid of the Spade|1 Feed the Cycle|8 Forest|1 Galewind Moose|1 Mudflat Village|1 Nocturnal Hunger|1 Patchwork Banner|1 Rust-Shield Rampager|2 Savor|1 Stickytongue Sentinel|7 Swamp|2 Thornvault Forager|1 Treetop Sentries|1 Uncharted Haven|1 Valley Rotcaller"
+  ],
+  [
+   "1 Azure Beastbinder|1 Clement, the Worrywort|2 Clifftop Lookout|8 Forest|1 Galewind Moose|8 Island|2 Knightfisher|1 Lilysplash Mentor|1 Long River's Pull|1 Longstalk Brawl|1 Oakhollow Village|1 Patchwork Banner|1 Pawpatch Recruit|1 Pond Prophet|1 Run Away Together|1 Rust-Shield Rampager|1 Shore Up|1 Skyskipper Duo|1 Stickytongue Sentinel|1 Sunshower Druid|1 Three Tree Mascot|1 Three Tree Rootweaver|2 Treeguard Duo",
+   "1 Bakersbane Duo|1 Barkform Harvester|1 Bushy Bodyguard|1 Curious Forager|1 Diresight|1 Druid of the Spade|8 Forest|1 Glidedive Duo|1 Hazel's Nocturne|1 Hivespine Wolverine|1 Huskburster Swarm|1 Longstalk Brawl|1 Moonrise Cleric|1 Moonstone Harbinger|1 Nocturnal Hunger|3 Pawpatch Formation|2 Savor|2 Starscape Cleric|8 Swamp|1 Thornplate Intimidator|1 Thornvault Forager|1 Thought-Stalker Warlock"
+  ],
+  [
+   "1 Bakersbane Duo|1 Banishing Light|1 Bark-Knuckle Boxer|2 Baylen, the Haymaker|1 Blacksmith's Talent|1 Brambleguard Veteran|1 Crumb and Get It|6 Forest|2 Harvestrite Host|1 Head of the Homestead|1 Intrepid Rabbit|1 Junkblade Bruiser|2 Lifecreed Duo|2 Mountain|1 Patchwork Banner|1 Pileated Provisioner|6 Plains|1 Pond Prophet|1 Seedpod Squire|1 Short Bow|2 Three Tree Mascot|2 Uncharted Haven|1 Warren Elder|1 Wax-Wane Witness",
+   "1 Bonebind Orator|2 Bonecache Overseer|1 Cache Grab|1 Corpseberry Cultivator|1 Daggerfang Duo|1 Feed the Cycle|1 Fell|8 Forest|2 Hazardroot Herbalist|1 High Stride|2 Honored Dreyleader|1 Innkeeper's Talent|1 Mudflat Village|1 Oakhollow Village|1 Peerless Recycling|1 Rust-Shield Rampager|1 Savor|1 Short Bow|7 Swamp|1 Thornvault Forager|1 Thought-Stalker Warlock|2 Treetop Sentries|1 Valley Rotcaller"
+  ],
+  [
+   "1 Bakersbane Duo|1 Banishing Light|1 Bellowing Crier|1 Corpseberry Cultivator|1 Dazzling Denial|8 Forest|1 Galewind Moose|2 Heaped Harvest|1 Helga, Skittish Seer|1 Into the Flood Maw|6 Island|1 Junkblade Bruiser|1 Kitsa, Otterball Elite|1 Lilysplash Mentor|1 Mindwhisker|1 Plains|2 Polliwallop|3 Pond Prophet|1 Run Away Together|1 Rust-Shield Rampager|2 Skyskipper Duo|1 Treetop Sentries|1 Uncharted Haven",
+   "1 Bakersbane Duo|2 Corpseberry Cultivator|1 Curious Forager|1 Diresight|2 Druid of the Spade|1 Feed the Cycle|8 Forest|1 Honored Dreyleader|1 Peerless Recycling|1 Polliwallop|1 Pond Prophet|1 Psychic Whorl|2 Savor|1 Scales of Shale|2 Stickytongue Sentinel|8 Swamp|1 Thornplate Intimidator|1 Thornvault Forager|2 Thought-Stalker Warlock|1 Uncharted Haven|1 Vinereap Mentor"
+  ],
+  [
+   "1 Bakersbane Duo|1 Banishing Light|1 Bellowing Crier|1 Corpseberry Cultivator|1 Dazzling Denial|8 Forest|1 Galewind Moose|2 Heaped Harvest|1 Helga, Skittish Seer|1 Into the Flood Maw|6 Island|1 Junkblade Bruiser|1 Kitsa, Otterball Elite|1 Lilysplash Mentor|1 Mindwhisker|1 Plains|2 Polliwallop|3 Pond Prophet|1 Run Away Together|1 Rust-Shield Rampager|2 Skyskipper Duo|1 Treetop Sentries|1 Uncharted Haven",
+   "1 Bushy Bodyguard|2 Calamitous Tide|1 Dire Downdraft|1 Dreamdew Entrancer|8 Forest|1 Fountainport Bell|2 Hivespine Wolverine|8 Island|2 Lilysplash Mentor|1 Mockingbird|1 Plumecreed Escort|2 Polliwallop|1 Pond Prophet|1 Run Away Together|1 Skyskipper Duo|1 Spellgyre|1 Splash Portal|1 Sunshower Druid|1 Thornvault Forager|1 Three Tree Scribe|1 Valley Floodcaller|1 Valley Mightcaller"
+  ],
+  [
+   "1 Bakersbane Duo|1 Banishing Light|1 Burrowguard Mentor|1 Corpseberry Cultivator|1 Crumb and Get It|2 Curious Forager|1 Driftgloom Coyote|1 Druid of the Spade|1 Flowerfoot Swordmaster|9 Forest|1 Hazardroot Herbalist|1 Honored Dreyleader|1 Hop to It|1 Lifecreed Duo|1 Mabel's Mettle|1 Overprotect|8 Plains|1 Rust-Shield Rampager|1 Sonar Strike|1 Thornvault Forager|1 Treetop Sentries|1 Valley Questcaller|2 Warren Elder",
+   "1 Curious Forager|1 Daring Waverider|1 Dazzling Denial|1 Finch Formation|6 Forest|1 Gossip's Talent|2 Helga, Skittish Seer|1 Hidden Grotto|1 Hivespine Wolverine|1 Hunter's Talent|6 Island|1 Junkblade Bruiser|2 Lilysplash Mentor|1 Long River Lurker|2 Longstalk Brawl|2 Mindwhisker|1 Pawpatch Recruit|1 Plains|2 Rust-Shield Rampager|1 Shore Up|1 Shoreline Looter|1 Skyskipper Duo|1 Spellgyre|2 Uncharted Haven"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bark-Knuckle Boxer|1 Bonebind Orator|1 Bonecache Overseer|1 Bushy Bodyguard|1 Cindering Cutthroat|1 Consumed by Greed|1 Corpseberry Cultivator|1 Daggerfang Duo|1 Early Winter|1 Fabled Passage|1 Feed the Cycle|7 Forest|1 Glidedive Duo|1 Hidden Grotto|1 Junkblade Bruiser|1 Maha, Its Feathers Night|1 Moonstone Harbinger|1 Mountain|2 Overprotect|1 Rust-Shield Rampager|7 Swamp|1 Take Out the Trash|1 Thornvault Forager|1 Three Tree Rootweaver|1 Treetop Sentries|1 Vinereap Mentor",
+   "2 Banishing Light|1 Bark-Knuckle Boxer|1 Brightblade Stoat|1 Burrowguard Mentor|1 Bushy Bodyguard|7 Forest|1 Fountainport Bell|2 Galewind Moose|1 Harvestrite Host|1 Head of the Homestead|1 Helga, Skittish Seer|1 High Stride|1 Hivespine Wolverine|1 Hop to It|1 Intrepid Rabbit|1 Island|1 Jackdaw Savior|1 Mockingbird|7 Plains|1 Polliwallop|1 Stickytongue Sentinel|2 Three Tree Mascot|1 Uncharted Haven|2 Warren Elder"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bark-Knuckle Boxer|1 Bonebind Orator|1 Bonecache Overseer|2 Bushy Bodyguard|1 Camellia, the Seedmiser|2 Corpseberry Cultivator|1 Daggerfang Duo|2 Downwind Ambusher|9 Forest|1 Galewind Moose|2 Honored Dreyleader|1 Hunter's Talent|1 Iridescent Vinelasher|1 Overprotect|2 Scavenger's Talent|1 Sinister Monolith|8 Swamp|1 Thornvault Forager|1 Treetop Sentries",
+   "1 Baylen, the Haymaker|2 Burrowguard Mentor|1 Caretaker's Talent|3 Carrot Cake|1 Fabled Passage|1 Finneas, Ace Archer|7 Forest|1 Fountainport Bell|2 Harvestrite Host|2 Head of the Homestead|1 Heaped Harvest|1 Hivespine Wolverine|2 Longstalk Brawl|1 Lupinflower Village|1 Mountain|1 Parting Gust|6 Plains|1 Rabbit Response|1 Repel Calamity|1 Sonar Strike|1 Three Tree Mascot|1 Treeguard Duo|1 Warren Elder"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bark-Knuckle Boxer|1 Bonecache Overseer|1 Cache Grab|1 Cindering Cutthroat|1 Corpseberry Cultivator|1 Curious Forager|1 Daggerfang Duo|1 Early Winter|1 Fell|8 Forest|1 Glidedive Duo|1 Innkeeper's Talent|1 Iridescent Vinelasher|1 Overprotect|1 Ruthless Negotiation|1 Savor|1 Season of Loss|1 Stocking the Pantry|9 Swamp|1 Thornvault Forager|1 Thought-Stalker Warlock|1 Treetop Sentries|1 Vinereap Mentor|1 Wick's Patrol",
+   "1 Bakersbane Duo|1 Bellowing Crier|1 Dazzling Denial|8 Forest|1 Galewind Moose|1 Head of the Homestead|1 Hidden Grotto|1 Innkeeper's Talent|6 Island|1 Long River Lurker|1 Longstalk Brawl|1 Lumra, Bellow of the Woods|1 Mindwhisker|1 Oakhollow Village|1 Polliwallop|2 Pond Prophet|1 Scrapshooter|4 Stickytongue Sentinel|1 Stocking the Pantry|1 Sunshower Druid|1 Three Tree City|1 Three Tree Scribe|2 Treeguard Duo"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bark-Knuckle Boxer|1 Bonecache Overseer|1 Cache Grab|1 Cindering Cutthroat|1 Corpseberry Cultivator|1 Curious Forager|1 Daggerfang Duo|1 Early Winter|1 Fell|8 Forest|1 Glidedive Duo|1 Innkeeper's Talent|1 Iridescent Vinelasher|1 Overprotect|1 Ruthless Negotiation|1 Savor|1 Season of Loss|1 Stocking the Pantry|9 Swamp|1 Thornvault Forager|1 Thought-Stalker Warlock|1 Treetop Sentries|1 Vinereap Mentor|1 Wick's Patrol",
+   "1 Baylen, the Haymaker|1 Brightblade Stoat|1 Burrowguard Mentor|2 Carrot Cake|1 Crumb and Get It|1 Driftgloom Coyote|7 Forest|1 Fountainport Bell|1 Galewind Moose|1 Glidedive Duo|1 Head of the Homestead|2 Heaped Harvest|1 Hidden Grotto|2 Intrepid Rabbit|1 Moonrise Cleric|1 Mountain|1 Pawpatch Formation|7 Plains|1 Seasoned Warrenguard|1 Starseer Mentor|2 Swamp|1 Tangle Tumbler|1 Three Tree Mascot|1 Three Tree Rootweaver|3 Warren Elder|1 Wax-Wane Witness|1 Zoraline, Cosmos Caller"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bark-Knuckle Boxer|1 Bonecache Overseer|2 Cache Grab|1 Darkstar Augur|9 Forest|1 Glidedive Duo|1 Honored Dreyleader|4 Nocturnal Hunger|1 Osteomancer Adept|1 Pawpatch Formation|1 Scales of Shale|1 Scrapshooter|1 Starscape Cleric|8 Swamp|1 Thornvault Forager|2 Thought-Stalker Warlock|1 Three Tree Rootweaver|2 Treetop Sentries",
+   "1 Banishing Light|1 Baylen, the Haymaker|2 Brightblade Stoat|1 Burrowguard Mentor|3 Carrot Cake|1 Druid of the Spade|1 Finneas, Ace Archer|2 Flowerfoot Swordmaster|6 Forest|3 Head of the Homestead|2 Mabel's Mettle|2 Mountain|2 Nettle Guard|1 Oakhollow Village|8 Plains|1 Rabbit Response|1 Stickytongue Sentinel|1 Three Tree Scribe|1 Treeguard Duo"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bark-Knuckle Boxer|1 Bonecache Overseer|2 Cache Grab|1 Darkstar Augur|9 Forest|1 Glidedive Duo|1 Honored Dreyleader|4 Nocturnal Hunger|1 Osteomancer Adept|1 Pawpatch Formation|1 Scales of Shale|1 Scrapshooter|1 Starscape Cleric|8 Swamp|1 Thornvault Forager|2 Thought-Stalker Warlock|1 Three Tree Rootweaver|2 Treetop Sentries",
+   "2 Banishing Light|1 Barkform Harvester|2 Bonebind Orator|1 Brightblade Stoat|1 Builder's Talent|2 Bumbleflower's Sharepot|1 Camellia, the Seedmiser|1 Caretaker's Talent|7 Forest|1 Head of the Homestead|1 Hidden Grotto|2 Honored Dreyleader|1 Longstalk Brawl|1 Mistbreath Elder|1 Mudflat Village|1 Nocturnal Hunger|5 Plains|1 Pond Prophet|1 Sunshower Druid|2 Swamp|1 Three Tree City|1 Three Tree Mascot|1 Three Tree Rootweaver|1 Three Tree Scribe|1 Treetop Sentries"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bark-Knuckle Boxer|1 Brambleguard Veteran|1 Burrowguard Mentor|1 Druid of the Spade|9 Forest|2 Harvestrite Host|1 Head of the Homestead|1 High Stride|1 Hop to It|1 Hunter's Talent|1 Jackdaw Savior|1 Longstalk Brawl|1 Mabel's Mettle|1 Pileated Provisioner|8 Plains|2 Polliwallop|1 Repel Calamity|1 Stickytongue Sentinel|1 Thornvault Forager|1 Three Tree Rootweaver|1 Treeguard Duo|1 Treetop Sentries",
+   "1 Bakersbane Duo|2 Bellowing Crier|1 Clement, the Worrywort|1 Clifftop Lookout|1 Dreamdew Entrancer|9 Forest|2 Galewind Moose|1 High Stride|8 Island|1 Long River's Pull|1 Longstalk Brawl|1 Mind Spiral|1 Polliwallop|1 Pond Prophet|1 Skyskipper Duo|1 Splash Lasher|1 Splash Portal|3 Stickytongue Sentinel|1 Stocking the Pantry|1 Sunshower Druid|1 Three Tree Rootweaver"
+  ],
+  [
+   "1 Bakersbane Duo|1 Barkform Harvester|1 Clement, the Worrywort|1 Daring Waverider|9 Forest|1 Fountainport Bell|1 High Stride|1 Hunter's Talent|7 Island|1 Knightfisher|1 Longstalk Brawl|1 Plumecreed Escort|4 Pond Prophet|2 Shore Up|2 Splash Portal|1 Stickytongue Sentinel|2 Sunshower Druid|1 Thundertrap Trainer|1 Treeguard Duo|1 Valley Floodcaller",
+   "1 Bakersbane Duo|1 Bonecache Overseer|1 Brambleguard Veteran|1 Bumbleflower's Sharepot|1 Bushy Bodyguard|1 Cache Grab|1 Consumed by Greed|1 Corpseberry Cultivator|1 Diresight|1 Early Winter|6 Forest|2 Glidedive Duo|1 Hidden Grotto|1 Mind Drill Assailant|1 Oakhollow Village|1 Pawpatch Recruit|1 Rust-Shield Rampager|1 Savor|1 Scavenger's Talent|1 Stickytongue Sentinel|8 Swamp|1 Thornplate Intimidator|1 Thornvault Forager|1 Uncharted Haven|2 Vinereap Mentor|1 Wick's Patrol"
+  ],
+  [
+   "1 Bakersbane Duo|1 Baylen, the Haymaker|1 Bonebind Orator|1 Burrowguard Mentor|1 Cache Grab|1 Clifftop Lookout|1 Corpseberry Cultivator|1 Downwind Ambusher|1 Feed the Cycle|1 Fell|6 Forest|1 Galewind Moose|2 Head of the Homestead|2 Hidden Grotto|1 Hop to It|1 Mountain|1 Nocturnal Hunger|2 Plains|1 Polliwallop|2 Savor|1 Scrapshooter|1 Stickytongue Sentinel|5 Swamp|1 Thought-Stalker Warlock|1 Uncharted Haven|2 Vinereap Mentor",
+   "1 Bakersbane Duo|1 Blacksmith's Talent|1 Blooming Blast|1 Bushy Bodyguard|2 Cache Grab|2 Cindering Cutthroat|1 Curious Forager|7 Forest|2 Hidden Grotto|1 Hunter's Talent|1 Junkblade Bruiser|1 Mabel, Heir to Cragflame|1 Manifold Mouse|1 Might of the Meek|6 Mountain|1 Plains|1 Reptilian Recruiter|1 Rockface Village|1 Roughshod Duo|1 Season of Gathering|2 Stickytongue Sentinel|1 Take Out the Trash|1 Teapot Slinger|1 Thornvault Forager|1 Veteran Guardmouse"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bellowing Crier|1 Calamitous Tide|1 Dire Downdraft|1 Dour Port-Mage|1 Fabled Passage|8 Forest|1 Gossip's Talent|1 Hidden Grotto|7 Island|1 Keen-Eyed Curator|1 Lilysplash Mentor|1 Longstalk Brawl|1 Patchwork Banner|1 Pawpatch Formation|1 Plumecreed Escort|1 Pond Prophet|1 Scrapshooter|1 Skyskipper Duo|1 Splash Portal|2 Stickytongue Sentinel|1 Sugar Coat|1 Sunshower Druid|1 Thornvault Forager|1 Treeguard Duo|1 Waterspout Warden",
+   "2 Bakersbane Duo|1 Clement, the Worrywort|1 Clifftop Lookout|1 Dire Downdraft|1 Dreamdew Entrancer|8 Forest|1 Fountainport|1 Galewind Moose|1 Head of the Homestead|1 Heaped Harvest|1 Hivespine Wolverine|1 Hunter's Talent|1 Innkeeper's Talent|6 Island|1 Kastral, the Windcrested|1 Lilysplash Mentor|1 Mistbreath Elder|1 Pawpatch Recruit|1 Plains|2 Polliwallop|2 Pond Prophet|1 Rust-Shield Rampager|1 Splash Portal|1 Three Tree Scribe|1 Uncharted Haven"
+  ],
+  [
+   "1 Bakersbane Duo|1 Blacksmith's Talent|1 Blooming Blast|1 Bushy Bodyguard|2 Cache Grab|2 Cindering Cutthroat|1 Curious Forager|7 Forest|2 Hidden Grotto|1 Hunter's Talent|1 Junkblade Bruiser|1 Mabel, Heir to Cragflame|1 Manifold Mouse|1 Might of the Meek|6 Mountain|1 Plains|1 Reptilian Recruiter|1 Rockface Village|1 Roughshod Duo|1 Season of Gathering|2 Stickytongue Sentinel|1 Take Out the Trash|1 Teapot Slinger|1 Thornvault Forager|1 Veteran Guardmouse",
+   "2 Bakersbane Duo|2 Banishing Light|1 Bark-Knuckle Boxer|1 Baylen, the Haymaker|2 Brave-Kin Duo|2 Carrot Cake|1 Crumb and Get It|1 Curious Forager|1 Finneas, Ace Archer|7 Forest|1 Hazardroot Herbalist|1 Hidden Grotto|1 High Stride|1 Hivespine Wolverine|2 Hop to It|1 Jolly Gerbils|1 Nettle Guard|1 Patchwork Banner|7 Plains|1 Rabbit Response|2 Uncharted Haven|1 Warren Elder"
+  ],
+  [
+   "1 Bakersbane Duo|1 Blacksmith's Talent|1 Blooming Blast|1 Bushy Bodyguard|2 Cache Grab|2 Cindering Cutthroat|1 Curious Forager|7 Forest|2 Hidden Grotto|1 Hunter's Talent|1 Junkblade Bruiser|1 Mabel, Heir to Cragflame|1 Manifold Mouse|1 Might of the Meek|6 Mountain|1 Plains|1 Reptilian Recruiter|1 Rockface Village|1 Roughshod Duo|1 Season of Gathering|2 Stickytongue Sentinel|1 Take Out the Trash|1 Teapot Slinger|1 Thornvault Forager|1 Veteran Guardmouse",
+   "3 Banishing Light|2 Bellowing Crier|1 Clement, the Worrywort|7 Forest|1 Harvestrite Host|1 Head of the Homestead|5 Island|1 Jackdaw Savior|1 Lilypad Village|1 Lilysplash Mentor|1 Longstalk Brawl|1 Mind Spiral|1 Patchwork Banner|1 Pawpatch Formation|4 Plains|1 Polliwallop|2 Pond Prophet|1 Rabbit Response|1 Splash Lasher|1 Stickytongue Sentinel|1 Three Tree Rootweaver|1 Three Tree Scribe|1 Treeguard Duo"
+  ],
+  [
+   "1 Bakersbane Duo|1 Blooming Blast|1 Byway Barterer|1 Dour Port-Mage|1 Eddymurk Crab|6 Forest|1 Galewind Moose|1 Heaped Harvest|1 Hearthborn Battler|1 Hidden Grotto|6 Island|1 Longstalk Brawl|1 Mind Spiral|4 Mountain|1 Run Away Together|1 Shoreline Looter|1 Splash Lasher|1 Stickytongue Sentinel|1 Sugar Coat|1 Sunshower Druid|1 Sunspine Lynx|1 Thornvault Forager|1 Three Tree Rootweaver|2 Three Tree Scribe|1 Thundertrap Trainer|1 Treeguard Duo",
+   "1 Bakersbane Duo|2 Clement, the Worrywort|1 Dire Downdraft|8 Forest|1 Hunter's Talent|7 Island|1 Lightshell Duo|1 Lilysplash Mentor|1 Overprotect|1 Patchwork Banner|2 Pond Prophet|2 Run Away Together|1 Shore Up|2 Skyskipper Duo|1 Splash Lasher|1 Stickytongue Sentinel|1 Sunshower Druid|1 Three Tree Rootweaver|1 Three Tree Scribe|1 Thundertrap Trainer|1 Treeguard Duo|1 Uncharted Haven|1 Valley Mightcaller"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bonebind Orator|1 Bonecache Overseer|1 Bumbleflower's Sharepot|1 Camellia, the Seedmiser|2 Corpseberry Cultivator|1 Daggerfang Duo|1 Diresight|7 Forest|2 Glidedive Duo|1 Heaped Harvest|2 Hidden Grotto|1 Huskburster Swarm|1 Keen-Eyed Curator|1 Mind Drill Assailant|2 Nocturnal Hunger|1 Overprotect|1 Savor|1 Short Bow|1 Stargaze|8 Swamp|1 Thornvault Forager|1 Wick's Patrol|1 Wick, the Whorled Mind",
+   "1 Bellowing Crier|2 Clement, the Worrywort|2 Daring Waverider|2 Dazzling Denial|1 Dire Downdraft|1 Dreamdew Entrancer|6 Forest|8 Island|1 Lilysplash Mentor|1 Mindwhisker|1 Oakhollow Village|1 Patchwork Banner|3 Pond Prophet|1 Run Away Together|1 Shore Up|1 Spellgyre|2 Stickytongue Sentinel|1 Sunshower Druid|1 Tender Wildguide|1 Treeguard Duo|2 Uncharted Haven"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bonebind Orator|1 Bonecache Overseer|1 Camellia, the Seedmiser|1 Consumed by Greed|1 Corpseberry Cultivator|2 Curious Forager|1 Daggerfang Duo|9 Forest|1 Hazel's Nocturne|1 Heaped Harvest|1 Honored Dreyleader|1 Huskburster Swarm|1 Nocturnal Hunger|1 Osteomancer Adept|1 Patchwork Banner|1 Polliwallop|1 Scavenger's Talent|8 Swamp|1 Thornvault Forager|1 Treetop Sentries|1 Valley Mightcaller|2 Vinereap Mentor",
+   "2 Bellowing Crier|1 Clement, the Worrywort|1 Clifftop Lookout|1 Daring Waverider|8 Forest|1 Into the Flood Maw|9 Island|2 Lightshell Duo|2 Lilysplash Mentor|2 Polliwallop|1 Pond Prophet|2 Run Away Together|1 Rust-Shield Rampager|1 Spellgyre|1 Splash Lasher|2 Stickytongue Sentinel|1 Sunshower Druid|1 Tender Wildguide|1 Three Tree Scribe"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bonebind Orator|1 Camellia, the Seedmiser|1 Corpseberry Cultivator|2 Downwind Ambusher|1 Early Winter|9 Forest|1 Fountainport Bell|2 Glidedive Duo|2 Honored Dreyleader|3 Longstalk Brawl|1 Osteomancer Adept|1 Scavenger's Talent|8 Swamp|1 Thornvault Forager|2 Treetop Sentries|2 Vinereap Mentor|1 Ygra, Eater of All",
+   "1 Bakersbane Duo|1 Brambleguard Veteran|1 Clement, the Worrywort|2 Dire Downdraft|8 Forest|9 Island|1 Long River Lurker|1 Longstalk Brawl|1 Mindwhisker|1 Overprotect|2 Plumecreed Escort|2 Pond Prophet|1 Shore Up|2 Skyskipper Duo|2 Splash Lasher|1 Stormchaser's Talent|1 Sunshower Druid|1 Tender Wildguide|1 Treeguard Duo|1 Valley Mightcaller"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bonebind Orator|1 Clement, the Worrywort|1 Corpseberry Cultivator|1 Fabled Passage|7 Forest|1 Fountainport Bell|1 Glidedive Duo|1 Hazel's Nocturne|2 Island|1 Junkblade Bruiser|1 Lilysplash Mentor|2 Nocturnal Hunger|3 Polliwallop|1 Psychic Whorl|1 Rust-Shield Rampager|1 Ruthless Negotiation|1 Stargaze|6 Swamp|1 Three Tree Rootweaver|1 Treeguard Duo|1 Uncharted Haven|2 Vinereap Mentor|1 Wick's Patrol",
+   "1 Bakersbane Duo|2 Barkform Harvester|1 Bonebind Orator|1 Cache Grab|1 Camellia, the Seedmiser|1 Cruelclaw's Heist|1 Curious Forager|1 Druid of the Spade|1 Early Winter|1 Fecund Greenshell|1 Fell|8 Forest|1 Hunter's Talent|1 Nocturnal Hunger|1 Oakhollow Village|1 Overprotect|1 Ravine Raider|2 Rust-Shield Rampager|1 Stocking the Pantry|8 Swamp|1 Thornvault Forager|1 Treeguard Duo|1 Treetop Sentries|1 Vinereap Mentor"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bonebind Orator|3 Cache Grab|1 Corpseberry Cultivator|1 Curious Forager|1 Darkstar Augur|1 Fell|8 Forest|1 Heaped Harvest|1 Honored Dreyleader|2 Island|1 Mind Drill Assailant|1 Mudflat Village|2 Nocturnal Hunger|1 Savor|7 Swamp|1 Thornplate Intimidator|1 Thornvault Forager|1 Three Tree Rootweaver|1 Tidecaller Mentor|1 Treetop Sentries|2 Vinereap Mentor|1 Ygra, Eater of All",
+   "2 Baylen, the Haymaker|1 Blacksmith's Talent|1 Burrowguard Mentor|6 Forest|1 Hazardroot Herbalist|1 Heaped Harvest|1 Hidden Grotto|2 Hivespine Wolverine|2 Lifecreed Duo|1 Longstalk Brawl|4 Mountain|1 Parting Gust|6 Plains|1 Rabid Gnaw|1 Seedglaive Mentor|1 Short Bow|1 Shrike Force|1 Starforged Sword|1 Take Out the Trash|2 Three Tree Rootweaver|1 Valley Mightcaller|2 Veteran Guardmouse"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bonecache Overseer|1 Cache Grab|1 Corpseberry Cultivator|3 Curious Forager|2 Daggerfang Duo|1 Feed the Cycle|1 Fell|8 Forest|2 Heaped Harvest|1 Honored Dreyleader|1 Junkblade Bruiser|1 Nocturnal Hunger|1 Polliwallop|1 Savor|1 Scales of Shale|1 Scavenger's Talent|8 Swamp|1 Thornvault Forager|1 Treetop Sentries|2 Uncharted Haven|1 Vinereap Mentor|1 Wick's Patrol",
+   "2 Banishing Light|1 Bark-Knuckle Boxer|1 Baylen, the Haymaker|1 Bumbleflower's Sharepot|1 Carrot Cake|7 Forest|1 Harvestrite Host|1 Head of the Homestead|2 Heaped Harvest|2 Hivespine Wolverine|1 Hop to It|1 Longstalk Brawl|1 Maha, Its Feathers Night|2 Mountain|1 Pawpatch Recruit|5 Plains|2 Swamp|1 Tangle Tumbler|2 Three Tree Rootweaver|1 Treeguard Duo|1 Uncharted Haven|1 Vinereap Mentor|1 Warren Elder|1 Wick, the Whorled Mind"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bonecache Overseer|1 Camellia, the Seedmiser|1 Consumed by Greed|1 Corpseberry Cultivator|2 Curious Forager|9 Forest|1 Hazel's Nocturne|1 Heaped Harvest|1 Honored Dreyleader|1 Huskburster Swarm|1 Nocturnal Hunger|1 Osteomancer Adept|1 Patchwork Banner|1 Pawpatch Formation|1 Polliwallop|1 Scavenger's Talent|8 Swamp|1 Thornvault Forager|2 Treetop Sentries|1 Valley Mightcaller|2 Vinereap Mentor",
+   "2 Bakersbane Duo|2 Banishing Light|1 Bark-Knuckle Boxer|1 Baylen, the Haymaker|2 Brave-Kin Duo|2 Carrot Cake|1 Crumb and Get It|1 Curious Forager|1 Finneas, Ace Archer|7 Forest|1 Hazardroot Herbalist|1 Hidden Grotto|1 High Stride|1 Hivespine Wolverine|2 Hop to It|1 Jolly Gerbils|1 Nettle Guard|1 Patchwork Banner|7 Plains|1 Rabbit Response|2 Uncharted Haven|1 Warren Elder"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bonecache Overseer|2 Builder's Talent|1 Bumbleflower's Sharepot|2 Cache Grab|2 Corpseberry Cultivator|1 Darkstar Augur|1 Diresight|1 Early Winter|9 Forest|2 Heaped Harvest|1 Honored Dreyleader|2 Plains|1 Polliwallop|1 Starfall Invocation|6 Swamp|1 Thornvault Forager|1 Thought-Stalker Warlock|2 Three Tree Rootweaver|1 Treetop Sentries|1 Ygra, Eater of All",
+   "2 Bellowing Crier|1 Clement, the Worrywort|1 Corpseberry Cultivator|1 Dazzling Denial|9 Forest|2 Galewind Moose|8 Island|1 Junkblade Bruiser|1 Lightshell Duo|1 Long River Lurker|1 Pawpatch Formation|2 Polliwallop|2 Pond Prophet|1 Run Away Together|1 Rust-Shield Rampager|1 Skyskipper Duo|1 Spellgyre|1 Splash Lasher|1 Stickytongue Sentinel|1 Three Tree Scribe|1 Treeguard Duo"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bonecache Overseer|2 Bushy Bodyguard|2 Cache Grab|2 Corpseberry Cultivator|1 Daggerfang Duo|2 Downwind Ambusher|2 Druid of the Spade|7 Forest|2 Hunter's Talent|1 Longstalk Brawl|1 Oakhollow Village|2 Polliwallop|1 Pond Prophet|1 Savor|1 Scales of Shale|1 Starlit Soothsayer|1 Sunshower Druid|7 Swamp|1 Thornvault Forager|1 Thought-Stalker Warlock",
+   "1 Banishing Light|1 Baylen, the Haymaker|4 Carrot Cake|2 Druid of the Spade|7 Forest|1 Head of the Homestead|1 Intrepid Rabbit|1 Lumra, Bellow of the Woods|2 Mountain|1 Pawpatch Formation|1 Pileated Provisioner|7 Plains|1 Polliwallop|2 Seasoned Warrenguard|2 Sonar Strike|1 Stickytongue Sentinel|1 Tender Wildguide|1 Three Tree Rootweaver|1 Treeguard Duo|1 Treetop Sentries|1 Uncharted Haven"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bonecache Overseer|2 Bushy Bodyguard|2 Cache Grab|2 Corpseberry Cultivator|1 Daggerfang Duo|2 Downwind Ambusher|2 Druid of the Spade|7 Forest|2 Hunter's Talent|1 Longstalk Brawl|1 Oakhollow Village|2 Polliwallop|1 Pond Prophet|1 Savor|1 Scales of Shale|1 Starlit Soothsayer|1 Sunshower Druid|7 Swamp|1 Thornvault Forager|1 Thought-Stalker Warlock",
+   "1 Bonebind Orator|1 Bonecache Overseer|1 Bushy Bodyguard|1 Cache Grab|1 Cindering Cutthroat|1 Clement, the Worrywort|1 Corpseberry Cultivator|1 Cruelclaw's Heist|1 Darkstar Augur|7 Forest|1 Glidedive Duo|1 Hazel's Nocturne|1 Head of the Homestead|1 Island|1 Mind Drill Assailant|2 Mudflat Village|1 Nocturnal Hunger|1 Persistent Marshstalker|2 Savor|1 Season of Gathering|1 Sunshower Druid|5 Swamp|1 Thornplate Intimidator|1 Three Tree Scribe|1 Treetop Sentries|2 Uncharted Haven|1 Vinereap Mentor"
+  ],
+  [
+   "1 Bakersbane Duo|1 Brambleguard Veteran|1 Clement, the Worrywort|1 Daring Waverider|1 Dazzling Denial|3 Dire Downdraft|1 Finch Formation|9 Forest|1 Heaped Harvest|1 High Stride|7 Island|1 Lilypad Village|1 Lilysplash Mentor|1 Long River Lurker|1 Longstalk Brawl|1 Pawpatch Formation|1 Pearl of Wisdom|1 Plumecreed Escort|2 Polliwallop|1 Stickytongue Sentinel|1 Three Tree Rootweaver|2 Three Tree Scribe",
+   "4 Cache Grab|1 Corpseberry Cultivator|2 Curious Forager|1 Downwind Ambusher|9 Forest|1 Hazel's Nocturne|1 Heaped Harvest|2 Hivespine Wolverine|1 Longstalk Brawl|1 Nocturnal Hunger|1 Peerless Recycling|1 Polliwallop|6 Swamp|1 Tender Wildguide|1 Thornvault Forager|1 Thought-Stalker Warlock|3 Treeguard Duo|2 Uncharted Haven|1 Ygra, Eater of All"
+  ],
+  [
+   "1 Bakersbane Duo|1 Brambleguard Veteran|1 Clement, the Worrywort|1 Fecund Greenshell|10 Forest|1 Galewind Moose|1 Hidden Grotto|6 Island|1 Long River Lurker|1 Longstalk Brawl|1 Mind Spiral|2 Overprotect|2 Polliwallop|1 Pond Prophet|3 Rust-Shield Rampager|1 Scrapshooter|2 Stickytongue Sentinel|1 Stocking the Pantry|1 Three Tree Rootweaver|2 Treeguard Duo",
+   "1 Calamitous Tide|9 Forest|1 Galewind Moose|1 High Stride|8 Island|1 Knightfisher|2 Mindwhisker|1 Mistbreath Elder|2 Plumecreed Escort|2 Polliwallop|2 Pond Prophet|1 Run Away Together|1 Skyskipper Duo|1 Splash Lasher|2 Stickytongue Sentinel|1 Sugar Coat|2 Sunshower Druid|1 Thornvault Forager|1 Three Tree Rootweaver"
+  ],
+  [
+   "1 Bakersbane Duo|1 Brambleguard Veteran|1 Clement, the Worrywort|1 Fecund Greenshell|10 Forest|1 Galewind Moose|1 Hidden Grotto|6 Island|1 Long River Lurker|1 Longstalk Brawl|1 Mind Spiral|2 Overprotect|2 Polliwallop|1 Pond Prophet|3 Rust-Shield Rampager|1 Scrapshooter|2 Stickytongue Sentinel|1 Stocking the Pantry|1 Three Tree Rootweaver|2 Treeguard Duo",
+   "2 Bakersbane Duo|1 Blooming Blast|1 Bushy Bodyguard|2 Clifftop Lookout|1 Curious Forager|10 Forest|1 Hearthborn Battler|1 Hidden Grotto|1 Hunter's Talent|1 Longstalk Brawl|1 Mistbreath Elder|5 Mountain|1 Oakhollow Village|1 Overprotect|2 Polliwallop|1 Rabid Gnaw|2 Roughshod Duo|1 Steampath Charger|2 Stickytongue Sentinel|1 Thornvault Forager|1 Treeguard Duo|1 Wandertale Mentor"
+  ],
+  [
+   "1 Bakersbane Duo|1 Brambleguard Veteran|3 Burrowguard Mentor|1 Cache Grab|1 Carrot Cake|1 Dewdrop Cure|1 Finneas, Ace Archer|9 Forest|1 Harvestrite Host|2 Head of the Homestead|1 Intrepid Rabbit|1 Lifecreed Duo|1 Longstalk Brawl|1 Pawpatch Formation|1 Pileated Provisioner|8 Plains|1 Rabbit Response|1 Seasoned Warrenguard|2 Stickytongue Sentinel|1 Thornvault Forager|1 Valley Mightcaller",
+   "1 Bellowing Crier|2 Cache Grab|1 Clement, the Worrywort|1 Clifftop Lookout|7 Forest|1 Head of the Homestead|8 Island|1 Lilypad Village|1 Lilysplash Mentor|1 Polliwallop|1 Pond Prophet|3 Run Away Together|1 Shore Up|1 Spellgyre|2 Stickytongue Sentinel|1 Stormchaser's Talent|1 Sugar Coat|3 Sunshower Druid|1 Treeguard Duo|2 Waterspout Warden"
+  ],
+  [
+   "1 Bakersbane Duo|1 Bumbleflower's Sharepot|1 Bushy Bodyguard|1 Conduct Electricity|1 Fabled Passage|8 Forest|1 Frilled Sparkshooter|1 Heaped Harvest|1 Hugs, Grisly Guardian|1 Keen-Eyed Curator|1 Lumra, Bellow of the Woods|6 Mountain|1 Quaketusk Boar|1 Rabid Gnaw|1 Raccoon Rallier|1 Rockface Village|1 Roughshod Duo|2 Savor|1 Sazacap's Brew|1 Stocking the Pantry|1 Swamp|2 Tender Wildguide|1 Thornvault Forager|1 Three Tree Rootweaver|2 Wandertale Mentor",
+   "2 Bellowing Crier|1 Calamitous Tide|1 Clement, the Worrywort|6 Forest|1 Gossip's Talent|1 Hidden Grotto|8 Island|1 Keen-Eyed Curator|1 Lilysplash Mentor|1 Long River Lurker|1 Longstalk Brawl|1 Mindwhisker|2 Oakhollow Village|1 Pearl of Wisdom|1 Polliwallop|1 Pond Prophet|1 Run Away Together|1 Splash Lasher|2 Stickytongue Sentinel|2 Sunshower Druid|2 Treeguard Duo|1 Valley Mightcaller|1 Waterspout Warden"
+  ],
+  [
+   "1 Bakersbane Duo|1 Burrowguard Mentor|1 Bushy Bodyguard|1 Cache Grab|1 Clifftop Lookout|1 Corpseberry Cultivator|7 Forest|1 Galewind Moose|2 Hop to It|2 Innkeeper's Talent|1 Intrepid Rabbit|1 Jolly Gerbils|1 Junkblade Bruiser|1 Mabel, Heir to Cragflame|2 Mountain|1 Nettle Guard|1 Oakhollow Village|1 Pawpatch Recruit|7 Plains|1 Tender Wildguide|1 Thornvault Forager|2 Treeguard Duo|1 Treetop Sentries|1 Veteran Guardmouse",
+   "1 Bark-Knuckle Boxer|1 Baylen, the Haymaker|2 Brave-Kin Duo|1 Caretaker's Talent|1 Finneas, Ace Archer|6 Forest|1 Fountainport Bell|1 Galewind Moose|3 Head of the Homestead|1 Intrepid Rabbit|2 Lifecreed Duo|1 Mountain|1 Nettle Guard|1 Overprotect|7 Plains|1 Rabbit Response|2 Seasoned Warrenguard|1 Shrike Force|2 Treeguard Duo|2 Uncharted Haven|2 Warren Elder"
+  ],
+  [
+   "1 Bakersbane Duo|1 Burrowguard Mentor|1 Bushy Bodyguard|1 Cache Grab|1 Clifftop Lookout|1 Corpseberry Cultivator|7 Forest|1 Galewind Moose|2 Hop to It|2 Innkeeper's Talent|1 Intrepid Rabbit|1 Jolly Gerbils|1 Junkblade Bruiser|1 Mabel, Heir to Cragflame|2 Mountain|1 Nettle Guard|1 Oakhollow Village|1 Pawpatch Recruit|7 Plains|1 Tender Wildguide|1 Thornvault Forager|2 Treeguard Duo|1 Treetop Sentries|1 Veteran Guardmouse",
+   "1 Bellowing Crier|1 Clement, the Worrywort|1 Dire Downdraft|1 Eddymurk Crab|7 Forest|1 Into the Flood Maw|8 Island|1 Lilysplash Mentor|2 Long River Lurker|1 Oakhollow Village|1 Overprotect|1 Patchwork Banner|1 Plumecreed Escort|1 Polliwallop|4 Pond Prophet|1 Run Away Together|2 Skyskipper Duo|1 Sugar Coat|1 Sunshower Druid|1 Uncharted Haven|2 Waterspout Warden"
+  ],
+  [
+   "1 Bakersbane Duo|1 Cache Grab|1 Calamitous Tide|1 Dire Downdraft|8 Forest|8 Island|1 Knightfisher|1 Lilysplash Mentor|2 Longstalk Brawl|1 Mockingbird|1 Oakhollow Village|1 Polliwallop|2 Pond Prophet|1 Run Away Together|1 Skyskipper Duo|2 Stickytongue Sentinel|1 Sugar Coat|1 Thornvault Forager|1 Three Tree Rootweaver|2 Three Tree Scribe|1 Thundertrap Trainer|1 Treeguard Duo",
+   "1 Calamitous Tide|2 Clement, the Worrywort|1 Dire Downdraft|1 Dour Port-Mage|8 Forest|1 Head of the Homestead|1 Hidden Grotto|1 Hivespine Wolverine|1 Into the Flood Maw|8 Island|2 Longstalk Brawl|2 Mindwhisker|1 Overprotect|2 Pond Prophet|1 Shoreline Looter|1 Stickytongue Sentinel|1 Sugar Coat|1 Three Tree Rootweaver|1 Thundertrap Trainer|2 Treeguard Duo|1 Waterspout Warden"
+  ],
+  [
+   "1 Bakersbane Duo|1 Cache Grab|1 Calamitous Tide|1 Dire Downdraft|8 Forest|8 Island|1 Knightfisher|1 Lilysplash Mentor|2 Longstalk Brawl|1 Mockingbird|1 Oakhollow Village|1 Polliwallop|2 Pond Prophet|1 Run Away Together|1 Skyskipper Duo|2 Stickytongue Sentinel|1 Sugar Coat|1 Thornvault Forager|1 Three Tree Rootweaver|2 Three Tree Scribe|1 Thundertrap Trainer|1 Treeguard Duo",
+   "7 Forest|2 Frilled Sparkshooter|2 Heaped Harvest|1 Hidden Grotto|2 Hivespine Wolverine|1 Hoarder's Overflow|2 Junkblade Bruiser|1 Keen-Eyed Curator|7 Mountain|1 Muerra, Trash Tactician|1 Overprotect|1 Patchwork Banner|1 Rabid Gnaw|2 Roughshod Duo|2 Rust-Shield Rampager|1 Sazacap's Brew|1 Scrapshooter|2 Take Out the Trash|1 Three Tree City|1 Valley Rally|1 Wandertale Mentor"
+  ],
+  [
+   "1 Bakersbane Duo|1 Calamitous Tide|1 Clement, the Worrywort|1 Dire Downdraft|8 Forest|1 Galewind Moose|1 Into the Flood Maw|8 Island|2 Lilysplash Mentor|1 Long River Lurker|1 Long River's Pull|1 Pawpatch Formation|1 Run Away Together|1 Skyskipper Duo|1 Spellgyre|1 Splash Lasher|1 Splash Portal|2 Stickytongue Sentinel|1 Sugar Coat|1 Sunshower Druid|1 Tender Wildguide|1 Three Tree Rootweaver|1 Three Tree Scribe|1 Uncharted Haven",
+   "1 Calamitous Tide|2 Clifftop Lookout|1 Dazzling Denial|1 Dire Downdraft|1 Eddymurk Crab|1 Fabled Passage|1 Fecund Greenshell|7 Forest|1 Head of the Homestead|6 Island|1 Junkblade Bruiser|1 Lilypad Village|1 Long River Lurker|1 Long River's Pull|1 Mistbreath Elder|1 Pearl of Wisdom|1 Plumecreed Escort|1 Polliwallop|2 Pond Prophet|1 Seedpod Squire|1 Stickytongue Sentinel|2 Sunshower Druid|1 Thornvault Forager|1 Treeguard Duo|1 Uncharted Haven|1 Waterspout Warden"
+  ],
+  [
+   "1 Bakersbane Duo|1 Calamitous Tide|2 Daring Waverider|2 Dazzling Denial|2 Dire Downdraft|8 Forest|1 Hivespine Wolverine|1 Hunter's Talent|9 Island|1 Keen-Eyed Curator|1 Long River Lurker|1 Mindwhisker|1 Mistbreath Elder|1 Mockingbird|1 Pearl of Wisdom|2 Polliwallop|2 Pond Prophet|1 Stormchaser's Talent|1 Thornvault Forager|1 Three Tree Scribe",
+   "1 Bark-Knuckle Boxer|2 Calamitous Tide|1 Clifftop Lookout|1 Daring Waverider|1 Dire Downdraft|1 Finch Formation|7 Forest|1 Galewind Moose|1 Helga, Skittish Seer|1 Hidden Grotto|1 Honored Dreyleader|7 Island|1 Mind Spiral|1 Plains|2 Polliwallop|1 Shore Up|1 Shoreline Looter|1 Starforged Sword|1 Sugar Coat|1 Tender Wildguide|4 Three Tree Rootweaver|1 Uncharted Haven|1 Wear Down"
+  ],
+  [
+   "1 Bakersbane Duo|1 Calamitous Tide|2 Daring Waverider|2 Dazzling Denial|2 Dire Downdraft|8 Forest|1 Hivespine Wolverine|1 Hunter's Talent|9 Island|1 Keen-Eyed Curator|1 Long River Lurker|1 Mindwhisker|1 Mistbreath Elder|1 Mockingbird|1 Pearl of Wisdom|2 Polliwallop|2 Pond Prophet|1 Stormchaser's Talent|1 Thornvault Forager|1 Three Tree Scribe",
+   "1 Barkform Harvester|1 Bellowing Crier|1 Daring Waverider|2 Dire Downdraft|1 Fabled Passage|6 Forest|1 Galewind Moose|1 Heaped Harvest|1 Helga, Skittish Seer|1 Hidden Grotto|1 High Stride|6 Island|1 Longstalk Brawl|1 Mind Spiral|1 Mistbreath Elder|1 Oakhollow Village|1 Pawpatch Recruit|1 Plains|1 Polliwallop|1 Pond Prophet|1 Run Away Together|1 Rust-Shield Rampager|2 Skyskipper Duo|1 Swamp|2 Three Tree Rootweaver|1 Treetop Sentries|1 Ygra, Eater of All"
+  ],
+  [
+   "1 Bakersbane Duo|1 Calamitous Tide|2 Daring Waverider|2 Dazzling Denial|2 Dire Downdraft|8 Forest|1 Hivespine Wolverine|1 Hunter's Talent|9 Island|1 Keen-Eyed Curator|1 Long River Lurker|1 Mindwhisker|1 Mistbreath Elder|1 Mockingbird|1 Pearl of Wisdom|2 Polliwallop|2 Pond Prophet|1 Stormchaser's Talent|1 Thornvault Forager|1 Three Tree Scribe",
+   "7 Forest|2 Frilled Sparkshooter|2 Heaped Harvest|1 Hidden Grotto|2 Hivespine Wolverine|1 Hoarder's Overflow|2 Junkblade Bruiser|1 Keen-Eyed Curator|7 Mountain|1 Muerra, Trash Tactician|1 Overprotect|1 Patchwork Banner|1 Rabid Gnaw|2 Roughshod Duo|2 Rust-Shield Rampager|1 Sazacap's Brew|1 Scrapshooter|2 Take Out the Trash|1 Three Tree City|1 Valley Rally|1 Wandertale Mentor"
+  ],
+  [
+   "1 Bakersbane Duo|1 Clement, the Worrywort|1 Clifftop Lookout|8 Forest|1 Gossip's Talent|1 Hidden Grotto|7 Island|1 Knightfisher|1 Lilypad Village|1 Lilysplash Mentor|1 Mockingbird|1 Overprotect|3 Polliwallop|1 Pond Prophet|2 Run Away Together|1 Shore Up|1 Skyskipper Duo|1 Spellgyre|1 Splash Portal|1 Stickytongue Sentinel|1 Three Tree Scribe|1 Treetop Sentries|2 Waterspout Warden",
+   "1 Cache Grab|3 Corpseberry Cultivator|1 Daggerfang Duo|1 Feed the Cycle|9 Forest|1 Heaped Harvest|1 Hivespine Wolverine|1 Hunter's Talent|1 Longstalk Brawl|1 Peerless Recycling|2 Ravine Raider|1 Rust-Shield Rampager|1 Starlit Soothsayer|1 Starscape Cleric|1 Sunshower Druid|8 Swamp|1 Tender Wildguide|1 Thornplate Intimidator|1 Thornvault Forager|2 Three Tree Scribe|1 Wear Down|1 Ygra, Eater of All"
+  ],
+  [
+   "1 Bakersbane Duo|2 Barkform Harvester|1 Bonebind Orator|1 Cache Grab|1 Camellia, the Seedmiser|1 Cruelclaw's Heist|1 Curious Forager|1 Druid of the Spade|1 Early Winter|1 Fecund Greenshell|1 Fell|8 Forest|1 Hunter's Talent|1 Nocturnal Hunger|1 Oakhollow Village|1 Overprotect|1 Ravine Raider|2 Rust-Shield Rampager|1 Stocking the Pantry|8 Swamp|1 Thornvault Forager|1 Treeguard Duo|1 Treetop Sentries|1 Vinereap Mentor",
+   "1 Bark-Knuckle Boxer|1 Baylen, the Haymaker|1 Beza, the Bounding Spring|2 Caretaker's Talent|2 Carrot Cake|1 Driftgloom Coyote|2 Druid of the Spade|1 Feather of Flight|1 Finneas, Ace Archer|5 Forest|1 Fountainport Bell|1 Harvestrite Host|2 Head of the Homestead|1 Hop to It|2 Lifecreed Duo|1 Mountain|1 Oakhollow Village|1 Peerless Recycling|8 Plains|1 Rabbit Response|1 Seedpod Squire|1 Three Tree Rootweaver|2 Uncharted Haven"
+  ],
+  [
+   "1 Bakersbane Duo|2 Bellowing Crier|1 Clement, the Worrywort|1 Clifftop Lookout|1 Dreamdew Entrancer|9 Forest|2 Galewind Moose|1 High Stride|8 Island|1 Long River's Pull|1 Longstalk Brawl|1 Mind Spiral|1 Polliwallop|1 Pond Prophet|1 Skyskipper Duo|1 Splash Lasher|1 Splash Portal|3 Stickytongue Sentinel|1 Stocking the Pantry|1 Sunshower Druid|1 Three Tree Rootweaver",
+   "2 Bellowing Crier|1 Curious Forager|1 Dazzling Denial|6 Forest|1 Hidden Grotto|1 Hunter's Talent|7 Island|1 Lilysplash Mentor|1 Long River Lurker|3 Long River's Pull|2 Longstalk Brawl|1 Polliwallop|1 Run Away Together|1 Shore Up|3 Splash Lasher|2 Sugar Coat|1 Sunshower Druid|2 Swamp|1 Thornvault Forager|1 Uncharted Haven|1 Vren, the Relentless"
+  ],
+  [
+   "1 Bakersbane Duo|2 Bonebind Orator|1 Bonecache Overseer|1 Clifftop Lookout|2 Druid of the Spade|1 Early Winter|8 Forest|1 Glidedive Duo|1 High Stride|1 Honored Dreyleader|1 Innkeeper's Talent|1 Nocturnal Hunger|1 Pawpatch Formation|1 Ruthless Negotiation|1 Savor|1 Scavenger's Talent|1 Starlit Soothsayer|8 Swamp|1 Thornplate Intimidator|1 Thornvault Forager|1 Thought-Stalker Warlock|1 Three Tree Rootweaver|1 Three Tree Scribe|1 Vinereap Mentor",
+   "1 Bark-Knuckle Boxer|1 Bellowing Crier|2 Clement, the Worrywort|8 Forest|1 Gossip's Talent|1 High Stride|9 Island|1 Lilysplash Mentor|1 Mindwhisker|1 Mockingbird|1 Polliwallop|1 Pond Prophet|1 Run Away Together|1 Rust-Shield Rampager|1 Seedpod Squire|1 Shore Up|2 Skyskipper Duo|1 Stickytongue Sentinel|1 Sugar Coat|2 Sunshower Druid|1 Thought Shucker|1 Waterspout Warden"
+  ],
+  [
+   "1 Bakersbane Duo|2 Bonebind Orator|1 Bonecache Overseer|1 Clifftop Lookout|2 Druid of the Spade|1 Early Winter|8 Forest|1 Glidedive Duo|1 High Stride|1 Honored Dreyleader|1 Innkeeper's Talent|1 Nocturnal Hunger|1 Pawpatch Formation|1 Ruthless Negotiation|1 Savor|1 Scavenger's Talent|1 Starlit Soothsayer|8 Swamp|1 Thornplate Intimidator|1 Thornvault Forager|1 Thought-Stalker Warlock|1 Three Tree Rootweaver|1 Three Tree Scribe|1 Vinereap Mentor",
+   "1 Bellowing Crier|1 Clifftop Lookout|1 Dazzling Denial|1 Dire Downdraft|1 Finch Formation|7 Forest|7 Island|1 Mistbreath Elder|1 Mockingbird|1 Oakhollow Village|1 Overprotect|1 Pawpatch Recruit|2 Polliwallop|1 Pond Prophet|2 Skyskipper Duo|1 Splash Lasher|2 Stickytongue Sentinel|1 Sugar Coat|1 Sunshower Druid|1 Three Tree City|1 Three Tree Scribe|2 Treeguard Duo|1 Uncharted Haven|1 Waterspout Warden"
+  ],
+  [
+   "1 Banishing Light|1 Bark-Knuckle Boxer|1 Dewdrop Cure|1 Druid of the Spade|1 Finneas, Ace Archer|7 Forest|1 Harvestrite Host|3 Head of the Homestead|1 Hop to It|2 Intrepid Rabbit|1 Lifecreed Duo|1 Longstalk Brawl|1 Oakhollow Village|9 Plains|2 Rabbit Response|1 Rust-Shield Rampager|1 Salvation Swan|2 Sonar Strike|1 Thornvault Forager|1 Treeguard Duo|1 Warren Elder",
+   "1 Barkform Harvester|1 Camellia, the Seedmiser|1 Downwind Ambusher|7 Forest|1 Galewind Moose|1 Glidedive Duo|1 Head of the Homestead|2 Heaped Harvest|1 Helga, Skittish Seer|1 Island|1 Mistbreath Elder|3 Nocturnal Hunger|1 Patchwork Banner|3 Plains|2 Pond Prophet|1 Salvation Swan|1 Savor|6 Swamp|2 Three Tree Rootweaver|1 Three Tree Scribe|1 Wick's Patrol|1 Zoraline, Cosmos Caller"
+  ],
+  [
+   "1 Banishing Light|1 Bark-Knuckle Boxer|1 Dewdrop Cure|1 Druid of the Spade|1 Finneas, Ace Archer|7 Forest|1 Harvestrite Host|3 Head of the Homestead|1 Hop to It|2 Intrepid Rabbit|1 Lifecreed Duo|1 Longstalk Brawl|1 Oakhollow Village|9 Plains|2 Rabbit Response|1 Rust-Shield Rampager|1 Salvation Swan|2 Sonar Strike|1 Thornvault Forager|1 Treeguard Duo|1 Warren Elder",
+   "2 Banishing Light|2 Brambleguard Veteran|1 Brave-Kin Duo|1 Dewdrop Cure|5 Forest|1 Galewind Moose|1 Head of the Homestead|1 Helga, Skittish Seer|1 Island|1 Lifecreed Duo|1 Lilypad Village|1 Lupinflower Village|1 Moonrise Cleric|1 Nettle Guard|1 Oakhollow Village|2 Pileated Provisioner|6 Plains|1 Pond Prophet|1 Repel Calamity|1 Rust-Shield Rampager|1 Seasoned Warrenguard|1 Sonar Strike|1 Star Charter|1 Three Tree Mascot|1 Three Tree Rootweaver|2 Uncharted Haven|1 Wax-Wane Witness"
+  ],
+  [
+   "1 Banishing Light|1 Brambleguard Veteran|1 Brightblade Stoat|2 Burrowguard Mentor|1 Crumb and Get It|1 Curious Forager|1 Dewdrop Cure|1 Driftgloom Coyote|1 Druid of the Spade|1 Fecund Greenshell|8 Forest|1 Helga, Skittish Seer|1 Intrepid Rabbit|2 Island|1 Jolly Gerbils|1 Junkblade Bruiser|2 Longstalk Brawl|1 Parting Gust|1 Pileated Provisioner|7 Plains|1 Rust-Shield Rampager|1 Salvation Swan|1 Sunshower Druid|1 Three Tree Mascot",
+   "2 Alania's Pathmaker|1 Brambleguard Captain|1 Brambleguard Veteran|2 Brazen Collector|1 Clifftop Lookout|1 Conduct Electricity|7 Forest|1 Heartfire Hero|2 Hidden Grotto|1 Hired Claw|1 Hivespine Wolverine|1 Junkblade Bruiser|7 Mountain|1 Pawpatch Recruit|2 Polliwallop|1 Quaketusk Boar|1 Rockface Village|1 Rust-Shield Rampager|2 Steampath Charger|1 Thornvault Forager|2 Three Tree Rootweaver|1 Wildfire Howl"
+  ],
+  [
+   "1 Banishing Light|1 Brightblade Stoat|3 Carrot Cake|1 Curious Forager|1 Feather of Flight|9 Forest|1 Galewind Moose|1 Head of the Homestead|1 Hop to It|1 Nettle Guard|2 Overprotect|1 Pileated Provisioner|8 Plains|1 Pond Prophet|1 Rabbit Response|1 Scrapshooter|1 Seasoned Warrenguard|1 Sunshower Druid|1 Thornvault Forager|2 Treetop Sentries|1 Wax-Wane Witness",
+   "1 Barkform Harvester|1 Bushy Bodyguard|1 Clement, the Worrywort|1 Curious Forager|1 Dour Port-Mage|1 Dreamdew Entrancer|9 Forest|1 High Stride|8 Island|1 Lightshell Duo|1 Long River Lurker|1 Mindwhisker|1 Mockingbird|2 Pond Prophet|1 Season of Gathering|1 Seedpod Squire|1 Spellgyre|1 Sunshower Druid|1 Thought Shucker|2 Three Tree Scribe|2 Treeguard Duo|1 Valley Floodcaller"
+  ],
+  [
+   "1 Banishing Light|1 Burrowguard Mentor|1 Carrot Cake|2 Crumb and Get It|1 Druid of the Spade|6 Forest|1 Fountainport Bell|1 Hazardroot Herbalist|1 Hidden Grotto|2 Intrepid Rabbit|1 Lifecreed Duo|1 Maha, Its Feathers Night|1 Nettle Guard|1 Peerless Recycling|7 Plains|2 Polliwallop|1 Sonar Strike|1 Stickytongue Sentinel|1 Swamp|1 Thornvault Forager|2 Treeguard Duo|1 Treetop Sentries|2 Uncharted Haven|1 Zoraline, Cosmos Caller",
+   "1 Barkform Harvester|1 Bellowing Crier|1 Clement, the Worrywort|1 Corpseberry Cultivator|1 Diresight|1 Downwind Ambusher|1 Early Winter|1 Fecund Greenshell|1 Fell|9 Forest|2 Fountainport Bell|1 Hivespine Wolverine|6 Island|1 Patchwork Banner|1 Polliwallop|1 Pond Prophet|1 Run Away Together|3 Stickytongue Sentinel|1 Sunshower Druid|1 Swamp|1 Three Tree Rootweaver|1 Treeguard Duo|1 Valley Mightcaller|1 Waterspout Warden"
+  ],
+  [
+   "1 Banishing Light|1 Clement, the Worrywort|1 Curious Forager|1 Dazzling Denial|1 Dreamdew Entrancer|9 Forest|2 Head of the Homestead|6 Island|1 Kastral, the Windcrested|2 Lilysplash Mentor|1 Longstalk Brawl|1 Overprotect|2 Plains|2 Polliwallop|2 Pond Prophet|1 Splash Portal|1 Stickytongue Sentinel|2 Sunshower Druid|2 Three Tree Rootweaver|1 Treeguard Duo",
+   "3 Bakersbane Duo|1 Bonebind Orator|1 Cache Grab|1 Camellia, the Seedmiser|1 Consumed by Greed|3 Corpseberry Cultivator|2 Daggerfang Duo|1 Early Winter|8 Forest|1 Fountainport Bell|1 Longstalk Brawl|1 Moonstone Harbinger|1 Osteomancer Adept|1 Rust-Shield Rampager|8 Swamp|1 Tender Wildguide|2 Thornplate Intimidator|1 Thornvault Forager|2 Treetop Sentries"
+  ],
+  [
+   "1 Bark-Knuckle Boxer|1 Baylen, the Haymaker|1 Brightblade Stoat|1 Bumbleflower's Sharepot|1 Burrowguard Mentor|1 Bushy Bodyguard|1 Conduct Electricity|1 Crumb and Get It|1 Curious Forager|1 Dewdrop Cure|2 Druid of the Spade|1 Flowerfoot Swordmaster|6 Forest|1 Fountainport|2 Head of the Homestead|2 Hidden Grotto|1 Hop to It|1 Intrepid Rabbit|1 Jolly Gerbils|1 Longstalk Brawl|2 Mountain|1 Pawpatch Formation|6 Plains|1 Rabbit Response|1 Seasoned Warrenguard|1 Sunshower Druid",
+   "1 Bushy Bodyguard|3 Cache Grab|1 Camellia, the Seedmiser|1 Consumed by Greed|1 Corpseberry Cultivator|1 Downwind Ambusher|8 Forest|1 Lumra, Bellow of the Woods|1 Moonrise Cleric|2 Mudflat Village|1 Pawpatch Formation|2 Persistent Marshstalker|1 Ruthless Negotiation|2 Savor|1 Season of Gathering|1 Stickytongue Sentinel|6 Swamp|1 Thornplate Intimidator|1 Thornvault Forager|1 Three Tree Mascot|2 Treeguard Duo|1 Uncharted Haven"
+  ],
+  [
+   "1 Bark-Knuckle Boxer|1 Baylen, the Haymaker|2 Brave-Kin Duo|1 Caretaker's Talent|1 Finneas, Ace Archer|6 Forest|1 Fountainport Bell|1 Galewind Moose|3 Head of the Homestead|1 Intrepid Rabbit|2 Lifecreed Duo|1 Mountain|1 Nettle Guard|1 Overprotect|7 Plains|1 Rabbit Response|2 Seasoned Warrenguard|1 Shrike Force|2 Treeguard Duo|2 Uncharted Haven|2 Warren Elder",
+   "2 Bakersbane Duo|1 Bumbleflower's Sharepot|1 Bushy Bodyguard|1 Corpseberry Cultivator|1 Daggerfang Duo|1 Feed the Cycle|9 Forest|1 Overprotect|1 Pawpatch Recruit|1 Rust-Shield Rampager|1 Savor|2 Season of Gathering|1 Stocking the Pantry|2 Sunshower Druid|8 Swamp|1 Tender Wildguide|1 Thornvault Forager|1 Treetop Sentries|1 Valley Mightcaller|3 Vinereap Mentor"
+  ],
+  [
+   "1 Barkform Harvester|1 Bellowing Crier|1 Clement, the Worrywort|1 Corpseberry Cultivator|1 Diresight|1 Downwind Ambusher|1 Early Winter|1 Fecund Greenshell|1 Fell|9 Forest|2 Fountainport Bell|1 Hivespine Wolverine|6 Island|1 Patchwork Banner|1 Polliwallop|1 Pond Prophet|1 Run Away Together|3 Stickytongue Sentinel|1 Sunshower Druid|1 Swamp|1 Three Tree Rootweaver|1 Treeguard Duo|1 Valley Mightcaller|1 Waterspout Warden",
+   "1 Brambleguard Veteran|1 Clifftop Lookout|1 Daring Waverider|1 Finch Formation|8 Forest|1 Hunter's Talent|9 Island|1 Junkblade Bruiser|1 Lightshell Duo|1 Lilysplash Mentor|1 Mockingbird|1 Pearl of Wisdom|1 Plumecreed Escort|1 Polliwallop|1 Run Away Together|1 Rust-Shield Rampager|1 Scrapshooter|1 Skyskipper Duo|1 Splash Lasher|1 Splash Portal|1 Sugar Coat|1 Tempest Angler|1 Thornvault Forager|1 Three Tree Rootweaver|1 Three Tree Scribe"
+  ],
+  [
+   "1 Barkform Harvester|1 Bumbleflower's Sharepot|1 Cache Grab|1 Corpseberry Cultivator|1 Daggerfang Duo|1 Druid of the Spade|1 Feed the Cycle|7 Forest|1 Hidden Grotto|1 Hunter's Talent|1 Maha, Its Feathers Night|1 Nocturnal Hunger|1 Persistent Marshstalker|1 Rust-Shield Rampager|1 Savor|2 Scales of Shale|1 Short Bow|2 Stickytongue Sentinel|8 Swamp|1 Thornvault Forager|1 Treeguard Duo|1 Treetop Sentries|1 Uncharted Haven|1 Vinereap Mentor|1 Wick's Patrol",
+   "3 Bakersbane Duo|1 Bellowing Crier|2 Cache Grab|1 Clement, the Worrywort|1 Curious Forager|1 Daring Waverider|9 Forest|2 Hunter's Talent|8 Island|1 Knightfisher|1 Lilysplash Mentor|1 Longstalk Brawl|1 Mistbreath Elder|4 Polliwallop|1 Shoreline Looter|1 Skyskipper Duo|1 Stormchaser's Talent|1 Treeguard Duo"
+  ],
+  [
+   "1 Barkform Harvester|1 Bushy Bodyguard|1 Clement, the Worrywort|1 Curious Forager|1 Dour Port-Mage|1 Dreamdew Entrancer|9 Forest|1 High Stride|8 Island|1 Lightshell Duo|1 Long River Lurker|1 Mindwhisker|1 Mockingbird|2 Pond Prophet|1 Season of Gathering|1 Seedpod Squire|1 Spellgyre|1 Sunshower Druid|1 Thought Shucker|2 Three Tree Scribe|2 Treeguard Duo|1 Valley Floodcaller",
+   "2 Bakersbane Duo|2 Burrowguard Mentor|1 Carrot Cake|8 Forest|1 Fountainport Bell|1 Hunter's Talent|2 Intrepid Rabbit|1 Jolly Gerbils|1 Lifecreed Duo|1 Longstalk Brawl|1 Patchwork Banner|1 Pawpatch Formation|1 Peerless Recycling|1 Pileated Provisioner|8 Plains|1 Rabbit Response|2 Star Charter|1 Thornvault Forager|2 Treetop Sentries|2 Warren Elder"
+  ],
+  [
+   "1 Baylen, the Haymaker|1 Brambleguard Veteran|2 Cache Grab|1 Carrot Cake|6 Forest|1 Head of the Homestead|2 Hidden Grotto|1 High Stride|2 Hop to It|1 Hunter's Talent|2 Intrepid Rabbit|1 Lupinflower Village|1 Mountain|1 Muerra, Trash Tactician|1 Nettle Guard|1 Pawpatch Formation|1 Pawpatch Recruit|1 Peerless Recycling|5 Plains|1 Rabbit Response|1 Rockface Village|2 Stickytongue Sentinel|1 Three Tree City|2 Three Tree Scribe|1 Warren Warleader",
+   "1 Bonebind Orator|2 Bonecache Overseer|1 Bushy Bodyguard|2 Cache Grab|1 Clifftop Lookout|2 Corpseberry Cultivator|1 Downwind Ambusher|1 Druid of the Spade|1 Fabled Passage|8 Forest|1 Fountainport Bell|1 Glidedive Duo|1 Hazel's Nocturne|2 Honored Dreyleader|1 Longstalk Brawl|1 Nocturnal Hunger|2 Savor|7 Swamp|1 Tangle Tumbler|1 Thornvault Forager|1 Treetop Sentries|1 Vinereap Mentor"
+  ],
+  [
+   "1 Baylen, the Haymaker|1 Brightblade Stoat|1 Burrowguard Mentor|2 Carrot Cake|1 Crumb and Get It|1 Driftgloom Coyote|7 Forest|1 Fountainport Bell|1 Galewind Moose|1 Glidedive Duo|1 Head of the Homestead|2 Heaped Harvest|1 Hidden Grotto|2 Intrepid Rabbit|1 Moonrise Cleric|1 Mountain|1 Pawpatch Formation|7 Plains|1 Seasoned Warrenguard|1 Starseer Mentor|2 Swamp|1 Tangle Tumbler|1 Three Tree Mascot|1 Three Tree Rootweaver|3 Warren Elder|1 Wax-Wane Witness|1 Zoraline, Cosmos Caller",
+   "2 Bakersbane Duo|1 Banishing Light|2 Builder's Talent|1 Bushy Bodyguard|1 Downwind Ambusher|1 Dreamdew Entrancer|6 Forest|1 Fountainport Bell|1 Glidedive Duo|2 Heaped Harvest|1 Hidden Grotto|1 Island|1 Longstalk Brawl|2 Plains|1 Polliwallop|1 Salvation Swan|1 Stickytongue Sentinel|4 Swamp|1 Thornvault Forager|1 Thought-Stalker Warlock|1 Three Tree Rootweaver|1 Treetop Sentries|2 Uncharted Haven|2 Vinereap Mentor|1 Wick's Patrol|1 Zoraline, Cosmos Caller"
+  ],
+  [
+   "1 Baylen, the Haymaker|1 Brightblade Stoat|1 Caretaker's Talent|3 Carrot Cake|1 Druid of the Spade|2 Flowerfoot Swordmaster|7 Forest|1 Fountainport Bell|1 Heaped Harvest|1 Intrepid Rabbit|1 Longstalk Brawl|1 Lupinflower Village|2 Mountain|1 Mouse Trapper|1 Nettle Guard|1 Overprotect|1 Pawpatch Formation|6 Plains|1 Rabbit Response|1 Rust-Shield Rampager|2 Seasoned Warrenguard|1 Short Bow|1 Treeguard Duo|1 Warren Elder",
+   "1 Bumbleflower's Sharepot|1 Calamitous Tide|7 Forest|1 Gossip's Talent|1 Heaped Harvest|1 Innkeeper's Talent|8 Island|1 Lightshell Duo|1 Lilysplash Mentor|1 Mistbreath Elder|1 Oakhollow Village|1 Otterball Antics|1 Peerless Recycling|2 Pond Prophet|1 Run Away Together|1 Rust-Shield Rampager|1 Shore Up|1 Stickytongue Sentinel|1 Sunshower Druid|1 Tempest Angler|1 Thornvault Forager|1 Thought Shucker|1 Three Tree Scribe|1 Treeguard Duo|1 Uncharted Haven|1 Waterspout Warden"
+  ],
+  [
+   "1 Bellowing Crier|1 Calamitous Tide|1 Clement, the Worrywort|1 Dazzling Denial|1 Dire Downdraft|1 Dour Port-Mage|8 Forest|1 Hivespine Wolverine|9 Island|1 Knightfisher|1 Lilysplash Mentor|2 Longstalk Brawl|1 Pearl of Wisdom|1 Plumecreed Escort|1 Polliwallop|2 Shore Up|2 Stickytongue Sentinel|1 Tender Wildguide|3 Treeguard Duo|1 Valley Floodcaller",
+   "2 Agate Assault|1 Alania's Pathmaker|2 Brambleguard Veteran|1 Brazen Collector|1 Bushy Bodyguard|1 Conduct Electricity|1 Flamecache Gecko|8 Forest|1 Fountainport Bell|1 Hivespine Wolverine|1 Hugs, Grisly Guardian|1 Junkblade Bruiser|7 Mountain|1 Patchwork Banner|1 Polliwallop|1 Quaketusk Boar|1 Raccoon Rallier|1 Roughshod Duo|1 Rust-Shield Rampager|1 Take Out the Trash|1 Teapot Slinger|1 Thornvault Forager|1 Uncharted Haven|2 Wandertale Mentor"
+  ],
+  [
+   "1 Bellowing Crier|1 Calamitous Tide|1 Curious Forager|1 Dazzling Denial|1 Dire Downdraft|1 Dour Port-Mage|1 Dreamdew Entrancer|8 Forest|1 Into the Flood Maw|9 Island|2 Lilysplash Mentor|1 Mind Spiral|1 Pond Prophet|1 Run Away Together|1 Shore Up|1 Shoreline Looter|1 Skyskipper Duo|1 Splash Lasher|1 Splash Portal|1 Sunshower Druid|1 Thornvault Forager|1 Three Tree Scribe|1 Treeguard Duo|1 Valley Mightcaller",
+   "1 Brightblade Stoat|1 Crumb and Get It|2 Dire Downdraft|3 Harvestrite Host|1 Hidden Grotto|1 Into the Flood Maw|2 Intrepid Rabbit|6 Island|1 Kastral, the Windcrested|1 Lifecreed Duo|1 Parting Gust|2 Pileated Provisioner|7 Plains|1 Seedpod Squire|1 Shore Up|1 Skyskipper Duo|2 Sonar Strike|2 Three Tree City|1 Three Tree Mascot|1 Uncharted Haven|2 Warren Elder"
+  ],
+  [
+   "1 Bellowing Crier|1 Clement, the Worrywort|1 Clifftop Lookout|9 Forest|1 Hunter's Talent|8 Island|1 Lilysplash Mentor|2 Long River Lurker|1 Long River's Pull|1 Longstalk Brawl|1 Lumra, Bellow of the Woods|1 Mistbreath Elder|2 Polliwallop|1 Pond Prophet|1 Shore Up|1 Splash Lasher|1 Splash Portal|2 Stickytongue Sentinel|1 Sugar Coat|2 Sunshower Druid|1 Treeguard Duo",
+   "2 Bonebind Orator|1 Daggerfang Duo|2 Downwind Ambusher|1 Fell|7 Forest|1 Galewind Moose|1 Glidedive Duo|1 Heaped Harvest|2 Hidden Grotto|1 Innkeeper's Talent|2 Longstalk Brawl|1 Moonstone Harbinger|1 Overprotect|1 Ruthless Negotiation|1 Savor|1 Stickytongue Sentinel|8 Swamp|1 Thornplate Intimidator|1 Thornvault Forager|2 Three Tree Rootweaver|2 Wick's Patrol"
+  ],
+  [
+   "1 Bellowing Crier|1 Clement, the Worrywort|1 Dour Port-Mage|1 Dreamdew Entrancer|8 Forest|9 Island|2 Lilysplash Mentor|1 Long River Lurker|1 Patchwork Banner|1 Pawpatch Formation|1 Pond Prophet|1 Run Away Together|1 Splash Lasher|2 Splash Portal|1 Stickytongue Sentinel|1 Sugar Coat|2 Sunshower Druid|3 Three Tree Scribe|2 Waterspout Warden",
+   "2 Bakersbane Duo|1 Bellowing Crier|1 Bushy Bodyguard|2 Dreamdew Entrancer|2 Finch Formation|9 Forest|2 High Stride|1 Hivespine Wolverine|8 Island|2 Long River Lurker|1 Longstalk Brawl|1 Lumra, Bellow of the Woods|1 Polliwallop|1 Pond Prophet|1 Shoreline Looter|1 Skyskipper Duo|1 Stickytongue Sentinel|1 Thornvault Forager|1 Treeguard Duo|1 Waterspout Warden"
+  ],
+  [
+   "1 Bellowing Crier|1 Clifftop Lookout|1 Dazzling Denial|1 Dire Downdraft|1 Finch Formation|7 Forest|7 Island|1 Mistbreath Elder|1 Mockingbird|1 Oakhollow Village|1 Overprotect|1 Pawpatch Recruit|2 Polliwallop|1 Pond Prophet|2 Skyskipper Duo|1 Splash Lasher|2 Stickytongue Sentinel|1 Sugar Coat|1 Sunshower Druid|1 Three Tree City|1 Three Tree Scribe|2 Treeguard Duo|1 Uncharted Haven|1 Waterspout Warden",
+   "2 Alania's Pathmaker|2 Bakersbane Duo|2 Cache Grab|1 Emberheart Challenger|7 Forest|1 Head of the Homestead|1 Heartfire Hero|1 Hunter's Talent|1 Longstalk Brawl|8 Mountain|1 Oakhollow Village|2 Quaketusk Boar|2 Raccoon Rallier|1 Rockface Village|3 Roughshod Duo|1 Rust-Shield Rampager|1 Take Out the Trash|1 Tender Wildguide|1 Thornvault Forager|1 Three Tree Rootweaver"
+  ],
+  [
+   "1 Bellowing Crier|1 Clifftop Lookout|1 Dazzling Denial|1 Dire Downdraft|1 Finch Formation|7 Forest|7 Island|1 Mistbreath Elder|1 Mockingbird|1 Oakhollow Village|1 Overprotect|1 Pawpatch Recruit|2 Polliwallop|1 Pond Prophet|2 Skyskipper Duo|1 Splash Lasher|2 Stickytongue Sentinel|1 Sugar Coat|1 Sunshower Druid|1 Three Tree City|1 Three Tree Scribe|2 Treeguard Duo|1 Uncharted Haven|1 Waterspout Warden",
+   "2 Bakersbane Duo|2 Bonebind Orator|1 Camellia, the Seedmiser|1 Clifftop Lookout|2 Corpseberry Cultivator|2 Daggerfang Duo|1 Downwind Ambusher|1 Early Winter|8 Forest|1 Honored Dreyleader|1 Huskburster Swarm|1 Iridescent Vinelasher|1 Mudflat Village|2 Nocturnal Hunger|1 Pawpatch Recruit|1 Ruthless Negotiation|8 Swamp|1 Tender Wildguide|1 Thornvault Forager|1 Treetop Sentries|1 Wick's Patrol"
+  ],
+  [
+   "1 Bellowing Crier|3 Brambleguard Veteran|1 Clifftop Lookout|1 Dazzling Denial|1 Dreamdew Entrancer|9 Forest|1 Gossip's Talent|8 Island|1 Knightfisher|1 Lightshell Duo|2 Lilysplash Mentor|2 Long River Lurker|2 Longstalk Brawl|1 Mindwhisker|1 Pearl of Wisdom|2 Polliwallop|1 Skyskipper Duo|1 Thornvault Forager|1 Three Tree Mascot",
+   "1 Cache Grab|1 Clement, the Worrywort|1 Dazzling Denial|2 Dire Downdraft|2 Eddymurk Crab|1 Fecund Greenshell|8 Forest|1 Hidden Grotto|1 Innkeeper's Talent|7 Island|1 Lilypad Village|1 Lilysplash Mentor|1 Longstalk Brawl|3 Mind Spiral|1 Patchwork Banner|1 Polliwallop|1 Pond Prophet|1 Shore Up|1 Skyskipper Duo|3 Stickytongue Sentinel|1 Sunshower Druid"
+  ],
+  [
+   "1 Bonebind Orator|1 Bushy Bodyguard|1 Camellia, the Seedmiser|1 Clifftop Lookout|1 Consumed by Greed|1 Early Winter|1 Feed the Cycle|7 Forest|2 Heaped Harvest|1 Hivespine Wolverine|1 Longstalk Brawl|2 Oakhollow Village|1 Patchwork Banner|1 Pawpatch Formation|1 Peerless Recycling|1 Polliwallop|1 Rust-Shield Rampager|1 Scales of Shale|1 Stargaze|8 Swamp|1 Thornplate Intimidator|1 Thornvault Forager|2 Treeguard Duo|1 Treetop Sentries",
+   "2 Bakersbane Duo|1 Beza, the Bounding Spring|1 Druid of the Spade|1 Feather of Flight|1 Finneas, Ace Archer|8 Forest|1 Galewind Moose|1 Head of the Homestead|2 Heaped Harvest|1 Helga, Skittish Seer|1 High Stride|1 Intrepid Rabbit|1 Island|1 Jolly Gerbils|1 Longstalk Brawl|7 Plains|1 Polliwallop|1 Rust-Shield Rampager|1 Seasoned Warrenguard|1 Shrike Force|1 Starfall Invocation|1 Stickytongue Sentinel|1 Thistledown Players|1 Three Tree Rootweaver|1 Treetop Sentries"
+  ],
+  [
+   "1 Bonebind Orator|1 Bushy Bodyguard|1 Camellia, the Seedmiser|1 Clifftop Lookout|1 Consumed by Greed|1 Early Winter|1 Feed the Cycle|7 Forest|2 Heaped Harvest|1 Hivespine Wolverine|1 Longstalk Brawl|2 Oakhollow Village|1 Patchwork Banner|1 Pawpatch Formation|1 Peerless Recycling|1 Polliwallop|1 Rust-Shield Rampager|1 Scales of Shale|1 Stargaze|8 Swamp|1 Thornplate Intimidator|1 Thornvault Forager|2 Treeguard Duo|1 Treetop Sentries",
+   "2 Bellowing Crier|1 Clement, the Worrywort|1 Dire Downdraft|8 Forest|1 Fountainport|1 Galewind Moose|1 Hivespine Wolverine|8 Island|2 Lilysplash Mentor|1 Long River Lurker|1 Longstalk Brawl|1 Overprotect|1 Patchwork Banner|1 Polliwallop|3 Pond Prophet|1 Run Away Together|1 Splash Lasher|1 Stocking the Pantry|4 Sunshower Druid"
+  ],
+  [
+   "1 Bonecache Overseer|1 Builder's Talent|1 Crumb and Get It|1 Dawn's Truce|1 Driftgloom Coyote|1 Feed the Cycle|6 Forest|1 Galewind Moose|1 Heaped Harvest|1 High Stride|2 Honored Dreyleader|1 Intrepid Rabbit|1 Junkblade Bruiser|1 Longstalk Brawl|1 Moonrise Cleric|1 Mudflat Village|6 Plains|1 Polliwallop|1 Ruthless Negotiation|1 Savor|4 Swamp|1 Thornvault Forager|1 Treetop Sentries|2 Vinereap Mentor|1 Zoraline, Cosmos Caller",
+   "3 Banishing Light|1 Burrowguard Mentor|1 Clement, the Worrywort|1 Essence Channeler|1 Fecund Greenshell|7 Forest|2 Hazardroot Herbalist|1 Heaped Harvest|1 Helga, Skittish Seer|1 Innkeeper's Talent|1 Island|1 Jackdaw Savior|1 Lilysplash Mentor|1 Moonrise Cleric|2 Nettle Guard|1 Pileated Provisioner|8 Plains|1 Shrike Force|1 Sonar Strike|1 Treetop Sentries|1 Uncharted Haven|2 Wax-Wane Witness"
+  ],
+  [
+   "1 Bonecache Overseer|1 Cache Grab|1 Clifftop Lookout|1 Consumed by Greed|1 Corpseberry Cultivator|1 Darkstar Augur|1 Early Winter|2 Fell|8 Forest|1 Galewind Moose|1 Glidedive Duo|1 Longstalk Brawl|1 Nocturnal Hunger|1 Polliwallop|1 Scales of Shale|1 Stickytongue Sentinel|9 Swamp|1 Thornvault Forager|3 Thought-Stalker Warlock|1 Three Tree Scribe|1 Treeguard Duo|1 Wick's Patrol",
+   "2 Bellowing Crier|1 Calamitous Tide|1 Clement, the Worrywort|6 Forest|1 Gossip's Talent|1 Hidden Grotto|8 Island|1 Keen-Eyed Curator|1 Lilysplash Mentor|1 Long River Lurker|1 Longstalk Brawl|1 Mindwhisker|2 Oakhollow Village|1 Pearl of Wisdom|1 Polliwallop|1 Pond Prophet|1 Run Away Together|1 Splash Lasher|2 Stickytongue Sentinel|2 Sunshower Druid|2 Treeguard Duo|1 Valley Mightcaller|1 Waterspout Warden"
+  ],
+  [
+   "1 Brave-Kin Duo|1 Burrowguard Mentor|1 Bushy Bodyguard|1 Carrot Cake|1 Crumb and Get It|2 Druid of the Spade|2 Feather of Flight|8 Forest|2 Head of the Homestead|1 Hop to It|1 Hunter's Talent|2 Intrepid Rabbit|1 Longstalk Brawl|1 Lupinflower Village|1 Nettle Guard|7 Plains|1 Pond Prophet|1 Rabbit Response|1 Scrapshooter|1 Seasoned Warrenguard|1 Tangle Tumbler|1 Three Tree City|1 Warren Elder",
+   "2 Bakersbane Duo|2 Bonebind Orator|1 Cache Grab|1 Consumed by Greed|1 Druid of the Spade|8 Forest|1 Fountainport Bell|1 Head of the Homestead|1 Hidden Grotto|3 Honored Dreyleader|1 Hunter's Talent|1 Osteomancer Adept|1 Polliwallop|2 Savor|1 Sunshower Druid|7 Swamp|1 Thornvault Forager|1 Treeguard Duo|1 Treetop Sentries|1 Vinereap Mentor|1 Wick's Patrol|1 Wick, the Whorled Mind"
+  ],
+  [
+   "1 Brave-Kin Duo|2 Burrowguard Mentor|2 Corpseberry Cultivator|2 Crumb and Get It|1 Driftgloom Coyote|1 Flowerfoot Swordmaster|8 Forest|1 Harvestrite Host|1 Heaped Harvest|2 Intrepid Rabbit|1 Longstalk Brawl|1 Pileated Provisioner|9 Plains|1 Polliwallop|2 Rabbit Response|1 Seasoned Warrenguard|1 Shrike Force|1 Sunshower Druid|1 Thornvault Forager|1 Warren Elder",
+   "2 Banishing Light|1 Barkform Harvester|2 Bonebind Orator|1 Brightblade Stoat|1 Builder's Talent|2 Bumbleflower's Sharepot|1 Camellia, the Seedmiser|1 Caretaker's Talent|7 Forest|1 Head of the Homestead|1 Hidden Grotto|2 Honored Dreyleader|1 Longstalk Brawl|1 Mistbreath Elder|1 Mudflat Village|1 Nocturnal Hunger|5 Plains|1 Pond Prophet|1 Sunshower Druid|2 Swamp|1 Three Tree City|1 Three Tree Mascot|1 Three Tree Rootweaver|1 Three Tree Scribe|1 Treetop Sentries"
+  ],
+  [
+   "1 Bushy Bodyguard|1 Downwind Ambusher|1 Early Winter|8 Forest|2 Heaped Harvest|1 Hidden Grotto|1 Junkblade Bruiser|1 Longstalk Brawl|2 Mind Drill Assailant|1 Moonrise Cleric|1 Mudflat Village|2 Polliwallop|1 Pond Prophet|1 Psychic Whorl|1 Ravine Raider|1 Rust-Shield Rampager|1 Scales of Shale|1 Starlit Soothsayer|1 Starscape Cleric|2 Sunshower Druid|6 Swamp|1 Thornvault Forager|1 Uncharted Haven|1 Valley Rotcaller",
+   "2 Bellowing Crier|1 Clement, the Worrywort|1 Dreamdew Entrancer|2 Finch Formation|7 Forest|1 Hidden Grotto|1 High Stride|1 Hivespine Wolverine|8 Island|1 Lilysplash Mentor|1 Long River Lurker|1 Oakhollow Village|1 Plumecreed Escort|2 Polliwallop|1 Run Away Together|1 Shore Up|1 Skyskipper Duo|1 Splash Lasher|1 Splash Portal|2 Stickytongue Sentinel|2 Sugar Coat|2 Three Tree Scribe"
+  ],
+  [
+   "1 Cache Grab|1 Clement, the Worrywort|1 Clifftop Lookout|1 Corpseberry Cultivator|1 Curious Forager|1 Dreamdew Entrancer|1 Early Winter|2 Feed the Cycle|7 Forest|1 Heaped Harvest|1 Huskburster Swarm|2 Island|1 Mistbreath Elder|1 Nocturnal Hunger|2 Pond Prophet|1 Rust-Shield Rampager|1 Scrapshooter|1 Season of Loss|7 Swamp|1 Three Tree Rootweaver|1 Uncharted Haven|1 Valley Mightcaller|2 Vinereap Mentor|1 Wick's Patrol",
+   "3 Bonebind Orator|2 Cache Grab|7 Forest|1 Fountainport Bell|2 Glidedive Duo|1 High Stride|1 Hivespine Wolverine|1 Nocturnal Hunger|1 Polliwallop|1 Ruthless Negotiation|1 Savor|1 Season of Loss|1 Stickytongue Sentinel|8 Swamp|1 Tender Wildguide|1 Thornplate Intimidator|1 Thornvault Forager|1 Three Tree Rootweaver|1 Treeguard Duo|2 Treetop Sentries|1 Uncharted Haven|1 Wick's Patrol"
+  ],
+  [
+   "1 Cache Grab|1 Clement, the Worrywort|1 Dazzling Denial|2 Dire Downdraft|2 Eddymurk Crab|1 Fecund Greenshell|8 Forest|1 Hidden Grotto|1 Innkeeper's Talent|7 Island|1 Lilypad Village|1 Lilysplash Mentor|1 Longstalk Brawl|3 Mind Spiral|1 Patchwork Banner|1 Polliwallop|1 Pond Prophet|1 Shore Up|1 Skyskipper Duo|3 Stickytongue Sentinel|1 Sunshower Druid",
+   "2 Bakersbane Duo|1 Blooming Blast|1 Bushy Bodyguard|2 Clifftop Lookout|1 Curious Forager|10 Forest|1 Hearthborn Battler|1 Hidden Grotto|1 Hunter's Talent|1 Longstalk Brawl|1 Mistbreath Elder|5 Mountain|1 Oakhollow Village|1 Overprotect|2 Polliwallop|1 Rabid Gnaw|2 Roughshod Duo|1 Steampath Charger|2 Stickytongue Sentinel|1 Thornvault Forager|1 Treeguard Duo|1 Wandertale Mentor"
+  ],
+  [
+   "1 Cache Grab|1 Clement, the Worrywort|1 Dazzling Denial|2 Dire Downdraft|2 Eddymurk Crab|1 Fecund Greenshell|8 Forest|1 Hidden Grotto|1 Innkeeper's Talent|7 Island|1 Lilypad Village|1 Lilysplash Mentor|1 Longstalk Brawl|3 Mind Spiral|1 Patchwork Banner|1 Polliwallop|1 Pond Prophet|1 Shore Up|1 Skyskipper Duo|3 Stickytongue Sentinel|1 Sunshower Druid",
+   "3 Bakersbane Duo|1 Burrowguard Mentor|1 Bushy Bodyguard|1 Cache Grab|1 Carrot Cake|2 Crumb and Get It|1 Finneas, Ace Archer|8 Forest|2 Honored Dreyleader|2 Longstalk Brawl|8 Plains|2 Polliwallop|1 Pond Prophet|1 Repel Calamity|1 Stickytongue Sentinel|1 Thornvault Forager|1 Treeguard Duo|1 Treetop Sentries|2 Warren Elder"
+  ],
+  [
+   "1 Carrot Cake|2 Crumb and Get It|1 Druid of the Spade|7 Forest|1 Harvestrite Host|2 Head of the Homestead|1 Lifecreed Duo|1 Longstalk Brawl|1 Mabel's Mettle|3 Nettle Guard|1 Parting Gust|10 Plains|1 Rabbit Response|1 Salvation Swan|1 Seasoned Warrenguard|1 Starforged Sword|1 Thistledown Players|1 Thornvault Forager|2 Treeguard Duo|1 Valley Questcaller",
+   "1 Crumb and Get It|1 Daring Waverider|1 Dire Downdraft|1 Driftgloom Coyote|1 Finch Formation|3 Forest|1 Helga, Skittish Seer|6 Island|1 Lilypad Village|1 Lilysplash Mentor|1 Mind Spiral|1 Mockingbird|1 Nettle Guard|6 Plains|1 Plumecreed Escort|1 Plumecreed Mentor|1 Pond Prophet|1 Run Away Together|1 Salvation Swan|1 Seedpod Squire|1 Shore Up|1 Starfall Invocation|1 Stormchaser's Talent|1 Thought Shucker|1 Toski, Bearer of Secrets|1 Uncharted Haven|1 Valley Floodcaller|1 Veteran Guardmouse|1 Warren Elder"
+  ],
+  [
+   "1 Carrot Cake|2 Crumb and Get It|1 Druid of the Spade|7 Forest|1 Harvestrite Host|2 Head of the Homestead|1 Lifecreed Duo|1 Longstalk Brawl|1 Mabel's Mettle|3 Nettle Guard|1 Parting Gust|10 Plains|1 Rabbit Response|1 Salvation Swan|1 Seasoned Warrenguard|1 Starforged Sword|1 Thistledown Players|1 Thornvault Forager|2 Treeguard Duo|1 Valley Questcaller",
+   "2 Bakersbane Duo|1 Bellowing Crier|1 Bushy Bodyguard|2 Finch Formation|8 Forest|2 Heaped Harvest|1 Into the Flood Maw|6 Island|2 Lilysplash Mentor|1 Long River Lurker|1 Longstalk Brawl|1 Mistbreath Elder|1 Oakhollow Village|1 Patchwork Banner|1 Pond Prophet|1 Run Away Together|2 Stickytongue Sentinel|2 Stocking the Pantry|1 Three Tree City|1 Three Tree Rootweaver|1 Treeguard Duo|1 Valley Mightcaller"
+  ],
+  [
+   "1 Clement, the Worrywort|2 Dazzling Denial|6 Forest|1 Fountainport Bell|1 Hazardroot Herbalist|8 Island|1 Jackdaw Savior|1 Knightfisher|1 Lilysplash Mentor|1 Long River Lurker|1 Mockingbird|1 Oakhollow Village|2 Plains|1 Polliwallop|1 Pond Prophet|1 Run Away Together|1 Seedpod Squire|1 Shoreline Looter|1 Stickytongue Sentinel|1 Stormchaser's Talent|2 Sunshower Druid|1 Thought Shucker|1 Three Tree Mascot|1 Treeguard Duo|1 Waterspout Warden",
+   "3 Bakersbane Duo|1 Barkform Harvester|1 Corpseberry Cultivator|9 Forest|1 Fountainport Bell|2 Hazardroot Herbalist|2 Honored Dreyleader|1 Longstalk Brawl|1 Mistbreath Elder|1 Oakhollow Village|1 Ravine Raider|1 Savor|1 Scales of Shale|1 Sunshower Druid|6 Swamp|1 Tender Wildguide|3 Thornplate Intimidator|1 Thornvault Forager|1 Toski, Bearer of Secrets|1 Treeguard Duo|1 Treetop Sentries"
+  ],
+  [
+   "1 Curious Forager|1 Daring Waverider|1 Dazzling Denial|1 Finch Formation|6 Forest|1 Gossip's Talent|2 Helga, Skittish Seer|1 Hidden Grotto|1 Hivespine Wolverine|1 Hunter's Talent|6 Island|1 Junkblade Bruiser|2 Lilysplash Mentor|1 Long River Lurker|2 Longstalk Brawl|2 Mindwhisker|1 Pawpatch Recruit|1 Plains|2 Rust-Shield Rampager|1 Shore Up|1 Shoreline Looter|1 Skyskipper Duo|1 Spellgyre|2 Uncharted Haven",
+   "2 Bakersbane Duo|1 Bellowing Crier|1 Bushy Bodyguard|2 Dreamdew Entrancer|2 Finch Formation|9 Forest|2 High Stride|1 Hivespine Wolverine|8 Island|2 Long River Lurker|1 Longstalk Brawl|1 Lumra, Bellow of the Woods|1 Polliwallop|1 Pond Prophet|1 Shoreline Looter|1 Skyskipper Duo|1 Stickytongue Sentinel|1 Thornvault Forager|1 Treeguard Duo|1 Waterspout Warden"
+  ],
+  [
+   "2 Bakersbane Duo|1 Banishing Light|1 Bark-Knuckle Boxer|1 Barkform Harvester|1 Burrowguard Mentor|3 Carrot Cake|1 Crumb and Get It|6 Forest|1 Harvestrite Host|3 Head of the Homestead|1 Hop to It|1 Intrepid Rabbit|1 Oakhollow Village|9 Plains|1 Rabbit Response|1 Rust-Shield Rampager|1 Scrapshooter|1 Sonar Strike|1 Stickytongue Sentinel|1 Three Tree City|1 Valley Mightcaller|1 Warren Elder",
+   "3 Bakersbane Duo|1 Bonebind Orator|1 Cache Grab|1 Camellia, the Seedmiser|1 Consumed by Greed|3 Corpseberry Cultivator|2 Daggerfang Duo|1 Early Winter|8 Forest|1 Fountainport Bell|1 Longstalk Brawl|1 Moonstone Harbinger|1 Osteomancer Adept|1 Rust-Shield Rampager|8 Swamp|1 Tender Wildguide|2 Thornplate Intimidator|1 Thornvault Forager|2 Treetop Sentries"
+  ],
+  [
+   "2 Bakersbane Duo|1 Blooming Blast|1 Bushy Bodyguard|2 Clifftop Lookout|1 Curious Forager|10 Forest|1 Hearthborn Battler|1 Hidden Grotto|1 Hunter's Talent|1 Longstalk Brawl|1 Mistbreath Elder|5 Mountain|1 Oakhollow Village|1 Overprotect|2 Polliwallop|1 Rabid Gnaw|2 Roughshod Duo|1 Steampath Charger|2 Stickytongue Sentinel|1 Thornvault Forager|1 Treeguard Duo|1 Wandertale Mentor",
+   "2 Bellowing Crier|1 Clement, the Worrywort|1 Clifftop Lookout|1 Dreamdew Entrancer|8 Forest|1 Galewind Moose|9 Island|1 Lilysplash Mentor|1 Long River Lurker|1 Lumra, Bellow of the Woods|1 Overprotect|1 Polliwallop|1 Pond Prophet|2 Run Away Together|1 Rust-Shield Rampager|1 Shore Up|1 Splash Lasher|2 Sugar Coat|1 Three Tree Scribe|1 Treeguard Duo|2 Waterspout Warden"
+  ],
+  [
+   "2 Bakersbane Duo|2 Banishing Light|1 Bark-Knuckle Boxer|1 Baylen, the Haymaker|2 Brave-Kin Duo|2 Carrot Cake|1 Crumb and Get It|1 Curious Forager|1 Finneas, Ace Archer|7 Forest|1 Hazardroot Herbalist|1 Hidden Grotto|1 High Stride|1 Hivespine Wolverine|2 Hop to It|1 Jolly Gerbils|1 Nettle Guard|1 Patchwork Banner|7 Plains|1 Rabbit Response|2 Uncharted Haven|1 Warren Elder",
+   "3 Bakersbane Duo|1 Barkform Harvester|1 Corpseberry Cultivator|9 Forest|1 Fountainport Bell|2 Hazardroot Herbalist|2 Honored Dreyleader|1 Longstalk Brawl|1 Mistbreath Elder|1 Oakhollow Village|1 Ravine Raider|1 Savor|1 Scales of Shale|1 Sunshower Druid|6 Swamp|1 Tender Wildguide|3 Thornplate Intimidator|1 Thornvault Forager|1 Toski, Bearer of Secrets|1 Treeguard Duo|1 Treetop Sentries"
+  ],
+  [
+   "2 Baylen, the Haymaker|1 Builder's Talent|2 Carrot Cake|6 Forest|1 Fountainport Bell|1 Hazardroot Herbalist|1 Head of the Homestead|1 Heaped Harvest|1 Intrepid Rabbit|1 Might of the Meek|4 Mountain|1 Mouse Trapper|1 Pawpatch Recruit|6 Plains|1 Pond Prophet|1 Raccoon Rallier|1 Repel Calamity|1 Seasoned Warrenguard|1 Shrike Force|1 Sonar Strike|1 Treetop Sentries|1 Uncharted Haven|1 Valley Mightcaller|1 Wandertale Mentor|1 Warren Warleader",
+   "3 Bakersbane Duo|1 Brave-Kin Duo|1 Burrowguard Mentor|1 Carrot Cake|1 Clifftop Lookout|1 Dawn's Truce|1 Druid of the Spade|1 Flowerfoot Swordmaster|8 Forest|1 Intrepid Rabbit|1 Nettle Guard|8 Plains|1 Polliwallop|1 Repel Calamity|1 Scrapshooter|1 Shrike Force|1 Sonar Strike|1 Thistledown Players|1 Thornvault Forager|1 Three Tree Mascot|1 Treeguard Duo|1 Valley Questcaller|1 Veteran Guardmouse|1 Warren Elder"
+  ]
+ ],
+ "left_out_sha256": "535ccc371f5e004b252da91483c16db30c41d241b3187ca79fd6416b4740914b",
+ "allowed": {},
+ "playable_today": {
+  "train": 124947,
+  "held": 13911
+ },
+ "refused_against_itself": 553,
+ "missing_cards": [
+  {
+   "card": "Bandit's Talent",
+   "rarity": "uncommon",
+   "decks": 8334,
+   "only_blocker_in": 6211
+  },
+  {
+   "card": "Kitnap",
+   "rarity": "rare",
+   "decks": 8081,
+   "only_blocker_in": 5676
+  },
+  {
+   "card": "Whiskervale Forerunner",
+   "rarity": "rare",
+   "decks": 7961,
+   "only_blocker_in": 6698
+  },
+  {
+   "card": "Coiling Rebirth",
+   "rarity": "rare",
+   "decks": 4973,
+   "only_blocker_in": 3510
+  },
+  {
+   "card": "Rottenmouth Viper",
+   "rarity": "mythic",
+   "decks": 4888,
+   "only_blocker_in": 3562
+  },
+  {
+   "card": "Heirloom Epic",
+   "rarity": "uncommon",
+   "decks": 4731,
+   "only_blocker_in": 3750
+  },
+  {
+   "card": "Season of the Burrow",
+   "rarity": "mythic",
+   "decks": 4372,
+   "only_blocker_in": 3431
+  },
+  {
+   "card": "Season of Weaving",
+   "rarity": "mythic",
+   "decks": 4301,
+   "only_blocker_in": 2827
+  },
+  {
+   "card": "Glarb, Calamity's Augur",
+   "rarity": "mythic",
+   "decks": 3765,
+   "only_blocker_in": 2854
+  },
+  {
+   "card": "Season of the Bold",
+   "rarity": "mythic",
+   "decks": 3222,
+   "only_blocker_in": 2340
+  },
+  {
+   "card": "Alania, Divergent Storm",
+   "rarity": "rare",
+   "decks": 2859,
+   "only_blocker_in": 1684
+  },
+  {
+   "card": "The Infamous Cruelclaw",
+   "rarity": "mythic",
+   "decks": 2822,
+   "only_blocker_in": 2141
+  },
+  {
+   "card": "Portent of Calamity",
+   "rarity": "rare",
+   "decks": 1676,
+   "only_blocker_in": 933
+  },
+  {
+   "card": "Eluge, the Shoreless Sea",
+   "rarity": "mythic",
+   "decks": 1650,
+   "only_blocker_in": 900
+  },
+  {
+   "card": "Artist's Talent",
+   "rarity": "rare",
+   "decks": 1389,
+   "only_blocker_in": 681
+  },
+  {
+   "card": "Festival of Embers",
+   "rarity": "rare",
+   "decks": 676,
+   "only_blocker_in": 320
+  },
+  {
+   "card": "Kindred Charge",
+   "rarity": "mythic",
+   "decks": 134,
+   "only_blocker_in": 102
+  }
+ ]
+}

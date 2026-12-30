@@ -1,0 +1,17 @@
+{
+ "use": true,
+ "net": "organic/bots/355/net.orgw",
+ "net_sha256": "bc5c6451eb3d92b046b8c570d9908df5dca26152a78cffe21e26719e7790a1de",
+ "deck_pool": "draft-zero/data/gorge-mh3/pool.tsv",
+ "open_rule": "organic/bots/355/mh3/open_rule_5f9d9e29fc0e.json",
+ "bottom_rule": "organic/runs/200-mulligan/bottom_fit/bottom_rule.json",
+ "check": {
+  "pairs": 10000,
+  "refused_pairs": 0,
+  "score": 0.51425,
+  "ci95": 0.0037253176118461242,
+  "low": 0.5105246823881538,
+  "redraw_share": 0.20975,
+  "unchanged_mismatch": 0
+ }
+}

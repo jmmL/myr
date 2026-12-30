@@ -1,0 +1,5 @@
+family: ExtOp
+name: ExtCopyGraveyard
+value: 125
+status: active
+doc: OpExt ExtCopyGraveyard (F, B.N CopyFlags, C copy exceptions override+1): for each card matching F in the resolving controller's graveyard, in zone order, create a token that's a copy of it (gorge CopyPermanent's Defined$ ValidGraveyard, definedZoneValidTargets). The set, the counts and the copies are ExtCopyExiledWith's over the graveyard; a copy that asks before a later one stalls StallCopyAllAsk. Grist, the Plague Swarm. dirac/copy_exiledwith.go.

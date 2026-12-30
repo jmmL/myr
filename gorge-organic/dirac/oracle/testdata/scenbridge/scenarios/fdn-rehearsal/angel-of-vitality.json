@@ -1,0 +1,72 @@
+{
+ "card": "Angel of Vitality",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "deals-the-damage-of-the-life-it-had",
+   "cr": [
+    "510.2",
+    "616.1"
+   ],
+   "why": "At 29 life the blocking Angel is a 4/4. The two Tyrants' damage, whose doublings the player orders, is dealt at the same time as the Angel's, so 4 damage kills the Fire Elemental.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Twinflame Tyrant",
+      "Twinflame Tyrant",
+      "Fire Elemental"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Angel of Vitality"
+     ],
+     "life": 29
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Twinflame Tyrant",
+      "p0:Twinflame Tyrant#2",
+      "p0:Fire Elemental"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Angel of Vitality",
+       "p0:Fire Elemental"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 5
+     }
+    },
+    {
+     "card": "p0:Fire Elemental",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Angel of Vitality",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

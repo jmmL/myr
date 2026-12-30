@@ -1,0 +1,131 @@
+{
+ "card": "Fury",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "splits-four-damage",
+   "cr": [
+    "601.2d",
+    "120.3"
+   ],
+   "why": "Four damage divided two and two kills both 2/2 creatures.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Fury"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Walking Corpse"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fury",
+     "mana": "RRRRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Grizzly Bears",
+        "p1:Walking Corpse"
+       ]
+      },
+      {
+       "kind": "choose",
+       "pick": [
+        "p1:Grizzly Bears",
+        "p1:Walking Corpse"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Walking Corpse",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Fury",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "evoke-exiles-another-red-card",
+   "cr": [
+    "702.74a",
+    "118.9"
+   ],
+   "why": "Only another red card pays for evoke: Lightning Bolt, not Divination and not Fury itself.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Fury",
+      "Lightning Bolt",
+      "Divination"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fury",
+     "cast_mode": "evoked",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Lightning Bolt"
+       ]
+      }
+     ],
+     "observe": {
+      "kind": "choose",
+      "has": [
+       "Lightning Bolt"
+      ],
+      "not": [
+       "Divination",
+       "Fury"
+      ]
+     },
+     "expect": [
+      {
+       "card": "p0:Lightning Bolt",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Fury",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Divination",
+     "zone": "hand"
+    }
+   ]
+  }
+ ]
+}

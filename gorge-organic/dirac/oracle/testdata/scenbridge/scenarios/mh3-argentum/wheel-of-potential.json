@@ -1,0 +1,458 @@
+{
+ "card": "Wheel of Potential",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "seven-paid-own-exiled-cards-playable",
+   "cr": [
+    "601.1a",
+    "601.3"
+   ],
+   "why": "Four energy plus three, seven paid: both hands are exiled for seven cards each. Your exiled cards can be played, the opponent's Hill Giant can't.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon"
+     ],
+     "hand": [
+      "Wheel of Potential",
+      "Lightning Bolt",
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 4
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ornithopter"
+     ],
+     "hand": [
+      "Hill Giant",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wheel of Potential",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "7"
+       ]
+      },
+      {
+       "kind": "modes",
+       "pick": [
+        "Exile your hand"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "modes",
+       "pick": [
+        "Exile your hand"
+       ],
+       "seat": 1
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RRRG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Hill Giant"
+       },
+       "want": false
+      },
+      {
+       "hand_size": {
+        "p0": 7,
+        "p1": 7
+       }
+      },
+      {
+       "card": "p1:Hill Giant",
+       "zone": "exile"
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Bespoke Battlewagon",
+        "label": "Tap target creature"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Bespoke Battlewagon",
+        "label": "Draw a card"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Bespoke Battlewagon",
+        "label": "becomes an artifact creature"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 17
+     }
+    }
+   ]
+  },
+  {
+   "name": "less-than-seven-nothing-playable",
+   "cr": [
+    "601.3"
+   ],
+   "why": "Three paid: both hands are exiled for three cards each, and Lightning Bolt can't be cast from exile.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon"
+     ],
+     "hand": [
+      "Wheel of Potential",
+      "Lightning Bolt",
+      "Grizzly Bears"
+     ],
+     "player_counters": []
+    },
+    "p1": {
+     "battlefield": [
+      "Ornithopter"
+     ],
+     "hand": [
+      "Hill Giant",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wheel of Potential",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "3"
+       ]
+      },
+      {
+       "kind": "modes",
+       "pick": [
+        "Exile your hand"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "modes",
+       "pick": [
+        "Exile your hand"
+       ],
+       "seat": 1
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "card": "p0:Lightning Bolt",
+       "zone": "exile"
+      },
+      {
+       "hand_size": {
+        "p0": 3,
+        "p1": 3
+       }
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Bespoke Battlewagon",
+        "label": "Tap target creature"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Bespoke Battlewagon",
+        "label": "Draw a card"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Bespoke Battlewagon",
+        "label": "becomes an artifact creature"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Lightning Bolt"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "opponent-declines-and-keeps-the-hand",
+   "cr": [
+    "608.2d"
+   ],
+   "why": "The opponent declines: they keep Hill Giant and Shock and draw nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon"
+     ],
+     "hand": [
+      "Wheel of Potential",
+      "Lightning Bolt",
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 4
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ornithopter"
+     ],
+     "hand": [
+      "Hill Giant",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wheel of Potential",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "7"
+       ]
+      },
+      {
+       "kind": "modes",
+       "pick": [
+        "Exile your hand"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "modes",
+       "pick": [
+        "Keep your hand"
+       ],
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "hand_size": {
+      "p0": 7,
+      "p1": 2
+     }
+    },
+    {
+     "card": "p1:Hill Giant",
+     "zone": "hand"
+    },
+    {
+     "card": "p1:Shock",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "zero-paid-exile-and-draw-nothing",
+   "cr": [
+    "107.1b",
+    "608.2d"
+   ],
+   "why": "Nothing paid: you may still exile your hand and draw no cards. The three energy stay.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon"
+     ],
+     "hand": [
+      "Wheel of Potential",
+      "Lightning Bolt",
+      "Grizzly Bears"
+     ],
+     "player_counters": []
+    },
+    "p1": {
+     "battlefield": [
+      "Ornithopter"
+     ],
+     "hand": [
+      "Hill Giant",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wheel of Potential",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "0"
+       ]
+      },
+      {
+       "kind": "modes",
+       "pick": [
+        "Exile your hand"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "modes",
+       "pick": [
+        "Keep your hand"
+       ],
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "hand_size": {
+      "p0": 0,
+      "p1": 2
+     }
+    },
+    {
+     "card": "p0:Lightning Bolt",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "exile"
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Tap target creature"
+     },
+     "want": true
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Draw a card"
+     },
+     "want": true
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "becomes an artifact creature"
+     },
+     "want": false
+    }
+   ]
+  }
+ ]
+}

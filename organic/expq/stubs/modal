@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Stand-in for the `modal` CLI (exp 171 tests). State in $FAKE_MODAL_DIR:
+#   apps/<id>.state   running|stopped ;  launches.log ;  volumes/<vol>/<path> files served by `volume get`
+set -u
+D=${FAKE_MODAL_DIR:?FAKE_MODAL_DIR not set}
+mkdir -p "$D/apps"
+case "${1:-} ${2:-}" in
+  "run --detach")
+    N=$(( $(ls "$D/apps" | wc -l) + 1 )); ID="ap-fake$N"
+    echo running > "$D/apps/$ID.state"; echo "$*" >> "$D/launches.log"
+    echo "Created objects. View run at https://modal.com/apps/ws/main/$ID"
+    ;;
+  "app list")
+    printf '['; SEP=
+    for f in "$D"/apps/*.state; do [ -e "$f" ] || continue
+      ID=$(basename "$f" .state); printf '%s{"App ID": "%s", "State": "%s"}' "$SEP" "$ID" "$(cat "$f")"; SEP=,
+    done; printf ']\n'
+    ;;
+  "app stop") echo stopped > "$D/apps/$3.state"; echo "$3" >> "$D/stops.log";;
+  "volume get")
+    # volume get --force <vol> <remote> <dest>
+    VOL=$4; REM=$5; DEST=$6
+    [ -e "$D/volumes/$VOL/$REM" ] || { echo "not found: $REM" >&2; exit 1; }
+    mkdir -p "$DEST"; cp -R "$D/volumes/$VOL/$REM" "$DEST/"
+    ;;
+  *) echo "unknown: $*" >&2; exit 2;;
+esac

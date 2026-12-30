@@ -1,0 +1,805 @@
+{
+ "card": "Rosheen, Roaring Prophet",
+ "family": "mh3-missing",
+ "author": "Oracle text, Scryfall rulings of 2024-06-07 + CR",
+ "scenarios": [
+  {
+   "name": "the-x-card-may-be-left",
+   "cr": [
+    "701.17a",
+    "603.5"
+   ],
+   "why": "\"You may put\": declining leaves all six cards in the graveyard.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "library_top": [
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Blaze",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "mana": "CCRG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": []
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Blaze",
+     "zone": "graveyard"
+    },
+    {
+     "graveyard_size": {
+      "p0": 6
+     }
+    },
+    {
+     "hand_size": {
+      "p0": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "one-x-card-of-two",
+   "cr": [
+    "701.17a"
+   ],
+   "why": "\"A card with X\": of Blaze and Endless One only the chosen one goes to hand.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "library_top": [
+      "Blaze",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Endless One",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "mana": "CCRG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Endless One"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Endless One",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Blaze",
+     "zone": "graveyard"
+    },
+    {
+     "graveyard_size": {
+      "p0": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "x-in-an-ability-is-not-x-in-the-mana-cost",
+   "cr": [
+    "107.3",
+    "202.1"
+   ],
+   "why": "Helix Pinnacle costs {G}; its {X} is in an ability. It can't be put into the hand.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "library_top": [
+      "Helix Pinnacle",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "mana": "CCRG"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Helix Pinnacle",
+     "zone": "graveyard"
+    },
+    {
+     "hand_size": {
+      "p0": 0
+     }
+    },
+    {
+     "graveyard_size": {
+      "p0": 6
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-seventh-card-is-not-looked-at",
+   "cr": [
+    "701.17a"
+   ],
+   "why": "Only the six milled cards count: Blaze, seventh from the top, stays in the library.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "library_top": [
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Blaze"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "mana": "CCRG"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Blaze",
+     "zone": "library"
+    },
+    {
+     "graveyard_size": {
+      "p0": 6
+     }
+    },
+    {
+     "hand_size": {
+      "p0": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-card-without-x-can-not-be-revealed",
+   "cr": [
+    "107.3",
+    "605.1a"
+   ],
+   "why": "Helix Pinnacle in hand has no X in its mana cost and gives no mana; Endless One gives two.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "hand": [
+      "Helix Pinnacle",
+      "Endless One"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "ability": "for mana",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Endless One"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "pool": {
+        "p0": "CC"
+       }
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Rosheen, Roaring Prophet",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "mana-pays-the-part-that-is-not-x",
+   "cr": [
+    "106.6"
+   ],
+   "why": "Ruling 2024-06-07: the mana may pay any part of a cost containing {X}. Kozilek's Command ({X}{C}{C}) is cast with X=0 from Rosheen's two mana alone.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "hand": [
+      "Kozilek's Command"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "ability": "for mana",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Kozilek's Command"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Kozilek's Command"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Kozilek's Command"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "mana-is-split-between-two-costs",
+   "cr": [
+    "106.6"
+   ],
+   "why": "Ruling 2024-06-07: the mana needn't all go to one cost. Four mana cast Endless One with X=1 and Walking Ballista ({X}{X}) with X=1, and one is left.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "hand": [
+      "Endless One",
+      "Walking Ballista"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "ability": "for mana",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Endless One",
+        "p0:Walking Ballista"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Endless One",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Walking Ballista",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Endless One",
+     "zone": "battlefield",
+     "pt": "1/1"
+    },
+    {
+     "card": "p0:Walking Ballista",
+     "zone": "battlefield",
+     "pt": "1/1"
+    },
+    {
+     "pool": {
+      "p0": "C"
+     }
+    }
+   ]
+  },
+  {
+   "name": "mana-pays-a-tax-on-an-x-spell",
+   "cr": [
+    "106.6",
+    "601.2f"
+   ],
+   "why": "Ruling 2024-06-07: the total cost counts. Under Sphere of Resistance two mana cast Endless One with X=1.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Rosheen, Roaring Prophet",
+      "Sphere of Resistance"
+     ],
+     "hand": [
+      "Endless One"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "ability": "for mana",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Endless One"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Endless One",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Endless One",
+     "zone": "battlefield",
+     "pt": "1/1"
+    },
+    {
+     "pool": {
+      "p0": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "no-mana-on-the-turn-it-enters",
+   "cr": [
+    "302.6",
+    "605.1a"
+   ],
+   "why": "{T} in the cost: Rosheen can't use the ability while summoning sick.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Rosheen, Roaring Prophet",
+      "Endless One"
+     ],
+     "library_top": [
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "mana": "CCRG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Rosheen, Roaring Prophet"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "a-copy-mills-six-too",
+   "cr": [
+    "707.2",
+    "603.6a"
+   ],
+   "why": "Clone entering as Rosheen has the enters ability: its controller mills six and keeps Blaze.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Clone"
+     ],
+     "library_top": [
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Blaze",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Rosheen, Roaring Prophet"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Clone",
+     "mana": "CCCU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Rosheen, Roaring Prophet"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Blaze"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Blaze",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Clone",
+     "pt": "4/4"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Prophetic Prism"
+     },
+     "eq": 5
+    }
+   ]
+  },
+  {
+   "name": "blinked-rosheen-mills-again",
+   "cr": [
+    "400.7",
+    "603.6a"
+   ],
+   "why": "Cloudshift returns a new object: its enters ability mills six more, Blaze among them.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Rosheen, Roaring Prophet",
+      "Cloudshift"
+     ],
+     "library_top": [
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Blaze",
+      "Prophetic Prism",
+      "Prophetic Prism",
+      "Prophetic Prism"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "mana": "CCRG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cloudshift",
+     "mana": "W",
+     "targets": [
+      "p0:Rosheen, Roaring Prophet"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Blaze"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Blaze",
+     "zone": "hand"
+    },
+    {
+     "graveyard_size": {
+      "p0": 12
+     }
+    },
+    {
+     "card": "p0:Rosheen, Roaring Prophet",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "mana-pays-x-as-a-trigger-resolves",
+   "cr": [
+    "106.6"
+   ],
+   "why": "Ruling 2024-06-07: the mana pays costs containing {X} as something resolves. Cycling Decree of Justice, \"you may pay {X}\" takes the two mana from revealing Blaze: two Soldiers. The cycling cost {2}{W} takes none of them.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "hand": [
+      "Blaze",
+      "Decree of Justice"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "ability": "for mana",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Blaze"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WWW"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Decree of Justice",
+     "ability": "Cycling"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Soldier Token"
+     },
+     "eq": 2
+    },
+    {
+     "pool": {
+      "p0": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "mana-pays-no-trigger-cost-without-x",
+   "cr": [
+    "106.6"
+   ],
+   "why": "A cost without {X} takes none of the mana: Mentor of the Meek's \"you may pay {1}\" can't be paid with it, so no card is drawn and the two mana stay.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Rosheen, Roaring Prophet",
+      "Mentor of the Meek"
+     ],
+     "hand": [
+      "Blaze",
+      "Memnite"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rosheen, Roaring Prophet",
+     "ability": "for mana",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Blaze"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Memnite"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "hand_size": {
+      "p0": 1
+     }
+    },
+    {
+     "pool": {
+      "p0": "CC"
+     }
+    }
+   ]
+  }
+ ]
+}

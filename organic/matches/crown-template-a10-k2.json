@@ -1,0 +1,63 @@
+{
+ "_doc": "Before c1: a match on both sets with a10 on Foundations and K2 on MH3 as the opponents, kept because the tests compare it with the matches that crowned them. New matches start from crown-template.json.",
+ "new": "organic/bots/mh3-k2.json",
+ "old": {
+  "fdn": "organic/bots/a10.json",
+  "mh3": "organic/bots/mh3-k2.json"
+ },
+ "mode": "search",
+ "sets": {
+  "fdn": {
+   "decks": "sealed",
+   "pairs": 2000,
+   "seed": 31411
+  },
+  "mh3": {
+   "decks": "open",
+   "pairs": 2000,
+   "seed": 31412
+  }
+ },
+ "looks": [
+  [
+   1000,
+   2.797
+  ],
+  [
+   2000,
+   1.977
+  ]
+ ],
+ "rule": "average",
+ "max_loss": 1.5,
+ "max_slower": 1.1,
+ "extra": {
+  "fdn": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "unbiased_deal": true,
+   "opp_unbiased_deal": true,
+   "cache_key128": true
+  }
+ }
+}

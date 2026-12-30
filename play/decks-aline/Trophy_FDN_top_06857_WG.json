@@ -1,0 +1,103 @@
+{
+  "name": "Trophy_FDN_top_06857_WG",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck e7e60161a0884b8b874d4b376e3bd300:0, player win-rate bucket 0.62 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Ajani's Pridemate",
+      "count": 1
+    },
+    {
+      "name": "Apothecary Stomper",
+      "count": 1
+    },
+    {
+      "name": "Blossoming Sands",
+      "count": 1
+    },
+    {
+      "name": "Bushwhack",
+      "count": 2
+    },
+    {
+      "name": "Cat Collector",
+      "count": 2
+    },
+    {
+      "name": "Claws Out",
+      "count": 1
+    },
+    {
+      "name": "Dauntless Veteran",
+      "count": 1
+    },
+    {
+      "name": "Exemplar of Light",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Giada, Font of Hope",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Call",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Luminous Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Mild-Mannered Librarian",
+      "count": 1
+    },
+    {
+      "name": "Mossborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Needletooth Pack",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 6
+    },
+    {
+      "name": "Prideful Parent",
+      "count": 1
+    },
+    {
+      "name": "Scavenging Ooze",
+      "count": 1
+    },
+    {
+      "name": "Sun-Blessed Healer",
+      "count": 2
+    },
+    {
+      "name": "Sylvan Scavenging",
+      "count": 1
+    },
+    {
+      "name": "Treetop Snarespinner",
+      "count": 1
+    },
+    {
+      "name": "Wary Thespian",
+      "count": 2
+    }
+  ]
+}

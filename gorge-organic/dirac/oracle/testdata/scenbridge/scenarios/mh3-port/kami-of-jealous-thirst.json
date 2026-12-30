@@ -1,0 +1,95 @@
+{
+ "card": "Kami of Jealous Thirst",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "full-cost-drain",
+   "cr": [
+    "602.2"
+   ],
+   "why": "Without three draws the ability costs {4}{B}: each opponent loses 2, you gain 2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Kami of Jealous Thirst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Kami of Jealous Thirst",
+     "mana": "BBBBB"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 22,
+      "p1": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "free-after-three-draws-once-per-turn",
+   "cr": [
+    "601.2f",
+    "602.5b"
+   ],
+   "why": "After drawing three cards this turn (Concentrate) the ability costs nothing; it can still be activated only once each turn.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Kami of Jealous Thirst"
+     ],
+     "hand": [
+      "Concentrate"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Concentrate",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Kami of Jealous Thirst"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Kami of Jealous Thirst"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 22,
+      "p1": 18
+     }
+    }
+   ]
+  }
+ ]
+}

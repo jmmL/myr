@@ -1,0 +1,546 @@
+{
+ "card": "Arna Kennerüd, Skycaptain",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "counters-doubled-equipment-and-aura-copied",
+   "cr": [
+    "707.2",
+    "303.4g",
+    "301.5b"
+   ],
+   "why": "The Bears attack with two +1/+1 counters, a Bonesplitter (+2/+0) and a Rancor (+2/+0, trample): the counters become four, and a token of each attachment is attached to the Bears: 2+4+4+4 / 2+4.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arna Kennerüd, Skycaptain",
+      "Grizzly Bears",
+      "Bonesplitter",
+      "Rancor"
+     ],
+     "counters": {
+      "Grizzly Bears": {
+       "P1P1": 2
+      }
+     },
+     "attached": [
+      {
+       "card": "Rancor",
+       "to": "p0:Grizzly Bears"
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Bonesplitter",
+     "ability": "Equip",
+     "mana": "C",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Grizzly Bears"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "14/6",
+     "counters": {
+      "P1P1": 4
+     }
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Bonesplitter",
+      "token": true
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Rancor",
+      "token": true
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "no-counters-still-copies",
+   "cr": [
+    "701.10e",
+    "707.2"
+   ],
+   "why": "Modified by Equipment alone: nothing to double, the Bonesplitter is copied.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arna Kennerüd, Skycaptain",
+      "Grizzly Bears",
+      "Bonesplitter"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Bonesplitter",
+     "ability": "Equip",
+     "mana": "C",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Grizzly Bears"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "6/2"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Bonesplitter",
+      "token": true
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "unmodified-attacker-does-nothing",
+   "cr": [
+    "700.9",
+    "603.2"
+   ],
+   "why": "The Bears are not modified: no trigger. The Bonesplitter is attached to nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arna Kennerüd, Skycaptain",
+      "Grizzly Bears",
+      "Bonesplitter"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Grizzly Bears"
+     ],
+     "defender": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "2/2"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Bonesplitter",
+      "token": true
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "token-attachments-are-not-copied",
+   "cr": [
+    "111.1"
+   ],
+   "why": "On the second attack the token Bonesplitter is not copied, only the card.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arna Kennerüd, Skycaptain",
+      "Grizzly Bears",
+      "Bonesplitter"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Bonesplitter",
+     "ability": "Equip",
+     "mana": "C",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Grizzly Bears"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Grizzly Bears"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "8/2"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Bonesplitter",
+      "token": true
+     },
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "name": "opponents-aura-alone-is-not-modified",
+   "cr": [
+    "700.9"
+   ],
+   "why": "An Aura an opponent controls doesn't modify the Bears, so the trigger doesn't happen.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arna Kennerüd, Skycaptain",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Rancor"
+     ],
+     "attached": [
+      {
+       "card": "Rancor",
+       "to": "p0:Grizzly Bears"
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Grizzly Bears"
+     ],
+     "defender": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Rancor",
+      "token": true
+     },
+     "eq": 0
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "4/2"
+    }
+   ]
+  },
+  {
+   "name": "opponents-aura-is-copied-beside-a-counter",
+   "cr": [
+    "700.9",
+    "707.2",
+    "303.4g"
+   ],
+   "why": "With a +1/+1 counter the Bears are modified; every nontoken permanent attached counts, the opponent's Rancor too, and the token is yours.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arna Kennerüd, Skycaptain",
+      "Grizzly Bears"
+     ],
+     "counters": {
+      "Grizzly Bears": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Rancor"
+     ],
+     "attached": [
+      {
+       "card": "Rancor",
+       "to": "p0:Grizzly Bears"
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Grizzly Bears"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Rancor",
+      "token": true
+     },
+     "eq": 1
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "8/4"
+    }
+   ]
+  },
+  {
+   "name": "attacker-gone-nothing-attached",
+   "cr": [
+    "603.10",
+    "608.2h"
+   ],
+   "why": "The Bears are destroyed with the trigger on the stack: nothing is attached to a permanent, and the Bonesplitter stays unattached.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arna Kennerüd, Skycaptain",
+      "Grizzly Bears",
+      "Bonesplitter"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Murder"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Bonesplitter",
+     "ability": "Equip",
+     "mana": "C",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Grizzly Bears"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Murder",
+     "mana": "BBB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Arna Kennerüd, Skycaptain",
+     "zone": "battlefield"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Bonesplitter"
+     },
+     "eq": 1
+    },
+    {
+     "card": "p0:Bonesplitter",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "two-modified-attackers-are-two-triggers",
+   "cr": [
+    "603.2",
+    "122.1"
+   ],
+   "why": "Printed text: 'Whenever a modified creature you control attacks': each of the two attackers has its own trigger and doubles its own counters: 1 becomes 2 and 2 becomes 4. 20 - 4 - 7 = 9.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Arna Kennerüd, Skycaptain",
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "counters": {
+      "Grizzly Bears": {
+       "P1P1": 1
+      },
+      "Hill Giant": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Grizzly Bears",
+      "p0:Hill Giant"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield",
+     "pt": "7/7",
+     "counters": {
+      "P1P1": 4
+     }
+    },
+    {
+     "life": {
+      "p1": 9
+     }
+    }
+   ]
+  }
+ ]
+}

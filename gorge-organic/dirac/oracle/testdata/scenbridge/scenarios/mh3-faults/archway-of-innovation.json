@@ -1,0 +1,442 @@
+{
+ "card": "Archway of Innovation",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "prototype-two-thopters-one-improvised",
+   "cr": [
+    "702.126a",
+    "702.41a",
+    "601.2f"
+   ],
+   "why": "{3}{R}, affinity 2 = {1}{R}: R floated, one Ornithopter improvises.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Frogmyr Enforcer"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "prototype-one-thopter-one-improvised",
+   "cr": [
+    "702.126a",
+    "702.41a",
+    "601.2f"
+   ],
+   "why": "{2}{R}: RC floated, Ornithopter improvises.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Frogmyr Enforcer"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "prototype-three-thopters-control",
+   "cr": [
+    "702.126a",
+    "702.41a",
+    "601.2f"
+   ],
+   "why": "{R} after affinity.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Frogmyr Enforcer"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "prototype-cast-one-tapped",
+   "cr": [
+    "702.126a",
+    "601.2f"
+   ],
+   "why": "{3}{R}, less {2} for affinity, less {1} for the Ornithopter tapped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "cast_mode": "prototype",
+     "mana": "R",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Frogmyr Enforcer",
+     "zone": "battlefield",
+     "pt": "2/2"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "tapped": true
+    },
+    {
+     "card": "p0:Ornithopter#2",
+     "tapped": false
+    }
+   ]
+  },
+  {
+   "name": "prototype-no-red",
+   "cr": [
+    "702.126a",
+    "601.2f"
+   ],
+   "why": "{1}{R} is left after affinity, and improvise pays no {R}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Frogmyr Enforcer"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "adventure-one-tapped",
+   "cr": [
+    "702.126a",
+    "715.3b"
+   ],
+   "why": "Stomp costs {1}{R}: the Ornithopter pays the {1}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Bonecrusher Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bonecrusher Giant",
+     "cast_mode": "adventure_alt",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 18
+     }
+    },
+    {
+     "card": "p0:Ornithopter",
+     "tapped": true
+    },
+    {
+     "card": "p0:Bonecrusher Giant",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "sacrifice-finishes-improvise-from-archway",
+   "cr": [
+    "601.2g",
+    "702.126a"
+   ],
+   "why": "Hill Giant ({3}{R}) with improvise from the Archway: {R} floats, Millstone pays {1} and the Tower sacrifices Grizzly Bears for {B}{B}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Phyrexian Tower",
+      "Grizzly Bears",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic"
+     ],
+     "hand": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hill Giant",
+     "mana": "R",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Phyrexian Tower"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Sacrifice"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

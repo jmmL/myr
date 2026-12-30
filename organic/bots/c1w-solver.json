@@ -1,0 +1,105 @@
+{
+ "name": "c1w-solver",
+ "_doc": "c1 with its own network (bots/339/avg334.pt, the source of avg5.orgw) widened to the card list of 27 Dec: 21 new card rows, and 42 rows of cards the network never trained on read from today's engine. The payment solver is on (dirac.Config.Solver). For the match solver-check-c1 only; the bot people play stays c1.json.",
+ "net": "organic/bots/345/avg5-27dec.orgw",
+ "net_sha256": "c2d30731ac11a23df787424572cbf83dcccb656439fdb16172935e48e1cc4456",
+ "worlds": {
+  "fdn": 56,
+  "mh3": 64
+ },
+ "rules": {
+  "fdn": {
+   "open_rule": "organic/bots/345/fdn/open_rule_7a0209b3c59a.json",
+   "bottom_rule": "organic/runs/200-mulligan/bottom_fit/bottom_rule.json"
+  },
+  "mh3": {
+   "open_rule": "organic/bots/345/mh3/open_rule_529b07f12a67.json",
+   "bottom_rule": "organic/runs/200-mulligan/bottom_fit/bottom_rule.json"
+  }
+ },
+ "raw_settings": {
+  "keep_hand": [
+   true,
+   false
+  ],
+  "all_options": true,
+  "solver": [
+   true,
+   true
+  ]
+ },
+ "search_settings": {
+  "fdn": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "unbiased_deal": true,
+   "opp_unbiased_deal": true,
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true,
+   "solver": [
+    true,
+    true
+   ]
+  },
+  "mh3": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true,
+   "solver": [
+    true,
+    true
+   ]
+  }
+ }
+}

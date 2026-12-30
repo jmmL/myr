@@ -1,0 +1,112 @@
+{
+ "card": "Solar Transformer",
+ "family": "bot-settings",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "kicked-expel-takes-white-from-energy-and-treasure",
+   "cr": [
+    "601.2g",
+    "605.3a",
+    "118.3"
+   ],
+   "why": "Kicked Expel costs five with two white, and no land here makes white: one is the Treasure's and one the Transformer's, for its energy. Serra Angel makes only the kicked cast legal.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Worn Powerstone",
+      "Worn Powerstone",
+      "Mountain",
+      "Serra Angel"
+     ],
+     "hand": [
+      "Solar Transformer",
+      "Involuntary Employment",
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Solar Transformer"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Involuntary Employment",
+     "targets": [
+      "p0:Serra Angel"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "targets": [
+      "p0:Serra Angel"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Serra Angel",
+     "zone": "exile"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Treasure"
+     },
+     "eq": 0
+    },
+    {
+     "card": "p0:Solar Transformer",
+     "tapped": true
+    },
+    {
+     "life": {
+      "p0": 25
+     }
+    }
+   ]
+  }
+ ]
+}

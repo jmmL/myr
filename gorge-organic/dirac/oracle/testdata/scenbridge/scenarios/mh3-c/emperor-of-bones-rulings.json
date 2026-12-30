@@ -1,0 +1,79 @@
+{
+ "card": "Emperor of Bones",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "the-reanimated-creature-dying-is-exiled",
+   "cr": [
+    "122.1h"
+   ],
+   "why": "Ruling: with a finality counter it is exiled instead of going to the graveyard.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emperor of Bones"
+     ]
+    },
+    "p1": {
+     "graveyard": [
+      "Centaur Courser"
+     ],
+     "hand": [
+      "Murder"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "begin-combat",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Centaur Courser"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Emperor of Bones",
+     "ability": "",
+     "mana": "BB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Murder",
+     "mana": "BBB",
+     "targets": [
+      "p1:Centaur Courser"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Centaur Courser",
+     "zone": "exile"
+    }
+   ]
+  }
+ ]
+}

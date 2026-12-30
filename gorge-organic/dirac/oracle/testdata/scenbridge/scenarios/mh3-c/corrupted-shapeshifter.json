@@ -1,0 +1,404 @@
+{
+ "card": "Corrupted Shapeshifter",
+ "family": "mh3-c",
+ "author": "printed text, rulings and CR",
+ "scenarios": [
+  {
+   "name": "clone-has-both-choices",
+   "cr": [
+    "707.2",
+    "707.6"
+   ],
+   "why": "Official ruling: two copy effects apply; the permanent has the abilities from both and the power and toughness of the last one.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter",
+      "Clone"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Clone",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Corrupted Shapeshifter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 3/3 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Clone",
+     "zone": "battlefield",
+     "pt": "3/3",
+     "keywords": [
+      "Flying",
+      "Vigilance"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cursed-mirror-of-the-wall-has-defender-and-flying",
+   "cr": [
+    "707.2",
+    "707.9b"
+   ],
+   "why": "Official ruling: two copy effects apply; the permanent has the abilities from both and the power and toughness of the last one. The ruling's own example, 0/12 with defender chosen first and 3/3 with flying second.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter",
+      "Cursed Mirror"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cursed Mirror",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Corrupted Shapeshifter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 3/3 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Cursed Mirror",
+     "zone": "battlefield",
+     "pt": "3/3",
+     "keywords": [
+      "Flying",
+      "Defender",
+      "Haste"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "clone-of-primal-plasma-has-both-choices",
+   "cr": [
+    "707.2",
+    "707.6"
+   ],
+   "why": "Primal Plasma's rulings say the same as Corrupted Shapeshifter's.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island"
+     ],
+     "hand": [
+      "Primal Plasma",
+      "Clone"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Primal Plasma",
+     "mana": "CCCU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "2/2"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Clone",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Primal Plasma"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "1/6"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Clone",
+     "zone": "battlefield",
+     "pt": "1/6",
+     "keywords": [
+      "Flying",
+      "Defender"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cackling-counterpart-token-has-both-choices",
+   "cr": [
+    "707.2",
+    "707.6"
+   ],
+   "why": "Official ruling: two copy effects apply; the permanent has the abilities from both and the power and toughness of the last one. The token's controller makes its own choice as it enters.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter",
+      "Cackling Counterpart"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cackling Counterpart",
+     "mana": "CUU",
+     "targets": [
+      "p0:Corrupted Shapeshifter"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 3/3 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "3/3",
+     "keywords": [
+      "Flying",
+      "Defender"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "satya-token-of-the-wall-has-both-choices",
+   "cr": [
+    "707.2",
+    "707.6"
+   ],
+   "why": "Official ruling: two copy effects apply; the permanent has the abilities from both and the power and toughness of the last one. The token's controller makes its own choice as it enters.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 3/3 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "3/3",
+     "keywords": [
+      "Flying",
+      "Defender"
+     ],
+     "tapped": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,834 @@
+{
+ "card": "Ral, Monsoon Mage",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "your-instants-and-sorceries-cost-one-less",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "Divination costs {1}{U}, Think Twice {U}; Grizzly Bears still {1}{G}, and the opponent's Think Twice still {1}{U}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ral, Monsoon Mage"
+     ],
+     "hand": [
+      "Divination",
+      "Think Twice",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Think Twice"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Divination"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Think Twice"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Divination"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "begin-combat",
+     "active": "p0"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "U",
+     "expect": [
+      {
+       "offered": {
+        "seat": 1,
+        "kind": "cast",
+        "card": "p1:Think Twice"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "U"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 1,
+      "kind": "cast",
+      "card": "p1:Think Twice"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "no-flip-on-the-opponents-turn",
+   "cr": [
+    "603.2"
+   ],
+   "why": "Shock on the opponent's turn: no trigger.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ral, Monsoon Mage"
+     ],
+     "hand": [
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 20,
+      "p1": 18
+     }
+    },
+    {
+     "card": "p0:Ral, Monsoon Mage",
+     "types": [
+      "Creature"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two-lost-flips-then-a-won-one",
+   "cr": [
+    "705.1",
+    "712.18",
+    "306.5b"
+   ],
+   "why": "The coins of this seed: two lost flips deal 1 damage each, the third is won and Ral returns transformed: loyalty 2 plus one for each of the three Shocks cast this turn.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ral, Monsoon Mage"
+     ],
+     "hand": [
+      "Shock",
+      "Shock",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#2",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#3",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ral, Monsoon Mage",
+     "types": [
+      "Planeswalker"
+     ],
+     "counters": {
+      "LOYALTY": 5
+     }
+    },
+    {
+     "life": {
+      "p0": 18,
+      "p1": 14
+     }
+    }
+   ]
+  },
+  {
+   "name": "minus-two-divides-and-draws-with-a-blue-permanent",
+   "cr": [
+    "601.2d",
+    "606.4"
+   ],
+   "why": "-2: 1 damage each to the player and Llanowar Elves; Phantom Warrior is blue, so draw a card.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ral, Monsoon Mage",
+      "Phantom Warrior"
+     ],
+     "hand": [
+      "Shock",
+      "Shock",
+      "Shock"
+     ],
+     "library_top": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Llanowar Elves"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#2",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#3",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ral, Monsoon Mage",
+     "ability": "deals 2 damage divided",
+     "targets": [
+      "p1",
+      "p1:Llanowar Elves"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 13
+     }
+    },
+    {
+     "card": "p1:Llanowar Elves",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Ral, Monsoon Mage",
+     "counters": {
+      "LOYALTY": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "minus-two-draws-nothing-without-a-blue-permanent",
+   "cr": [
+    "606.4"
+   ],
+   "why": "No blue permanent beside Ral: no card.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ral, Monsoon Mage"
+     ],
+     "hand": [
+      "Shock",
+      "Shock",
+      "Shock"
+     ],
+     "library_top": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Llanowar Elves"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#2",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#3",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ral, Monsoon Mage",
+     "ability": "deals 2 damage divided",
+     "targets": [
+      "p1",
+      "p1:Llanowar Elves"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "library"
+    }
+   ]
+  },
+  {
+   "name": "plus-one-makes-spells-cheaper",
+   "cr": [
+    "601.2f",
+    "606.4"
+   ],
+   "why": "+1: Divination costs {1}{U}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ral, Monsoon Mage"
+     ],
+     "hand": [
+      "Shock",
+      "Shock",
+      "Shock",
+      "Divination"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#2",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#3",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ral, Monsoon Mage",
+     "ability": "Until your next turn"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CU"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Divination"
+     },
+     "want": true
+    },
+    {
+     "card": "p0:Ral, Monsoon Mage",
+     "counters": {
+      "LOYALTY": 6
+     }
+    }
+   ]
+  },
+  {
+   "name": "before-the-plus-one-the-flipped-ral-gives-no-discount",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "The control: the planeswalker has no static discount, so {1}{U} is not enough.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ral, Monsoon Mage"
+     ],
+     "hand": [
+      "Shock",
+      "Shock",
+      "Shock",
+      "Divination"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#2",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#3",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CU"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Divination"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "minus-eight-casts-from-the-exiled-eight",
+   "cr": [
+    "606.4",
+    "608.2g"
+   ],
+   "why": "+1 three times, then -8: the top eight cards are exiled and Divination among them can be cast without paying its mana cost.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ral, Monsoon Mage"
+     ],
+     "hand": [
+      "Shock",
+      "Shock",
+      "Shock"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Divination",
+      "Divination",
+      "Divination",
+      "Divination",
+      "Divination",
+      "Divination",
+      "Divination",
+      "Divination",
+      "Divination"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#2",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#3",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ral, Monsoon Mage",
+     "ability": "Until your next turn"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ral, Monsoon Mage",
+     "ability": "Until your next turn"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ral, Monsoon Mage",
+     "ability": "Until your next turn"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ral, Monsoon Mage",
+     "ability": "Exile the top eight"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile"
+     },
+     "eq": 8
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Divination#5"
+     },
+     "want": true
+    }
+   ]
+  }
+ ]
+}

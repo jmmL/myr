@@ -1,0 +1,261 @@
+{
+ "card": "Detective's Phoenix",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "offered-from-graveyard-for-one-red",
+   "cr": [
+    "702.103a",
+    "701.59a"
+   ],
+   "why": "With six mana value of evidence and only {R}, the Phoenix is castable from the graveyard (bestowed).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ],
+     "graveyard": [
+      "Detective's Phoenix",
+      "Hill Giant",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Detective's Phoenix",
+      "label": "bestowed"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "bestowed-from-graveyard",
+   "cr": [
+    "702.103b",
+    "701.59a"
+   ],
+   "why": "{R} plus Hill Giant (4) and Grizzly Bears (2) exiled: Llanowar Elves gets +2/+2, flying and haste, and the Phoenix is no creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ],
+     "graveyard": [
+      "Detective's Phoenix",
+      "Hill Giant",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix",
+     "mana": "R",
+     "cast_mode": "bestowed",
+     "targets": [
+      "p0:Llanowar Elves"
+     ],
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Hill Giant",
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Detective's Phoenix",
+     "zone": "battlefield",
+     "no_types": [
+      "Creature"
+     ]
+    },
+    {
+     "card": "p0:Llanowar Elves",
+     "pt": "3/3",
+     "keywords": [
+      "Flying",
+      "Haste"
+     ]
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "no-ordinary-cast-from-graveyard",
+   "cr": [
+    "601.3",
+    "702.103a"
+   ],
+   "why": "Only the bestow cast is allowed from the graveyard: with {2}{R} available and no evidence to collect, nothing is offered.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ],
+     "graveyard": [
+      "Detective's Phoenix"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RRR"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Detective's Phoenix"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "it-is-not-its-own-evidence",
+   "cr": [
+    "701.59b",
+    "601.2a"
+   ],
+   "why": "Hill Giant (4) alone is short of six; the Phoenix (3) is on the stack while costs are paid and can't make up the rest.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ],
+     "graveyard": [
+      "Detective's Phoenix",
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RRR"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Detective's Phoenix"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "host-dies-phoenix-becomes-a-creature",
+   "cr": [
+    "702.103f"
+   ],
+   "why": "Lightning Bolt kills the 3/3 host: the Phoenix stays on the battlefield as a 2/2 creature with flying and haste.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves"
+     ],
+     "graveyard": [
+      "Detective's Phoenix",
+      "Hill Giant",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix",
+     "mana": "R",
+     "cast_mode": "bestowed",
+     "targets": [
+      "p0:Llanowar Elves"
+     ],
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Hill Giant",
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Llanowar Elves"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Llanowar Elves",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Detective's Phoenix",
+     "zone": "battlefield",
+     "types": [
+      "Creature"
+     ],
+     "pt": "2/2",
+     "keywords": [
+      "Flying",
+      "Haste"
+     ]
+    }
+   ]
+  }
+ ]
+}

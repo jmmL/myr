@@ -1,0 +1,176 @@
+{
+ "card": "Scorching Dragonfire",
+ "scenarios": [
+  {
+   "name": "scorching-dragonfire-new-object",
+   "cr": [
+    "400.7"
+   ],
+   "why": "The exile-instead effect follows the creature that was damaged, not the new object it becomes after leaving and returning.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Scorching Dragonfire",
+      "Banishing Light",
+      "Hero's Downfall"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Fire Elemental"
+     ],
+     "hand": [
+      "Disenchant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RR"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Scorching Dragonfire",
+     "targets": [
+      "p1:Fire Elemental"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WWW"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Banishing Light"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Fire Elemental"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "WW"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Disenchant",
+     "targets": [
+      "p0:Banishing Light"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Fire Elemental",
+       "zone": "battlefield"
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "BBB"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hero's Downfall",
+     "targets": [
+      "p1:Fire Elemental"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Fire Elemental",
+       "zone": "graveyard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "scorching-dragonfire-same-object",
+   "cr": [
+    "614.1a"
+   ],
+   "why": "The same creature, never having left, is exiled when it would die later that turn.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Scorching Dragonfire",
+      "Hero's Downfall"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Fire Elemental"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RR"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Scorching Dragonfire",
+     "targets": [
+      "p1:Fire Elemental"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "BBB"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hero's Downfall",
+     "targets": [
+      "p1:Fire Elemental"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Fire Elemental",
+       "zone": "exile"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+family: CostAtomKind
+name: CostAtomExert
+value: 5
+status: active
+doc: CostAtomExert: exert the source (CR 701.39a): the one-shot no-untap mark. Dirac: pfSkipUntap.

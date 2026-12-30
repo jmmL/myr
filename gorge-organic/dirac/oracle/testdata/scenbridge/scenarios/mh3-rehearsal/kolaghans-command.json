@@ -1,0 +1,97 @@
+{
+ "card": "Kolaghan's Command",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "swat-command",
+   "cr": [
+    "115.7d"
+   ],
+   "why": "New targets may be chosen for both modes.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Kolaghan's Command",
+      "Island"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Deflecting Swat"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kolaghan's Command",
+     "mana": "CBR",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "discards",
+        "2 damage"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Deflecting Swat",
+     "targets": [
+      "p0:Kolaghan's Command"
+     ],
+     "mana": "CCR"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0"
+       ]
+      },
+      {
+       "kind": "choose",
+       "pick": [
+        "p0"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 18,
+      "p1": 20
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+  "name": "Trophy_FDN_top_31172_UpBR",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck c9dbee8f939648a2ab5aef24a4672ebf:0, player win-rate bucket 0.60 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Aegis Turtle",
+      "count": 1
+    },
+    {
+      "name": "Blasphemous Edict",
+      "count": 1
+    },
+    {
+      "name": "Brineborn Cutthroat",
+      "count": 2
+    },
+    {
+      "name": "Burnished Hart",
+      "count": 1
+    },
+    {
+      "name": "Chandra, Flameshaper",
+      "count": 1
+    },
+    {
+      "name": "Elementalist Adept",
+      "count": 1
+    },
+    {
+      "name": "Essence Scatter",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Distraction",
+      "count": 1
+    },
+    {
+      "name": "Gleaming Barrier",
+      "count": 1
+    },
+    {
+      "name": "Icewind Elemental",
+      "count": 1
+    },
+    {
+      "name": "Incinerating Blast",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Kiora, the Rising Tide",
+      "count": 1
+    },
+    {
+      "name": "Lightshell Duo",
+      "count": 2
+    },
+    {
+      "name": "Meteor Golem",
+      "count": 1
+    },
+    {
+      "name": "Micromancer",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 3
+    },
+    {
+      "name": "Refute",
+      "count": 2
+    },
+    {
+      "name": "Soulstone Sanctuary",
+      "count": 1
+    },
+    {
+      "name": "Spectral Sailor",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 4
+    },
+    {
+      "name": "Swiftwater Cliffs",
+      "count": 1
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ]
+}

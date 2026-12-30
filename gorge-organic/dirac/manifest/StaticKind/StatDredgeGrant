@@ -1,0 +1,5 @@
+family: StaticKind
+name: StatDredgeGrant
+value: 89
+status: active
+doc: StatDredgeGrant is a Continuous static's AffectedZone$ Graveyard AddKeyword$ Dredge:N grant (The Necrobloom; CR 702.52a): Filter matches the card in the graveyard and A is N. The kernel reads it live beside the printed CardDef.Dredge (kw_dredge.go dredgeNum).

@@ -1,0 +1,52 @@
+{
+ "source": "exp 299: MH3 mismatches between dirac and gorge (see dirac/docs/scenario-bridge.md)",
+ "scenarios": [
+  {
+   "name": "countered-spell-keeps-its-cast-trigger",
+   "cr": [
+    "603.4",
+    "608.2h"
+   ],
+   "why": "Whether colourless mana was spent on it is read from the spell as it last existed on the stack: countering the spell does not stop the two Eldrazi Spawn.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Drowner of Truth",
+      "Consign to Memory"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Drowner of Truth",
+     "mana": "GGGGGGC"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Consign to Memory",
+     "targets": [
+      "p0:Drowner of Truth"
+     ],
+     "mana": "U"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Eldrazi Spawn Token"
+     },
+     "eq": 2
+    }
+   ]
+  }
+ ],
+ "card": ""
+}

@@ -1,0 +1,148 @@
+{
+ "card": "Aether Spike",
+ "family": "mh3-payments",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "two-paid-counters",
+   "cr": [
+    "608.2",
+    "107.14"
+   ],
+   "why": "Two {E} paid: the tax is {2}, which the opponent can't pay, so Grizzly Bears is countered. Naming the amount is the payment, no second question.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon"
+     ],
+     "hand": [
+      "Aether Spike"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Aether Spike",
+     "mana": "UU",
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "2"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "nothing-paid-no-tax",
+   "cr": [
+    "608.2",
+    "107.14"
+   ],
+   "why": "Nothing paid: the tax is {0}, which the opponent pays, so Grizzly Bears resolves.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon"
+     ],
+     "hand": [
+      "Aether Spike"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Aether Spike",
+     "mana": "UU",
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "0"
+       ]
+      },
+      {
+       "kind": "any",
+       "seat": 1,
+       "pick": [
+        "Pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

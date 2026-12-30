@@ -1,0 +1,47 @@
+# THE one list of our tools and packages, for the Mac, Kaggle, Colab and cloud sessions. Policy: docs/software.md.
+#   pixi install --locked        builds .pixi/envs/default exactly as pixi.lock says
+#   pixi update                  moves everything to the latest stable release (tools/upgrade does it weekly)
+# "*" is on purpose: the versions live in pixi.lock alone, so nothing here can go stale. A version limit is an exception:
+# it needs a line in tools/software/exceptions.json with the reason and the date to look again.
+[workspace]
+name = "mtg-rl"
+channels = ["conda-forge"]
+platforms = ["linux-64", { name = "mac", subdir = "osx-arm64", macos = "14.0" }]     # PyTorch's Mac wheels ask for macOS 14
+requires-pixi = ">=0.87"
+conda-pypi-map = false          # no Python library comes from conda, so nothing needs mapping (and its host is not needed)
+
+[dependencies]            # tools and compilers
+python = "*"
+go = "*"
+clang = "*"
+
+[target.linux-64.dependencies]
+gcc_linux-64 = "*"
+gxx_linux-64 = "*"
+sysroot_linux-64 = "2.28.*"      # an old C library on purpose: what we build then runs on Kaggle's and Colab's machines
+openblas = { version = "*", build = "pthreads_*" }      # the Mac uses Apple's Accelerate instead
+
+[pypi-dependencies]
+numpy = "*"
+pyyaml = "*"
+duckdb = "*"
+pyarrow = "*"
+scipy = "*"
+scikit-learn = "*"
+pytest = "*"
+
+[feature.torch.pypi-dependencies]     # PyPI's PyTorch: CUDA on Linux, MPS on the Mac
+torch = "*"
+
+[feature.cloud.dependencies]
+python = "*"
+[feature.cloud.pypi-dependencies]   # the command-line tools of the services we use
+kaggle = "*"
+modal = "*"
+google-colab-cli = "*"
+anthropic = "*"
+
+[environments]
+default = ["torch"]      # training, tests and builds, on every machine
+match = []               # playing matches on Kaggle: the same versions without PyTorch
+cloud = { features = ["cloud"], no-default-feature = true }

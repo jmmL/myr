@@ -1,0 +1,172 @@
+{
+ "card": "K'rrik, Son of Yawgmoth",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "two-life-for-black-mana-and-a-counter",
+   "cr": [
+    "119.4",
+    "603.2"
+   ],
+   "why": "Walking Corpse ({1}{B}) with one colorless mana: 2 life pay {B}, and the black spell puts a +1/+1 counter on K'rrik.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "K'rrik, Son of Yawgmoth"
+     ],
+     "hand": [
+      "Walking Corpse"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Walking Corpse",
+     "mana": "C",
+     "expect": [
+      {
+       "life": {
+        "p0": 18
+       }
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Walking Corpse",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:K'rrik, Son of Yawgmoth",
+     "counters": {
+      "P1P1": 1
+     },
+     "pt": "3/3"
+    },
+    {
+     "life": {
+      "p0": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "generic-mana-is-not-paid-with-life",
+   "cr": [
+    "118.1",
+    "603.2"
+   ],
+   "why": "Walking Corpse can't be cast without mana for {1}. Grizzly Bears is not black: no counter, no life.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "K'rrik, Son of Yawgmoth"
+     ],
+     "hand": [
+      "Walking Corpse",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "begin-combat",
+     "active": "p0"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Walking Corpse"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:K'rrik, Son of Yawgmoth",
+     "counters": {
+      "P1P1": 0
+     }
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "cast-with-six-life-and-four-mana",
+   "cr": [
+    "107.4f",
+    "119.4"
+   ],
+   "why": "{4}{B/P}{B/P}{B/P} with four colorless mana costs 6 life.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "K'rrik, Son of Yawgmoth"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:K'rrik, Son of Yawgmoth",
+     "mana": "CCCC",
+     "expect": [
+      {
+       "life": {
+        "p0": 14
+       }
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:K'rrik, Son of Yawgmoth",
+     "zone": "battlefield"
+    },
+    {
+     "life": {
+      "p0": 14
+     }
+    }
+   ]
+  }
+ ]
+}

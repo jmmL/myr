@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Experiment queue</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// light or dark: what was last picked with the header button, else the computer's appearance. Set before the page draws.
+const darkMq = matchMedia("(prefers-color-scheme: dark)");
+function savedTheme() { try { return localStorage.getItem("theme"); } catch (e) { return null; } }
+function applyTheme(t) { document.documentElement.dataset.theme = t || (darkMq.matches ? "dark" : "light"); }
+applyTheme(savedTheme());
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f7f6f3; --panel: #ffffff; --ink: #1f1e1c; --muted: #6b6862; --faint: #a8a49c; --line: #e4e0d8; --band: #f1efea;
+    --ok: #2f9e6b; --warn: #c98a1a; --bad: #d9534a; --now: #d9534a; --sel: #1f1e1c;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  :root[data-theme="dark"] { color-scheme: dark;
+    --bg: #161615; --panel: #201f1e; --ink: #ecebe8; --muted: #a29f98; --faint: #8c887f; --line: #34322f; --band: #262523;
+    --ok: #4cc28c; --warn: #e0a23a; --bad: #e86a60; --sel: #ffffff; }
+  /* white text is hard to read on the lighter dark-mode green */
+  :root[data-theme="dark"] :is(button.arena, .pill.running, .chip.running, .vb.keep, .vb.ahead) { color: #10251b !important; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { padding: 16px 20px 40px; transition: margin-right .15s; }
+  body.drawer-open main { margin-right: 440px; }
+  .top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  h1 { font-size: 18px; margin: 0; font-weight: 650; }
+  .muted { color: var(--muted); } .faint { color: var(--faint); } .small { font-size: 12.5px; } .tiny { font-size: 11.5px; }
+  .mono { font-family: var(--mono); font-size: 12px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; margin-left: auto; }
+  .seg button { border: 0; border-right: 1px solid var(--line); border-radius: 0; }
+  .seg button:last-child { border-right: 0; }
+  button { font: inherit; font-size: 12.5px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  button.on { background: var(--ink); color: var(--bg); }
+
+  .strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 84px; }
+  .tile .lab { font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .tile .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .tile .d { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .tile.click { cursor: pointer; } .tile.click:hover { border-color: var(--faint); }
+  .meter { height: 6px; background: var(--band); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+  .meter > div { height: 100%; border-radius: 3px; }
+  .runners { margin-top: 8px; font-size: 12px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+  .alerts { margin-top: 8px; display: none; gap: 6px; }
+  .alerts.open { display: grid; }
+  .alert { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+  .alert.bad { border-left-color: var(--bad); }
+
+  .chartwrap { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin-top: 12px; padding: 8px 10px 10px; }
+  svg#chart { width: 100%; display: block; }
+  svg#chart text { font-size: 11.5px; fill: var(--ink); }
+  svg#chart .axis text { fill: var(--muted); font-size: 11px; }
+  svg#chart .grp { font-size: 12px; font-weight: 650; fill: var(--ink); }
+  svg#chart .ln { fill: var(--muted); font-size: 11.5px; }
+  svg#chart .bar { cursor: pointer; }
+  svg#chart .bar:hover rect.b { stroke: var(--sel); stroke-width: 1.5; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); padding: 6px 4px 0; }
+  .legend span { cursor: pointer; } .legend span:hover { color: var(--ink); }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+  .tabs { display: flex; gap: 4px; margin: 18px 0 8px; border-bottom: 1px solid var(--line); }
+  .tabs button { border: 0; background: transparent; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 12px; color: var(--muted); font-size: 13.5px; }
+  .tabs button.on { color: var(--ink); border-bottom-color: var(--ink); background: transparent; }
+  .pane { display: none; } .pane.on { display: block; }
+  tr.group td { font-weight: 650; background: var(--band); cursor: default; font-size: 12.5px; }
+  td.nm b { font-weight: 600; }
+  @media (min-width: 701px) { #results td.nm { min-width: 260px; } }
+  .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  details summary { cursor: pointer; }
+  @media (max-width: 700px) { #results td.bar, #results tr[data-exp] td:nth-child(6), #exps tr[data-exp] td:first-child, #results tr[data-exp] td:first-child { display: none; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 500; color: var(--muted); padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; font-size: 12px; }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr { cursor: pointer; } tbody tr:hover { background: var(--band); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--line); color: var(--muted); }
+  .pill.running { background: var(--ok); color: #fff; border-color: transparent; }
+  .pill.done { color: var(--ok); border-color: var(--ok); }
+  .pill.failed, .pill.error { color: var(--bad); border-color: var(--bad); }
+  .pill.high { background: #2f6fd6; color: #fff; border-color: transparent; }
+  .pill.medium { background: #7a6cc9; color: #fff; border-color: transparent; }
+  .vb { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; border: 1px solid; font-weight: 600; }
+  .vb.keep, .vb.ahead { color: #fff; background: var(--ok); border-color: transparent; }
+  .vb.discard, .vb.behind, .vb.crash { color: #fff; background: var(--bad); border-color: transparent; }
+  .vb.inconclusive, .vb.close { color: var(--warn); border-color: var(--warn); }
+  .vb.diagnostic, .vb.done, .vb.aborted, .vb.none { color: var(--muted); border-color: var(--line); }
+  .vb.writeup { color: #7a6cc9; border-color: #7a6cc9; }
+  a.rep { color: var(--sel); }
+  button.arena { margin-left: auto; background: var(--ok); color: #fff; border: 0; border-radius: 8px; padding: 6px 12px; font-weight: 650; cursor: pointer; font-size: 12.5px; }
+  button.arena:disabled { opacity: .7; cursor: progress; }
+  .pill.low { background: var(--faint); color: #fff; border-color: transparent; }
+  .flag { color: var(--bad); font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; }
+  .grid .card { padding: 12px 14px; cursor: pointer; }
+  .grid .card:hover { border-color: var(--faint); }
+  .grid h3 { margin: 0 0 4px; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .chip { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); cursor: pointer; background: var(--panel); color: var(--ink); }
+  .chip.done { color: var(--ok); } .chip.running { background: var(--ok); color: #fff; border-color: transparent; }
+  .chip.failed, .chip.skipped, .chip.disabled { color: var(--bad); text-decoration: line-through; }
+  .props li { margin-bottom: 8px; }
+
+  #drawer { position: fixed; top: 0; right: 0; width: 430px; height: 100vh; background: var(--panel); border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(0,0,0,.08); transform: translateX(100%); transition: transform .15s; overflow-y: auto; padding: 16px 18px 40px; z-index: 5; }
+  body.drawer-open #drawer { transform: none; }
+  #drawer .close { position: absolute; top: 10px; right: 12px; }
+  #drawer h2 { font-size: 16px; margin: 0 28px 4px 0; }
+  #drawer h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 0 6px; font-weight: 600; }
+  .kv { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; font-size: 13px; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; }
+  .pbar { height: 8px; background: var(--band); border-radius: 4px; overflow: hidden; margin: 6px 0 4px; }
+  .pbar > div { height: 100%; }
+  pre { font-family: var(--mono); font-size: 11px; white-space: pre-wrap; word-break: break-all; color: var(--muted); background: var(--band); padding: 8px; border-radius: 6px; max-height: 180px; overflow: auto; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 12.5px; margin-top: 12px; }
+  .err { color: var(--bad); font-family: var(--mono); font-size: 12px; white-space: pre-wrap; }
+  main { max-width: 1200px; margin: 0 auto; }
+  body.drawer-open main { margin: 0 440px 0 0; }
+  .strip.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .card, .chartwrap { overflow-x: auto; }
+  svg#chart { min-width: 760px; }
+  .sect { margin: 16px 0 6px; font-size: 13px; font-weight: 650; display: flex; gap: 8px; align-items: baseline; }
+  .xp { border-bottom: 1px solid var(--line); }
+  .xp:last-child { border-bottom: 0; }
+  .xhead, .step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2.4fr); gap: 4px 14px; padding: 9px 12px; cursor: pointer; align-items: baseline; }
+  .xhead:hover, .step:hover { background: var(--band); }
+  .when { text-align: right; font-variant-numeric: tabular-nums; }
+  .steps { display: none; background: var(--band); }
+  .xp.open .steps { display: block; }
+  .step { padding: 6px 12px 6px 30px; font-size: 12.5px; border-top: 1px solid var(--line); }
+  .tw { display: inline-block; width: 12px; color: var(--faint); }
+  .warnline { color: var(--warn); }
+  @media (max-width: 1100px) { body.drawer-open main { margin-right: auto; } }
+  @media (max-width: 700px) {
+    main { padding: 12px 10px 32px; }
+    .strip.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .xhead, .step { grid-template-columns: 1fr; }
+    .when { text-align: left; }
+    #drawer { width: 100vw; }
+    .tabs button { padding: 6px 8px; }
+    .seg { margin-left: 0; }
+    #exps thead, #done thead, #results thead { display: none; }
+    #exps tr, #done tr, #results tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    #exps td, #done td, #results td { display: block; border: 0; padding: 0; text-align: left; max-width: 100% !important; }
+    #exps td:nth-child(2), #done td:nth-child(2), #results td:nth-child(2) { flex: 1 1 70%; }
+    #exps td:last-child, #results td:nth-child(6) { flex: 1 1 100%; }
+    #results td:nth-child(5) { display: none; }
+    #results td:empty { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>Experiment tracker</h1>
+    <span class="muted small" id="stamp">loading…</span>
+    <button id="refreshbtn" title="Rebuild the snapshot now (otherwise it updates every 2 min while this page is open)">↻ Refresh</button>
+    <button id="themebtn" title="Switch between light and dark"></button>
+    <button id="arenabtn" class="arena" title="Play the bot in Battlesphere">▶ Play in Battlesphere</button>
+    <a id="arenalink" class="small" target="_blank" style="display:none;color:var(--sel)">open Battlesphere ↗ (port 8081)</a>
+  </div>
+
+  <div id="old" role="alert" style="display:none;margin:8px 0;padding:10px 14px;border-radius:8px;background:var(--bad);color:#fff;font-size:13.5px;line-height:1.45"></div>
+  <div id="stall" style="display:none;margin:8px 0;padding:10px 14px;border-radius:8px;background:var(--bad);color:#fff;font-size:13.5px;line-height:1.45"></div>
+  <div class="strip four" id="strip"></div>
+  <div class="alerts" id="alerts"></div>
+  <div class="runners" id="cleanup"></div>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="now" class="on">Now</button>
+    <button data-tab="time">Timeline</button>
+    <button data-tab="results">Results</button>
+    <button data-tab="exps">Experiments</button>
+    <button data-tab="done">Finished</button>
+  </div>
+  <div class="pane on" id="pane-now"></div>
+  <div class="pane" id="pane-time">
+    <div class="seg" id="winbtns" style="margin:0 0 8px">
+      <button data-w="6,18">−6h · +18h</button>
+      <button data-w="12,36">−12h · +36h</button>
+      <button data-w="24,72">−1d · +3d</button>
+    </div>
+    <div class="runners" id="runners" style="margin:0 0 8px"></div>
+    <div class="chartwrap" style="margin-top:0"><svg id="chart"></svg><div class="legend" id="legend"></div></div>
+    <details><summary class="sect">Idle time in the next 24 h</summary><div class="card" id="gaps"></div></details>
+  </div>
+  <div class="pane" id="pane-results"><div class="chips" style="margin:0 0 8px" id="resopts"></div><div class="card"><table id="results"></table></div></div>
+  <div class="pane" id="pane-exps"><div class="card"><table id="exps"></table></div></div>
+  <div class="pane" id="pane-done"><div class="card"><table id="done"></table></div></div>
+</main>
+
+<aside id="drawer"><button class="close" onclick="closeDrawer()">✕</button><div id="dbody"></div></aside>
+
+<script>
+// Categorical palette for experiments (distinct in light and dark).
+const PAL = ["#2f6fd6", "#e07b39", "#2f9e8f", "#b05cc6", "#d4a72c", "#d6456b", "#5f9e3a", "#6b7fd9", "#8c6a4f", "#3fa7c9", "#c26a9e", "#7a8a2e"];
+let win = JSON.parse(localStorage.getItem("qv-win") || "[6,18]");
+let tab = localStorage.getItem("qv-tab") || "now";
+if (!["now", "time", "results", "exps", "done"].includes(tab)) tab = "now";
+const openExps = new Set();
+let S = null, sel = null, showAlerts = false;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const tfmt = (t, day) => {
+  if (!t) return "–";
+  const d = new Date(t * 1000);
+  const hm = d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+  return (day || d.toDateString() !== new Date().toDateString()) ? d.toLocaleDateString([], {weekday: "short"}) + " " + hm : hm;
+};
+const dur = s => s == null ? "–" : (s = Math.max(0, s)) < 90 ? Math.round(s) + "s" : s < 5400 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1) + " h";
+const rel = t => { const d = t - S.now; return d >= 0 ? "in " + dur(d) : dur(-d) + " ago"; };
+const pct = x => Math.round(x * 100) + "%";
+const score = r => r && r.score != null ? `${(r.score * 100).toFixed(1)}%${r.ci95 != null ? ` ± ${(r.ci95 * 100).toFixed(1)}` : ""}` : "–";
+const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+const valPill = v => v ? `<span class="pill ${v}">${v}</span>` : "";
+const shortName = (e, n) => { const s = (e && e.name) || ""; return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+
+document.querySelectorAll("#winbtns button").forEach(b => b.onclick = () => { win = b.dataset.w.split(",").map(Number); localStorage.setItem("qv-win", JSON.stringify(win)); render(); });
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { tab = b.dataset.tab; localStorage.setItem("qv-tab", tab); render(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+// ---------------------------------------------------------------- Battlesphere
+async function arenaClick() {
+  const b = document.getElementById("arenabtn");
+  const win = window.open("about:blank", "_blank");  // open now (inside the click) so pop-up blockers allow it
+  b.disabled = true; b.textContent = "Starting Battlesphere…";
+  try {
+    // Already up: just open it (another device can't start it, the tracker is view-only there).
+    let st = await (await fetch("/api/arena", {cache: "no-store"})).json();
+    if (st.state !== "up") st = await (await fetch("/api/arena", {method: "POST"})).json();
+    for (let i = 0; i < 300 && st.state === "starting"; i++) {
+      await new Promise(r => setTimeout(r, 1000));
+      st = await (await fetch("/api/arena", {cache: "no-store"})).json();
+    }
+    if (st.state === "up") {
+      // Battlesphere reaches the home network on the same port (play/lan_forward.py): open it on whatever host this
+      // page was opened from, so a phone gets the Mac's address rather than its own 127.0.0.1.
+      st.url = st.url.replace("127.0.0.1", location.hostname);
+      if (win) win.location = st.url; else window.open(st.url, "_blank");
+      b.textContent = "▶ Battlesphere open";
+      const a = document.getElementById("arenalink"); a.href = st.url; a.style.display = "inline";
+    } else {
+      if (win) win.close();
+      b.textContent = "Battlesphere failed to start";
+      alert("Battlesphere didn't start.\n\n" + (st.log_tail || []).join("\n") + "\n\nLog: play/data-aline/arena-launch.log");
+    }
+  } catch (e) { if (win) win.close(); b.textContent = "Battlesphere failed to start"; }
+  b.disabled = false;
+  setTimeout(() => b.textContent = "▶ Play in Battlesphere", 8000);
+}
+document.getElementById("arenabtn").onclick = arenaClick;
+// Battlesphere button only works on the Mac itself (Battlesphere listens on the Mac only); hide it on a phone.
+fetch("/api/whoami").then(r => r.json()).then(async w => {
+  if (w.client === "local") return;
+  // On a phone: no launching, but a link to Battlesphere if it is running (it listens on the home network too).
+  document.getElementById("arenabtn").style.display = "none";
+  const st = await (await fetch("/api/arena")).json();
+  if (st.state === "up") { const a = document.getElementById("arenalink"); a.href = `http://${location.hostname}:8081/`; a.textContent = "▶ Play in Battlesphere ↗"; a.style.display = "inline"; }
+}).catch(() => {});
+
+// The server keeps one cached snapshot and rebuilds it in the background (at most every 2 min, only while a page
+// asks). Poll every 2 min while this tab is visible; the Refresh button asks for a rebuild now. While a rebuild
+// runs, check every 5 s until it lands.
+const POLL_MS = 120000, RETRY_MS = 5000, SILENT_MS = 300000;
+let pollTimer = null, lastBuilt = null, forcing = false, misses = 0, heardAt = Date.now(), drawFails = [];
+function schedule(ms) { clearTimeout(pollTimer); pollTimer = setTimeout(() => refresh(false), ms); }
+async function refresh(force) {
+  try {
+    if (force) forcing = true;
+    const r = await fetch("/api/state" + (force ? "?refresh=1" : ""), {cache: "no-store", signal: AbortSignal.timeout(60000)});
+    const js = await r.json();
+    if (js.starting) { document.getElementById("stamp").textContent = "the tracker has just started: building…"; schedule(RETRY_MS); return; }
+    if (js.error) throw new Error(js.error + "\n" + (js.trace || ""));
+    const c = js.cache || {};
+    misses = 0; heardAt = Date.now();
+    warnIfOld(c, js.now);
+    if (c.building) { setStampExtra(" · rebuilding…"); schedule(5000); } else { forcing = false; schedule(POLL_MS); }
+    if (c.built_at === lastBuilt && S) { S.cache = c; drawStamp(); return; }   // same snapshot: nothing else to redraw
+    S = js;
+    S.byId = Object.fromEntries(S.jobs.map(j => [j.id, j]));
+    S.byExp = Object.fromEntries(S.experiments.map(e => [e.exp_id, e]));
+    S.resByExp = Object.fromEntries(S.results.map(r => [r.exp_id, r]));
+    const order = [...S.experiments].sort((a, b) => a.first_order - b.first_order);
+    S.color = {}; order.forEach((e, i) => S.color[e.exp_id] = PAL[i % PAL.length]);
+    S.backlog.forEach((b, i) => { if (!S.color[b.exp_id]) S.color[b.exp_id] = PAL[(order.length + i) % PAL.length]; });
+    render();
+    lastBuilt = c.built_at;   // only once drawn: a snapshot that failed to draw is tried again
+  } catch (e) {
+    document.getElementById("stamp").innerHTML = `<span class="err">refresh failed: ${esc(e.message)}</span>`;
+    // one miss is what a restart for new code looks like: try again shortly, and shout from the second
+    if (++misses > 1) notUpdating(e.message.split("\n")[0]);
+    schedule(misses < 4 ? RETRY_MS : POLL_MS);
+  }
+}
+function showOld(h) {
+  const el = document.getElementById("old");
+  el.innerHTML = h; el.style.display = h ? "block" : "none";
+}
+function notUpdating(why) {
+  showOld(`<b>This page is not updating:</b> ${esc(why)}.` + (S ? ` What you see is from ${tfmt((S.cache && S.cache.built_at) || S.now, true)}.` : ""));
+}
+// Independent of the polling above, in case that itself stops.
+setInterval(() => { if (!document.hidden && Date.now() - heardAt > SILENT_MS) notUpdating("the tracker has not answered for 5 minutes"); }, 30000);
+// Say so loudly when what is on screen is not current: a rebuild that failed, hangs, or has not happened.
+const OLD_S = 600, STUCK_S = 300;
+function warnIfOld(c, built) {
+  const failed = !!c.error, stuck = c.building_s > STUCK_S, old = c.age_s > OLD_S && !(c.building_s < 30);
+  if (!(failed || stuck || old)) return showOld("");
+  const why = failed ? `the latest rebuild failed: ${esc(c.error.split("\n")[0].slice(0, 200))}` : stuck ? `a rebuild has been running for ${Math.round(c.building_s / 60)} min` : c.building ? "the rebuild is slow" : "no rebuild has finished since";
+  showOld(`<b>This data is old</b> (from ${tfmt(c.built_at || built, true)}, ${Math.round((c.age_s || 0) / 60)} min ago): ${why}.`);
+}
+function setStampExtra(t) {
+  const el = document.getElementById("stamp");
+  el.textContent = el.textContent.replace(/ · rebuilding…$/, "") + t;
+}
+function drawStamp() {
+  const el = document.getElementById("stamp");
+  el.textContent = stampText() + (S.cache && S.cache.building ? " · rebuilding…" : "");
+  if (drawFails.length) el.insertAdjacentHTML("beforeend", ` <span class="err" title="${esc(drawFails.join("; "))}">· ${drawFails.length} section${drawFails.length > 1 ? "s" : ""} failed to draw</span>`);
+}
+function stampText() {
+  const c = (S && S.cache) || {};
+  return `updated ${tfmt(c.built_at || S.now)}`;
+}
+document.getElementById("refreshbtn").onclick = () => refresh(true);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(false); else clearTimeout(pollTimer); });
+
+function render() {
+  if (!S) return;
+  document.querySelectorAll("#winbtns button").forEach(b => b.classList.toggle("on", b.dataset.w === win.join(",")));
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "pane-" + tab));
+  // One section's bad data must never blank the whole page: render each on its own and report failures quietly.
+  const fails = [];
+  for (const [name, fn] of [["banner", renderStall], ["tiles", renderStrip], ["chart", renderChart], ["now", renderNow], ["gaps", renderGaps],
+                            ["experiments", renderExps], ["finished", renderDone], ["results", renderResults]]) {
+    try { fn(); } catch (e) { fails.push(`${name}: ${e.message}`); console.error(name, e); }
+  }
+  drawFails = fails;
+  drawStamp();
+  if (sel) openDrawer(sel, true);
+}
+
+// ---------------------------------------------------------------- status strip
+function alertsList() {
+  const out = [];
+  const by = {};
+  S.stranded.filter(s => (S.byId[s.id] || {}).approved).forEach(s => (by[s.why] = by[s.why] || []).push(s.id));
+  S.jobs.filter(j => j.status === "pending" && j.wait).forEach(j => j.wait.stale.forEach(t =>
+    out.push([`<b>${esc(j.id)}</b> may be out of date: ${esc(t)}.`, false])));
+  if (S.colab.left_over) out.push([S.colab.unbacked ? `Colab's status file says a session is running, but the queue is running no Colab job; not shown as running.` : `Colab's status file has not been updated for ${dur(S.now - S.colab.updated)} but still says a session is running; treated as finished.`, false]);
+  for (const [why, ids] of Object.entries(by)) out.push([`<b>Won't start:</b> ${ids.map(esc).join(", ")}. ${esc(why)}.`, true]);
+  S.notes.forEach(n => out.push([esc(n), false]));
+  (S.problems || []).forEach(n => out.push([esc(n), true]));
+  const act = S.idle.actual;
+  if (act && act[2] > 3 * S.idle.now.ncpu)
+    out.push([`<b>Mac oversubscribed:</b> load ${act[2].toFixed(0)} on ${S.idle.now.ncpu} cores (more runnable threads than cores); jobs run slower and timings stretch.`, false]);
+  S.jobs.filter(j => j.status === "running").forEach(j => {
+    if (j.last_write && j.stall_min && !j.kaggle && (S.now - j.last_write) / 60 > j.stall_min * 0.6)
+      out.push([`<b>${esc(j.id)}</b> has written nothing for ${dur(S.now - j.last_write)} (stopped at ${j.stall_min} min).`, true]);
+    (j.shards || []).filter(s => s.overdue).forEach(s => out.push([`Kaggle session ${esc(s.slug)} is running past its expected length.`, false]));
+    if (j.cap_end && j.pred_end && j.pred_end >= j.cap_end - 60) out.push([`<b>${esc(j.id)}</b> is heading for its time limit at ${tfmt(j.cap_end)}.`, false]);
+  });
+  return out;
+}
+
+function macGaps() {
+  // merge consecutive Mac gaps into stretches
+  const g = S.gaps.mac.slice().sort((a, b) => a.start - b.start), out = [];
+  for (const x of g) {
+    const last = out[out.length - 1];
+    if (last && x.start - last.end < 120) { last.end = x.end; last.minFree = Math.min(last.minFree, x.free); last.maxFree = Math.max(last.maxFree, x.free); }
+    else out.push({start: x.start, end: x.end, minFree: x.free, maxFree: x.free, why: x.why});
+  }
+  return out;
+}
+
+function colabCU() {
+  const u = S.colab.cu || {};
+  if (u.used == null && u.remaining == null) return "not reported";
+  return `${u.used != null ? (+u.used).toFixed(1) + " used" : ""}${u.remaining != null ? ` · <b>${(+u.remaining).toFixed(1)} left</b>` : ""}${u.start != null ? ` of ${u.start}` : ""}${u.rate_per_h ? ` · ~${(+u.rate_per_h).toFixed(1)}/h` : ""}`;
+}
+function colabLine() {
+  const C = S.colab;
+  if (!C.present || C.left_over) return "no session";
+  if (C.error) return C.error;
+  const u = C.cu || {};
+  return [C.phase === "allocating" ? (C.notes || "allocating GPU") : (C.session.state || "?"), C.session.gpu, u.remaining != null ? `${(+u.remaining).toFixed(0)} CU left` + (u.start ? ` of ${u.start}` : "") : null,
+          C.last_sync ? `results synced ${tfmt(C.last_sync)}` : "no results synced yet", C.stale ? "STATUS STALE (monitor silent " + dur(S.now - C.updated) + ")" : null].filter(Boolean).join(" · ");
+}
+function colabTile() {
+  const C = S.colab;
+  const q = S.jobs.filter(j => j.lane === "colab" && !j.colab && ["pending", "running"].includes(j.status));
+  if (!C.present) return q.length ? `<span class="small">${q.some(j => j.status === "running") ? "starting" : "scheduled"}: ${q.map(j => esc(j.id)).join(", ")}</span>` : `<span class="small muted">not in use</span>`;
+  if (C.phase === "allocating" && !C.error) return `<span class="small" style="color:var(--warn)">waiting for a GPU</span>`;
+  if (C.error || C.stale) return `<span class="small" style="color:var(--bad)">${C.error ? "status unreadable" : "status stale"}</span>`;
+  const u = C.cu || {};
+  return `<span style="color:${C.session.state === "running" ? "var(--ok)" : "inherit"}">${esc(C.session.state || "?")}</span>${u.remaining != null ? ` <span class="small muted">${(+u.remaining).toFixed(0)} CU left</span>` : ""}`;
+}
+
+function renderStall() {
+  const n = S.no_runner, el = document.getElementById("stall");
+  let h = "";
+  if (n) {
+    const ap = n.approved_jobs || [], lost = n.lost_running || [];
+    if (ap.length) h += `<b>Queue stalled.</b> No runner will start ${ap.map(esc).join(", ")}.`;
+    if (lost.length) h += `${h ? "<br>" : ""}<b>Running with nobody watching:</b> ${lost.map(esc).join(", ")}: results won't be collected until the queue picks ${lost.length > 1 ? "them" : "it"} up.`;
+    if (n.unknown) h += `${h ? "<br>" : ""}<b>Can't see running processes right now</b> (the Mac is too busy to list them).`;
+  }
+  el.innerHTML = h; el.style.display = h ? "block" : "none";
+}
+
+function cleanupLine() {
+  const c = S.cleanup || {}, gb = b => b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : Math.round(b / 1e6) + " MB";
+  const big = c.go_cache >= 10e9;       // on 21 Dec it filled the disk and held every Mac job
+  const go = c.go_cache == null ? "" : ` <span${big ? ` style="color:var(--warn);font-weight:650"` : ""}>Go's build cache: ${gb(c.go_cache)}${big ? ", large. It is outside the project folder, so nothing empties it" : ""}.</span>`;
+  if (!c.on) return "<span>Clean-up of old files: switched off." + go + "</span>";
+  const note = c.note ? ` <span${c.failed ? ` style="color:var(--bad)"` : ""}>${c.failed ? "The latest one failed" : "The next one waits"}: ${esc(c.note)}.</span>` : "";
+  if (!c.at) return `<span>Clean-up of old files: none yet.${note}</span>`;
+  return `<span>Clean-up of old files ${tfmt(c.at, true)}: removed ${gb(c.removed)}, freed ${gb(c.freed)}` +
+    `${c.bin ? `, ${gb(c.bin)} in the bin for a day` : ""}${c.listed ? `, ${gb(c.listed)} more could go` : ""}${c.free_gb != null ? `. ${Math.round(c.free_gb)} GB free then.` : "."}${note}${go}</span>`;
+}
+
+function renderStrip() {
+  const n = S.idle.now, act = S.idle.actual;  // [t, cores busy measured, load1]
+  const num = x => +x.toFixed(1);
+  const running = lanes => S.jobs.filter(j => j.status === "running" && lanes.includes(j.lane));
+  const names = js => [...new Set(js.map(j => (S.byExp[j.exp_id] || {}).name || j.id))].map(x => esc(x.length > 40 ? x.slice(0, 39) + "…" : x)).join("<br>");
+  const gpu = S.jobs.filter(j => j.status === "running" && n.mac_gpu_jobs.includes(j.id));
+  const macRuns = running(["mac-cpu", "mac-gpu", "mac-light"]), kRun = running(["kaggle"]), colab = running(["colab"]).filter(j => !j.colab || !S.colab.left_over);
+  const waiting = experimentGroups().filter(g => g.sect === "waiting");
+  const al = alertsList();
+  const tile = (attr, lab, v, d) => `<div class="tile click" ${attr}><div class="lab">${lab}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  const strip = document.getElementById("strip");
+  strip.innerHTML =
+    tile(`data-tab="time"`, "Mac", `<span style="white-space:nowrap">${num(n.mac_cores_booked)} <span class="small muted">booked</span></span> · <span style="white-space:nowrap">${act ? num(act[1]) : "–"} <span class="small muted">in use</span></span>`,
+      `of ${n.ncpu} cores${act ? "" : " (not measured yet)"}<br>` + (gpu.length ? `<b>GPU job:</b> ${names(gpu)}<br>` : "") + (names(macRuns.filter(j => !n.mac_gpu_jobs.includes(j.id))) || (gpu.length ? "" : "nothing running"))) +
+    tile(`data-tab="time"`, "Kaggle", `${n.kaggle_busy} <span class="small muted">of ${n.kaggle_slots} sessions${n.kaggle_gpu_busy ? " + GPU" : ""}</span>`, (names(kRun) || "nothing running") + (colab.length ? `<br>Colab: ${names(colab)}` : "")) +
+    tile(`id="waittile"`, "Waiting", `${waiting.length} <span class="small muted">experiment${waiting.length === 1 ? "" : "s"}</span>`, waiting.slice(0, 3).map(g => esc(g.name.length > 40 ? g.name.slice(0, 39) + "…" : g.name)).join("<br>") || "nothing held") +
+    tile(`id="alerttile"`, "Check", `<span style="color:${al.some(a => a[1]) ? "var(--bad)" : al.length ? "var(--warn)" : "var(--ok)"}">${al.length || "✓"}</span>`, al.length ? (showAlerts ? "click to hide" : "click to see") : "nothing needs a look");
+  strip.querySelectorAll("[data-tab]").forEach(t => t.onclick = () => { tab = t.dataset.tab; render(); });
+  document.getElementById("waittile").onclick = () => { tab = "now"; render(); const w = document.getElementById("sect-waiting"); if (w) w.scrollIntoView({behavior: "smooth"}); };
+  document.getElementById("alerttile").onclick = () => { showAlerts = !showAlerts; render(); };
+  const A = document.getElementById("alerts");
+  A.classList.toggle("open", showAlerts && al.length > 0);
+  A.innerHTML = al.map(([t, bad]) => `<div class="alert${bad ? " bad" : ""}">${t}</div>`).join("");
+  document.getElementById("cleanup").innerHTML = cleanupLine();
+  document.getElementById("runners").innerHTML = S.runners.map(r => {
+    if (r.phantom) return `<span style="color:var(--bad);font-weight:650">No queue runner is running (bars assume one is restarted now)</span>`;
+    return r.state === "live" ? "" : `<span><span class="dot" style="background:var(--warn)"></span>${esc(r.name)} is not running</span>`;
+  }).join("") || (S.runners.length ? "" : `<span style="color:var(--bad)">no queue runner found</span>`);
+}
+
+// ---------------------------------------------------------------- chart
+function renderChart() {
+  const svg = document.getElementById("chart");
+  const W = svg.clientWidth || 1200, L = 128, R = 10, top = 22, rowH = 24, bandH = 46, gapG = 16;
+  const now = S.now, t0 = now - win[0] * 3600, t1 = now + win[1] * 3600;
+  const x = t => L + (Math.min(Math.max(t, t0), t1) - t0) / (t1 - t0) * (W - L - R);
+  const usedLanes = new Set(S.spans.map(s => s.lane));
+  const groups = [
+    {name: "Mac", util: S.util.mac, cap: S.idle.now.ncpu, unit: "cores", lanes: [["mac-cpu", "CPU jobs"], ["mac-gpu", "GPU jobs"], ["mac-light", "Light jobs"], ["mac-side", "GPU/NE side"], ["code", "Code"]].filter(([k]) => k === "mac-cpu" || usedLanes.has(k))},
+    {name: "Colab", util: null, cap: 0, unit: "", lanes: [["colab", S.colab.session.gpu ? esc(S.colab.session.gpu) : "GPU session"]], note: colabLine()},
+    {name: "Modal", util: null, cap: 0, unit: "", lanes: [["modal", "Apps"]]},
+    {name: "Kaggle", util: S.util.kaggle, cap: S.idle.now.kaggle_slots, unit: "sessions", lanes: [1, 2, 3, 4, 5].map(i => ["kaggle-" + i, "CPU session " + i]).concat([["kgpu-1", "GPU session"]])},
+  ];
+  let y = top, o = "";
+  const rows = [];
+  groups.filter(g => !["Colab", "Modal"].includes(g.name) || S.spans.some(s => s.lane === g.lanes[0][0] && s.end > t0 && s.start < t1))
+    .forEach(g => { g.shown = true; });
+  groups.splice(0, groups.length, ...groups.filter(g => g.shown));
+  groups.forEach((g, gi) => {
+    g.y = y; y += 18; g.by = y; if (g.util) y += bandH + 4;
+    g.lanes.forEach(l => {
+      const n = Math.max(1, ...S.spans.filter(s => s.lane === l[0] && s.end > t0 && s.start < t1).map(s => (s.row || 0) + 1));
+      for (let k = 0; k < n; k++) { rows.push({lane: l[0], row: k, label: k === 0 ? l[1] : "", y}); y += rowH; }
+    });
+    y += gapG;
+  });
+  const H = y;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  // time grid
+  const pxh = (W - L - R) / (win[0] + win[1]);
+  const step = [1, 2, 3, 6, 12].find(k => k * pxh >= 52) || 24;
+  o += `<g class="axis">`;
+  for (let t = Math.ceil(t0 / 3600 / step) * step * 3600; t <= t1; t += step * 3600) {
+    const d = new Date(t * 1000);
+    const lab = d.getHours() === 0 ? d.toLocaleDateString([], {weekday: "short"}) : d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+    o += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 6}" y2="${H - 8}" stroke="var(--line)"/><text x="${x(t) + 3}" y="${top - 9}">${lab}</text>`;
+  }
+  o += `</g>`;
+  // groups: header + utilisation band
+  groups.forEach(g => {
+    o += `<text class="grp" x="4" y="${g.y + 12}">${g.name}</text>`;
+    if (g.note !== undefined) { o += `<text class="ln" x="60" y="${g.y + 12}">${esc(g.note)}</text>`; return; }
+    if (!g.util) { o += `<text class="ln" x="60" y="${g.y + 12}">outside the queue · ~$${S.modal.cost_24h.toFixed(2)} in 24 h (est.)${S.modal.error ? " · status check failed" : ""}</text>`; return; }
+    o += `<text class="ln" x="4" y="${g.by + 14}">${g.name === "Mac" ? "cores booked" : g.unit + " in use"}</text><text class="ln" x="4" y="${g.by + 28}" style="font-size:10.5px">0–${g.cap}</text>`;
+    o += `<rect x="${L}" y="${g.by}" width="${W - L - R}" height="${bandH}" fill="var(--band)" rx="3"/>`;
+    for (let i = 0; i < g.util.length; i++) {
+      const [a, v] = g.util[i], b = i + 1 < g.util.length ? g.util[i + 1][0] : t1;
+      if (b <= t0 || a >= t1) continue;
+      const f = Math.min(v, g.cap) / g.cap, h = f * bandH;
+      const c = f >= 0.7 ? "var(--ok)" : f >= 0.35 ? "var(--warn)" : "var(--bad)";
+      if (h > 0) o += `<rect x="${x(a)}" y="${g.by + bandH - h}" width="${Math.max(0, x(b) - x(a))}" height="${h}" fill="${c}" opacity="${a >= now - 1 ? 0.35 : 0.7}"><title>${tfmt(a)}–${tfmt(b)}: ${v.toFixed(1)} of ${g.cap} ${g.unit}${a >= now - 1 ? " (forecast)" : ""}</title></rect>`;
+      else if (b > now) o += `<rect x="${x(Math.max(a, now))}" y="${g.by + bandH - 2}" width="${Math.max(0, x(b) - x(Math.max(a, now)))}" height="2" fill="var(--bad)" opacity=".6"><title>idle ${tfmt(a)}–${tfmt(b)}</title></rect>`;
+    }
+    if (g.name === "Mac" && S.cpu_actual && S.cpu_actual.length > 1) {
+      const pts = S.cpu_actual.filter(p => p[0] >= t0).map(p => `${x(p[0]).toFixed(1)},${(g.by + bandH - Math.min(p[1], g.cap) / g.cap * bandH).toFixed(1)}`);
+      if (pts.length > 1) o += `<polyline points="${pts.join(" ")}" fill="none" stroke="var(--ink)" stroke-width="1.6"><title>measured CPU use (all processes)</title></polyline>`;
+    }
+    o += `<line x1="${L}" x2="${W - R}" y1="${g.by + bandH * 0.3}" y2="${g.by + bandH * 0.3}" stroke="var(--faint)" stroke-dasharray="2 3" opacity=".6"/>`;
+  });
+  // lanes and bars
+  rows.forEach((r, i) => {
+    if (i % 2 === 0) o += `<rect x="${L}" y="${r.y}" width="${W - L - R}" height="${rowH}" fill="var(--band)" opacity=".5"/>`;
+    o += `<text class="ln" x="14" y="${r.y + rowH / 2 + 4}">${r.label}</text>`;
+    S.spans.filter(s => s.lane === r.lane && (s.row || 0) === r.row && s.end > t0 && s.start < t1).forEach(s => {
+      const a = x(s.start), b = Math.max(x(s.end), a + 3), w = b - a;
+      const c = S.color[s.exp] || "#888", e = S.byExp[s.exp], j = S.byId[s.job];
+      const isSel = sel === s.job;
+      let fill = c, fo = 1, stroke = "none", dash = "";
+      if (s.kind === "done") fo = 0.45;
+      if (s.kind === "planned") { fo = 0.22; stroke = c; dash = ' stroke-dasharray="4 2"'; }
+      if (s.kind === "failed") { fo = 0.35; stroke = "var(--bad)"; }
+      const tip = `${e ? e.name : s.exp}\n${s.job}${s.shard ? " · " + s.shard : ""} — ${s.kind}\n${tfmt(s.start, true)} → ${tfmt(s.end, true)} (${dur(s.end - s.start)})\nclick for details`;
+      o += `<g class="bar" data-job="${esc(s.job)}"><title>${esc(tip)}</title>`;
+      o += `<rect class="b" x="${a}" y="${r.y + 3}" width="${w}" height="${rowH - 6}" rx="3" fill="${fill}" fill-opacity="${fo}" stroke="${isSel ? "var(--sel)" : stroke}" stroke-width="${isSel ? 2.5 : 1}"${isSel ? "" : dash}/>`;
+      if (s.kind === "running" && j && j.progress && j.progress.pairs_target) {
+        const f = Math.min(1, j.progress.pairs_done / j.progress.pairs_target);
+        o += `<rect x="${a}" y="${r.y + rowH - 6}" width="${w * f}" height="3" fill="#fff" opacity=".7"/>`;
+      }
+      const pr = j && (j.status === "running" ? j.progress : j.result);
+      const label = s.job + (pr && pr.score === pr.score && pr.score != null && !s.lane.startsWith("kaggle") ? ` · ${(pr.score * 100).toFixed(1)}%` : "");
+      const txtCol = s.kind === "planned" ? "var(--ink)" : s.kind === "done" ? "var(--ink)" : "#fff";
+      if (w > label.length * 6.3 + 10) o += `<text x="${a + 6}" y="${r.y + rowH / 2 + 4}" style="fill:${txtCol};pointer-events:none">${esc(label)}</text>`;
+      o += `</g>`;
+    });
+  });
+  o += `<line x1="${x(now)}" x2="${x(now)}" y1="${top - 6}" y2="${H - 8}" stroke="var(--now)" stroke-width="1.5"/><text x="${x(now) + 4}" y="${H - 2}" style="fill:var(--now);font-size:10.5px">now ${tfmt(now)}</text>`;
+  svg.innerHTML = o;
+  svg.querySelectorAll(".bar").forEach(g => g.onclick = () => openDrawer(g.dataset.job));
+  document.getElementById("legend").innerHTML = `<span class="faint" style="cursor:default">solid = running · faded = done · dashed = forecast · red line = now · click a bar for details</span>`;
+}
+
+// ---------------------------------------------------------------- Now: one row per experiment, steps inside
+const MACHINE = {"mac-cpu": "Mac", "mac-gpu": "Mac GPU", "mac-light": "Mac", "mac-side": "Mac GPU", "code": "Code", "kaggle": "Kaggle", "colab": "Colab", "modal": "Modal"};
+const machineOf = j => j.lane === "kaggle" && j.resource === "kaggle-gpu" ? "Kaggle GPU" : MACHINE[j.lane] || j.lane;
+function experimentGroups() {
+  const by = new Map();
+  S.jobs.filter(j => ["pending", "running"].includes(j.status) && !(j.colab && S.colab.left_over)).forEach(j => {
+    if (!by.has(j.exp_id)) by.set(j.exp_id, []);
+    by.get(j.exp_id).push(j);
+  });
+  return [...by.entries()].map(([eid, jobs]) => {
+    const e = S.byExp[eid] || {};
+    const running = jobs.filter(j => j.status === "running");
+    const ready = jobs.filter(j => j.status === "pending" && j.approved);
+    const sect = running.length ? "running" : ready.length ? "next" : "waiting";
+    const starts = ready.map(j => j.pred_start).filter(Boolean), ends = jobs.map(j => j.pred_end).filter(Boolean);
+    return {eid, e, jobs, running, sect, name: e.name || eid, num: e.num || "",
+            start: starts.length ? Math.min(...starts) : null, end: ends.length ? Math.max(...ends) : null,
+            unscheduled: jobs.filter(j => j.status === "pending" && !j.pred_end).length};
+  });
+}
+function waitText(j) {
+  const w = j.wait;
+  if (!w) return "";
+  return w.waits.join(" · ") || (j.pred_start ? "a free slot" : "");
+}
+function groupStatus(g) {
+  const done = (S.experiments.find(e => e.exp_id === g.eid) || {jobs: []}).jobs.filter(id => S.byId[id] && S.byId[id].status === "done").length;
+  const total = done + g.jobs.length;
+  const count = total > 1 ? `${done} of ${total} steps done` : "";
+  let line;
+  if (g.sect === "running") line = `running ${g.running.map(j => j.id).slice(0, 3).join(", ")}${g.running.length > 3 ? " …" : ""}`;
+  else if (g.sect === "next") line = "queued, waits for a free slot";
+  else {
+    const first = g.jobs.find(j => j.wait && j.wait.kind !== "job") || g.jobs[0];
+    line = "waits for: " + (waitText(first) || "–");
+  }
+  const stale = g.jobs.some(j => j.wait && j.wait.stale.length);
+  return `${esc(line)}${stale ? ' <span class="warnline">· check: may be out of date</span>' : ""}${count ? `<div class="faint tiny">${count}</div>` : ""}`;
+}
+function groupWhen(g) {
+  if (g.sect === "waiting") return "";
+  if (g.sect === "next") return g.start ? `starts ~${tfmt(g.start)}<div class="faint tiny">done ~${tfmt(g.end)}</div>` : "";
+  return g.end ? `done ~${tfmt(g.end)}${g.unscheduled ? `<div class="faint tiny">${g.unscheduled} held step${g.unscheduled > 1 ? "s" : ""} not counted</div>` : `<div class="faint tiny">${rel(g.end)}</div>`}` : "";
+}
+function stepRow(j) {
+  const state = j.status === "running" ? '<span class="pill running">running</span>' : esc(waitText(j) || "ready");
+  const stale = j.wait && j.wait.stale.length ? `<div class="warnline">${j.wait.stale.map(esc).join("; ")}</div>` : "";
+  const when = j.status === "running" ? `ends ~${tfmt(j.pred_end)}` : j.pred_start ? `~${tfmt(j.pred_start)}` : "";
+  return `<div class="step" data-job="${esc(j.id)}"><div><b class="mono">${esc(j.id)}</b> <span class="faint">${machineOf(j)}</span></div><div>${state}${stale}</div><div class="when">${when}</div></div>`;
+}
+function renderNow() {
+  const groups = experimentGroups();
+  const SECTS = [["running", "Running", (a, b) => (a.end || 9e12) - (b.end || 9e12)],
+                 ["next", "Up next", (a, b) => (a.start || 9e12) - (b.start || 9e12)],
+                 ["waiting", "Waiting", (a, b) => a.num.localeCompare(b.num)]];
+  document.getElementById("pane-now").innerHTML = SECTS.map(([key, title, sort]) => {
+    const gs = groups.filter(g => g.sect === key).sort(sort);
+    if (!gs.length) return "";
+    return `<div class="sect" id="sect-${key}">${title} <span class="faint">${gs.length}</span></div><div class="card">${gs.map(g => `
+      <div class="xp${openExps.has(g.eid) ? " open" : ""}" data-x="${esc(g.eid)}">
+        <div class="xhead"><div><span class="tw">${openExps.has(g.eid) ? "▾" : "▸"}</span><span class="sw" style="background:${S.color[g.eid]}"></span><b>${esc(g.name)}</b> <span class="faint tiny">${g.num ? "exp " + esc(g.num) + " · " : ""}${[...new Set(g.jobs.map(machineOf))].join(", ")}</span></div>
+          <div class="small">${groupStatus(g)}</div><div class="when small">${groupWhen(g)}</div></div>
+        <div class="steps">${g.jobs.map(stepRow).join("")}</div>
+      </div>`).join("")}</div>`;
+  }).join("") || `<div class="muted" style="padding:20px 0">Nothing is running or queued.</div>`;
+  document.querySelectorAll("#pane-now .xhead").forEach(h => h.onclick = () => {
+    const x = h.parentElement.dataset.x;
+    openExps.has(x) ? openExps.delete(x) : openExps.add(x);
+    renderNow();
+  });
+  document.querySelectorAll("#pane-now .step").forEach(r => r.onclick = () => openDrawer(r.dataset.job));
+}
+
+const CATS = {
+  "running": ["Running", "var(--ok)"], "queued": ["In the queue", "#2f6fd6"], "running-outside": ["Running outside the queue", "#2f9e8f"], "stopped": ["Stopped / superseded", "var(--faint)"], "failed": ["Failed, not re-queued", "var(--bad)"],
+  "waiting": ["Waiting on another result", "var(--warn)"], "date": ["Waiting for a date", "var(--warn)"],
+  "write-up": ["Needs write-up", "#7a6cc9"], "needs-code": ["Needs code", "var(--bad)"], "needs-design": ["Needs design", "var(--bad)"],
+  "paid-compute": ["Needs paid compute", "var(--bad)"], "no-compute": ["No compute needed", "var(--faint)"], "not-queued": ["Not queued, no reason recorded", "var(--bad)"],
+};
+function renderExps() {
+  const order = Object.keys(CATS);
+  const rows = [...S.backlog].sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat) || a.num.localeCompare(b.num));
+  const why = b => (b.why || "").replace(/(\d+) step\(s\)/, (m, n) => `${n} step${n === "1" ? "" : "s"}`);
+  let cat = null;
+  document.getElementById("exps").innerHTML = `<tbody>` + rows.map(b => {
+    const c = CATS[b.cat] || [b.cat, "var(--line)"];
+    const head = b.cat === cat ? "" : `<tr class="group"><td colspan="3"><span class="dot" style="background:${c[1]}"></span>${esc(c[0])} <span class="faint">${rows.filter(x => x.cat === b.cat).length}</span></td></tr>`;
+    cat = b.cat;
+    return head + `<tr data-exp="${esc(b.exp_id)}"><td class="num faint">${esc(b.num)}</td>
+      <td class="nm"><span class="sw" style="background:${S.color[b.exp_id] || "var(--line)"}"></span><b>${esc(b.name)}</b> ${valPill(b.value)}</td>
+      <td class="small muted"><div class="clamp" title="${esc(why(b))}">${esc(why(b))}</div></td></tr>`;
+  }).join("") + `</tbody>`;
+  document.querySelectorAll("#exps tbody tr[data-exp]").forEach(tr => tr.onclick = () => openExp(tr.dataset.exp));
+}
+
+function openExp(eid) {
+  const e = S.byExp[eid];
+  const live = e && e.jobs.map(id => S.byId[id]).find(j => j && ["running", "pending"].includes(j.status));
+  if (live) return openDrawer(live.id);
+  const b = S.backlog.find(x => x.exp_id === eid); if (!b) return;
+  sel = null;
+  const cat = CATS[b.cat] || [b.cat, "var(--line)"];
+  document.getElementById("dbody").innerHTML = `<div class="tiny" style="font-weight:650;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)">exp ${esc(b.num)} ${valPill(b.value)}</div>
+    <h2>${esc(b.name)}</h2><div style="margin-top:6px"><span class="pill" style="border-color:${cat[1]};color:${cat[1]}">${esc(cat[0])}</span></div>
+    <h4>What holds it</h4><div>${esc(b.why)}</div>${b.code ? `<div class="small muted" style="margin-top:4px">Linked code: <span class="mono">${esc(b.code)}</span></div>` : ""}
+    <h4>The experiment</h4><div class="small">${esc(b.what)}</div>
+    <dl class="kv" style="margin-top:8px"><dt>registered by</dt><dd class="small">${esc(b.agent)} · ${esc(b.date)}${["running", "planned"].includes(b.index_status) ? "" : " · log status " + esc(b.index_status)}</dd>
+      <dt>prediction</dt><dd class="small">${esc(b.predicted) || "–"}</dd>${b.report ? `<dt>report</dt><dd class="mono tiny">${esc(b.report)}</dd>` : ""}</dl>` + resultsBlock(eid);
+  document.body.classList.add("drawer-open");
+  renderChart(); setTimeout(renderChart, 220);
+}
+
+// ---------------------------------------------------------------- results
+const RES_LO = 0.35, RES_HI = 0.70;
+function vbClass(b) {
+  if (/ahead/.test(b)) return "ahead"; if (/behind/.test(b)) return "behind"; if (/too close/.test(b)) return "close";
+  if (/write-up/.test(b)) return "writeup"; if (b === "not running") return "close"; if (/running|queued/.test(b)) return "none";
+  return b;
+}
+const vbText = b => ({keep: "keep", discard: "discard", inconclusive: "inconclusive", diagnostic: "diagnostic", done: "done", aborted: "aborted", crash: "crashed"}[b] || b);
+const verdictBadge = b => `<span class="vb ${vbClass(b)}">${esc(vbText(b))}</span>`;
+const armVisible = a => showSmoke || !a.smoke;
+let showSmoke = false;
+
+function armsSvg(arms, pred, W, compact) {
+  arms = arms.filter(armVisible).filter(a => a.score != null && a.score === a.score);
+  if (!arms.length) return `<span class="faint small">no match score${arms.length ? "" : " yet"}</span>`;
+  const rh = compact ? 14 : 20, lw = compact ? 0 : 150, top = 14, H = top + arms.length * rh + 4;
+  const X = v => lw + 6 + (Math.max(RES_LO, Math.min(RES_HI, v)) - RES_LO) / (RES_HI - RES_LO) * (W - lw - 12);
+  let o = `<svg width="${W}" height="${H}" style="display:block">`;
+  for (const t of [0.4, 0.45, 0.5, 0.55, 0.6, 0.65]) o += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 2}" y2="${H - 2}" stroke="var(--line)" stroke-width="${t === 0.5 ? 0 : 1}"/>` + (compact ? "" : `<text x="${X(t)}" y="10" text-anchor="middle" style="font-size:9.5px;fill:var(--faint)">${Math.round(t * 100)}%</text>`);
+  o += `<line x1="${X(0.5)}" x2="${X(0.5)}" y1="${top - 4}" y2="${H}" stroke="var(--ink)" stroke-width="1.4"><title>50% = even; the keep bar is the low end of the range above this line</title></line>`;
+  if (pred) o += `<line x1="${X(pred)}" x2="${X(pred)}" y1="${top - 4}" y2="${H}" stroke="#7a6cc9" stroke-width="1.4" stroke-dasharray="3 2"><title>prediction ${(pred * 100).toFixed(1)}%</title></line>`;
+  arms.forEach((a, i) => {
+    const y = top + i * rh + rh / 2, lo = a.score - (a.ci95 || 0), hi = a.score + (a.ci95 || 0);
+    const col = lo > 0.5 ? "var(--ok)" : hi < 0.5 ? "var(--bad)" : "var(--warn)";
+    const tip = `${a.label}: ${(a.score * 100).toFixed(1)}% ± ${((a.ci95 || 0) * 100).toFixed(1)} over ${a.pairs_done || "?"} pairs${a.pairs_target ? " of " + a.pairs_target : ""} (${a.kind}${a.live ? ", live" : ""})`;
+    o += `<g><title>${esc(tip)}</title>`;
+    if (!compact) o += `<text x="0" y="${y + 4}" style="font-size:11px;fill:var(--ink)">${esc(a.label.length > 22 ? a.label.slice(0, 21) + "…" : a.label)}${a.live ? " ●" : ""}</text>`;
+    o += `<line x1="${X(lo)}" x2="${X(hi)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="${compact ? 2 : 3}" stroke-linecap="round"/><circle cx="${X(a.score)}" cy="${y}" r="${compact ? 3 : 4}" fill="${col}"/>`;
+    if (!compact) o += `<text x="${W - 2}" y="${y + 4}" text-anchor="end" style="font-size:10.5px;fill:var(--muted)">${(a.score * 100).toFixed(1)}±${((a.ci95 || 0) * 100).toFixed(1)}</text>`;
+    o += `</g>`;
+  });
+  return o + `</svg>`;
+}
+
+const CURVE_COLS = ["#2f6fd6", "#d0573a", "#2f9e8f", "#b4882b", "#7a6cc9", "#c2477e", "#5f8f2f", "#666"];
+function curvesSvg(curves, W, compact) {
+  // Forest plot (2026-12-15: checks aren't continuous, don't join them): one row per check, dot = score,
+  // bar = 95% range, black line = 50%. Compact (table cell): the latest check of each arm only.
+  curves = (curves || []).filter(c => c.points && c.points.length);
+  if (!curves.length) return "";
+  const rows = [];
+  curves.forEach((c, ci) => {
+    const col = CURVE_COLS[ci % CURVE_COLS.length];
+    const pts = compact ? [c.points[c.points.length - 1]] : c.points;
+    pts.forEach((p, k) => rows.push({c, col, p, first: k === 0}));
+  });
+  const rh = compact ? 14 : 15, lw = compact ? 0 : 118, top = 14, H = top + rows.length * rh + (compact ? 4 : curves.length * 4) + 4;
+  const X = v => lw + 6 + (Math.max(RES_LO, Math.min(RES_HI, v)) - RES_LO) / (RES_HI - RES_LO) * (W - lw - 12);
+  let o = `<svg width="${W}" height="${H}" style="display:block">`;
+  for (const t of [0.4, 0.45, 0.5, 0.55, 0.6, 0.65]) o += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 2}" y2="${H - 2}" stroke="var(--line)" stroke-width="${t === 0.5 ? 0 : 1}"/>` + (compact ? "" : `<text x="${X(t)}" y="10" text-anchor="middle" style="font-size:9.5px;fill:var(--faint)">${Math.round(t * 100)}%</text>`);
+  o += `<line x1="${X(0.5)}" x2="${X(0.5)}" y1="${top - 4}" y2="${H}" stroke="var(--ink)" stroke-width="1.4"><title>50% = level with the starting model</title></line>`;
+  let y = top, prev = null;
+  rows.forEach(r => {
+    if (!compact && prev && prev !== r.c) { y += 4; o += `<line x1="0" x2="${W}" y1="${y - 2}" y2="${y - 2}" stroke="var(--line)" stroke-dasharray="2 3"/>`; }
+    prev = r.c;
+    const p = r.p, cy = y + rh / 2, lo = p.score - (p.ci || 0), hi = p.score + (p.ci || 0);
+    const vc = lo > 0.5 ? "var(--ok)" : hi < 0.5 ? "var(--bad)" : "var(--warn)";  // same colours as the match plots
+    const g = p.games != null ? (p.games >= 1000 ? (p.games / 1000).toFixed(p.games >= 10000 ? 0 : 1) + "k games" : p.games + " games") : "update " + p.update;
+    o += `<g><title>${esc(r.c.label)} at ${g}: ${(p.score * 100).toFixed(1)}%${p.ci ? " ± " + (p.ci * 100).toFixed(1) : ""}${r.c.live ? " (live)" : ""}</title>`;
+    if (!compact) o += `<text x="0" y="${cy + 4}" style="font-size:10.5px;fill:${r.first ? "var(--ink)" : "var(--muted)"}">${r.first ? `<tspan style="fill:var(--ink);font-weight:700">${esc(r.c.label.length > 9 ? r.c.label.slice(0, 8) + "…" : r.c.label)}</tspan> ` : ""}${g}</text>`;
+    o += `<line x1="${X(lo)}" x2="${X(hi)}" y1="${cy}" y2="${cy}" stroke="${vc}" stroke-width="${compact ? 2 : 2.4}" stroke-linecap="round"/><circle cx="${X(p.score)}" cy="${cy}" r="${compact ? 3 : 3.3}" fill="${vc}"/>`;
+    if (compact && curves.length > 1) o += `<text x="${W - 2}" y="${cy + 4}" text-anchor="end" style="font-size:9.5px;fill:var(--muted)">${esc(r.c.label.slice(0, 6))}</text>`;
+    o += `</g>`;
+    y += rh;
+  });
+  o += `</svg>`;
+  if (!compact) o += `<div class="small" style="margin-top:3px">${curves.map((c, i) => `<span style="white-space:nowrap;margin-right:10px"><b>${esc(c.label)}</b>${c.live ? " ●" : ""}: latest <b>${(c.points[c.points.length - 1].score * 100).toFixed(1)}%</b>${c.points[c.points.length - 1].ci ? " ± " + (c.points[c.points.length - 1].ci * 100).toFixed(1) : ""}</span>`).join("")}</div>`;
+  return o;
+}
+
+function resultsBlock(eid) {
+  const r = S.resByExp[eid]; if (!r) return "";
+  const arms = r.arms.filter(armVisible);
+  let h = `<h4>Results</h4><div style="margin-bottom:6px">${verdictBadge(r.badge)}${r.report ? ` · <a class="rep" href="/report?f=${encodeURIComponent(r.report.split("/").pop())}" target="_blank">report</a>` : ""}</div>`;
+  if (arms.length) {
+    h += armsSvg(r.arms, r.pred_score, 330, false);
+    h += `<div class="faint tiny" style="margin-top:2px">Dot = score so far, line = 95% range. Black line = 50% (even); a keep needs the whole range right of it. Purple dashed = prediction. ● = still playing.</div>`;
+    h += `<table style="margin-top:6px"><tr><th>arm</th><th>score</th><th>pairs</th><th>call</th></tr>${arms.map(a => `<tr><td class="small">${esc(a.label)}${a.live ? ' <span class="pill running">live</span>' : ""}</td><td class="num">${(a.score * 100).toFixed(1)}% ± ${((a.ci95 || 0) * 100).toFixed(1)}</td><td class="num">${a.pairs_done ?? "–"}${a.pairs_target && a.pairs_target !== a.pairs_done ? " / " + a.pairs_target : ""}</td><td>${verdictBadge(a.call || "")}</td></tr>`).join("")}</table>`;
+  } else if (!(r.curves && r.curves.length)) h += `<div class="faint small">No match scores found in organic/runs/${esc(r.num)}-*.</div>`;
+  if (arms.some(a => a.from_text)) h += `<div class="faint tiny">No match files found: these ranges are read from the result written in the experiment log.</div>`;
+  if (r.curves && r.curves.length) {
+    h += `<h4>In-training checks vs the starting model</h4>` + curvesSvg(r.curves, 330, false);
+    h += `<div class="faint tiny" style="margin-top:2px">One row per check the trainer played against the model it started from, oldest first, grouped by version (a few hundred games each, so ranges are wide): dot = score, bar = 95% range, black line = 50%. Green = whole range above 50%, red = whole range below, orange = overlaps 50%. ● = live from Kaggle's log. A promising curve still needs a proper match to count.</div>`;
+  }
+  const hidden = r.arms.length - arms.length;
+  if (hidden) h += `<div class="faint tiny">${hidden} smoke/benchmark result${hidden > 1 ? "s" : ""} hidden (Results tab: show smoke tests).</div>`;
+  h += `<dl class="kv" style="margin-top:8px"><dt>predicted</dt><dd class="small">${esc(r.predicted) || "–"}</dd>${r.observed ? `<dt>result</dt><dd class="small">${esc(r.observed)}</dd>` : ""}</dl>`;
+  return h;
+}
+
+function openResult(eid) {
+  const e = S.byExp[eid];
+  const r = S.resByExp[eid]; if (!r) return;
+  sel = null;
+  const steps = e ? e.jobs.filter(id => S.byId[id]).map(id => `<span class="chip ${S.byId[id].status}" data-go="${esc(id)}">${esc(id)}</span>`).join(" ") : "";
+  document.getElementById("dbody").innerHTML = `<div class="tiny" style="font-weight:650;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)">exp ${esc(r.num)} · ${esc(r.agent)} · ${esc(r.date)}</div><h2>${esc(r.name)}</h2>` + resultsBlock(eid) +
+    (e && e.what ? `<h4>The experiment</h4><div class="small">${esc(e.what)}</div>` : "") + (steps ? `<h4>Queue steps</h4><div class="chips">${steps}</div>` : "");
+  document.querySelectorAll("#dbody [data-go]").forEach(el => el.onclick = () => openDrawer(el.dataset.go));
+  document.body.classList.add("drawer-open");
+  renderChart(); setTimeout(renderChart, 220);
+}
+
+function curveMain(r) {
+  const c = (r.curves || []).filter(c => c.points.length);
+  if (!c.length) return '<span class="faint">–</span>';
+  const best = c.map(x => [x, x.points[x.points.length - 1]]).sort((a, b) => b[1].score - a[1].score)[0];
+  return `<b>${(best[1].score * 100).toFixed(1)}%</b> <span class="faint">${best[1].ci ? "± " + (best[1].ci * 100).toFixed(1) : ""}</span><div class="faint tiny">${esc(best[0].label)} · latest in-training check${best[0].live ? " · live" : ""}</div>`;
+}
+
+function renderResults() {
+  document.getElementById("resopts").innerHTML = `<span class="chip ${showSmoke ? "running" : ""}" id="smk">show smoke tests</span>`;
+  document.getElementById("smk").onclick = () => { showSmoke = !showSmoke; renderResults(); };
+  const main = r => r.arms.filter(armVisible).filter(a => a.score != null).sort((a, b) => (b.live - a.live) || ((b.pairs_done || 0) - (a.pairs_done || 0)))[0];
+  const hasCurve = r => (r.curves || []).some(c => c.points.length);
+  const open = r => r.live || r.badge === "not running" || ["running", "queued", "none", "writeup"].includes(vbClass(r.badge));
+  const rows = [...S.results].sort((a, b) => +b.num - +a.num);
+  const name = r => `<td class="num faint">${esc(r.num)}</td><td class="nm"><span class="sw" style="background:${S.color[r.exp_id] || "var(--line)"}"></span><b>${esc(r.name)}</b></td><td>${verdictBadge(r.badge)}</td>`;
+  const row = r => {
+    const m = main(r), arms = r.arms.filter(armVisible).filter(a => a.score != null);
+    const sc = m ? `<b>${(m.score * 100).toFixed(1)}%</b> <span class="faint">± ${((m.ci95 || 0) * 100).toFixed(1)}</span>${arms.length > 1 ? `<div class="faint tiny">${arms.length} arms</div>` : ""}` : hasCurve(r) ? curveMain(r) : "";
+    const res = r.observed && r.observed !== "-" ? r.observed : "";
+    return `<tr data-exp="${esc(r.exp_id)}">${name(r)}<td class="num">${sc}</td><td class="bar">${m ? armsSvg([m], r.pred_score, 180, true) : ""}</td>
+      <td class="small"><div class="clamp" title="${esc(res)}">${esc(res)}</div></td>
+      <td>${r.report ? `<a class="rep small" href="/report?f=${encodeURIComponent(r.report.split("/").pop())}" target="_blank" onclick="event.stopPropagation()">report</a>` : ""}</td></tr>`;
+  };
+  const head = (t, n) => `<tr class="group"><td colspan="7">${t} <span class="faint">${n}</span></td></tr>`;
+  const todo = rows.filter(open), decided = rows.filter(r => !open(r));
+  document.getElementById("results").innerHTML = `<tbody>` +
+    head("Decided", decided.length) + decided.map(row).join("") +
+    (todo.length ? head("Not decided yet", todo.length) + todo.map(row).join("") : "") + `</tbody>`;
+  document.querySelectorAll("#results tbody tr[data-exp]").forEach(tr => tr.onclick = () => openResult(tr.dataset.exp));
+}
+
+function renderGaps() {
+  const n = S.idle.now;
+  const rows = S.gaps.mac.map(g => ["Mac", g, `${g.free.toFixed(0)} of ${n.ncpu} cores`])
+    .concat(S.gaps.kaggle.map(g => ["Kaggle", g, `${g.free.toFixed(0)} of ${n.kaggle_slots} sessions`])).sort((a, b) => a[1].start - b[1].start);
+  document.getElementById("gaps").innerHTML = rows.length ? `<table><thead><tr><th>machine</th><th>from</th><th>for</th><th>free</th><th>why</th></tr></thead><tbody>${rows.map(([m, g, f]) =>
+    `<tr style="cursor:default"><td>${m}</td><td>${tfmt(g.start)}</td><td>${dur(g.end - g.start)}</td><td class="small">${f}</td><td class="small muted">${esc(g.why)}</td></tr>`).join("")}</tbody></table>`
+    : `<div class="muted small" style="padding:10px 12px">No idle stretch in the next 24 h.</div>`;
+}
+
+// why a step failed, in words; the full text is in the hover and the side panel
+function failText(j) {
+  const why = j.fail_reason || (j.exit_code != null ? "exit_" + j.exit_code : "");
+  if (/^exit_/.test(why)) return `stopped with an error (code ${why.slice(5)})`;
+  if (why === "wall_cap") return "hit its time limit";
+  if (/^REFUSED: .*is not the file you named/.test(why)) return "refused: an input file had changed";
+  if (/kernel_error/.test(why)) return "the Kaggle run crashed";
+  return clip(why || "failed", 60);
+}
+
+function renderDone() {
+  const rows = S.jobs.filter(j => ["done", "failed", "skipped"].includes(j.status) && (j.finished || 0) > S.now - 48 * 3600).sort((a, b) => b.finished - a.finished);
+  const dayOf = t => new Date(t * 1000).toDateString();
+  const dayName = t => dayOf(t) === dayOf(S.now) ? "Today" : dayOf(t) === dayOf(S.now - 86400) ? "Yesterday" : new Date(t * 1000).toLocaleDateString([], {weekday: "long", day: "numeric", month: "short"});
+  let day = null;
+  document.getElementById("done").innerHTML = `<tbody>` + rows.map(j => {
+    const e = S.byExp[j.exp_id] || {};
+    const head = dayOf(j.finished) === day ? "" : `<tr class="group"><td colspan="5">${dayName(j.finished)}</td></tr>`;
+    day = dayOf(j.finished);
+    const res = j.result ? `<b>${score(j.result)}</b> <span class="faint small">over ${j.result.pairs_done} pairs</span>`
+      : j.gate_result && j.gate_result.op === "at" ? `match read ${(j.gate_result.observed * 100).toFixed(2)}%`
+      : j.gate_result ? (j.gate_result.passed ? "check passed" : `<span class="flag">check failed</span>`)
+      : j.status === "failed" ? `<span class="flag" title="${esc(j.fail_reason || "")}">${esc(failText(j))}</span>` : "";
+    return head + `<tr data-job="${esc(j.id)}"><td class="nm"><span class="sw" style="background:${S.color[j.exp_id]}"></span><b>${esc(e.name)}</b> <span class="mono faint">${esc(j.id)}</span></td>
+      <td><span class="pill ${j.status}">${j.status}</span></td><td class="small">${res}</td><td class="num">${dur(j.wall_s)}</td><td class="num faint">${tfmt(j.finished)}</td></tr>`;
+  }).join("") + `</tbody>`;
+  document.querySelectorAll("#done tbody tr[data-job]").forEach(tr => tr.onclick = () => openDrawer(tr.dataset.job));
+}
+
+// ---------------------------------------------------------------- drawer
+function closeDrawer() { sel = null; document.body.classList.remove("drawer-open"); renderChart(); setTimeout(renderChart, 220); }
+
+function openDrawer(id, quiet) {
+  const j = S.byId[id]; if (!j) return;
+  const wasSel = sel; sel = id;
+  const e = S.byExp[j.exp_id] || {};
+  const c = S.color[j.exp_id];
+  const chip = d => `<span class="chip ${S.byId[d] ? S.byId[d].status : ""}" data-go="${esc(d)}">${esc(d)}</span>`;
+  let h = `<div class="tiny" style="color:${c};font-weight:650;text-transform:uppercase;letter-spacing:.04em">exp ${esc(e.num)} ${valPill(e.value)}</div>
+    <h2>${esc(e.name)}</h2>
+    <div style="margin-top:6px"><b class="mono">${esc(j.id)}</b> <span class="pill ${j.status}">${j.status}</span></div>
+    <div style="margin-top:6px">${esc(j.plain) || `<span class="muted small">${esc(j.description)}</span>`}</div>`;
+  // progress
+  if (j.status === "running") {
+    const p = j.progress;
+    if (p && p.pairs_target) {
+      const f = Math.min(1, p.pairs_done / p.pairs_target);
+      if (!j.colab) h += `<h4>Progress</h4><div class="pbar"><div style="width:${pct(f)};background:${c}"></div></div>
+        <div class="small">${p.pairs_done} of ${p.pairs_target} paired games (${pct(f)})${j.processes ? ` · ${j.processes.left} of ${j.processes.total} processes still playing` : ""}</div>
+        <div style="margin-top:6px">Score so far <b style="font-size:16px">${score(p)}</b> <span class="faint small">(50% = even)</span></div>
+        <div class="faint tiny">won both games of a pair ${p.sweep} · split ${p.split} · lost both ${p.loss}</div>`;
+    } else if (j.colab_run) {
+      const R = j.colab_run;
+      h += `<h4>Progress</h4>`;
+      if (R.progress_text) h += `<div class="pbar"><div style="width:${pct(R.progress || 0)};background:${c};opacity:.5"></div></div><div class="small">${esc(R.progress_text)}</div>`;
+      if (!R.machine) h += `<div class="small muted">waiting for a machine${R.quiet ? ` · no report for ${dur(S.now - R.as_of)}` : ""}</div>`;
+    } else {
+      const f = Math.min(1, (S.now - j.started) / Math.max(1, j.pred_end - j.started));
+      h += `<h4>Progress</h4><div class="pbar"><div style="width:${pct(f)};background:${c};opacity:.5"></div></div><div class="small muted">${pct(f)} of the expected time${j.kaggle ? "; Kaggle sends results only when each session ends" : ""}</div>`;
+    }
+    if (j.kaggle_live) {
+      const L = j.kaggle_live;
+      h += `<h4>Live from Kaggle's log <span class="faint tiny">(read ${dur(S.now - L.checked)} ago)</span></h4>`;
+      if (L.progress != null) h += `<div class="pbar"><div style="width:${pct(L.progress)};background:var(--ok);opacity:.6"></div></div><div class="small muted">${pct(L.progress)} of its time budget${L.update != null ? ` · update ${L.update}` : ""}${L.games ? ` · ${L.games.toLocaleString()} games` : ""}</div>`;
+      const evs = A => A.evals.map(e => `<b>${(e.score * 100).toFixed(1)}%</b>${e.ci ? " ± " + (e.ci * 100).toFixed(1) : ""} <span class="faint">(${e.games ? e.games.toLocaleString() + " games" : "update " + e.update})</span>`).join(" · ");
+      const mt = M => `<b>${(M.score * 100).toFixed(1)}%</b> ± ${(M.ci * 100).toFixed(1)} after ${M.pairs.toLocaleString()} of ${M.of.toLocaleString()} pairs${M.ssl ? ` <span class="faint">(won both ${M.ssl[0]} · split ${M.ssl[1]} · lost both ${M.ssl[2]})</span>` : ""}`;
+      if (L.match) h += `<div class="small">Match so far: ${mt(L.match)}</div>`;
+      else if (L.evals && L.evals.length) h += `<div class="small">In-training checks vs the starting model: ${evs(L)}</div>`;
+      else if (L.progress != null && !L.arms) h += `<div class="small muted">no interim score in the log yet</div>`;
+      if (L.arms && Object.keys(L.arms).length > 1) h += Object.entries(L.arms).map(([a, A]) => `<div class="small"><b>${esc(a)}</b>: ${A.progress != null ? pct(A.progress) + " done" : ""}${A.match ? " · " + mt(A.match) : A.evals.length ? " · " + evs(A) : ""}</div>`).join("");
+      if (L.progress == null && L.last) h += `<div class="mono tiny">${esc(L.last)}</div>`;
+    }
+    if (j.shards && j.shards.length) h += `<div class="chips">${j.shards.map(s => `<span class="chip ${s.state === "complete" ? "done" : s.state === "error" ? "failed" : ""}" title="pairs ${s.p0}–${s.p1}">${esc(s.slug.replace(/^mtg-rl-/, ""))} · ${s.state === "complete" ? "done" : "est. " + tfmt(s.eta)}</span>`).join("")}</div>`;
+  }
+  if (j.lane === "colab" && !j.colab) {
+    const CS = S.colab;
+    h += `<h4>Colab</h4><dl class="kv"><dt>runs on</dt><dd>Colab ${esc(CS.session && CS.session.gpu || "GPU")} (paid compute units); the Mac only sends work and collects results</dd>
+      <dt>now</dt><dd>${j.status === "pending" ? "scheduled: starts when the queue reaches it" : j.colab_run ? (j.colab_run.machine ? "running on a machine" : "waiting for a machine") : !CS.present ? "starting" : esc(CS.notes || CS.phase || "")}${CS.phase === "allocating" && !j.colab_run ? ` <span class="faint">(retries every 5 min while Colab has no free GPU)</span>` : ""}</dd>
+      ${CS.present ? `<dt>compute units</dt><dd>${colabCU()}</dd><dt>Colab jobs</dt><dd>${S.jobs.filter(x => x.lane === "colab" && x.colab).map(x => `<span class="chip ${x.status}" data-go="${esc(x.id)}">${esc(x.id.replace(/^colab:/, ""))}</span>`).join(" ") || "none reported yet"}</dd>` : ""}</dl>`;
+  }
+  if (j.colab) {
+    const C = j.colab, CS = S.colab;
+    if (C.progress != null) h += `<h4>Progress (Colab monitor)</h4><div class="pbar"><div style="width:${pct(C.progress)};background:var(--ok);opacity:.5"></div></div>`;
+    h += `<h4>Colab</h4><dl class="kv"><dt>state</dt><dd>${esc(C.state)}${C.progress_text ? ` · ${esc(C.progress_text)}` : ""}</dd>
+      ${C.eta ? `<dt>expected end</dt><dd>${tfmt(C.eta)}</dd>` : ""}${C.result ? `<dt>result</dt><dd>${esc(C.result)}</dd>` : ""}
+      <dt>session</dt><dd>${esc(CS.session.gpu || "GPU")} · ${esc(CS.session.state || "?")}</dd>
+      <dt>compute units</dt><dd>${colabCU()}</dd>
+      <dt>results synced</dt><dd>${CS.last_sync ? tfmt(CS.last_sync) + " (" + dur(S.now - CS.last_sync) + " ago)" : "not yet"}</dd>
+      <dt>status file</dt><dd class="small">${CS.updated ? "written " + dur(S.now - CS.updated) + " ago" : "-"}${CS.stale ? ` <b style="color:var(--bad)">· stale: the monitor may have stopped</b>` : ""}<div class="mono tiny">${esc(CS.path)}</div></dd></dl>`;
+  }
+  if (j.modal) {
+    const M = j.modal;
+    h += `<h4>Modal</h4><dl class="kv"><dt>app</dt><dd class="mono tiny">${esc(M.app.app_id)} · ${esc(M.app.state)}</dd>
+      <dt>containers</dt><dd>${M.containers.length} live${M.containers.map(c => `<div class="mono tiny">${esc(c.container_id)} since ${tfmt(new Date(c.start_time.replace(" ", "T")).getTime() / 1000)}</div>`).join("")}</dd>
+      <dt>spend</dt><dd><b>~$${M.cost.toFixed(2)}</b> so far at ~$${M.rate.toFixed(2)}/h <div class="faint tiny">estimate from ${esc(M.rate_src)}; Modal's CLI doesn't report spend or CPU use</div></dd>
+      <dt>cap</dt><dd class="small">$2 per experiment by default</dd></dl>`;
+  }
+  if (j.result) h += `<h4>Result</h4><div>Scored <b style="font-size:16px">${score(j.result)}</b> over ${j.result.pairs_done} paired games</div>`;
+  if (e.result_plain && !e.jobs.some(x => ["pending", "running"].includes(S.byId[x].status))) h += `<div class="small" style="margin-top:4px">${esc(e.result_plain)}</div>`;
+  if (j.status === "failed") h += `<div class="flag" style="margin-top:6px">${esc(j.fail_reason || (j.exit_code != null ? "exit " + j.exit_code : "failed"))}</div>`;
+  // timing
+  const kv = [];
+  if (j.status === "running") {
+    kv.push(["started", `${tfmt(j.started)} · ${dur(S.now - j.started)} ago`]);
+    kv.push(["should end", `<b>${tfmt(j.pred_end)}</b> · ${rel(j.pred_end)}`]);
+    kv.push(["time limit", `${tfmt(j.cap_end)} (${j.wall_cap_h} h)`]);
+    if (j.last_write && !j.kaggle) kv.push(["last output", dur(S.now - j.last_write) + " ago"]);
+  } else if (j.status === "pending") {
+    if (j.wait && j.wait.waits.length) kv.push(["waits for", j.wait.waits.map(esc).join(" · ")]);
+    if (j.wait && j.wait.stale.length) kv.push(["check", `<span class="warnline">${j.wait.stale.map(esc).join("; ")}</span>`]);
+    kv.push(["starts", j.pred_start ? `<b>${tfmt(j.pred_start)}</b> · ${rel(j.pred_start)}` : "–"]);
+    kv.push(["ends", tfmt(j.pred_end)]);
+    kv.push(["time limit", `${j.wall_cap_h} h`]);
+  } else {
+    kv.push(["ran", `${tfmt(j.started)} → ${tfmt(j.finished)} (${dur(j.wall_s)})`]);
+  }
+  if (j.effort) kv.push(["effort", `${j.effort.wall_h < 1.5 ? Math.round(j.effort.wall_h * 60) + " min" : j.effort.wall_h.toFixed(1) + " h"} on ${esc(j.effort.who)}${j.effort.amount ? ` <span class="faint">≈ ${j.effort.amount.toFixed(j.effort.amount < 10 ? 1 : 0)} ${esc(j.effort.unit)}</span>` : ""}`]);
+  kv.push(["runner", esc(j.runner || (j.stranded && j.approved ? "none" : "–"))]);
+  h += `<h4>Timing</h4><dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  if (j.stranded && j.approved) h += `<div class="flag" style="margin-top:6px">Won't start: ${esc(j.stranded)}.</div>`;
+  else if (j.why && j.status === "pending") h += `<div class="small" style="margin-top:6px"><b>Why here:</b> ${esc(j.why)}</div>`;
+  if ((j.est_src || j.eta_src) && j.status !== "done") h += `<div class="faint tiny" style="margin-top:4px">Timing from ${esc(j.est_src || j.eta_src)}.</div>`;
+  // links
+  if (j.depends_on.length || j.unblocks.length)
+    h += `<h4>Links</h4><dl class="kv"><dt>needs</dt><dd>${j.depends_on.map(chip).join(" ") || "–"}</dd><dt>unblocks</dt><dd>${j.unblocks.map(chip).join(" ") || "–"}</dd></dl>`;
+  h += resultsBlock(j.exp_id);
+  // experiment
+  h += `<h4>The experiment</h4><div class="small">${esc(e.what) || '<span class="faint">No plain summary yet (tools/queueviz/explain.json).</span>'}</div>
+    <dl class="kv" style="margin-top:8px">
+      <dt>why it matters</dt><dd class="small">${esc(e.why) || "–"}</dd>
+      <dt>expected</dt><dd class="small">${esc(e.expected) || "–"}${e.predicted_raw ? `<div class="faint tiny">registered: ${esc(e.predicted_raw)}</div>` : ""}</dd>
+      ${e.observed_raw ? `<dt>observed</dt><dd class="small">${esc(e.observed_raw)}</dd>` : ""}
+      <dt>compute left</dt><dd class="small">${[e.mac_core_h_left > 0.05 ? e.mac_core_h_left.toFixed(0) + " Mac core-h" : "", e.kaggle_session_h_left > 0.05 ? e.kaggle_session_h_left.toFixed(0) + " Kaggle session-h (free)" : ""].filter(Boolean).join(" + ") || "–"}${e.end ? ` · done ~${tfmt(e.end)}` : ""}</dd>
+      <dt>all steps</dt><dd>${e.jobs.map(chip).join(" ")}</dd>
+      ${e.report ? `<dt>report</dt><dd class="mono tiny">${esc(e.report)}</dd>` : ""}
+    </dl>`;
+  h += `<details><summary>Queue entry</summary><pre>${esc(j.description)}${j.note ? "\n\nnote: " + esc(j.note) : ""}</pre></details>`;
+  if (j.log_tail && j.log_tail.length) h += `<details ${j.status === "running" ? "open" : ""}><summary>Log tail</summary><pre>${esc(j.log_tail.join("\n"))}</pre></details>`;
+  document.getElementById("dbody").innerHTML = h;
+  document.querySelectorAll("#dbody [data-go]").forEach(el => el.onclick = () => openDrawer(el.dataset.go));
+  document.body.classList.add("drawer-open");
+  if (!quiet || wasSel !== id) { renderChart(); setTimeout(renderChart, 220); }
+}
+
+window.addEventListener("resize", () => S && renderChart());
+document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => tab === "time" && renderChart()));
+refresh(false);
+</script>
+<script>
+(() => {
+  const b = document.getElementById("themebtn");
+  const label = () => { b.textContent = document.documentElement.dataset.theme === "dark" ? "☀ Light" : "☾ Dark"; };
+  b.onclick = () => {
+    const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", t); } catch (e) {}
+    applyTheme(t); label();
+  };
+  darkMq.addEventListener("change", () => { applyTheme(savedTheme()); label(); });
+  label();
+})();
+</script>
+</body>
+</html>

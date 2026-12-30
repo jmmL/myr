@@ -1,0 +1,426 @@
+{
+ "card": "Gnarlid Colony",
+ "scenarios": [
+  {
+   "name": "kicked-from-the-library-top-with-any-type-mana",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "609.4b"
+   ],
+   "why": "Vizier's any-type mana pays the kicker as well: it is part of the total cost.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Vizier of the Menagerie"
+     ],
+     "library_top": [
+      "Gnarlid Colony"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "BBBB",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gnarlid Colony"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gnarlid Colony",
+        "label": "Cast Gnarlid Colony (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "B",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gnarlid Colony",
+        "label": "Cast Gnarlid Colony (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Gnarlid Colony",
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Gnarlid Colony",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "kicked-from-the-graveyard-uses-the-turns-permission",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "601.2f"
+   ],
+   "why": "Muldrotha: one permanent spell of each type each turn. The kicked cast is the turn's creature spell.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Muldrotha, the Gravetide"
+     ],
+     "graveyard": [
+      "Gnarlid Colony",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CGCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gnarlid Colony"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gnarlid Colony",
+        "label": "Cast Gnarlid Colony (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gnarlid Colony",
+        "label": "Cast Gnarlid Colony (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Gnarlid Colony",
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CGCGCG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Gnarlid Colony",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "unkicked-from-the-graveyard-then-no-kicked-creature",
+   "cr": [
+    "118.8",
+    "702.33a"
+   ],
+   "why": "The plain cast uses the turn's creature permission too: no second creature, kicked or not.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Muldrotha, the Gravetide"
+     ],
+     "graveyard": [
+      "Gnarlid Colony",
+      "Voidpouncer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Gnarlid Colony",
+     "mana": "CG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CRCCCCCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (kicked)"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Gnarlid Colony",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "kicked-with-granted-retrace",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "702.81a"
+   ],
+   "why": "Six gives nonland permanent cards retrace: the discarded land and the kicker are both additional costs.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Six"
+     ],
+     "graveyard": [
+      "Gnarlid Colony"
+     ],
+     "hand": [
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CGCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gnarlid Colony"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gnarlid Colony",
+        "label": "Cast Gnarlid Colony (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gnarlid Colony",
+        "label": "Cast Gnarlid Colony (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Gnarlid Colony",
+     "cast_mode": "kicked",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Gnarlid Colony",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p0:Forest",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "kicked-for-energy-with-primal-prayers",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d"
+   ],
+   "why": "Primal Prayers' alternative cost {E} with the kicker on top.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Gnarlid Colony"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 1
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gnarlid Colony"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gnarlid Colony",
+        "label": "Cast Gnarlid Colony (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Gnarlid Colony",
+        "label": "Cast Gnarlid Colony (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Gnarlid Colony",
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Gnarlid Colony",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 2
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "card": "Arrogant Wurm",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "madness-granted-improvise",
+   "cr": [
+    "702.35a",
+    "702.126a"
+   ],
+   "why": "Two artifacts pay the {2} of the madness cost.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wild Mongrel",
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Arrogant Wurm"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Wild Mongrel",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Arrogant Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Arrogant Wurm",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

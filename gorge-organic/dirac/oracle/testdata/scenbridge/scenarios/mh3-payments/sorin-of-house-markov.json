@@ -1,0 +1,239 @@
+{
+ "card": "Sorin of House Markov",
+ "family": "mh3-payments",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "extort-paid-from-an-untapped-swamp",
+   "cr": [
+    "702.101a",
+    "605.3a"
+   ],
+   "why": "The extort trigger resolves with no mana floating: the Swamp is tapped for {B} as {W/B} is paid, the opponent loses 1 life and Sorin's controller gains 1.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Sorin of House Markov",
+      "Swamp"
+     ],
+     "hand": [
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ornithopter",
+     "mana": ""
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "Pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21,
+      "p1": 19
+     }
+    },
+    {
+     "card": "p0:Swamp",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "extort-declined-keeps-the-swamp",
+   "cr": [
+    "702.101a",
+    "605.3a"
+   ],
+   "why": "\"You may pay\": declined, no life moves and the Swamp stays untapped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Sorin of House Markov",
+      "Swamp"
+     ],
+     "hand": [
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ornithopter",
+     "mana": ""
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "Do not pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 20,
+      "p1": 20
+     }
+    },
+    {
+     "card": "p0:Swamp",
+     "tapped": false
+    }
+   ]
+  },
+  {
+   "name": "extort-not-paid-from-a-mountain",
+   "cr": [
+    "702.101a",
+    "605.3a"
+   ],
+   "why": "A Mountain makes no {W} or {B}: extort can't be paid, no life moves.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Sorin of House Markov",
+      "Mountain"
+     ],
+     "hand": [
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ornithopter",
+     "mana": ""
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 20,
+      "p1": 20
+     }
+    },
+    {
+     "card": "p0:Mountain",
+     "tapped": false
+    }
+   ]
+  },
+  {
+   "name": "krrik-pays-extort-with-life",
+   "cr": [
+    "702.101a",
+    "605.3a",
+    "107.4f"
+   ],
+   "why": "K'rrik: {W/B} is paid as {B}, and that {B} by 2 life, with no land: 20-2+1.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Sorin of House Markov",
+      "K'rrik, Son of Yawgmoth"
+     ],
+     "hand": [
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ornithopter",
+     "mana": ""
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "Pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 19,
+      "p1": 19
+     }
+    }
+   ]
+  },
+  {
+   "name": "krrik-at-one-life-cannot-pay-extort",
+   "cr": [
+    "702.101a",
+    "605.3a",
+    "107.4f"
+   ],
+   "why": "1 life can't pay 2 (CR 119.4), and nothing makes mana: extort can't be paid.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Sorin of House Markov",
+      "K'rrik, Son of Yawgmoth"
+     ],
+     "hand": [
+      "Ornithopter"
+     ],
+     "life": 1
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ornithopter",
+     "mana": ""
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 1,
+      "p1": 20
+     }
+    }
+   ]
+  }
+ ]
+}

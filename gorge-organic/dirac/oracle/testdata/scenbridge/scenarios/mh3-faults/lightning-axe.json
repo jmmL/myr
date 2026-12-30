@@ -1,0 +1,223 @@
+{
+ "card": "Lightning Axe",
+ "family": "mh3-faults",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "cast-from-exile-with-convoke",
+   "cr": [
+    "601.2b",
+    "601.2f-h",
+    "702.51a"
+   ],
+   "why": "Party Thrasher gives a spell cast from exile convoke; no card to discard, {R} floats, five creatures pay {5}",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Serra Angel",
+      "Party Thrasher",
+      "Hill Giant",
+      "Grizzly Bears",
+      "Wind Drake",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Swamp"
+     ],
+     "library_top": [
+      "Lightning Axe",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Axe",
+     "mana": "R",
+     "targets": [
+      "p1:Craw Wurm"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 5"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Serra Angel",
+        "p0:Wind Drake",
+        "p0:Grizzly Bears",
+        "p0:Savannah Lions",
+        "Tap Hill Giant for 1"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "seven-drum-7",
+   "cr": [
+    "601.2b",
+    "601.2f-h",
+    "702.126a"
+   ],
+   "why": "{R}+{5}+{2} from the opponent's taxes: R floats, 7 artifacts tap; needs 7",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Springleaf Drum",
+      "Springleaf Drum",
+      "Springleaf Drum",
+      "Springleaf Drum",
+      "Springleaf Drum",
+      "Springleaf Drum",
+      "Springleaf Drum"
+     ],
+     "hand": [
+      "Lightning Axe"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm",
+      "Thalia, Guardian of Thraben",
+      "Vryn Wingmare"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Lightning Axe"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Axe",
+     "targets": [
+      "p1:Craw Wurm"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 5"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Springleaf Drum",
+        "p0:Springleaf Drum#2",
+        "p0:Springleaf Drum#3",
+        "p0:Springleaf Drum#4",
+        "p0:Springleaf Drum#5",
+        "p0:Springleaf Drum#6",
+        "p0:Springleaf Drum#7"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "exile-short",
+   "cr": [
+    "601.2b",
+    "601.2f-h",
+    "702.51a"
+   ],
+   "why": "R + 4 creatures = 5 < 6",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Party Thrasher",
+      "Hill Giant",
+      "Grizzly Bears",
+      "Wind Drake"
+     ],
+     "hand": [
+      "Swamp"
+     ],
+     "library_top": [
+      "Lightning Axe",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Lightning Axe"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

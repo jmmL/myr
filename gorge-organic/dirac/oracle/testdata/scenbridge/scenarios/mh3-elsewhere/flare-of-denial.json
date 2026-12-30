@@ -1,0 +1,74 @@
+{
+ "card": "Flare of Denial",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "glimpsed-free-flare",
+   "cr": [
+    "118.9"
+   ],
+   "why": "Sacrificing a blue creature is an alternative cost, open from exile: counters the Bolt.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Serum Visionary"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Flare of Denial",
+      "Forest",
+      "Island"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Flare of Denial"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ],
+ "covers": {}
+}

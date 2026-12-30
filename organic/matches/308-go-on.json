@@ -1,0 +1,15 @@
+{
+ "_doc": "Exp 308 as the continuation of 355: its result without search, by organic/score_next.py. Fixed before the run. Each match: held-out decks, pairs, seed, new network, opponent. avg5: average of the last five saves. prev: the last save of 355's own session. c1: the champion's network with rows for the new cards.",
+ "matches": {
+  "avg5-v-c1-mh3": ["held-mh3", 20000, 30821, "avg5", "c1"],
+  "avg5-v-c1-fdn": ["held-fdn", 20000, 30822, "avg5", "c1"],
+  "final-v-prev-mh3": ["held-mh3", 20000, 30823, "final", "prev"],
+  "final-v-prev-fdn": ["held-fdn", 20000, 30824, "final", "prev"],
+  "final-v-prev-cards": ["held-new", 10000, 30825, "final", "prev"]
+ },
+ "read": ["avg5-v-c1", "final-v-prev"],
+ "decides": "avg5-v-c1",
+ "average_low_end_over": 0.505,
+ "set_high_end_not_under": 0.495,
+ "rule": "A candidate for the crown match with search against c1 if the average of both sets has its 95% low end over 0.505 and no set's high end is under 0.495. final-v-prev says what this session added; it decides nothing, except that the older network is the candidate if it is the stronger one."
+}

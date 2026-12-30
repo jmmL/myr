@@ -1,0 +1,48 @@
+{
+ "source": "exp 299: MH3 mismatches between dirac and gorge (see dirac/docs/scenario-bridge.md)",
+ "card": "",
+ "scenarios": [
+  {
+   "name": "equipment-freed-by-the-payment-is-a-target",
+   "cr": [
+    "702.151b",
+    "704.5n",
+    "601.2c"
+   ],
+   "why": "Nantuko's bestow needs Wild Cantor's sacrifice. Rabbit Battery, reconfigured onto the Cantor, is then a creature again and a target, so the cast is offered.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wild Cantor",
+      "Rabbit Battery",
+      "Forest"
+     ],
+     "hand": [
+      "Springheart Nantuko"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rabbit Battery",
+     "ability": "Attach",
+     "targets": [
+      "p0:Wild Cantor"
+     ],
+     "mana": "R"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Rabbit Battery",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

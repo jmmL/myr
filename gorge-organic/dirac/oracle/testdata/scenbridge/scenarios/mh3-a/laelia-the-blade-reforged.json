@@ -1,0 +1,418 @@
+{
+ "card": "Laelia, the Blade Reforged",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "attack-exiles-top-card-to-play-and-grows",
+   "cr": [
+    "603.2",
+    "601.3"
+   ],
+   "why": "The attack exiles Grizzly Bears from the top; Laelia gets a counter, and the Bears can be cast this turn.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Laelia, the Blade Reforged"
+     ],
+     "library_top": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Laelia, the Blade Reforged"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Grizzly Bears",
+       "zone": "exile"
+      },
+      {
+       "card": "p0:Laelia, the Blade Reforged",
+       "counters": {
+        "P1P1": 1
+       },
+       "pt": "3/3"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "several-graveyard-cards-one-counter",
+   "cr": [
+    "603.2c"
+   ],
+   "why": "Rest in Peace exiles both graveyards at once: one trigger, one counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Laelia, the Blade Reforged"
+     ],
+     "hand": [
+      "Rest in Peace"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Hill Giant"
+     ]
+    },
+    "p1": {
+     "graveyard": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rest in Peace",
+     "mana": "CW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Laelia, the Blade Reforged",
+     "counters": {
+      "P1P1": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "the-opponents-graveyard-does-not-count",
+   "cr": [
+    "603.2"
+   ],
+   "why": "Coffin Purge exiles a card from the opponent's graveyard: no counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Laelia, the Blade Reforged"
+     ],
+     "hand": [
+      "Coffin Purge"
+     ]
+    },
+    "p1": {
+     "graveyard": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Coffin Purge",
+     "mana": "B",
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Laelia, the Blade Reforged",
+     "counters": {
+      "P1P1": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "delving-three-cards-is-one-trigger",
+   "cr": [
+    "603.2c",
+    "702.66a"
+   ],
+   "why": "The three cards delved leave the graveyard together: one or more cards, one counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Laelia, the Blade Reforged"
+     ],
+     "hand": [
+      "Treasure Cruise"
+     ],
+     "graveyard": [
+      "Shock",
+      "Shock",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Treasure Cruise",
+     "mana": "CCCCU",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Shock",
+        "p0:Shock#2",
+        "p0:Shock#3"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile",
+      "name": "Shock"
+     },
+     "eq": 3
+    },
+    {
+     "card": "p0:Laelia, the Blade Reforged",
+     "counters": {
+      "P1P1": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "escape-exiles-four-cards-is-one-trigger",
+   "cr": [
+    "603.2c",
+    "702.138a"
+   ],
+   "why": "Escape exiles four other cards as one cost: one counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Laelia, the Blade Reforged"
+     ],
+     "graveyard": [
+      "Woe Strider",
+      "Shock",
+      "Shock",
+      "Shock",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Woe Strider",
+     "mana": "CCCBB",
+     "cast_mode": "escape"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Woe Strider",
+     "zone": "battlefield"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile",
+      "name": "Shock"
+     },
+     "eq": 4
+    },
+    {
+     "card": "p0:Laelia, the Blade Reforged",
+     "counters": {
+      "P1P1": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "collecting-evidence-is-one-trigger",
+   "cr": [
+    "603.2c",
+    "701.59a"
+   ],
+   "why": "Hill Giant's mana value is 4: two Grizzly Bears are exiled as Urgent Necropsy's evidence, one cost, one counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Laelia, the Blade Reforged"
+     ],
+     "hand": [
+      "Urgent Necropsy"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Urgent Necropsy",
+     "mana": "CCBG",
+     "targets": [
+      "p1:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Laelia, the Blade Reforged",
+     "counters": {
+      "P1P1": 1
+     }
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile",
+      "name": "Grizzly Bears"
+     },
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "name": "exile-cost-picked-from-more-cards-is-one-trigger",
+   "cr": [
+    "603.2c"
+   ],
+   "why": "Kroxa and Kunoros exiles five of seven graveyard cards as one cost: one counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Laelia, the Blade Reforged",
+      "Kroxa and Kunoros"
+     ],
+     "graveyard": [
+      "Shock",
+      "Grizzly Bears",
+      "Hill Giant",
+      "Craw Wurm",
+      "Island",
+      "Swamp",
+      "Llanowar Elves"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "defender": "p1",
+     "attackers": [
+      "p0:Kroxa and Kunoros"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Laelia, the Blade Reforged",
+     "counters": {
+      "P1P1": 1
+     }
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile"
+     },
+     "eq": 5
+    }
+   ]
+  }
+ ]
+}

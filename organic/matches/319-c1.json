@@ -1,0 +1,48 @@
+{
+ "_doc": "Exp 319 on today's c1: c1 against itself with the stop rule checked every 4 imagined games. The new bot is c1w (c1 with its network widened to today's cards) plus change; both take their settings from its bot file, and imagine the same MH3 decks. The engine is bd81ed9d4d plus the 319 patch (99868bb367) or later. Four looks instead of two (29 Dec, before any game), same error rates: limits and chances in section 4b of the report. Never pool with the a9/K2 games of 24 Dec.",
+ "new": "old",
+ "change": {
+  "playout_stop_steps": 4,
+  "playout_stop_early_z": 3,
+  "playout_drop_from": 8
+ },
+ "old": {
+  "fdn": "organic/bots/c1w.json",
+  "mh3": "organic/bots/c1w.json"
+ },
+ "mode": "search",
+ "sets": {
+  "fdn": {
+   "decks": "open",
+   "pairs": 3000,
+   "seed": 31911
+  },
+  "mh3": {
+   "decks": "open",
+   "pairs": 3000,
+   "seed": 31912
+  }
+ },
+ "looks": [
+  [
+   1000,
+   3.54
+  ],
+  [
+   1500,
+   2.89
+  ],
+  [
+   2250,
+   2.36
+  ],
+  [
+   3000,
+   2.045
+  ]
+ ],
+ "rule": "no_worse",
+ "max_loss_average": 1.0,
+ "max_loss": 1.5,
+ "max_slower": 0.9
+}

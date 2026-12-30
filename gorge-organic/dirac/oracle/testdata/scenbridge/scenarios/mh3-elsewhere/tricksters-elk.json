@@ -1,0 +1,60 @@
+{
+ "card": "Trickster's Elk",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "glimpsed-bestow-is-offered",
+   "cr": [
+    "702.103a",
+    "118.9"
+   ],
+   "why": "Two mana are only enough for the bestow cost.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Trickster's Elk",
+      "Forest",
+      "Island"
+     ],
+     "graveyard": []
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Trickster's Elk"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ],
+ "covers": {}
+}

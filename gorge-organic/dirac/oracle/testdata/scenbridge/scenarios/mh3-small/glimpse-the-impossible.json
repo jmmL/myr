@@ -1,0 +1,122 @@
+{
+ "card": "Glimpse the Impossible",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "glimpse-with-necrodominance-makes-no-spawns",
+   "cr": [
+    "614.6"
+   ],
+   "why": "The cards would go to the graveyard and stay exiled instead: none was put into the graveyard this way.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Necrodominance"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Hill Giant",
+      "Forest",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Eldrazi Spawn Token",
+      "token": true
+     },
+     "eq": 0
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "glimpse-control-makes-three-spawns",
+   "cr": [
+    "614.6"
+   ],
+   "why": "Without a replacement all three count.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Hill Giant",
+      "Forest",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Eldrazi Spawn Token",
+      "token": true
+     },
+     "eq": 3
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

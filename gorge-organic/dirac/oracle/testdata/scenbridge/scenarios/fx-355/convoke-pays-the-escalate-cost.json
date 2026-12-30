@@ -1,0 +1,30 @@
+{
+ "card": "Collective Resistance",
+ "family": "fx-355",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "convoke-pays-the-escalate-cost",
+   "cr": ["601.2b", "601.2f", "702.51a", "702.120a"],
+   "why": "Escalate is part of the total cost, which convoke may pay. Collective Resistance cast from exile beside Party Thrasher with two mana: Grizzly Bears tapped for {G} pays for the second mode.",
+   "setup": {
+    "p0": {"battlefield": ["Party Thrasher", "Grizzly Bears"], "hand": [],
+     "library": ["Island", "Collective Resistance", "Forest", "Island", "Island"]},
+    "p1": {"battlefield": ["Ornithopter", "Glorious Anthem"], "library": ["Forest", "Forest", "Forest", "Forest"]}
+   },
+   "steps": [
+    {"op": "pass_to", "step": "upkeep", "active": "p1"},
+    {"op": "pass_to", "step": "main1", "active": "p0"},
+    {"op": "resolve", "answers": [{"kind": "any", "pick": ["Discard 1 card"]}]},
+    {"op": "cast", "seat": 0, "card": "p0:Collective Resistance", "mana": "CG", "targets": ["p1:Ornithopter", "p1:Glorious Anthem"],
+     "answers": [{"kind": "modes", "pick": ["Destroy target artifact", "Destroy target enchantment"]}, {"kind": "any", "pick": ["p0:Grizzly Bears"]}]},
+    {"op": "resolve"}
+   ],
+   "expect": [
+    {"card": "p1:Ornithopter", "zone": "graveyard"},
+    {"card": "p1:Glorious Anthem", "zone": "graveyard"},
+    {"card": "p0:Grizzly Bears", "tapped": true}
+   ]
+  }
+ ]
+}

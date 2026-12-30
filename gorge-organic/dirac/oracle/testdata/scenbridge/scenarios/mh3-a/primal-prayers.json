@@ -1,0 +1,443 @@
+{
+ "card": "Primal Prayers",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "entering-gives-two-energy",
+   "cr": [
+    "122.1",
+    "603.6a"
+   ],
+   "why": "When it enters you get two energy: exactly two one-energy casts follow, and no third.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Primal Prayers",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Primal Prayers",
+     "mana": "GGGG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "cast_mode": "alternative"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears#2",
+     "cast_mode": "alternative"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears#2",
+     "zone": "battlefield"
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Grizzly Bears#3"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "one-energy-buys-one-cast",
+   "cr": [
+    "118.9",
+    "601.2h"
+   ],
+   "why": "With two energy, a Grizzly Bears cast for one energy and no mana leaves one: a second cast is possible, a third is not.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "cast_mode": "alternative"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears#2",
+     "cast_mode": "alternative"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears#2",
+     "zone": "battlefield"
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Grizzly Bears#3"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "energy-cast-has-flash",
+   "cr": [
+    "118.9",
+    "702.8a"
+   ],
+   "why": "The energy cast may be made at the beginning of combat.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 1
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G"
+    },
+    {
+     "op": "pass_to",
+     "step": "begin-combat",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "cast_mode": "alternative"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "mana-cast-has-no-flash",
+   "cr": [
+    "302.1",
+    "702.8a"
+   ],
+   "why": "With one energy and {G}{G} at the beginning of combat, only the energy cast is legal: the flash belongs to it. The cast leaves both mana in the pool.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 1
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G"
+    },
+    {
+     "op": "pass_to",
+     "step": "begin-combat",
+     "active": "p0"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears"
+    }
+   ],
+   "expect": [
+    {
+     "pool": {
+      "p0": "GG"
+     }
+    }
+   ]
+  },
+  {
+   "name": "mana-value-four-is-not-covered",
+   "cr": [
+    "202.3",
+    "118.9"
+   ],
+   "why": "Hill Giant has mana value 4.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Hill Giant",
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Hill Giant"
+     },
+     "want": false
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Grizzly Bears"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "noncreature-is-not-covered",
+   "cr": [
+    "118.9"
+   ],
+   "why": "Giant Growth is no creature spell.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Giant Growth",
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Giant Growth"
+     },
+     "want": false
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Grizzly Bears"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "no-energy-no-cast",
+   "cr": [
+    "118.9",
+    "601.2h"
+   ],
+   "why": "With no energy the alternative cost can't be paid, even in your main phase.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Grizzly Bears"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "two-prayers-one-energy-one-cast",
+   "cr": [
+    "118.9"
+   ],
+   "why": "Two Primal Prayers and one energy: Grizzly Bears is cast for {E} once and the second one stays in hand.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Primal Prayers",
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Grizzly Bears",
+      "Llanowar Elves"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 1
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "cast_mode": "alternative"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Llanowar Elves"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

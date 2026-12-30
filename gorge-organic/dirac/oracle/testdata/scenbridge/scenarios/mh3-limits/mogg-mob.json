@@ -1,0 +1,358 @@
+{
+ "card": "Mogg Mob",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "twelve-on-the-stack-keep-their-own-divisions",
+   "cr": [
+    "115.1",
+    "601.2d"
+   ],
+   "why": "Twelve Mobs sacrificed in response to each other: no rule limits how many divided abilities wait on the stack. The newest resolves first, so the odd one's 1 and 2 come before the even one's 2 and 1.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mogg Mob",
+      "Mogg Mob",
+      "Mogg Mob",
+      "Mogg Mob",
+      "Mogg Mob",
+      "Mogg Mob",
+      "Mogg Mob",
+      "Mogg Mob",
+      "Mogg Mob",
+      "Mogg Mob",
+      "Mogg Mob",
+      "Mogg Mob"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ],
+     "life": 30
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Mob",
+     "ability": "3 damage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p1:Craw Wurm"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Mob#2",
+     "ability": "3 damage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p1:Craw Wurm"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Mob#3",
+     "ability": "3 damage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p1:Craw Wurm"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Mob#4",
+     "ability": "3 damage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p1:Craw Wurm"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Mob#5",
+     "ability": "3 damage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p1:Craw Wurm"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Mob#6",
+     "ability": "3 damage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p1:Craw Wurm"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Mob#7",
+     "ability": "3 damage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p1:Craw Wurm"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Mob#8",
+     "ability": "3 damage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p1:Craw Wurm"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Mob#9",
+     "ability": "3 damage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p1:Craw Wurm"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Mob#10",
+     "ability": "3 damage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p1:Craw Wurm"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Mob#11",
+     "ability": "3 damage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p1:Craw Wurm"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Mob#12",
+     "ability": "3 damage",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p1:Craw Wurm"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "life": {
+        "p1": 28
+       }
+      },
+      {
+       "card": "p1:Craw Wurm",
+       "damage": 1
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "life": {
+        "p1": 27
+       }
+      },
+      {
+       "card": "p1:Craw Wurm",
+       "damage": 3
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "life": {
+        "p1": 25
+       }
+      },
+      {
+       "card": "p1:Craw Wurm",
+       "zone": "graveyard"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 25
+     }
+    }
+   ]
+  }
+ ]
+}

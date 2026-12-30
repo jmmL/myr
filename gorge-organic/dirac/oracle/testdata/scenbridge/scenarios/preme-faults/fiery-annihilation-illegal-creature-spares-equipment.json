@@ -1,0 +1,92 @@
+{
+ "card": "Fiery Annihilation",
+ "scenarios": [
+  {
+   "name": "fiery-annihilation-illegal-creature-spares-equipment",
+   "cr": [
+    "608.2b"
+   ],
+   "why": "If the creature is an illegal target as Fiery Annihilation resolves, the Equipment is not exiled (card ruling).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bear Cub",
+      "Goldvein Pick"
+     ],
+     "hand": [
+      "Fiery Annihilation",
+      "Gods Willing"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Goldvein Pick",
+     "ability": "Equip",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RRR"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fiery Annihilation",
+     "targets": [
+      "p0:Bear Cub",
+      "p0:Goldvein Pick"
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Gods Willing",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Red"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p0:Goldvein Pick",
+       "zone": "battlefield"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

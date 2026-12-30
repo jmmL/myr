@@ -1,0 +1,8 @@
+{"card":"Voltstorm Angel","family":"mh3-text","author":"claude","scenarios":[
+{"name":"blinked-in-response-is-another-creature","cr":["400.7","611.2c"],"why":"The Angel is blinked with its reflexive trigger on the stack: it is a new object, so 'other creatures' includes it.",
+"setup":{"p0":{"battlefield":["Voltstorm Angel","Grizzly Bears"],"hand":["Ephemerate"],"player_counters":[{"kind":"ENERGY","n":2}]},"p1":{}},
+"steps":[{"op":"pass_to","step":"begin-combat","active":"p0"},
+{"op":"pass","seat":0},{"op":"pass","seat":1,"answers":[{"kind":"any","pick":["yes"]},{"kind":"any","pick":["Other creatures"]}]},
+{"op":"cast","seat":0,"card":"p0:Ephemerate","mana":"W","answers":[{"kind":"any","pick":["p0:Voltstorm Angel"]}]},
+{"op":"resolve"}],
+"expect":[{"card":"p0:Grizzly Bears","pt":"3/3"},{"card":"p0:Voltstorm Angel","pt":"5/5"}]}]}

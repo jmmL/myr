@@ -1,0 +1,457 @@
+{
+ "card": "Experiment One",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "bigger-creature-dies-to-a-shrink",
+   "cr": [
+    "702.100a",
+    "603.4",
+    "608.2h"
+   ],
+   "why": "Dismember's -5/-5 leaves the Bears at -3/-3 as they last stood on the battlefield: neither greater than 1/1, so no counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Experiment One"
+     ],
+     "hand": [
+      "Grizzly Bears",
+      "Dismember"
+     ]
+    },
+    "p1": {
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dismember",
+     "mana": "BBCCC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Experiment One",
+     "pt": "1/1"
+    }
+   ]
+  },
+  {
+   "name": "bigger-creature-is-destroyed",
+   "cr": [
+    "702.100a",
+    "603.4",
+    "608.2h"
+   ],
+   "why": "The Bears were 2/2 as they left: still greater than 1/1.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Experiment One"
+     ],
+     "hand": [
+      "Grizzly Bears",
+      "Murder"
+     ]
+    },
+    "p1": {
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Experiment One",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "bigger-creature-is-bounced",
+   "cr": [
+    "702.100a",
+    "603.4",
+    "608.2h"
+   ],
+   "why": "The Bears were 2/2 as they left: still greater than 1/1.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Experiment One"
+     ],
+     "hand": [
+      "Grizzly Bears",
+      "Unsummon"
+     ]
+    },
+    "p1": {
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Experiment One",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "grown-creature-dies",
+   "cr": [
+    "702.100a",
+    "603.4",
+    "608.2h"
+   ],
+   "why": "Experiment One is 4/4 and the Bears were 5/5 as they left: the counter comes.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Experiment One"
+     ],
+     "hand": [
+      "Grizzly Bears",
+      "Giant Growth",
+      "Giant Growth",
+      "Murder"
+     ]
+    },
+    "p1": {
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth",
+     "mana": "G",
+     "targets": [
+      "p0:Experiment One"
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth#2",
+     "mana": "G",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Experiment One",
+     "pt": "5/5"
+    }
+   ]
+  },
+  {
+   "name": "creature-dies-and-evolver-grew",
+   "cr": [
+    "702.100a",
+    "603.4",
+    "608.2h"
+   ],
+   "why": "Experiment One is 4/4 and the Bears were 2/2 as they left: no counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Experiment One"
+     ],
+     "hand": [
+      "Grizzly Bears",
+      "Giant Growth",
+      "Murder"
+     ]
+    },
+    "p1": {
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth",
+     "mana": "G",
+     "targets": [
+      "p0:Experiment One"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Experiment One",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "grown-creature-is-flickered",
+   "cr": [
+    "702.100a",
+    "603.4",
+    "608.2h"
+   ],
+   "why": "The Bears that come back are a new object: their trigger makes a 2/2. The first trigger still reads the 5/5 Bears that left: 3/3.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Experiment One"
+     ],
+     "hand": [
+      "Grizzly Bears",
+      "Giant Growth",
+      "Cloudshift"
+     ]
+    },
+    "p1": {
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cloudshift",
+     "mana": "W",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth",
+     "mana": "G",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Experiment One",
+     "pt": "3/3"
+    }
+   ]
+  },
+  {
+   "name": "shrunk-creature-stays",
+   "cr": [
+    "702.100a",
+    "603.4",
+    "608.2h"
+   ],
+   "why": "The Bears are read live, a 5/5 with -2/-2 is 3/3, greater than 1/1.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Experiment One"
+     ],
+     "hand": [
+      "Grizzly Bears",
+      "Giant Growth",
+      "Disfigure"
+     ]
+    },
+    "p1": {
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Disfigure",
+     "mana": "B",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth",
+     "mana": "G",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Experiment One",
+     "pt": "2/2"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,804 @@
+{
+ "card": "Satya, Aetherflux Genius",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "dead-token-paying-costs-its-mana-value",
+   "cr": [
+    "608.2h",
+    "118.12"
+   ],
+   "why": "The token died in combat; its mana value is read as it last existed: paying takes 4 of the 5 energy, so Longtusk Cub's ability can't be paid.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Hill Giant",
+      "Longtusk Cub"
+     ],
+     "hand": [
+      "Emissary of Soulfire"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Colossal Dreadmaw"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "mana": "WUC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "declare-blockers",
+     "active": "p0"
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Colossal Dreadmaw",
+       "p0:token:Hill Giant"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 4 energy"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "ability",
+      "card": "p0:Longtusk Cub"
+     },
+     "want": false
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Hill Giant"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "dead-token-declined-keeps-the-energy",
+   "cr": [
+    "608.2h",
+    "118.12"
+   ],
+   "why": "Declined: the 5 energy stay.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Hill Giant",
+      "Longtusk Cub"
+     ],
+     "hand": [
+      "Emissary of Soulfire"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Colossal Dreadmaw"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "mana": "WUC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "declare-blockers",
+     "active": "p0"
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Colossal Dreadmaw",
+       "p0:token:Hill Giant"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Don't pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "ability",
+      "card": "p0:Longtusk Cub"
+     },
+     "want": true
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Hill Giant"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "dead-token-too-dear-is-not-asked",
+   "cr": [
+    "608.2h",
+    "118.12"
+   ],
+   "why": "2 energy can't pay 4: they stay.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Hill Giant",
+      "Longtusk Cub"
+     ],
+     "hand": []
+    },
+    "p1": {
+     "battlefield": [
+      "Colossal Dreadmaw"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "declare-blockers",
+     "active": "p0"
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Colossal Dreadmaw",
+       "p0:token:Hill Giant"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "ability",
+      "card": "p0:Longtusk Cub"
+     },
+     "want": true
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Hill Giant"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "dead-token-copy-of-a-face-down-creature-costs-nothing",
+   "cr": [
+    "708.2",
+    "707.2",
+    "202.3a",
+    "608.2h"
+   ],
+   "why": "The token copies a face-down 2/2 with no name and no mana cost, then dies: its mana value was 0, so nothing is paid and 5 energy stay.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Guardian of the Forgotten",
+      "Grizzly Bears"
+     ],
+     "counters": {
+      "Grizzly Bears": {
+       "P1P1": 1
+      }
+     },
+     "hand": [
+      "Lightning Bolt",
+      "Emissary of Soulfire",
+      "Pyroclasm"
+     ],
+     "library_top": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "mana": "WUC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Pyroclasm",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay the cost"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "ability",
+        "card": "p0:Emissary of Soulfire"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "token-copy-of-a-face-down-creature-costs-nothing",
+   "cr": [
+    "708.2",
+    "707.2",
+    "202.3a",
+    "608.2h"
+   ],
+   "why": "The token copies a face-down 2/2 with no mana cost: mana value 0, so it is kept for nothing and 5 energy stay.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Guardian of the Forgotten",
+      "Grizzly Bears"
+     ],
+     "counters": {
+      "Grizzly Bears": {
+       "P1P1": 1
+      }
+     },
+     "hand": [
+      "Lightning Bolt",
+      "Emissary of Soulfire",
+      "Pyroclasm"
+     ],
+     "library_top": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "mana": "WUC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay the cost"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "ability",
+        "card": "p0:Emissary of Soulfire"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "dead-token-copy-of-a-copycrook-costs-what-it-copied",
+   "cr": [
+    "707.2",
+    "202.3",
+    "608.2h"
+   ],
+   "why": "Copycrook entered as Grizzly Bears; the token copies that copy and dies: its mana value was 2, not Copycrook's 4, so 3 of the 5 energy stay.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Emissary of Soulfire",
+      "Copycrook",
+      "Pyroclasm"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "mana": "WUC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Copycrook"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Pyroclasm",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 2 energy"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "ability",
+        "card": "p0:Emissary of Soulfire"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "dead-token-copy-of-a-copy-without-a-mana-cost-costs-nothing",
+   "cr": [
+    "707.2",
+    "202.3a",
+    "702.129a",
+    "608.2h"
+   ],
+   "why": "Copycrook copies an eternalized Fanatic of Rhonas, which has no mana cost; the token copies that and dies: mana value 0, all 5 energy stay.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius"
+     ],
+     "hand": [
+      "Emissary of Soulfire",
+      "Copycrook",
+      "Lightning Bolt"
+     ],
+     "graveyard": [
+      "Fanatic of Rhonas"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "mana": "WUC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Fanatic of Rhonas",
+     "mana": "GGGG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Fanatic of Rhonas"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Copycrook"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:token:Fanatic of Rhonas#2"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay the cost"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "ability",
+        "card": "p0:Emissary of Soulfire"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

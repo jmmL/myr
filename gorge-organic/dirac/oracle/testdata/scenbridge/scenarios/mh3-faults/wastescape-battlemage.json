@@ -1,0 +1,98 @@
+{
+ "card": "Wastescape Battlemage",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "a-free-cast-pays-its-kicker-with-a-source-that-taps-and-then-is-sacrificed",
+   "cr": [
+    "118.9d",
+    "601.2g",
+    "702.33a"
+   ],
+   "why": "Annoyed Altisaur's cascade casts the Battlemage free, and the {1}{U} kicker is paid from one Eldrazi Spawn: Path of Annihilation lets it tap for {U}, then it is sacrificed for {C}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Fervor"
+     ],
+     "hand": [
+      "Annoyed Altisaur",
+      "Path of Annihilation",
+      "Lightning Bolt"
+     ],
+     "library_top": [
+      "Wastescape Battlemage"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Path of Annihilation",
+     "mana": "CCCG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:token:Eldrazi Spawn Token"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked 2"
+       ]
+      }
+     ],
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "hand"
+    }
+   ]
+  }
+ ]
+}

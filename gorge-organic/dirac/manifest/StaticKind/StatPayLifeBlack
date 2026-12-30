@@ -1,0 +1,5 @@
+family: StaticKind
+name: StatPayLifeBlack
+value: 90
+status: active
+doc: StatPayLifeBlack is a Continuous static's `Affected$ You | AddKeyword$ PayLifeInsteadOf:B` (K'rrik, Son of Yawgmoth): for each {B} in a cost its controller may pay 2 life rather than that mana. The kernel prices that player's casts and activations on a copy of the table whose {B} pips are {B/P} (static_paylifeblack.go).

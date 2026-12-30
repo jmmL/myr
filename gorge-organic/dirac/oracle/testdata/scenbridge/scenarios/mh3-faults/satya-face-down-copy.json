@@ -1,0 +1,221 @@
+{
+ "card": "Satya, Aetherflux Genius",
+ "family": "mh3-faults",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "face-down-copy-alive-costs-no-energy",
+   "cr": [
+    "202.3b",
+    "608.2h",
+    "707.2"
+   ],
+   "why": "A token copy of a face-down creature has mana value 0: {E} for it is none, also once it is still there",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius"
+     ],
+     "hand": [
+      "Kozilek, the Broken Reality",
+      "Craw Wurm",
+      "Swamp"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kozilek, the Broken Reality",
+     "mana": "CCCCCCCCCC",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm",
+        "p0:Swamp"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius",
+      "p0:Craw Wurm"
+     ],
+     "defender": "p1",
+     "targets": [
+      "p0:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:#1",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "face-down-copy-gone-costs-no-energy",
+   "cr": [
+    "202.3b",
+    "608.2h",
+    "707.2"
+   ],
+   "why": "A token copy of a face-down creature has mana value 0: {E} for it is none, also once it has left",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius"
+     ],
+     "hand": [
+      "Kozilek, the Broken Reality",
+      "Craw Wurm",
+      "Swamp"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Colossal Dreadmaw"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kozilek, the Broken Reality",
+     "mana": "CCCCCCCCCC",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm",
+        "p0:Swamp"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius",
+      "p0:Craw Wurm"
+     ],
+     "defender": "p1",
+     "targets": [
+      "p0:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "block",
+     "seat": 1,
+     "blocks": [
+      [
+       "p1:Colossal Dreadmaw",
+       "p0:token:#1"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Satya, Aetherflux Genius",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

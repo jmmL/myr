@@ -1,0 +1,2 @@
+{"what": "An example for train_a4.py --pools: the newer set gets 70% of the games, and neither ever falls under 15%, also when more sets are added. Without \"pool\": the set's own in organic/formats.json",
+ "pools": [{"set": "mh3", "share": 0.7, "floor": 0.15}, {"set": "fdn", "share": 0.3, "floor": 0.15}]}

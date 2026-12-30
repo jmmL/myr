@@ -1,0 +1,377 @@
+{
+ "card": "Flare of Fortitude",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "life-locked-and-permanents-protected-this-turn",
+   "cr": [
+    "118.9",
+    "119.7",
+    "119.8",
+    "702.11b",
+    "702.12b"
+   ],
+   "why": "Savannah Lions is sacrificed for it. This turn damage and life gain don't change your life total, Doom Blade doesn't destroy Centaur Courser, and the opponent can't target it. Next turn a Lightning Bolt costs you 3.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Savannah Lions",
+      "Centaur Courser"
+     ],
+     "hand": [
+      "Flare of Fortitude",
+      "Lightning Bolt",
+      "Angel's Mercy",
+      "Doom Blade"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "hand": [
+      "Lightning Bolt",
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flare of Fortitude",
+     "cast_mode": "alternative",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Savannah Lions"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Savannah Lions",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Lightning Bolt",
+       "zone": "graveyard"
+      },
+      {
+       "life": {
+        "p0": 20
+       }
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Angel's Mercy",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Angel's Mercy",
+       "zone": "graveyard"
+      },
+      {
+       "life": {
+        "p0": 20
+       }
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Doom Blade",
+     "mana": "BB",
+     "targets": [
+      "p0:Centaur Courser"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Doom Blade",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:Centaur Courser",
+       "zone": "battlefield",
+       "keywords": [
+        "Hexproof",
+        "Indestructible"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0"
+     ],
+     "observe": {
+      "kind": "target",
+      "has": [
+       "Hill Giant"
+      ],
+      "not": [
+       "Centaur Courser"
+      ]
+     }
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "life": {
+        "p0": 20
+       }
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Lightning Bolt#2",
+     "mana": "R",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 17
+     }
+    },
+    {
+     "card": "p0:Centaur Courser",
+     "zone": "battlefield",
+     "no_keywords": [
+      "Hexproof",
+      "Indestructible"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a-black-creature-can-not-pay",
+   "cr": [
+    "118.9",
+    "601.2h"
+   ],
+   "why": "Walking Corpse is black: without mana there is no cast.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Walking Corpse"
+     ],
+     "hand": [
+      "Flare of Fortitude"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Flare of Fortitude"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "life-locked-no-life-for-mana",
+   "cr": [
+    "119.8",
+    "605.1a"
+   ],
+   "why": "Mana Confluence and Horizon Canopy ask for 1 life as a cost. Life totals can't change, so it can't be paid and neither land makes mana; nothing in hand can be cast from them.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mana Confluence",
+      "Horizon Canopy"
+     ],
+     "hand": [
+      "Flare of Fortitude",
+      "Shock",
+      "Llanowar Elves"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flare of Fortitude",
+     "mana": "CCWW"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Mana Confluence"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Horizon Canopy"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "life-for-mana-control",
+   "cr": [
+    "119.8",
+    "605.1a"
+   ],
+   "why": "Without Flare of Fortitude both lands make mana.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mana Confluence",
+      "Horizon Canopy"
+     ],
+     "hand": [
+      "Flare of Fortitude",
+      "Shock",
+      "Llanowar Elves"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Mana Confluence"
+     },
+     "want": true
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Horizon Canopy"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "life-locked-damage-land-still-pays",
+   "cr": [
+    "119.8",
+    "605.1a"
+   ],
+   "why": "Karplusan Forest's damage is no cost: with life totals locked it still makes coloured mana.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Karplusan Forest"
+     ],
+     "hand": [
+      "Flare of Fortitude",
+      "Shock",
+      "Llanowar Elves"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flare of Fortitude",
+     "mana": "CCWW"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Karplusan Forest"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "_doc": "Copy to organic/matches/<exp>.json. new: the candidate's bot file (c2 here only stands in for it); its search_settings say what its search has, so start from c2's. old: today's champion on each set, c2 on both since 30 Dec. Both seats' settings come from the two bot files; extra is only for a setting of this match alone. The engine is dd6b6d05ca or later (MH3 with search needs it). rule: as set on 24 Dec (experiments/PROTOCOL.md, One bot for both crowns). Both sets play their crown decks, 500 each drawn on 30 Dec 2026 (organic/sealed/mh3-30dec.tsv, fdn-30dec.tsv). Set new seeds.",
+ "new": "organic/bots/c2.json",
+ "old": {
+  "fdn": "organic/bots/c2.json",
+  "mh3": "organic/bots/c2.json"
+ },
+ "mode": "search",
+ "sets": {
+  "fdn": {
+   "decks": "sealed",
+   "pairs": 2000,
+   "seed": 31411
+  },
+  "mh3": {
+   "decks": "sealed",
+   "pairs": 2000,
+   "seed": 31412
+  }
+ },
+ "looks": [
+  [
+   1000,
+   2.797
+  ],
+  [
+   2000,
+   1.977
+  ]
+ ],
+ "rule": "average",
+ "max_loss": 1.5,
+ "max_slower": 1.1
+}

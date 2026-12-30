@@ -1,0 +1,59 @@
+# Search ignore list for ripgrep (Claude Code's Grep tool), fd and ag. Keeps bulky, generated or duplicated files
+# out of default searches so a stray pattern doesn't flood an agent's context. Not a git ignore: these files may be
+# tracked. To search them anyway: `rg --no-ignore-dot PATTERN`, or name the file directly (`rg PATTERN path/to/file`;
+# an explicitly named file is always searched).
+#   experiments/INDEX.tsv + reports: use `tools/exp_info <id>` (one row / one section) instead of grepping the table.
+
+# run artifacts, logs, caches (mostly git-ignored already; listed for nested repos and untracked copies)
+runs/
+**/runs/
+logs/
+*.log
+*.jsonl
+**/.cards/
+**/__pycache__/
+**/.venv*/
+node_modules/
+wt-*/
+
+# big tables and snapshots
+experiments/INDEX.tsv
+experiments/QUEUE.json
+experiments/QUEUE.archive.json
+experiments/QUEUE.snapshot.json
+experiments/handoff/**/QUEUE.snapshot.json
+experiments/REFACTOR_*.json
+experiments/analysis/meta_review_*/usage_audit.json
+tools/ladder/games.jsonl
+
+# old data copied from the project's shared folder (its scripts and notes stay searchable)
+experiments/shared-files/**/*.json
+experiments/shared-files/**/*.tsv
+experiments/shared-files/**/*.txt
+experiments/shared-files/**/*.gz
+!experiments/shared-files/*.tsv
+experiments/notes/rules-testing/**/*.json
+experiments/notes/rules-testing/**/*.gz
+experiments/notes/rules-testing/**/*.txt
+
+# bundles and binary build output
+*.bundle
+*.dylib
+*.so
+*.npy
+*.npz
+*.pt
+*.dzgw
+*.orgw
+*.tgz
+
+# the engine's recorded evidence and set tables (about 8,500 files)
+gorge-organic/dirac/support/evidence/
+gorge-organic/dirac/support/evidence-keys/
+gorge-organic/dirac/cardset/pools/
+gorge-organic/draft/limited/setdata/**/*.json
+
+# upstream clones (read-only; search them from inside when needed)
+draft-zero/
+manabot/
+mtg-kernel/

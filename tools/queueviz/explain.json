@@ -1,0 +1,359 @@
+{
+ "_about": "Plain-language names, summaries and value notes for the queue visualiser. Written by Claude from each experiment's INDEX row and report (2026-12-14). Keyed by experiment number; 'jobs' overrides one job's line and 'stages' covers generic steps. 'value' is a judgement, not a measurement: high = can change the crowned bot or a standing decision soon; medium = makes later experiments cheaper or more trustworthy; low = housekeeping or a diagnostic. 'blockers' says why an unfinished experiment in INDEX.tsv is not in the queue: category (running-outside, needs-code, waiting, date, paid-compute, needs-design, write-up, no-compute) and a plain reason; 'code' names linked code work.",
+ "experiments": {
+  "127": {
+   "name": "Shorter imagined games",
+   "what": "Tested whether the search's imagined games can stop sooner to save time without playing worse.",
+   "value": "medium",
+   "why": "Cheaper search means more games per hour for every later test.",
+   "result_plain": "No: stopping sooner played worse; today's length stays."
+  },
+  "128": {
+   "name": "A small fast network for the search's imagined games",
+   "what": "Trains a small, fast copy of a6 to play the imagined games inside the search, then checks it is at least 2.5x faster, agrees with a6 most of the time, and doesn't weaken the bot.",
+   "value": "medium",
+   "why": "If it works, every search-based match and test gets several times cheaper, so more experiments fit in a day.",
+   "expected": "About 3x faster and 88% agreement; roughly even strength at equal time."
+  },
+  "133": {
+   "name": "Round robin that crowned a6",
+   "what": "a6, a5 and a variant played each other with search on 1,000 deals each.",
+   "value": "high",
+   "why": "Decided a6's crown on 14 Dec (its search setting was changed by 158 on 15 Dec).",
+   "result_plain": "a6 beat a5 (51.9%) and was crowned."
+  },
+  "134": {
+   "name": "Bundle of small improvements on a6",
+   "what": "Combines the best new opening-hand model (from 144) and a fix to how the search deals the opponent's hidden cards, then plays the bundle against a6 over 2,000 paired games (half on the Mac, half on Kaggle).",
+   "value": "high",
+   "why": "The most likely next crowned bot: several +1% ideas tested together in one big match instead of one slow match each.",
+   "expected": "Bundle wins about 51.2% against a6."
+  },
+  "144": {
+   "name": "Using the decklist when deciding to mulligan",
+   "what": "Trains opening-hand models that know what else the deck could have dealt, and compares them on 5,000 games to see whether knowing the deck helps keep-or-mulligan choices.",
+   "value": "high",
+   "why": "Feeds 134: its best opening model goes into the bundle.",
+   "expected": "The deck-aware model wins about 51.8% of games against a6 without search."
+  },
+  "146": {
+   "name": "Check no hidden cards leak into the model's inputs",
+   "what": "Swaps the opponent's hidden cards and checks the model's inputs never change.",
+   "value": "medium",
+   "why": "Guards every result against cheating by accident.",
+   "result_plain": "Passed."
+  },
+  "152": {
+   "name": "Run matches in one long-lived Go process",
+   "what": "Times a new match runner that keeps one Go process alive instead of starting Python for every match, to cut memory and start-up time.",
+   "value": "medium",
+   "why": "Less memory per match lets more matches run on the Mac at once.",
+   "expected": "At least 25% less memory, no slower."
+  },
+  "158": {
+   "name": "Let the search overrule a6's near-certain moves",
+   "what": "In one game, the search saw that a6's attack was a mistake but couldn't overrule a6's 99% confidence. Two fixes are tested on 1,000 paired games each on Kaggle: F puts a floor under a6's odds; L trusts the search more.",
+   "value": "high",
+   "why": "Fixes a blunder seen in real play; a win here changes the crowned bot's settings.",
+   "expected": "F wins about 51%, L about 50.5%.",
+   "result_plain": "L (search trusted more, τ 0.0067) won 53.5% ± 1.3 and was crowned on 15 Dec as the new a6 + search setting; F 51.0% ± 1.0, inconclusive."
+  },
+  "159": {
+   "name": "Neural Engine helper for the search",
+   "what": "Tried sending some of the search's network work to the Mac's Neural Engine.",
+   "value": "medium",
+   "why": "Would have made Mac matches faster.",
+   "result_plain": "No: matches ran 21% slower."
+  },
+  "161": {
+   "name": "Re-check a6's crown on the leak-free engine",
+   "what": "Replays the match that crowned a6 (a6 vs a5, same 1,000 deals) on the engine with the hidden-card leak fixed.",
+   "value": "high",
+   "why": "Confirms the crown is real, not an artefact of the leak.",
+   "expected": "a6 still wins about 51.2%."
+  },
+  "162": {
+   "name": "Fixed-anchor ladder for a6",
+   "what": "Plays every earlier crowned bot (a3, a4, a5, a6) against each other raw, with no search, 2,000 held-out pairs per matchup, to check that each crown really beats all the earlier ones (a ladder) rather than going round in circles. Searched anchors were dropped (2026-12-14).",
+   "value": "medium",
+   "why": "Catches a chain of crowns that only beat each other without getting stronger.",
+   "expected": "Each newer crown beats each older one raw; a6 about 58% vs a3."
+  },
+  "163": {
+   "name": "How many free Kaggle sessions run at once",
+   "what": "Pushed extra Kaggle sessions to find the limit.",
+   "value": "low",
+   "why": "Sizes how much Kaggle work can run side by side.",
+   "result_plain": "The limit is 5 CPU sessions."
+  },
+  "135": {
+   "name": "Search-guided self-play training (stopped)",
+   "what": "Trained a6 further two ways on Modal: plain self-play (P) vs self-play where the cheap search plays the uncertain moves (TS). Stopped at the cost cap on 14 Dec before the search arm got going; 173-GT now tests the same idea on Kaggle.",
+   "value": "high",
+   "why": ""
+  },
+  "136": {
+   "name": "Bigger model with fast imagined games",
+   "what": "Grows the model and pairs it with 128's fast network for the search.",
+   "value": "medium",
+   "why": ""
+  },
+  "164": {
+   "name": "Fork training",
+   "what": "Plays one decision both ways in each training game and learns from the difference.",
+   "value": "medium",
+   "why": ""
+  },
+  "165": {
+   "name": "All-seeing coach",
+   "what": "A training-only network that sees both hands grades the model's moves.",
+   "value": "medium",
+   "why": ""
+  },
+  "166": {
+   "name": "Learned referee",
+   "what": "Learns when the search should overrule a6, instead of one hand-set number.",
+   "value": "medium",
+   "why": ""
+  },
+  "167": {
+   "name": "Restart training from hard positions",
+   "what": "Replays the decisions where a6 is most likely to blunder.",
+   "value": "medium",
+   "why": ""
+  },
+  "168": {
+   "name": "Luck-corrected scoring",
+   "what": "Removes card-draw luck from match scores so fewer games are needed.",
+   "value": "high",
+   "why": ""
+  },
+  "169": {
+   "name": "Check the gaussian engine",
+   "what": "Re-check the successor engine's card coverage once it lands.",
+   "value": "low",
+   "why": ""
+  },
+  "170": {
+   "name": "Retrain a6 on the corrected game",
+   "what": "Every a-line model trained before the leak fix and play-surface change; retrain on the corrected game.",
+   "value": "high",
+   "why": ""
+  },
+  "171": {
+   "name": "Queue rewrite that packs jobs",
+   "what": "One scheduler packs jobs by cores and memory, with side slots, Kaggle per session and Modal with a cost cap.",
+   "value": "high",
+   "why": ""
+  },
+  "172": {
+   "name": "Compare scheduler tools",
+   "what": "Compare Slurm, Ray, SkyPilot and others for the queue rewrite.",
+   "value": "low",
+   "why": ""
+  },
+  "297": {
+   "name": "Bundle of search improvements (became a10)"
+  },
+  "305": {
+   "name": "Crown match: the 4M-game network against a8"
+  },
+  "307": {
+   "name": "Learn from only some of the rows"
+  },
+  "308": {
+   "name": "Next week's MH3 + Foundations training run"
+  },
+  "310": {
+   "name": "Speeding up slow MH3 moves"
+  },
+  "311": {
+   "name": "New MH3 bot match"
+  },
+  "313": {
+   "name": "MH3 opening-hand rules"
+  },
+  "319": {
+   "name": "Quicker search check"
+  },
+  "324": {
+   "name": "Score whole attacks and blocks at once"
+  },
+  "325": {
+   "name": "Profile the fastest setup"
+  },
+  "326": {
+   "name": "Queue that runs itself"
+  },
+  "327": {
+   "name": "Teach the network to predict the board"
+  },
+  "329": {
+   "name": "Our bot against rule-based bots"
+  },
+  "330": {
+   "name": "Learn from search like MageZero"
+  },
+  "331": {
+   "name": "Keep self-play threads busy"
+  },
+  "332": {
+   "name": "Fewer tiny GPU jobs in training"
+  },
+  "334": {
+   "name": "Test scaling with 8M games"
+  }
+ },
+ "stages": {
+  "box": "Pack the models, code and decks into a bundle Kaggle can load.",
+  "libs": "Build the game engine for Kaggle's Linux machines.",
+  "libs-up": "Upload the bundle with the built engine to Kaggle.",
+  "collect": "Copy the Kaggle results back next to the Mac's.",
+  "record": "Copy the Kaggle results back and write them into the ladder table.",
+  "smoke": "A two-game trial run to catch set-up errors before the long run.",
+  "probe": "A one-game trial run to catch set-up errors."
+ },
+ "jobs": {
+  "161-main": "a6 vs a5 with search, the same 1,000 deals that crowned a6, on the leak-free engine.",
+  "128-gen": "a6 plays itself without search to make ~1.2M training positions for the small network.",
+  "128-train": "Train the small network on the Mac GPU to copy a6's move choices.",
+  "128-check": "Time the small network against a6 and check how often they pick the same move (pass: 2.5x faster, 85% agreement).",
+  "128-match-a": "a6 + search with the small network playing the imagined games vs a6 + normal search, 200 paired games.",
+  "144-fit": "Fit the three opening-hand models (no deck info, deck facts, deck facts + what else the deck could have dealt).",
+  "144-eval": "Play each opening-hand model on a6 against a6, 5,000 paired games each, same deals.",
+  "134-select": "Pick the bundle's parts from 144's results; skip the match if nothing qualifies.",
+  "134-main2": "Second half of the bundle match on the Mac: paired games 1,000-2,000.",
+  "k134-main1": "First half of the bundle match on Kaggle: paired games 0-1,000, 5 sessions.",
+  "152-go-evaluator-pilot": "Check the Go match runner plays the same moves as the Python one, then time and measure its memory.",
+  "refactor-validation-writeup": "Write the results of 146 and 152 into their reports.",
+  "158-F": "Arm F: floor a6's move odds at 2% so the search can overrule it; 1,000 paired games on Kaggle.",
+  "158-L": "Arm L: trust the search three times more against a6's odds; 1,000 paired games on Kaggle.",
+  "162-g011-smoke": "Two-game trial: a6 vs the old g011 bot.",
+  "162-g011": "a6 vs the old g011 bot at 5,000 sims, 300 paired games.",
+  "162-dz-probe": "One-game trial: a6 vs DraftZero's bot.",
+  "162-dz": "a6 vs DraftZero's bot on the Spellbench deck panel, 64 paired games.",
+  "k162-a3": "a6 vs a3 (both with search), 300 paired games on 5 Kaggle sessions."
+ },
+ "blockers": {
+  "135": {
+   "cat": "stopped",
+   "why": "Stopped 14 Dec 22:58 UTC at the Modal cost cap (nothing runs on Modal now). Its search arm moved to Kaggle as 135-TS-k, then was disabled as superseded by 173-GT.",
+   "code": "organic/cloud/modal_135.py"
+  },
+  "136": {
+   "cat": "waiting",
+   "why": "Gated on 128 passing: needs 128's small fast network first."
+  },
+  "138": {
+   "cat": "needs-code",
+   "why": "Repo tidy-up; code not written. Waits until the queue code freeze lifts.",
+   "code": "Antigravity refactor plan"
+  },
+  "139": {
+   "cat": "needs-code",
+   "why": "Part of Codex's refactor plan; code not written yet.",
+   "code": "REFACTOR_REVIEW_2026-12-14.md"
+  },
+  "140": {
+   "cat": "needs-code",
+   "why": "Part of Codex's refactor plan; code not written yet.",
+   "code": "REFACTOR_REVIEW_2026-12-14.md"
+  },
+  "141": {
+   "cat": "needs-code",
+   "why": "Part of Codex's refactor plan; code not written yet.",
+   "code": "REFACTOR_REVIEW_2026-12-14.md"
+  },
+  "142": {
+   "cat": "needs-code",
+   "why": "Part of Codex's refactor plan; code not written yet.",
+   "code": "REFACTOR_REVIEW_2026-12-14.md"
+  },
+  "147": {
+   "cat": "needs-code",
+   "why": "Engine build manifest; Codex's branch, not merged (queue freeze).",
+   "code": "codex/isolated-experiment-refactors"
+  },
+  "148": {
+   "cat": "needs-code",
+   "why": "Queue integrity; superseded by 171's queue rewrite.",
+   "code": "171 queue rewrite"
+  },
+  "149": {
+   "cat": "needs-code",
+   "why": "Part of Codex's refactor plan; code not written yet.",
+   "code": "REFACTOR_REVIEW_2026-12-14.md"
+  },
+  "150": {
+   "cat": "needs-code",
+   "why": "Part of Codex's refactor plan; code not written yet.",
+   "code": "REFACTOR_REVIEW_2026-12-14.md"
+  },
+  "151": {
+   "cat": "needs-code",
+   "why": "Part of Codex's refactor plan; code not written yet.",
+   "code": "REFACTOR_REVIEW_2026-12-14.md"
+  },
+  "153": {
+   "cat": "needs-code",
+   "why": "Part of Codex's refactor plan; code not written yet.",
+   "code": "REFACTOR_REVIEW_2026-12-14.md"
+  },
+  "154": {
+   "cat": "needs-code",
+   "why": "Part of Codex's refactor plan; code not written yet.",
+   "code": "REFACTOR_REVIEW_2026-12-14.md"
+  },
+  "155": {
+   "cat": "needs-code",
+   "why": "Part of Codex's refactor plan; code not written yet.",
+   "code": "REFACTOR_REVIEW_2026-12-14.md"
+  },
+  "144": {
+   "cat": "write-up",
+   "why": "Part A results are in; the report needs writing. Part B needs engine code (SetOwnLibrary) first."
+  },
+  "164": {
+   "cat": "needs-design",
+   "why": "Registered idea; needs a design and training code before it can be queued."
+  },
+  "165": {
+   "cat": "needs-design",
+   "why": "Registered idea; needs a design and training code before it can be queued."
+  },
+  "166": {
+   "cat": "needs-design",
+   "why": "Registered idea; needs a design and code before it can be queued."
+  },
+  "167": {
+   "cat": "needs-design",
+   "why": "Registered and amended; needs the scoring code and its stage-0 check before it can be queued."
+  },
+  "168": {
+   "cat": "needs-code",
+   "why": "Registered idea; needs the luck-correction scorer written."
+  },
+  "169": {
+   "cat": "date",
+   "why": "Reminder: check the gaussian engine once its FDN milestone lands (due 16 Dec 2026)."
+  },
+  "170": {
+   "cat": "needs-design",
+   "why": "Retraining a6 on the corrected game needs a training plan and compute (likely Kaggle or paid)."
+  },
+  "171": {
+   "cat": "write-up",
+   "why": "Built and live: the new scheduler (queue-v2) has run the queue since 14 Dec 20:55 UTC. The experiment log still says planned; its report needs the write-up.",
+   "code": "organic/expq/"
+  },
+  "172": {
+   "cat": "no-compute",
+   "why": "A reading/comparison task; no compute to schedule."
+  },
+  "177": {
+   "cat": "needs-code",
+   "why": "Registered with the frontier survey (14 Dec); its probe code isn't written yet, so there is nothing to queue.",
+   "code": "177-code (code job, by hand until the queue runs code jobs)"
+  }
+ }
+}

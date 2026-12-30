@@ -1,0 +1,102 @@
+{
+ "_doc": "Exp 357: how much the network's instinct counts in c1's final choice. Both seats are c1; the new one plays with playout_tau 0.0034 instead of 0.0067 (the old seat's is opp_playout_tau, which stays 0.0067), so an option's odds count half as much against its imagined results. Everything else is crown-template.json.",
+ "new": "organic/bots/c1.json",
+ "old": {
+  "fdn": "organic/bots/c1.json",
+  "mh3": "organic/bots/c1.json"
+ },
+ "mode": "search",
+ "sets": {
+  "fdn": {
+   "decks": "sealed",
+   "pairs": 2000,
+   "seed": 35701
+  },
+  "mh3": {
+   "decks": "open",
+   "pairs": 2000,
+   "seed": 35702
+  }
+ },
+ "looks": [
+  [
+   1000,
+   2.797
+  ],
+  [
+   2000,
+   1.977
+  ]
+ ],
+ "rule": "average",
+ "max_loss": 1.5,
+ "max_slower": 1.1,
+ "extra": {
+  "fdn": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "unbiased_deal": true,
+   "opp_unbiased_deal": true,
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true,
+   "playout_tau": 0.0034
+  },
+  "mh3": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true,
+   "playout_tau": 0.0034
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "card": "Cursed Wombat",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "wombat-returns-with-a-creature-with-counters",
+   "cr": [
+    "603.2",
+    "603.10",
+    "122.6"
+   ],
+   "why": "They enter at the same time; right after that event the Watchdog has the granted ability, so it triggers for the counters it entered with: 3 + 1.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Raise the Past"
+     ],
+     "graveyard": [
+      "Faithful Watchdog",
+      "Cursed Wombat"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Raise the Past",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Faithful Watchdog",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 4
+     }
+    },
+    {
+     "card": "p0:Cursed Wombat",
+     "pt": "2/3"
+    }
+   ]
+  },
+  {
+   "name": "creature-with-counters-returns-after-wombat",
+   "cr": [
+    "603.2",
+    "603.10",
+    "122.6"
+   ],
+   "why": "They enter at the same time; right after that event the Watchdog has the granted ability, so it triggers for the counters it entered with: 3 + 1.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Raise the Past"
+     ],
+     "graveyard": [
+      "Cursed Wombat",
+      "Faithful Watchdog"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Raise the Past",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Faithful Watchdog",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 4
+     }
+    },
+    {
+     "card": "p0:Cursed Wombat",
+     "pt": "2/3"
+    }
+   ]
+  },
+  {
+   "name": "cursed-mirror-enters-as-a-creature-with-counters",
+   "cr": [
+    "707.5",
+    "122.6"
+   ],
+   "why": "The Mirror enters as Faithful Watchdog with three +1/+1 counters and has the Wombat's granted ability: a fourth.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Cursed Wombat"
+     ],
+     "hand": [
+      "Cursed Mirror"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Faithful Watchdog"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cursed Mirror",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Faithful Watchdog"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Cursed Mirror",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "wombat-returns-between-two-creatures-with-counters",
+   "cr": [
+    "603.2",
+    "603.6a",
+    "122.6"
+   ],
+   "why": "All three enter at the same time: the creatures with counters have the granted ability and trigger once each.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Raise the Past"
+     ],
+     "graveyard": [
+      "Faithful Watchdog",
+      "Cursed Wombat",
+      "Arcbound Worker"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Raise the Past",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Faithful Watchdog",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 4
+     }
+    },
+    {
+     "card": "p0:Arcbound Worker",
+     "pt": "2/2",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p0:Cursed Wombat",
+     "pt": "2/3"
+    }
+   ]
+  }
+ ]
+}

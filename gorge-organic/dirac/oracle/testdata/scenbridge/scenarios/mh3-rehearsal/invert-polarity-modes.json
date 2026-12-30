@@ -1,0 +1,261 @@
+{
+ "card": "Invert Polarity",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "flip-won-new-targets-for-two-modes",
+   "cr": [
+    "115.7d",
+    "115.7e",
+    "700.2"
+   ],
+   "why": "Won (one search sets the run's coin): each mode of the opponent's Kozilek's Command may get a new target. The two Spawns go to you, and their Bears are exiled in place of yours.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Evolving Wilds",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Invert Polarity"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Balduvian Bears"
+     ],
+     "hand": [
+      "Kozilek's Command"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Evolving Wilds",
+     "ability": "Search"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Kozilek's Command",
+     "mana": "CCCC",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "creates X",
+        "Exile target creature"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Invert Polarity",
+     "mana": "UUR",
+     "targets": [
+      "p1:Kozilek's Command"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0"
+       ]
+      },
+      {
+       "kind": "choose",
+       "pick": [
+        "p1:Balduvian Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Balduvian Bears",
+     "zone": "exile"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Eldrazi Spawn"
+     },
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "name": "flip-won-new-target-for-one-of-two-modes",
+   "cr": [
+    "115.7d",
+    "115.7e",
+    "700.2"
+   ],
+   "why": "Won: only the creature mode gets a new target; the Spawns still go to the opponent.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Evolving Wilds",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Invert Polarity"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Balduvian Bears"
+     ],
+     "hand": [
+      "Kozilek's Command"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Evolving Wilds",
+     "ability": "Search"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Kozilek's Command",
+     "mana": "CCCC",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "creates X",
+        "Exile target creature"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1",
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Invert Polarity",
+     "mana": "UUR",
+     "targets": [
+      "p1:Kozilek's Command"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": []
+      },
+      {
+       "kind": "choose",
+       "pick": [
+        "p1:Balduvian Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Balduvian Bears",
+     "zone": "exile"
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Eldrazi Spawn"
+     },
+     "eq": 2
+    }
+   ]
+  }
+ ]
+}

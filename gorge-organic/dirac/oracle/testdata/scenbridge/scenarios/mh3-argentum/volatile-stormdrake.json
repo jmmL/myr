@@ -1,0 +1,381 @@
+{
+ "card": "Volatile Stormdrake",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "exchange-and-pay-to-keep",
+   "cr": [
+    "701.12b",
+    "122.1"
+   ],
+   "why": "Control is exchanged; four energy, and two of them (Grizzly Bears' mana value) keep the Bears. Two are left.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon"
+     ],
+     "hand": [
+      "Volatile Stormdrake"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Volatile Stormdrake",
+     "mana": "CU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Volatile Stormdrake"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Tap target creature"
+     },
+     "want": true
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Draw a card"
+     },
+     "want": false
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "becomes an artifact creature"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "declining-sacrifices-the-creature",
+   "cr": [
+    "701.12b",
+    "701.21a"
+   ],
+   "why": "Not paid: Grizzly Bears is sacrificed, the exchange stands and the four energy stay.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon"
+     ],
+     "hand": [
+      "Volatile Stormdrake"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Volatile Stormdrake",
+     "mana": "CU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Volatile Stormdrake"
+     },
+     "eq": 1
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Draw a card"
+     },
+     "want": true
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "becomes an artifact creature"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "stormdrake-gone-no-exchange-no-energy",
+   "cr": [
+    "701.12a",
+    "608.2c"
+   ],
+   "why": "Shock kills the Stormdrake with its trigger on the stack: no exchange, no energy, no sacrifice.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon"
+     ],
+     "hand": [
+      "Volatile Stormdrake",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Volatile Stormdrake",
+     "mana": "CU"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Volatile Stormdrake"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Volatile Stormdrake",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Tap target creature"
+     },
+     "want": false
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Draw a card"
+     },
+     "want": false
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "becomes an artifact creature"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "your-abilities-can-not-target-it-your-spells-can",
+   "cr": [
+    "702.11d"
+   ],
+   "why": "Under the opponent's control it has hexproof from your activated abilities (Rod of Ruin), not from your Lightning Bolt.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon",
+      "Rod of Ruin"
+     ],
+     "hand": [
+      "Volatile Stormdrake",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Volatile Stormdrake",
+     "mana": "CU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Rod of Ruin",
+     "ability": "1 damage",
+     "mana": "CCC",
+     "targets": [
+      "p1:Grizzly Bears"
+     ],
+     "observe": {
+      "kind": "target",
+      "has": [
+       "Grizzly Bears"
+      ],
+      "not": [
+       "Volatile Stormdrake"
+      ]
+     }
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Volatile Stormdrake"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Volatile Stormdrake",
+     "zone": "graveyard"
+    },
+    {
+     "graveyard_size": {
+      "p0": 2,
+      "p1": 0
+     }
+    }
+   ]
+  }
+ ]
+}

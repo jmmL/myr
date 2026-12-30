@@ -1,0 +1,197 @@
+{
+ "card": "Signature Slam",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "slam-own-target-gone-other-modified-creature-still-hits-dies",
+   "cr": [
+    "608.2b"
+   ],
+   "why": "Ruling: each modified creature you control still deals damage to the other target.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Ondu Knotmaster",
+      "Essence Reliquary"
+     ],
+     "hand": [
+      "Signature Slam"
+     ],
+     "counters": {
+      "Ondu Knotmaster": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Signature Slam",
+     "mana": "GGG",
+     "targets": [
+      "p0:Grizzly Bears",
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Essence Reliquary",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "hand"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Ondu Knotmaster",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "slam-own-target-gone-other-modified-creature-still-hits-colossus",
+   "cr": [
+    "608.2b"
+   ],
+   "why": "Ruling: each modified creature you control still deals damage to the other target.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Ondu Knotmaster",
+      "Essence Reliquary"
+     ],
+     "hand": [
+      "Signature Slam"
+     ],
+     "counters": {
+      "Ondu Knotmaster": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Colossal Dreadmaw"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Signature Slam",
+     "mana": "GGG",
+     "targets": [
+      "p0:Grizzly Bears",
+      "p1:Colossal Dreadmaw"
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Essence Reliquary",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "hand"
+    },
+    {
+     "card": "p1:Colossal Dreadmaw",
+     "damage": 4
+    },
+    {
+     "card": "p0:Ondu Knotmaster",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "no-modified-creature-no-damage",
+   "cr": [
+    "608.2b"
+   ],
+   "why": "Ruling: each modified creature you control still deals damage to the other target.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Ondu Knotmaster",
+      "Essence Reliquary"
+     ],
+     "hand": [
+      "Signature Slam"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Signature Slam",
+     "mana": "GGG",
+     "targets": [
+      "p0:Grizzly Bears",
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Essence Reliquary",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "damage": 0
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

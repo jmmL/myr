@@ -1,0 +1,73 @@
+{
+ "card": "High Fae Trickster",
+ "family": "conditional-static",
+ "author": "Oracle + CR only",
+ "oracle_sha": "09ab7918326d",
+ "scenarios": [
+  {
+   "name": "permission-ends-when-it-leaves",
+   "cr": [
+    "611.3a"
+   ],
+   "why": "The permission is a static ability: once the Trickster is gone the sorcery is no longer castable at instant speed.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Divination"
+     ],
+     "battlefield": [
+      "High Fae Trickster"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:High Fae Trickster"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCU"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:High Fae Trickster",
+     "zone": "graveyard"
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Divination"
+     },
+     "want": false
+    }
+   ]
+  }
+ ],
+ "source": "gorge-compliance scenarios/oracle/conditional-static/high-fae-trickster.json (exp 284 fix regression; see dirac/docs/scenario-bridge.md)"
+}

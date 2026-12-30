@@ -1,0 +1,380 @@
+{
+ "card": "Aether Revolt",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "energy-gained-counts-not-energy-left",
+   "cr": [
+    "603.2c",
+    "122.1"
+   ],
+   "why": "Galvanic Discharge gives three energy and all three are paid at once: Aether Revolt triggers once, for the three gained. Craw Wurm takes the other three.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt"
+     ],
+     "hand": [
+      "Galvanic Discharge"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Galvanic Discharge",
+     "mana": "R",
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "3"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 17
+     }
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "damage": 3
+    }
+   ]
+  },
+  {
+   "name": "no-revolt-no-bonus",
+   "cr": [
+    "614.1a"
+   ],
+   "why": "Nothing of yours has left the battlefield: Shock deals 2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt"
+     ],
+     "hand": [
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "revolt-adds-two-to-noncombat-damage",
+   "cr": [
+    "614.1a",
+    "700.4"
+   ],
+   "why": "Your Grizzly Bears died this turn: the second Shock deals 2 plus 2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Shock",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Grizzly Bears",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#2",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 16
+     }
+    }
+   ]
+  },
+  {
+   "name": "revolt-adds-two-against-an-opponents-permanent",
+   "cr": [
+    "614.1a"
+   ],
+   "why": "Shock deals 2 plus 2 to the opponent's Hill Giant (3 toughness): it dies.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Shock",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#2",
+     "mana": "R",
+     "targets": [
+      "p1:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "revolt-does-not-add-to-combat-damage",
+   "cr": [
+    "614.1a"
+   ],
+   "why": "Combat damage is not noncombat damage: Hill Giant deals 3.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Hill Giant"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "end-combat"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 17
+     }
+    }
+   ]
+  },
+  {
+   "name": "revolt-does-not-add-to-damage-to-your-own-side",
+   "cr": [
+    "614.1a"
+   ],
+   "why": "Your own Craw Wurm (toughness 4) takes 2 from your Shock and lives.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Grizzly Bears",
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Shock",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#2",
+     "mana": "R",
+     "targets": [
+      "p0:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "two-aether-revolts-add-four",
+   "cr": [
+    "614.1a",
+    "616.1"
+   ],
+   "why": "Each of the two adds 2: 2 plus 4.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Aether Revolt",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Shock",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#2",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 14
+     }
+    }
+   ]
+  }
+ ]
+}

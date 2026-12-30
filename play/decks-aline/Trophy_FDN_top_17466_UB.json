@@ -1,0 +1,83 @@
+{
+  "name": "Trophy_FDN_top_17466_UB",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 68681abd358f4d59b038032f237352e3:0, player win-rate bucket 0.62 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Bake into a Pie",
+      "count": 2
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Drake Hatcher",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Gutless Plunderer",
+      "count": 1
+    },
+    {
+      "name": "Hungry Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Kiora, the Rising Tide",
+      "count": 1
+    },
+    {
+      "name": "Lightshell Duo",
+      "count": 2
+    },
+    {
+      "name": "Nine-Lives Familiar",
+      "count": 1
+    },
+    {
+      "name": "Reassembling Skeleton",
+      "count": 1
+    },
+    {
+      "name": "Refute",
+      "count": 3
+    },
+    {
+      "name": "Skyship Buccaneer",
+      "count": 1
+    },
+    {
+      "name": "Soul-Shackled Zombie",
+      "count": 1
+    },
+    {
+      "name": "Stab",
+      "count": 2
+    },
+    {
+      "name": "Strix Lookout",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+ "card": "Estrid's Invocation",
+ "family": "mh3-round5",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "flute-after-an-invocation-that-stayed-in-exile",
+   "cr": [
+    "303.4g",
+    "614.12"
+   ],
+   "why": "The Invocation comes back as a copy of Pacifism with no creature to enchant, so it stays in exile for good (CR 303.4g). The Disruptor Flute cast afterwards takes its own name choice and enters; the Invocation doesn't move.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Triton Wavebreaker"
+     ],
+     "hand": [
+      "Estrid's Invocation",
+      "Unsummon",
+      "Pacifism",
+      "Disruptor Flute",
+      "Cursed Mirror"
+     ]
+    },
+    "p1": {
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Triton Wavebreaker"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Estrid's Invocation",
+       "zone": "battlefield",
+       "pt": "1/1"
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Triton Wavebreaker"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Pacifism",
+     "mana": "WW",
+     "targets": [
+      "p0:Estrid's Invocation"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Pacifism",
+       "zone": "battlefield"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Pacifism"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Estrid's Invocation",
+       "zone": "exile"
+      },
+      {
+       "card": "p0:Pacifism",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Disruptor Flute",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Estrid's Invocation"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Estrid's Invocation",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Pacifism",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Disruptor Flute",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "mirror-after-an-invocation-that-stayed-in-exile",
+   "cr": [
+    "303.4g",
+    "614.12"
+   ],
+   "why": "The same with Cursed Mirror, whose choice is a copy: the Mirror enters, the Invocation stays in exile.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Triton Wavebreaker"
+     ],
+     "hand": [
+      "Estrid's Invocation",
+      "Unsummon",
+      "Pacifism",
+      "Disruptor Flute",
+      "Cursed Mirror"
+     ]
+    },
+    "p1": {
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Triton Wavebreaker"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Estrid's Invocation",
+       "zone": "battlefield",
+       "pt": "1/1"
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Triton Wavebreaker"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Pacifism",
+     "mana": "WW",
+     "targets": [
+      "p0:Estrid's Invocation"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Pacifism",
+       "zone": "battlefield"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Pacifism"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Estrid's Invocation",
+       "zone": "exile"
+      },
+      {
+       "card": "p0:Pacifism",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cursed Mirror",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Estrid's Invocation",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Pacifism",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Cursed Mirror",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "_doc": "Exp 319 if 297's bundle wins: the same test with the bundle's settings on both bots. Play this one instead of 319-quick-check, not as well.",
+ "new": "old",
+ "change": {
+  "playout_stop_steps": 4,
+  "playout_stop_early_z": 3,
+  "playout_drop_from": 8
+ },
+ "old": {
+  "fdn": "organic/bots/a9.json",
+  "mh3": "organic/bots/mh3-k2.json"
+ },
+ "mode": "search",
+ "sets": {
+  "fdn": {
+   "decks": "open",
+   "pairs": 3000,
+   "seed": 31903
+  },
+  "mh3": {
+   "decks": "open",
+   "pairs": 3000,
+   "seed": 31904
+  }
+ },
+ "looks": [
+  [
+   1500,
+   2.797
+  ],
+  [
+   3000,
+   1.977
+  ]
+ ],
+ "rule": "no_worse",
+ "max_loss_average": 1.0,
+ "max_loss": 1.5,
+ "max_slower": 0.9,
+ "extra": {
+  "fdn": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "unbiased_deal": true,
+   "opp_unbiased_deal": true,
+   "cache_key128": true,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   }
+  },
+  "mh3": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "unbiased_deal": true,
+   "opp_unbiased_deal": true,
+   "cache_key128": true,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   }
+  }
+ }
+}

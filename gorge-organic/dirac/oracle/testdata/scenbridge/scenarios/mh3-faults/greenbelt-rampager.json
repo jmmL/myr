@@ -1,0 +1,85 @@
+{
+ "card": "Greenbelt Rampager",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "cannot-pay-so-it-returns-and-gives-an-energy",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "No energy: nothing is asked, the Rampager returns to hand.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest"
+     ],
+     "hand": [
+      "Greenbelt Rampager"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Greenbelt Rampager",
+     "mana": "G"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Greenbelt Rampager",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "pays-when-it-can",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "\"Pay {E}{E}\" is no choice: with two energy it is paid, with no question, and the Rampager stays.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest"
+     ],
+     "hand": [
+      "Greenbelt Rampager"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Greenbelt Rampager",
+     "mana": "G"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Greenbelt Rampager",
+     "zone": "battlefield",
+     "pt": "3/4"
+    }
+   ]
+  }
+ ]
+}

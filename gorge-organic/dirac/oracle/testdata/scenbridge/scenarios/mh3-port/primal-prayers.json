@@ -1,0 +1,323 @@
+{
+ "card": "Primal Prayers",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "energy-casts-three-drop-at-flash-speed",
+   "cr": [
+    "601.2b",
+    "118.9",
+    "702.8a"
+   ],
+   "why": "With one {E}, a creature of mana value 3 or less can be cast for {E} instead of its mana cost, and then as though it had flash: Grizzly Bears is cast in the opponent's upkeep with no mana.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 1
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    },
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "cast_mode": "alternative"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "no-energy-no-flash",
+   "cr": [
+    "118.9",
+    "307.1"
+   ],
+   "why": "With no {E} the alternative cost can't be paid, so the flash permission never applies: Grizzly Bears is not castable in the opponent's upkeep.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "mana-value-four-not-covered",
+   "cr": [
+    "118.9"
+   ],
+   "why": "Only mana value 3 or less: Serra Angel (5) is not castable for {E} at instant speed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Serra Angel"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 5
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Serra Angel"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "control-with-energy-bears-castable-at-flash-speed",
+   "cr": [
+    "702.8a"
+   ],
+   "why": "Control: with energy the permission applies.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 1
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    },
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "control-no-prayers-bears-not-castable",
+   "cr": [
+    "307.1"
+   ],
+   "why": "Control: without Primal Prayers, Grizzly Bears is not offered in the opponent's upkeep.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 1
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "control-main-phase-no-mana-bears-offered",
+   "cr": [
+    "601.2"
+   ],
+   "why": "Control: is an unpayable Grizzly Bears offered in main phase with no mana and no Prayers?",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Grizzly Bears"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "probe-no-energy-main-phase",
+   "cr": [
+    "118.9",
+    "601.2h"
+   ],
+   "why": "In your own main phase with no energy, Grizzly Bears is not castable through Primal Prayers. The mana step makes the engines list the plays again after the setup.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "hand"
+    }
+   ]
+  }
+ ]
+}

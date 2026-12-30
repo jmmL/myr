@@ -1,0 +1,181 @@
+{
+ "card": "Caldera Pyremaw",
+ "scenarios": [
+  {
+   "name": "power-of-a-blinked-source",
+   "cr": [
+    "608.2h"
+   ],
+   "why": "If Caldera Pyremaw is blinked with its trigger on the stack, the trigger deals damage equal to the power it had as it left, and the returned creature gets no counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Caldera Pyremaw",
+      "Eldrazi Displacer",
+      "Forest",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ],
+     "hand": [
+      "Giant Growth"
+     ],
+     "counters": {
+      "Caldera Pyremaw": {
+       "P1P1": 2
+      }
+     }
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth",
+     "targets": [
+      "p0:Eldrazi Displacer"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ],
+       "seat": 0
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 2
+      },
+      {
+       "trigger_on_stack": "p0:Caldera Pyremaw"
+      },
+      {
+       "card": "p0:Giant Growth",
+       "zone": "stack"
+      },
+      {
+       "card": "p0:Caldera Pyremaw",
+       "pt": "5/5",
+       "counters": {
+        "+1/+1": 2
+       }
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCC"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Eldrazi Displacer",
+     "ability_index": 0,
+     "targets": [
+      "p0:Caldera Pyremaw"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 2
+      },
+      {
+       "trigger_on_stack": "p0:Caldera Pyremaw"
+      },
+      {
+       "card": "p0:Giant Growth",
+       "zone": "stack"
+      },
+      {
+       "card": "p0:Caldera Pyremaw",
+       "zone": "battlefield",
+       "tapped": true,
+       "pt": "3/3",
+       "counters": {
+        "+1/+1": 0
+       }
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "card": "p0:Giant Growth",
+       "zone": "stack"
+      },
+      {
+       "card": "p0:Caldera Pyremaw",
+       "zone": "battlefield",
+       "tapped": true,
+       "pt": "3/3",
+       "counters": {
+        "+1/+1": 0
+       }
+      },
+      {
+       "life": {
+        "p1": 15
+       }
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Eldrazi Displacer",
+       "pt": "6/6"
+      },
+      {
+       "card": "p0:Caldera Pyremaw",
+       "zone": "battlefield",
+       "tapped": true,
+       "pt": "3/3",
+       "counters": {
+        "+1/+1": 0
+       }
+      },
+      {
+       "life": {
+        "p1": 15
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

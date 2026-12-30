@@ -1,0 +1,78 @@
+{
+ "card": "Grenzo's Rebuttal",
+ "scenarios": [
+  {
+   "name": "grenzos-rebuttal-starts-with-its-controller",
+   "cr": [
+    "101.4"
+   ],
+   "why": "'Starting with you': the caster chooses first on another player's turn.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Glorious Anthem",
+      "Bonesplitter",
+      "Forest"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Vedalken Orrery",
+      "Mountain"
+     ],
+     "hand": [
+      "Grenzo's Rebuttal"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "RRRRRR"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Grenzo's Rebuttal"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 1,
+       "pick": [
+        "p0:Bonesplitter"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

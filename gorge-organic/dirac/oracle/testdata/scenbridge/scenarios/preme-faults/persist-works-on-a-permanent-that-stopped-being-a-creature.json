@@ -1,0 +1,119 @@
+{
+ "card": "Glen Elendra Archmage",
+ "scenarios": [
+  {
+   "name": "persist-works-on-a-permanent-that-stopped-being-a-creature",
+   "cr": [
+    "702.79a"
+   ],
+   "why": "Persist triggers when the permanent is put into a graveyard, also if it is no longer a creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Glen Elendra Archmage",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "One with the Stars"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Plains",
+      "Plains"
+     ],
+     "hand": [
+      "Disenchant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCU"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:One with the Stars",
+     "targets": [
+      "p0:Glen Elendra Archmage"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Glen Elendra Archmage",
+       "zone": "battlefield",
+       "types": [
+        "Enchantment"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "CW"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Disenchant",
+     "targets": [
+      "p0:Glen Elendra Archmage"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "expect": [
+      {
+       "card": "p0:Glen Elendra Archmage",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:One with the Stars",
+       "zone": "graveyard"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Glen Elendra Archmage"
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Glen Elendra Archmage",
+       "zone": "battlefield",
+       "types": [
+        "Creature"
+       ],
+       "counters": {
+        "-1/-1": 1
+       },
+       "pt": "1/1"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

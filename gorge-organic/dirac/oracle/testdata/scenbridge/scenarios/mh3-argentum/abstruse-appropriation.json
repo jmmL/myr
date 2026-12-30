@@ -1,0 +1,248 @@
+{
+ "card": "Abstruse Appropriation",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "cast-the-exiled-card-with-colorless-mana",
+   "cr": [
+    "609.4b",
+    "601.3"
+   ],
+   "why": "The exiled Serra Angel ({3}{W}{W}) is cast with five colorless mana and enters under the caster's control.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Abstruse Appropriation",
+      "Swords to Plowshares"
+     ],
+     "battlefield": [
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Serra Angel"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Abstruse Appropriation",
+     "mana": "CCWB",
+     "targets": [
+      "p1:Serra Angel"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Serra Angel",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Serra Angel",
+     "mana": "CCCCC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Serra Angel",
+     "zone": "battlefield"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Serra Angel"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "the-full-cost-must-still-be-paid",
+   "cr": [
+    "601.2h"
+   ],
+   "why": "Four colorless mana do not pay {3}{W}{W}; a fifth does.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Abstruse Appropriation",
+      "Swords to Plowshares"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Serra Angel"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Abstruse Appropriation",
+     "mana": "CCWB",
+     "targets": [
+      "p1:Serra Angel"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Serra Angel",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Serra Angel"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p1:Serra Angel"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "only-the-exiled-card-may-use-colorless-mana",
+   "cr": [
+    "609.4b"
+   ],
+   "why": "Colorless mana still can't pay {W} for Swords to Plowshares from hand.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Abstruse Appropriation",
+      "Swords to Plowshares"
+     ],
+     "battlefield": [
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Serra Angel",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Abstruse Appropriation",
+     "mana": "CCWB",
+     "targets": [
+      "p1:Serra Angel"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Serra Angel",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Swords to Plowshares"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Swords to Plowshares"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "devoid",
+   "cr": [
+    "702.114a"
+   ],
+   "why": "Devoid: the card is colorless in hand.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Abstruse Appropriation",
+      "Swords to Plowshares"
+     ],
+     "battlefield": [
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Serra Angel"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "card": "p0:Abstruse Appropriation",
+     "colours": ""
+    }
+   ]
+  }
+ ]
+}

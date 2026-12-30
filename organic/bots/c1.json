@@ -1,0 +1,91 @@
+{
+ "name": "c1",
+ "_doc": "The champion on Foundations and MH3 from 26 to 30 Dec 2026 (exp 345; c2 beat it in 355), the first bot of the c line: the average of 334's last five saves (7.0 to 8.0 million games; exp 341), opening rules fitted to it for each set, and a10's search bundle on both sets. match_sets.py reads everything here, so a plan doesn't repeat any of it. search_settings: what its search has on top of the base in match_sets.py; written as a match has them (a pair of values or a twin opp_ setting: the same for both seats). raw_settings: the switches it plays with even without search; it was trained with both on (ladder_sets.py reads them; the first entry is c1's). After a change run `match_sets.py resolve --bot organic/bots/c1.json --write`: organic/bots/resolved/c1.json is the whole of what it plays with, and Battlesphere is compared with that. Needs the joined engine (exp 337): organic/liborganic-337.dylib or later.",
+ "net": "organic/bots/345/avg5.orgw",
+ "net_sha256": "52ec412f4921a9653d0af0cf7104be8db658678490e8fe933c9f6bd9bef6cd17",
+ "worlds": {
+  "fdn": 56,
+  "mh3": 64
+ },
+ "rules": {
+  "fdn": {
+   "from": "organic/bots/345/fdn/rules.json"
+  },
+  "mh3": {
+   "from": "organic/bots/345/mh3/rules.json"
+  }
+ },
+ "raw_settings": {
+  "keep_hand": [
+   true,
+   false
+  ],
+  "all_options": true
+ },
+ "search_settings": {
+  "fdn": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "unbiased_deal": true,
+   "opp_unbiased_deal": true,
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true
+  },
+  "mh3": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true
+  }
+ }
+}

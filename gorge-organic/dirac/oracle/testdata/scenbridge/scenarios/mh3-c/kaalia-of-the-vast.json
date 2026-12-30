@@ -1,0 +1,190 @@
+{
+ "card": "Kaalia of the Vast",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "dragon-enters-attacking-the-player",
+   "cr": [
+    "508.4",
+    "603.2"
+   ],
+   "why": "Kaalia attacks the player beside a planeswalker: the Dragon is put onto the battlefield tapped and attacking that player, with no defender to choose.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Kaalia of the Vast"
+     ],
+     "hand": [
+      "Shivan Dragon",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Chandra, Flameshaper"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Kaalia of the Vast"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Shivan Dragon"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Shivan Dragon",
+       "zone": "battlefield",
+       "tapped": true
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 13
+     }
+    }
+   ]
+  },
+  {
+   "name": "declining",
+   "cr": [
+    "603.5"
+   ],
+   "why": "\"You may\": nothing is put onto the battlefield.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Kaalia of the Vast"
+     ],
+     "hand": [
+      "Shivan Dragon"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Kaalia of the Vast"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": []
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Shivan Dragon",
+     "zone": "hand"
+    },
+    {
+     "life": {
+      "p1": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "dragon-was-never-declared-an-attacker",
+   "cr": [
+    "508.4",
+    "508.3a"
+   ],
+   "why": "Official ruling: the creature put onto the battlefield attacking was never declared as an attacker, so 'whenever a Dragon you control attacks' (Utvara Hellkite) doesn't trigger: no Dragon token. It deals its damage: 20 - 2 - 6.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Kaalia of the Vast"
+     ],
+     "hand": [
+      "Utvara Hellkite"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Kaalia of the Vast"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Utvara Hellkite"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Utvara Hellkite",
+     "zone": "battlefield",
+     "tapped": true
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "",
+      "token": true
+     },
+     "eq": 0
+    },
+    {
+     "life": {
+      "p1": 12
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Tries hourly; runs at most once in 7 days, holding the queue while it works. It waits for a gap between jobs; after 14 days
+     without one it stops new jobs starting and waits up to 8 hours for the running ones. On: replace USERNAME, copy to
+     ~/Library/LaunchAgents/, `launchctl load` it. Off: `launchctl unload` it. -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.mtgrl.upgrade</string>
+  <key>ProgramArguments</key><array><string>/bin/bash</string><string>-lc</string>
+    <string>export PATH=/opt/homebrew/bin:$HOME/.local/bin:$PATH; cd /Users/USERNAME/Projects/mtg-rl &amp;&amp; /usr/bin/python3 tools/upgrade/upgrade.py --if-due</string></array>
+  <key>StartInterval</key><integer>3600</integer>
+  <key>StandardOutPath</key><string>/Users/USERNAME/Library/Logs/mtgrl-upgrade.log</string>
+  <key>StandardErrorPath</key><string>/Users/USERNAME/Library/Logs/mtgrl-upgrade.log</string>
+</dict></plist>

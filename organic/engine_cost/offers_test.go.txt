@@ -1,0 +1,245 @@
+package dirac
+
+// What the bots do with their plays (organic/offer_counts.py copies this into an engine as dirac/offercounts_test.go).
+// It replays recorded games. At every priority decision TestOfferCover's check (offercover_test.go) works out the legal
+// plays by tapping mana sources by hand and asking the engine again, so "legal" doesn't rest on the payment planner behind the
+// bot's menu. It does rest on the engine's own timing, target and cost rules, and mana from sacrifices, pain lands, restricted and X
+// sources isn't tried: a play that both menus miss isn't seen. Diagnostic only: nothing here is read by a network.
+//
+// OFFER_GAMES: one JSON a line {"decks": [two files], "seed", "offer": OfferAll seats, "moves"}; OFFER_OUT: rows
+// {card, kind, mode, legal, offered, picked, reversed, resolved, countered} and one with the totals.
+//   legal      plays offered, and those only tapping by hand reaches; counted once a decision, whatever the targets
+//   picked     the bot began it; reversed: the engine took it back unpaid
+//   resolved   it left the stack from the top after both players passed (also when its targets had gone)
+//   countered  it left the stack in any other way; a play with no entry on the stack at the next decision counts as resolved
+
+import (
+	"bufio"
+	"encoding/json"
+	"fmt"
+	"os"
+	"slices"
+	"strconv"
+	"sync"
+	"testing"
+
+	"github.com/adams-shaun/gorge/dirac/cardset"
+	"github.com/adams-shaun/gorge/dirac/cardset/cardsettest"
+)
+
+type offerCount struct {
+	Card, Kind                                                 string
+	Mode                                                       uint8
+	Legal, Offered, Picked, Reversed, Resolved, Countered, Cut int
+	Withheld                                                   string `json:",omitempty"`
+}
+
+type offerOpen struct { // a play on the stack
+	row *offerCount
+	e   stackEntry
+}
+
+func offerSame(a, b *stackEntry) bool {
+	return a.kind == b.kind && a.obj == b.obj && a.card == b.card && a.ab == b.ab && a.ctrl == b.ctrl && a.srcVer == b.srcVer
+}
+
+func offerReplay(set cardset.Set, line []byte, rows map[string]*offerCount) (decisions int, err error) {
+	var g struct {
+		Decks [2]string
+		Seed  uint64
+		Offer uint8
+		Moves []Action
+	}
+	if err := json.Unmarshal(line, &g); err != nil {
+		return 0, err
+	}
+	var decks [2][]cardset.Entry
+	for i, f := range g.Decks {
+		var d struct{ Cards []cardset.Entry }
+		raw, err := os.ReadFile(f)
+		if err == nil {
+			err = json.Unmarshal(raw, &d)
+		}
+		if err != nil {
+			return 0, err
+		}
+		decks[i] = d.Cards
+	}
+	tbl, a, b, err := set.Matchup(decks[0], decks[1])
+	if err != nil {
+		return 0, err
+	}
+	defer ReleaseTable(tbl)
+	cfg := PlayConfig()
+	cfg.AutoTrample, cfg.Mulligans, cfg.OfferAll = true, 2, g.Offer
+	s, all, w, tapped := new(State), new(State), new(State), new(State)
+	s.InitN(tbl, [MaxSeats][]CardID{a, b}, 2, g.Seed, cfg)
+	r := coverRNG(g.Seed)
+	var d Decision
+	var open []offerOpen
+	var pend *offerCount // the play begun, until the next priority decision
+	var pendObj Obj
+	var pendSeat, pendSP uint8
+	var pendOf = s.objs[0].of // its count of casts taken back, before this one
+	var before []stackEntry
+	row := func(cr *coverRow) *offerCount {
+		q := rows[cr.key()]
+		if q == nil {
+			q = &offerCount{Card: cr.name, Kind: fmt.Sprint(uint8(cr.kind)), Mode: cr.mode}
+			rows[cr.key()] = q
+		}
+		return q
+	}
+	n := 0
+	for {
+		s.StepOne(&d) // every decision, also a lone pass the game answers by itself: that is where a withheld play leaves nothing else
+		if d.Kind == DkNone {
+			break
+		}
+		x := d.Options[0]
+		if !s.Elides(&d) {
+			if n >= len(g.Moves) {
+				break
+			}
+			x = g.Moves[n]
+			n++
+		}
+		if !slices.Contains(d.Options[:d.N], x) {
+			return decisions, fmt.Errorf("move %d is not on offer", n-1)
+		}
+		now := append([]stackEntry(nil), s.stack[:s.sp]...)
+		if pend != nil && d.Kind == DkPriority { // not before: a play whose costs are still being chosen can be taken back
+			low := min(int(pendSP), len(now)) // above what was there: an earlier activation of the same source may still wait below
+			i := slices.IndexFunc(now[low:], func(e stackEntry) bool { return e.obj == pendObj && e.ctrl == pendSeat })
+			aborts := s.objs[pendObj].of & (ofAbort1 | ofHeld)
+			switch {
+			case aborts&^pendOf != 0 || i < 0 && aborts != 0:
+				pend.Reversed++
+			case i >= 0:
+				open = append(open, offerOpen{pend, now[low+i]})
+			default:
+				pend.Resolved++
+			}
+			pend = nil
+		}
+		if d.Kind == DkPriority {
+			keep := open[:0]
+			for _, o := range open {
+				in := func(l []stackEntry) int { return slices.IndexFunc(l, func(e stackEntry) bool { return offerSame(&e, &o.e) }) }
+				if in(now) >= 0 {
+					keep = append(keep, o)
+				} else if i := in(before); i < 0 || i == len(before)-1 {
+					o.row.Resolved++
+				} else {
+					o.row.Countered++
+				}
+			}
+			open = keep
+			before = now
+			decisions++
+			cs := &coverStats{rows: map[string]*coverRow{}}
+			all.CopyFrom(s)
+			all.cfg |= cfgNoElide // else a menu with only a pass in it is skipped, and a later one answers the question
+			coverCheck(all, w, tapped, &d, cs, &r, fmt.Sprintf("seed %d move %d", g.Seed, n))
+			for _, cr := range cs.rows {
+				if cr.kind == AkPass {
+					continue
+				}
+				q := row(cr)
+				if cr.offered > 0 {
+					q.Offered++
+				}
+				if cr.offered+cr.withheld > 0 {
+					q.Legal++
+				}
+				if cr.offered == 0 && cr.withheld > 0 && q.Withheld == "" {
+					q.Withheld = cr.exWithheld
+				}
+			}
+			if x.Kind() != AkPass {
+				q := row(cs.row(s, x))
+				q.Picked++
+				if x.Kind() == AkPlayLand {
+					q.Resolved++
+				} else {
+					pendOf = s.objs[Obj(x.Source())].of
+					pend, pendObj, pendSeat, pendSP = q, Obj(x.Source()), d.Player, s.sp
+				}
+			}
+		}
+		if s.Elides(&d) {
+			s.Elide(&d)
+		} else {
+			s.Apply(x)
+		}
+	}
+	for _, o := range open {
+		o.row.Cut++ // the game ended with it on the stack
+	}
+	if pend != nil {
+		pend.Cut++
+	}
+	if d.Kind != DkNone {
+		return decisions, fmt.Errorf("the recorded moves ended before the game did")
+	}
+	return decisions, nil
+}
+
+func TestOfferCounts(t *testing.T) {
+	in := os.Getenv("OFFER_GAMES")
+	if in == "" {
+		t.Skip("OFFER_GAMES is not set")
+	}
+	set := cardsettest.Set(t, "fdnblbmh3")
+	f, err := os.Open(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	var lines [][]byte
+	sc := bufio.NewScanner(f)
+	sc.Buffer(nil, 1<<24)
+	for sc.Scan() {
+		lines = append(lines, append([]byte(nil), sc.Bytes()...))
+	}
+	workers, _ := strconv.Atoi(os.Getenv("OFFER_WORKERS"))
+	workers = max(workers, 1)
+	all := map[string]*offerCount{}
+	total := 0
+	var mu sync.Mutex
+	var wg sync.WaitGroup
+	for wk := range workers {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			rows, n := map[string]*offerCount{}, 0
+			for i := wk; i < len(lines); i += workers {
+				k, err := offerReplay(set, lines[i], rows)
+				if err != nil {
+					t.Errorf("game %d: %v", i, err)
+				}
+				n += k
+			}
+			mu.Lock()
+			defer mu.Unlock()
+			total += n
+			for k, r := range rows {
+				q := all[k]
+				if q == nil {
+					all[k] = r
+					continue
+				}
+				q.Legal, q.Offered, q.Picked, q.Reversed = q.Legal+r.Legal, q.Offered+r.Offered, q.Picked+r.Picked, q.Reversed+r.Reversed
+				q.Resolved, q.Countered, q.Cut = q.Resolved+r.Resolved, q.Countered+r.Countered, q.Cut+r.Cut
+				if q.Withheld == "" {
+					q.Withheld = r.Withheld
+				}
+			}
+		}()
+	}
+	wg.Wait()
+	raw, _ := json.Marshal(map[string]any{"games": len(lines), "decisions": total, "rows": all})
+	if err := os.WriteFile(os.Getenv("OFFER_OUT"), raw, 0o644); err != nil {
+		t.Fatal(err)
+	}
+}

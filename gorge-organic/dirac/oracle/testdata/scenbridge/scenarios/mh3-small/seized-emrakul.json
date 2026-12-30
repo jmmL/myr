@@ -1,0 +1,102 @@
+{
+ "card": "Seized from Slumber",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "tapped-emrakul-gives-no-discount",
+   "cr": [
+    "601.2f",
+    "702.16b"
+   ],
+   "why": "Only the untapped Giant can be targeted, so the spell costs {4}{W}.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Seized from Slumber"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Emrakul, the World Anew",
+      "Hill Giant"
+     ],
+     "tapped": [
+      "Emrakul, the World Anew"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WW",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Seized from Slumber"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Seized from Slumber",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "tapped-giant-gives-the-discount",
+   "cr": [
+    "601.2f",
+    "702.16b"
+   ],
+   "why": "The tapped Giant is a legal target: {1}{W}.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Seized from Slumber"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Emrakul, the World Anew",
+      "Hill Giant"
+     ],
+     "tapped": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WW",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Seized from Slumber"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Seized from Slumber",
+     "zone": "hand"
+    }
+   ]
+  }
+ ]
+}

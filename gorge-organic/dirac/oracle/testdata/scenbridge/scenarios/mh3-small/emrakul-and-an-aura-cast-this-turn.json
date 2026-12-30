@@ -1,0 +1,124 @@
+{
+ "card": "Emrakul, the World Anew",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "estrids-invocation-as-an-aura-beside-emrakul",
+   "cr": [
+    "303.4f",
+    "702.16c"
+   ],
+   "why": "Estrid's Invocation, cast this turn, enters as a copy of Amphibian Downpour: it can't be attached to Emrakul, the World Anew, which has protection from permanents cast this turn (CR 702.16c, 303.4f)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emrakul, the World Anew",
+      "Craw Wurm",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Amphibian Downpour",
+      "Estrid's Invocation"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amphibian Downpour",
+     "mana": "CCU",
+     "targets": [
+      "p0:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "CCU",
+     "targets": []
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Estrid's Invocation",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "estrids-invocation-returned-as-an-aura-may-enchant-emrakul",
+   "cr": [
+    "303.4f",
+    "702.16c"
+   ],
+   "why": "Exiled and returned at its owner's upkeep it was not cast: neither a spell nor a permanent cast this turn, so it may enchant Emrakul (CR 303.4f)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emrakul, the World Anew",
+      "Craw Wurm",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Amphibian Downpour",
+      "Estrid's Invocation"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amphibian Downpour",
+     "mana": "CCU",
+     "targets": [
+      "p0:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "CCU",
+     "targets": []
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Estrid's Invocation",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

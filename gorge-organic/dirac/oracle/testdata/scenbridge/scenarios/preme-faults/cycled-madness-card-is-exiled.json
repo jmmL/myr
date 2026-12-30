@@ -1,0 +1,126 @@
+{
+ "card": "Ichor Slick",
+ "scenarios": [
+  {
+   "name": "cycled-madness-card-is-exiled",
+   "cr": [
+    "702.35a"
+   ],
+   "why": "A cycled card is discarded, so one with madness goes to exile and its madness ability resolves before the draw.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains",
+      "Swamp",
+      "Swamp",
+      "Swamp"
+     ],
+     "hand": [
+      "Ichor Slick"
+     ],
+     "library_top": [
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Highborn Vampire"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CC"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ichor Slick",
+     "ability": "Cycling",
+     "expect": [
+      {
+       "card": "p0:Ichor Slick",
+       "zone": "exile"
+      },
+      {
+       "card": "p0:Swamp#4",
+       "zone": "library"
+      },
+      {
+       "stack_size": 2
+      },
+      {
+       "trigger_on_stack": "p0:Ichor Slick"
+      },
+      {
+       "trigger_on_stack": "p0:Ichor Slick"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ],
+       "seat": 0
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Ichor Slick",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:Swamp#4",
+       "zone": "library"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Ichor Slick"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Swamp#4",
+       "zone": "hand"
+      },
+      {
+       "card": "p1:Highborn Vampire",
+       "zone": "battlefield",
+       "pt": "4/3"
+      }
+     ]
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Swamp#4"
+    }
+   ]
+  }
+ ]
+}

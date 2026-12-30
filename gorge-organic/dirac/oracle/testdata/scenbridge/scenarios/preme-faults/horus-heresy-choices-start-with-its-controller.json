@@ -1,0 +1,114 @@
+{
+ "card": "The Horus Heresy",
+ "scenarios": [
+  {
+   "name": "horus-heresy-choices-start-with-its-controller",
+   "cr": [
+    "101.4"
+   ],
+   "why": "'Starting with you': proliferated to chapter III on the opponent's turn, the Saga's controller still chooses first.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Horus Heresy",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Steady Progress"
+     ],
+     "library": [
+      "Forest",
+      "Island",
+      "Swamp",
+      "Mountain",
+      "Plains",
+      "Shock",
+      "Forest",
+      "Island",
+      "Swamp",
+      "Mountain",
+      "Plains",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant",
+      "Grizzly Bears"
+     ],
+     "library": [
+      "Forest",
+      "Island",
+      "Swamp",
+      "Mountain",
+      "Plains",
+      "Shock",
+      "Forest",
+      "Island",
+      "Swamp",
+      "Mountain",
+      "Plains",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCU"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Steady Progress"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "p0:The Horus Heresy"
+       ]
+      },
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "p1:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "seat": 1,
+       "pick": [
+        "p0:Savannah Lions"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Hill Giant",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:Savannah Lions",
+       "zone": "graveyard"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

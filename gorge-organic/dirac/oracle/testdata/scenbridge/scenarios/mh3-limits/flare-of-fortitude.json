@@ -1,0 +1,156 @@
+{
+ "card": "Flare of Fortitude",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "four-in-a-turn-over-forty-permanents",
+   "cr": [
+    "611.2c"
+   ],
+   "why": "Four Flares in one turn over forty permanents: each has hexproof and indestructible, and no longer the turn after.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Flare of Fortitude",
+      "Flare of Fortitude",
+      "Flare of Fortitude",
+      "Flare of Fortitude"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flare of Fortitude",
+     "mana": "WWCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flare of Fortitude#2",
+     "mana": "WWCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flare of Fortitude#3",
+     "mana": "WWCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flare of Fortitude#4",
+     "mana": "WWCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "expect": [
+      {
+       "card": "p0:Grizzly Bears",
+       "keywords": [
+        "Hexproof",
+        "Indestructible"
+       ]
+      },
+      {
+       "card": "p0:Grizzly Bears#17",
+       "keywords": [
+        "Hexproof",
+        "Indestructible"
+       ]
+      },
+      {
+       "card": "p0:Grizzly Bears#40",
+       "keywords": [
+        "Hexproof",
+        "Indestructible"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "2/2",
+     "no_keywords": [
+      "Hexproof",
+      "Indestructible"
+     ]
+    },
+    {
+     "card": "p0:Grizzly Bears#40",
+     "pt": "2/2",
+     "no_keywords": [
+      "Hexproof",
+      "Indestructible"
+     ]
+    }
+   ]
+  }
+ ]
+}

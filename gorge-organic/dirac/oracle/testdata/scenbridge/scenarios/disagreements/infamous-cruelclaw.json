@@ -1,0 +1,3008 @@
+{
+ "source": "games where dirac and gorge disagreed, 25 December survey",
+ "scenarios": [
+  {
+   "name": "cruelclaw-casts-by-discarding",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "The card Cruelclaw exiled is cast by discarding a card rather than paying its mana cost; no land is there to pay {1}{G}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor"
+     ],
+     "hand": [
+      "Forest"
+     ],
+     "library": [
+      "Grizzly Bears",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Forest"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-discard-beside-the-spells-own",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "The discard replaces the mana cost only: Thrill of Possibility's own additional discard is still paid.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor"
+     ],
+     "hand": [
+      "Forest",
+      "Mountain"
+     ],
+     "library": [
+      "Thrill of Possibility",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Thrill of Possibility"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Mountain"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Thrill of Possibility"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Forest"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Mountain"
+     },
+     "eq": 1
+    },
+    {
+     "hand_size": {
+      "p0": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-discard-beside-a-sacrifice",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Village Rites' own additional sacrifice is paid beside the discard.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Forest"
+     ],
+     "library": [
+      "Village Rites",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Village Rites"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Village Rites"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Forest"
+     },
+     "eq": 1
+    },
+    {
+     "hand_size": {
+      "p0": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-with-no-card-to-discard",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "With an empty hand the cost cannot be paid, so the card stays in exile, whatever mana is available.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Forest",
+      "Forest"
+     ],
+     "hand": [],
+     "library": [
+      "Grizzly Bears",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-discard-beside-forage-with-a-food",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "The discard replaces the mana cost only: Feed the Cycle's own additional cost (forage or {B}) is still paid, here by sacrificing a Food.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Gingerbrute"
+     ],
+     "hand": [
+      "Forest"
+     ],
+     "library": [
+      "Feed the Cycle",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Feed the Cycle"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Forage"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Gingerbrute"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Gingerbrute"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Forest"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Feed the Cycle"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-discard-beside-forage-exiling-three",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "The discard replaces the mana cost only: Feed the Cycle's own additional cost (forage or {B}) is still paid, here by exiling three cards from the graveyard.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor"
+     ],
+     "hand": [
+      "Forest"
+     ],
+     "library": [
+      "Feed the Cycle",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "graveyard": [
+      "Plains",
+      "Mountain",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Feed the Cycle"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Forage"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Exile three cards from your graveyard"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Plains",
+        "p0:Mountain",
+        "p0:Swamp"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Forest"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Feed the Cycle"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile",
+      "name": "Plains"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile",
+      "name": "Mountain"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile",
+      "name": "Swamp"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-discard-beside-the-black-mana",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "The discard replaces the mana cost only: Feed the Cycle's own additional cost (forage or {B}) is still paid, here with {B}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Swamp"
+     ],
+     "hand": [
+      "Forest"
+     ],
+     "library": [
+      "Feed the Cycle",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Feed the Cycle"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay {B}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Swamp for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Forest"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Feed the Cycle"
+     },
+     "eq": 1
+    },
+    {
+     "card": "p0:Swamp",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-discard-beside-the-either-or-sacrifice",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "The discard replaces the mana cost only: Bone Shards' own additional cost is still paid, here by sacrificing a creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Forest"
+     ],
+     "library": [
+      "Bone Shards",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Bone Shards"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Sacrifice"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Forest"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Bone Shards"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-discard-beside-the-either-or-discard",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "The discard replaces the mana cost only: Bone Shards' own additional cost is still paid, here by discarding a second card.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Forest",
+      "Mountain"
+     ],
+     "library": [
+      "Bone Shards",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Bone Shards"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Discard"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Mountain"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Mountain"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Forest"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Bone Shards"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-one-card-cannot-pay-two-discards",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Cruelclaw is the only creature: Bone Shards is paid by sacrificing it, since the hand's one card can't pay both discards.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor"
+     ],
+     "hand": [
+      "Forest"
+     ],
+     "library": [
+      "Bone Shards",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Bone Shards"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Sacrifice"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:The Infamous Cruelclaw"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "The Infamous Cruelclaw"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Forest"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-lightning-axe-with-one-card-pays-the-mana",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "One card in hand pays Cruelclaw's discard, so Lightning Axe's own cost can only be {5}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ],
+     "hand": [
+      "Island"
+     ],
+     "library": [
+      "Lightning Axe",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Lightning Axe"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay {5}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Forest for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Forest for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Forest for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Forest for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Forest for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Island"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Lightning Axe"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-lightning-axe-with-one-card-and-no-mana",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Neither the second discard nor {5} can be paid: the cast is undone, and nothing is discarded.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor"
+     ],
+     "hand": [
+      "Island"
+     ],
+     "library": [
+      "Lightning Axe",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Lightning Axe"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Lightning Axe",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-thrill-with-one-card",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Thrill of Possibility needs a second card to discard: the cast is undone.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor"
+     ],
+     "hand": [
+      "Forest"
+     ],
+     "library": [
+      "Thrill of Possibility",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Thrill of Possibility"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Thrill of Possibility",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Forest",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-hybrid-spell-choosing-the-discard-it-cannot-pay",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Titania's own discard is chosen with one card in hand: both discards can't be paid, so the cast is undone and nothing is discarded.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Forest",
+      "Forest"
+     ],
+     "hand": [
+      "Island"
+     ],
+     "library": [
+      "Titania, Rugged Rumbler",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Titania, Rugged Rumbler"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Discard"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Titania, Rugged Rumbler",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-hybrid-spell-pays-its-two-mana",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "The discard replaces {2}{B/G} only: Titania's own {2} is still paid.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Forest",
+      "Forest"
+     ],
+     "hand": [
+      "Island"
+     ],
+     "library": [
+      "Titania, Rugged Rumbler",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Titania, Rugged Rumbler"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay {2}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Forest for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Forest for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Titania, Rugged Rumbler",
+     "zone": "battlefield"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Island"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-targeted-spell-choosing-the-discard-it-cannot-pay",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Bone Shards' own discard is chosen with one card in hand: the cast is undone before a target is asked.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Island"
+     ],
+     "library": [
+      "Bone Shards",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Bone Shards"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Discard"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Bone Shards",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-untargeted-spell-choosing-the-discard-it-cannot-pay",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Demand Answers' own discard is chosen with one card in hand: the cast is undone and nothing is discarded.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Island"
+     ],
+     "library": [
+      "Demand Answers",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Demand Answers"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Discard"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Demand Answers",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-hybrid-spell-choosing-mana-it-cannot-pay",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Titania's {2} is chosen with no mana source: the cast is undone and nothing is discarded.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor"
+     ],
+     "hand": [
+      "Island",
+      "Forest"
+     ],
+     "library": [
+      "Titania, Rugged Rumbler",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Titania, Rugged Rumbler"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay {2}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Titania, Rugged Rumbler",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-creature-choosing-mana-it-cannot-pay",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Bayou Groff's {3} is chosen with no mana source: the cast is undone and nothing is discarded.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor"
+     ],
+     "hand": [
+      "Island"
+     ],
+     "library": [
+      "Bayou Groff",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Bayou Groff"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay {3}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Bayou Groff",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-untargeted-spell-choosing-the-sacrifice-it-cannot-pay",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Demand Answers' sacrifice is chosen with no artifact: the cast is undone at once.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor"
+     ],
+     "hand": [
+      "Island",
+      "Forest"
+     ],
+     "library": [
+      "Demand Answers",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Demand Answers"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Sacrifice"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Demand Answers",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-hybrid-spell-choosing-mana-it-can-half-pay",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Titania's {2} is chosen with one Forest: the Forest may be tapped, then the cast is undone and nothing is discarded.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Forest"
+     ],
+     "hand": [
+      "Island",
+      "Forest"
+     ],
+     "library": [
+      "Titania, Rugged Rumbler",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Titania, Rugged Rumbler"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay {2}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Forest for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Titania, Rugged Rumbler",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-creature-choosing-mana-beside-artifact-only-mana",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Karn's {C} can't pay for a nonartifact spell: Bayou Groff's {3} can't be paid, the cast is undone and nothing is discarded.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Karn, Legacy Reforged"
+     ],
+     "hand": [
+      "Island"
+     ],
+     "library": [
+      "Forest",
+      "Bayou Groff",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Bayou Groff"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay {3}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Bayou Groff",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-creature-half-paid-beside-artifact-only-mana",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Karn's {C} can't pay for a nonartifact spell: with one Swamp Bayou Groff's {3} can't be paid; the Swamp is tapped, the cast is undone and nothing is discarded.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Karn, Legacy Reforged",
+      "Swamp"
+     ],
+     "hand": [
+      "Island"
+     ],
+     "library": [
+      "Forest",
+      "Bayou Groff",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Bayou Groff"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay {3}"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Swamp for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Bayou Groff",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-taxed-spell-beside-artifact-only-mana",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Karn's {C} can't pay for a nonartifact spell: Thorn of Amethyst's {1} can't be paid; the cast is undone and nothing is discarded.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Karn, Legacy Reforged",
+      "Thorn of Amethyst"
+     ],
+     "hand": [
+      "Island"
+     ],
+     "library": [
+      "Forest",
+      "Divination",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Divination"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Divination",
+     "zone": "exile"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-forage-with-a-tax-it-pays",
+   "cr": [
+    "118.9",
+    "601.2f"
+   ],
+   "why": "Two Thorns of Amethyst ask {2}: it is paid beside the forage and the discard.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Fervor",
+      "Gingerbrute",
+      "Thorn of Amethyst",
+      "Thorn of Amethyst",
+      "Swamp",
+      "Swamp"
+     ],
+     "hand": [
+      "Forest"
+     ],
+     "library": [
+      "Feed the Cycle",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Feed the Cycle"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Forage"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Swamp for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Swamp for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Gingerbrute"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Forest"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Gingerbrute"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-tax-fixed-before-the-discard-would-reduce-it",
+   "cr": [
+    "601.2f",
+    "601.2h"
+   ],
+   "why": "Sphere of Resistance asks {1}. The discarded instant would take {1} off Tolarian Terror, but the total cost is fixed first: the mana is spent.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Sphere of Resistance",
+      "Swamp"
+     ],
+     "hand": [
+      "Shock"
+     ],
+     "library": [
+      "Tolarian Terror",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Tolarian Terror"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Swamp for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Shock"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Tolarian Terror"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Shock"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-two-taxes-fixed-before-the-discard",
+   "cr": [
+    "601.2f",
+    "601.2h"
+   ],
+   "why": "Two Spheres ask {2} and both mana are spent.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Sphere of Resistance",
+      "Sphere of Resistance",
+      "Swamp",
+      "Swamp"
+     ],
+     "hand": [
+      "Shock"
+     ],
+     "library": [
+      "Tolarian Terror",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Tolarian Terror"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Swamp for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Activate Swamp for mana"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Shock"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Tolarian Terror"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Shock"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-tax-already-reduced-away",
+   "cr": [
+    "601.2f",
+    "601.2h"
+   ],
+   "why": "An instant already in the graveyard takes the {1} off: nothing is paid.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Sphere of Resistance",
+      "Swamp"
+     ],
+     "hand": [
+      "Opt"
+     ],
+     "graveyard": [
+      "Shock"
+     ],
+     "library": [
+      "Tolarian Terror",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Tolarian Terror"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Opt"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Tolarian Terror"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Opt"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "cruelclaw-discard-reduces-the-tax-too-late",
+   "cr": [
+    "601.2f",
+    "601.2h"
+   ],
+   "why": "No mana for the {1}: the discarded instant can't pay it, so the cast is undone and the card stays in hand.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "The Infamous Cruelclaw",
+      "Sphere of Resistance"
+     ],
+     "hand": [
+      "Shock"
+     ],
+     "library": [
+      "Tolarian Terror",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:The Infamous Cruelclaw"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "combat-damage"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Tolarian Terror"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Shock"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Tolarian Terror"
+     },
+     "eq": 0
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Shock"
+     },
+     "eq": 0
+    }
+   ]
+  }
+ ],
+ "card": ""
+}

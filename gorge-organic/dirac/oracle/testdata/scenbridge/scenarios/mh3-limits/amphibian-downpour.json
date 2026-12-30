@@ -1,0 +1,115 @@
+{
+ "card": "Amphibian Downpour",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "nine-on-one-creature-that-dies",
+   "cr": [
+    "704.5m"
+   ],
+   "why": "Three stormed Downpours make nine Auras. They lose their creature at once and all go to the graveyard.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Amphibian Downpour",
+      "Amphibian Downpour",
+      "Amphibian Downpour",
+      "Lightning Bolt",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amphibian Downpour",
+     "mana": "UUCC",
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amphibian Downpour#2",
+     "mana": "UUCC",
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amphibian Downpour#3",
+     "mana": "UUCC",
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Amphibian Downpour"
+     },
+     "eq": 0
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Amphibian Downpour"
+     },
+     "eq": 3
+    }
+   ]
+  }
+ ]
+}

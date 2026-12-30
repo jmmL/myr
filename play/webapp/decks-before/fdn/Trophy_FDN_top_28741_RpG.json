@@ -1,0 +1,67 @@
+{
+  "name": "Trophy_FDN_top_28741_RpG",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck f9cbe3adbcb74f0594e51872d3096bee:0, player win-rate bucket 0.60 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Bite Down",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 2
+    },
+    {
+      "name": "Chandra, Flameshaper",
+      "count": 1
+    },
+    {
+      "name": "Courageous Goblin",
+      "count": 2
+    },
+    {
+      "name": "Forest",
+      "count": 7
+    },
+    {
+      "name": "Gorehorn Raider",
+      "count": 2
+    },
+    {
+      "name": "Heartfire Immolator",
+      "count": 1
+    },
+    {
+      "name": "Incinerating Blast",
+      "count": 3
+    },
+    {
+      "name": "Mountain",
+      "count": 11
+    },
+    {
+      "name": "Searslicer Goblin",
+      "count": 2
+    },
+    {
+      "name": "Slumbering Cerberus",
+      "count": 2
+    },
+    {
+      "name": "Sower of Chaos",
+      "count": 3
+    },
+    {
+      "name": "Sure Strike",
+      "count": 1
+    },
+    {
+      "name": "Treetop Snarespinner",
+      "count": 1
+    }
+  ]
+}

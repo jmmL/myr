@@ -1,0 +1,164 @@
+{
+ "card": "Wheel of Potential",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "nobody-exiles-a-hand",
+   "cr": [
+    "608.2d",
+    "107.14"
+   ],
+   "why": "Printed text: 'Each player may exile their hand and draw': both decline, so nobody exiles or draws, and the {E} paid stay paid: 3 + 4 got, 7 paid, and with nothing exiled there is nothing to play.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Wheel of Potential",
+      "Lightning Bolt",
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 4
+      }
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Hill Giant",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wheel of Potential",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "7"
+       ]
+      },
+      {
+       "kind": "modes",
+       "pick": [
+        "Keep your hand"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "modes",
+       "pick": [
+        "Keep your hand"
+       ],
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "hand_size": {
+      "p0": 2,
+      "p1": 2
+     }
+    },
+    {
+     "card": "p0:Lightning Bolt",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "the-active-player-chooses-first",
+   "cr": [
+    "101.4"
+   ],
+   "why": "Cast on the other player's turn (Leyline of Anticipation): the player whose turn it is chooses first, then the caster. 3 paid, so the player who exiles draws 3.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Hill Giant",
+      "Shock"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Leyline of Anticipation"
+     ],
+     "hand": [
+      "Wheel of Potential",
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Wheel of Potential",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "3"
+       ]
+      },
+      {
+       "kind": "modes",
+       "seat": 0,
+       "pick": [
+        "Exile your hand and draw X cards"
+       ]
+      },
+      {
+       "kind": "modes",
+       "seat": 1,
+       "pick": [
+        "Keep your hand"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "hand_size": {
+      "p0": 3,
+      "p1": 1
+     }
+    },
+    {
+     "card": "p0:Shock",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Lightning Bolt",
+     "zone": "hand"
+    }
+   ]
+  }
+ ]
+}

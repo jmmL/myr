@@ -1,0 +1,35 @@
+# TestOfferCover's exceptions: what<TAB>card|kind|mode (card|* and *|kind|mode match any)<TAB>why it is left
+withheld	Luminous Rebuke|2|0	{3} less only if the player first taps their OWN creature for mana and destroys that creature
+fewer	Luminous Rebuke|2|0	the same
+fewer	Nyxborn Hydra|18|0	X one higher by tapping a creature the plan holds back
+withheld	Dire Downdraft|2|0	cheaper at a tapped creature: the player would have to tap their OWN creature for mana and destroy it
+withheld	Deep Analysis|2|2	flashback under Archway of Innovation's improvise: the engine's payment window spends the {U} it still owes
+fewer	Nyxborn Unicorn|18|0	as Nyxborn Hydra: a target only a costlier bestow reaches through a source the plan holds back
+fewer	Nyxborn Hydra|2|0	an X one higher, by sacrificing a Spawn beside Path of Annihilation (1 or 2 in 10,000 games, as the next two)
+fewer	Wrath of the Skies|2|0	as Nyxborn Hydra
+fewer	Trickster's Elk|18|0	bestow under Archway of Innovation, as Nyxborn Unicorn
+withheld	Mudflat Village|3|2	the {B} only by paying {1} into a Three Tree Mascot that is already tapped (one game in 20,000)
+extra	Drowner of Truth|2|2	Six's retrace paid with Phyrexian Tower's sacrifice, a line the sweep does not tap by hand
+extra	Glasswing Grace|2|2	as Drowner of Truth
+fewer	Fledgling Dragon|2|0	under Archway of Innovation: with every land tapped by hand no artifact need be tapped for improvise; the plan improvises one (1 in 1,000 games)
+extra	Arena of Glory|3|1	the sweep floats all mana: with {W}{W} beside {R}{R}{R} the pool pays a generic cost in the order C W U B R G, so {1}{W} spends no exert mana. With lands untapped the exert mana is the only {R}{R} afloat and goes first
+extra	Kozilek, the Broken Reality|13|1	as Drowner of Truth: turned face up for {9} with Phyrexian Tower's sacrifice (1 in 1,000 games)
+extra	Twisted Riddlekeeper|13|1	as Kozilek: turned face up for {8} with six lands and Phyrexian Tower's sacrifice of another face-down creature
+extra	Lethal Throwdown|2|0	the same: with Phyrexian Tower the only black source the one creature is counted for the {B} and for the spell's own sacrifice; the cast is taken back
+fewer	Wumpus Aberration|2|0	its trigger asks for a target only if no {C} was spent; the plan spends Worn Powerstone's {C}{C}, which is the better payment for the caster
+extra	Frogmyr Enforcer|2|4	its {3}{R} face under Archway of Innovation, paid with Phyrexian Tower's sacrifice, a line the sweep does not tap by hand
+extra	Ondu Knotmaster|2|4	Throw a Line's only target is the creature Phyrexian Tower then takes: legal, as targets are chosen before mana is made (CR 601.2c, 601.2g), but the sweep taps first and has no target left
+extra	Disciple of Freyalise|2|2	Six gives it retrace and is then sacrificed to Phyrexian Tower for its mana (CR 601.2a, 601.2g); the sweep sacrifices Six before the cast
+extra	Fell the Profane|2|0	targets the only creature, which Phyrexian Tower takes: a legal cast (CR 601.2c before 601.2g)
+extra	Revitalizing Repast|2|0	the same
+extra	Spymaster's Vault|3|1	the same, for the {B} of its ability (CR 602.2b)
+# with Config.Solver only (each looked at, 28 Dec 2026)
+solver extra	Breathe Your Last|*	a target or the source itself goes to Phyrexian Tower for the mana, after it was chosen (CR 601.2c, 601.2g)
+solver extra	Colossal Dreadmask|*	a target or the source itself goes to Phyrexian Tower for the mana, after it was chosen (CR 601.2c, 601.2g)
+solver extra	Distinguished Conjurer|*	a target or the source itself goes to Phyrexian Tower for the mana, after it was chosen (CR 601.2c, 601.2g)
+solver extra	Dreamdrinker Vampire|*	a target or the source itself goes to Phyrexian Tower for the mana, after it was chosen (CR 601.2c, 601.2g)
+solver extra	Emperor of Bones|*	a target or the source itself goes to Phyrexian Tower for the mana, after it was chosen (CR 601.2c, 601.2g)
+solver extra	Kami of Jealous Thirst|*	a target or the source itself goes to Phyrexian Tower for the mana, after it was chosen (CR 601.2c, 601.2g)
+solver extra	Mind Drill Assailant|*	two filter abilities (Hidden Grotto, Three Tree City) each make one of its hybrid symbols; the sweep taps no such order
+solver extra	Moonrise Cleric|*	two filter abilities (Hidden Grotto, Three Tree City) each make one of its hybrid symbols; the sweep taps no such order
+solver extra	Phyrexian Tower|*	its sacrifice as a play of its own, offered because it makes another play possible

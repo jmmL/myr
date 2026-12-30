@@ -1,0 +1,103 @@
+{
+ "card": "Urza's Incubator",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "incubator-on-unicorn-does-not-help-the-bestowed-aura",
+   "cr": [
+    "702.103b",
+    "601.2f"
+   ],
+   "why": "Bestowed it's an Aura spell, not a creature spell: {3}{W} stays; as a creature it costs {W}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Urza's Incubator",
+      "Nyxborn Unicorn"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Urza's Incubator",
+     "mana": "CCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Unicorn"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nyxborn Unicorn"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nyxborn Unicorn",
+        "label": "estow"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nyxborn Unicorn",
+        "label": "estow"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WW"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Nyxborn Unicorn",
+      "label": "estow"
+     },
+     "want": true
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

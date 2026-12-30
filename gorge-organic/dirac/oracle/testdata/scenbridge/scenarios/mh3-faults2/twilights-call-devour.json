@@ -1,0 +1,112 @@
+{
+ "card": "Twilight's Call",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "devour-takes-a-creature-already-there",
+   "cr": [
+    "614.12"
+   ],
+   "why": "CR 614.13a: Devour can't take Bears, entering beside Mycoloth; Giant may be taken",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "hand": [
+      "Twilight's Call"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Mycoloth"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Mycoloth",
+     "pt": "6/6"
+    }
+   ]
+  },
+  {
+   "name": "devoured-creature-is-not-returned-by-the-same-sweep",
+   "cr": [
+    "614.12"
+   ],
+   "why": "CR 608.2c: what Twilight's Call returns is fixed as it starts, so the Giant Mycoloth devours stays in the graveyard",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "hand": [
+      "Twilight's Call"
+     ],
+     "graveyard": [
+      "Mycoloth"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Mycoloth",
+     "pt": "6/6"
+    }
+   ]
+  }
+ ]
+}

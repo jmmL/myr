@@ -1,0 +1,24 @@
+{
+ "_doc": "Never counted: four pairs of open decks with other deals, to see that the Mac's build of solver-check-c1's engine plays.",
+ "new": "organic/bots/c1w-solver.json",
+ "old": {
+  "fdn": "organic/bots/c1w.json",
+  "mh3": "organic/bots/c1w.json"
+ },
+ "mode": "search",
+ "sets": {
+  "fdn": {
+   "decks": "open",
+   "pairs": 4,
+   "seed": 937401
+  }
+ },
+ "looks": [
+  [
+   4,
+   1.96
+  ]
+ ],
+ "rule": null,
+ "deciding": false
+}

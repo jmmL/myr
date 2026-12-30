@@ -1,0 +1,91 @@
+{
+ "card": "Cyclops Superconductor",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "dies-with-deathtouch",
+   "cr": [
+    "702.2e",
+    "603.12"
+   ],
+   "why": "Died with deathtouch: the 3 damage it deals (prowess) when I pay kills a 6/4.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Basilisk Collar"
+     ],
+     "hand": [
+      "Cyclops Superconductor",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cyclops Superconductor",
+     "mana": "CUR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Basilisk Collar",
+     "mana": "CC",
+     "targets": [
+      "p0:Cyclops Superconductor"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Cyclops Superconductor"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Cyclops Superconductor",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "card": "Canopy Gargantuan",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "blinked-in-response",
+   "cr": [
+    "400.7"
+   ],
+   "why": "The returned Gargantuan is another creature for the waiting trigger.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Canopy Gargantuan",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Ephemerate"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ephemerate",
+     "mana": "W",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Canopy Gargantuan"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "8/8"
+    },
+    {
+     "card": "p0:Canopy Gargantuan",
+     "counters": {
+      "P1P1": 7
+     }
+    }
+   ]
+  }
+ ]
+}

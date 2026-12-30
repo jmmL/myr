@@ -1,0 +1,111 @@
+{
+ "card": "Nulldrifter",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "glimpsed-evoked",
+   "cr": [
+    "702.74a",
+    "118.9"
+   ],
+   "why": "Evoke works in any zone from which the card may be cast.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Nulldrifter",
+      "Forest",
+      "Island"
+     ],
+     "graveyard": []
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nulldrifter",
+     "mana": "UCC",
+     "cast_mode": "evoked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nulldrifter",
+     "zone": "graveyard"
+    },
+    {
+     "hand_size": {
+      "p0": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "glimpsed-evoke-is-offered",
+   "cr": [
+    "702.74a",
+    "118.9"
+   ],
+   "why": "{2}{U} is only enough for evoke.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Nulldrifter",
+      "Forest",
+      "Island"
+     ],
+     "graveyard": []
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nulldrifter"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ],
+ "covers": {}
+}

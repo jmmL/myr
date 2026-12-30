@@ -1,0 +1,780 @@
+{
+ "card": "Electroduplicate",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "copy-of-the-copy-is-sacrificed-too",
+   "cr": [
+    "707.2",
+    "707.3"
+   ],
+   "why": "Self-Reflection copies Electroduplicate's token: haste and \"at the beginning of the end step, sacrifice this token\" are among its copiable values, so both tokens go.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Savannah Lions"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Electroduplicate",
+      "Self-Reflection"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Electroduplicate",
+     "mana": "RCC",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Savannah Lions"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Self-Reflection",
+     "mana": "UUCCCC",
+     "targets": [
+      "p0:token:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Savannah Lions"
+       },
+       "eq": 3
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Savannah Lions"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "the-copy-of-the-copy-attacks-at-once",
+   "cr": [
+    "302.6",
+    "702.10b",
+    "707.9a"
+   ],
+   "why": "Self-Reflection's copy of Electroduplicate's token has haste too, so both attack the turn they are made (2 damage each), and both are sacrificed at the end step.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Savannah Lions"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Electroduplicate",
+      "Self-Reflection"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Electroduplicate",
+     "mana": "RCC",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Savannah Lions"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Self-Reflection",
+     "mana": "UUCCCC",
+     "targets": [
+      "p0:token:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Savannah Lions"
+       },
+       "eq": 3
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:token:Savannah Lions#1",
+      "p0:token:Savannah Lions#2"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0",
+     "expect": [
+      {
+       "life": {
+        "p1": 16
+       }
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Savannah Lions"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "copy-of-the-printed-creature-stays",
+   "cr": [
+    "707.2"
+   ],
+   "why": "Self-Reflection copies the card, not the token: only Electroduplicate's token is sacrificed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Savannah Lions"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Electroduplicate",
+      "Self-Reflection"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Self-Reflection",
+     "mana": "UUCCCC",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Electroduplicate",
+     "mana": "RCC",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Savannah Lions"
+       },
+       "eq": 3
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Savannah Lions"
+     },
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "name": "copied-while-its-trigger-waits",
+   "cr": [
+    "603.2",
+    "707.2"
+   ],
+   "why": "The token is copied during the end step, with its own trigger on the stack: the copy missed the beginning of this end step and goes at the next one.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Savannah Lions",
+      "High Fae Trickster"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Electroduplicate",
+      "Self-Reflection"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Electroduplicate",
+     "mana": "RCC",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Self-Reflection",
+     "mana": "UUCCCC",
+     "targets": [
+      "p0:token:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Savannah Lions"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Savannah Lions"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p1"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Savannah Lions"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "a-token-without-abilities-stays",
+   "cr": [
+    "613.1f",
+    "707.2"
+   ],
+   "why": "Imprisoned in the Moon takes all abilities from the token, the sacrifice among them.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Savannah Lions"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Electroduplicate",
+      "Imprisoned in the Moon"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Electroduplicate",
+     "mana": "RCC",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Imprisoned in the Moon",
+     "mana": "UCC",
+     "targets": [
+      "p0:token:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0",
+     "expect": [
+      {
+       "stack_size": 0
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Savannah Lions"
+     },
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "name": "the-new-controller-sacrifices-it",
+   "cr": [
+    "603.3a",
+    "701.21a"
+   ],
+   "why": "The opponent took the token this turn: the trigger is theirs and they sacrifice it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Savannah Lions"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Electroduplicate"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "High Fae Trickster"
+     ],
+     "hand": [
+      "Involuntary Employment"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Electroduplicate",
+     "mana": "RCC",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Involuntary Employment",
+     "mana": "RCCC",
+     "targets": [
+      "p0:token:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 1,
+        "zone": "battlefield",
+        "name": "Savannah Lions"
+       },
+       "eq": 1
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Savannah Lions"
+     },
+     "eq": 0
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Savannah Lions"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "taken-with-the-trigger-waiting",
+   "cr": [
+    "603.3a",
+    "701.21a"
+   ],
+   "why": "The opponent takes the token with its trigger on the stack: the trigger's controller can't sacrifice it. It comes back at the cleanup step and is sacrificed at the next end step.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Savannah Lions"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Electroduplicate"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "High Fae Trickster"
+     ],
+     "hand": [
+      "Involuntary Employment"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Electroduplicate",
+     "mana": "RCC",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Involuntary Employment",
+     "mana": "RCCC",
+     "targets": [
+      "p0:token:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 1,
+        "zone": "battlefield",
+        "name": "Savannah Lions"
+       },
+       "eq": 1
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Savannah Lions"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p1"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Savannah Lions"
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ]
+}

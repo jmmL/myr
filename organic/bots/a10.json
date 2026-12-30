@@ -1,0 +1,41 @@
+{
+ "name": "a10",
+ "_doc": "The Foundations champion from 24 to 26 Dec 2026 (exp 297): a9's network, opening rules and 56 imagined games, with 297's search settings (search_settings, which match_sets.py reads). It has none for MH3. Needs an engine with 297's patches.",
+ "net": "organic/runs/joint-anchors/a9.orgw",
+ "worlds": 56,
+ "rules": {
+  "fdn": {
+   "open_rule": "organic/runs/305-crown-206/final/open_rule_23bb195e9fd2.json",
+   "bottom_rule": "organic/runs/200-mulligan/bottom_fit/bottom_rule.json"
+  }
+ },
+ "search_settings": {
+  "fdn": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "unbiased_deal": true,
+   "opp_unbiased_deal": true,
+   "cache_key128": true
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "card": "Realm Seekers",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "realm-seekers-from-hand",
+   "cr": [
+    "614.12"
+   ],
+   "why": "CR 614.12: Realm Seekers put onto the battlefield from a hand is still counted there",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Realm Seekers",
+      "Forest"
+     ],
+     "battlefield": [
+      "Elvish Piper"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Elvish Piper",
+     "mana": "G"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Realm Seekers"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Realm Seekers",
+     "pt": "3/3"
+    }
+   ]
+  },
+  {
+   "name": "realm-seekers-alone",
+   "cr": [
+    "614.12"
+   ],
+   "why": "CR 614.12: Realm Seekers put onto the battlefield from a hand is still counted there",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Realm Seekers"
+     ],
+     "battlefield": [
+      "Elvish Piper"
+     ]
+    },
+    "p1": {
+     "hand": []
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Elvish Piper",
+     "mana": "G"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Realm Seekers"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Realm Seekers",
+     "pt": "1/1"
+    }
+   ]
+  }
+ ]
+}

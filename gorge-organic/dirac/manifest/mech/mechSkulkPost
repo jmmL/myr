@@ -1,0 +1,6 @@
+family: mech
+name: mechSkulkPost
+value: 66
+state: slotbit 16/16
+status: active
+doc: slots marked skulk while their permanent had lost all abilities (CR 613.7)

@@ -1,0 +1,392 @@
+{
+ "card": "Spymaster's Vault",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "no-swamp-enters-tapped",
+   "cr": [
+    "614.1c"
+   ],
+   "why": "Without a Swamp it enters tapped.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Spymaster's Vault"
+     ],
+     "battlefield": [
+      "Mountain"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Spymaster's Vault"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Spymaster's Vault",
+     "zone": "battlefield",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "swamp-enters-untapped",
+   "cr": [
+    "614.1c"
+   ],
+   "why": "With a Swamp it enters untapped.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Spymaster's Vault"
+     ],
+     "battlefield": [
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Spymaster's Vault"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Spymaster's Vault",
+     "zone": "battlefield",
+     "tapped": false
+    }
+   ]
+  },
+  {
+   "name": "one-death-connive-one",
+   "cr": [
+    "701.50a",
+    "701.50d"
+   ],
+   "why": "Lightning Bolt kills the opponent's Hill Giant: connive 1. Island is drawn, Giant Growth discarded, one +1/+1 counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Spymaster's Vault",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Lightning Bolt",
+      "Giant Growth",
+      "Forest"
+     ],
+     "library_top": [
+      "Island",
+      "Plains",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Spymaster's Vault",
+     "ability": "connives",
+     "mana": "B",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Giant Growth"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Plains",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Giant Growth",
+     "zone": "graveyard"
+    },
+    {
+     "hand_size": {
+      "p0": 2
+     }
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "counters": {
+      "P1P1": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "deaths-on-both-sides-connive-two",
+   "cr": [
+    "701.50d"
+   ],
+   "why": "One creature of each player died: connive 2. Giant Growth and Forest are discarded, and only the nonland card gives a counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Spymaster's Vault",
+      "Grizzly Bears",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Lightning Bolt",
+      "Shock",
+      "Giant Growth",
+      "Forest"
+     ],
+     "library_top": [
+      "Island",
+      "Plains",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Spymaster's Vault",
+     "ability": "connives",
+     "mana": "B",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Giant Growth",
+        "p0:Forest"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Island",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Plains",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Swamp",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Giant Growth",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Forest",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "counters": {
+      "P1P1": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "no-death-connive-zero",
+   "cr": [
+    "701.50e"
+   ],
+   "why": "No creature died: nothing is drawn or discarded and no counter is put.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Spymaster's Vault",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Giant Growth",
+      "Forest"
+     ],
+     "library_top": [
+      "Island",
+      "Plains",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Spymaster's Vault",
+     "ability": "connives",
+     "mana": "B",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Island",
+     "zone": "library"
+    },
+    {
+     "hand_size": {
+      "p0": 2
+     }
+    },
+    {
+     "graveyard_size": {
+      "p0": 0
+     }
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "counters": {
+      "P1P1": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "only-your-own-creatures-are-targets",
+   "cr": [
+    "115.1"
+   ],
+   "why": "Hill Giant is the opponent's and is no target.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Spymaster's Vault",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Giant Growth",
+      "Forest"
+     ],
+     "library_top": [
+      "Island",
+      "Plains",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Spymaster's Vault",
+     "ability": "connives",
+     "mana": "B",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "observe": {
+      "kind": "target",
+      "has": [
+       "Grizzly Bears"
+      ],
+      "not": [
+       "Hill Giant"
+      ]
+     }
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

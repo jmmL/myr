@@ -1,0 +1,77 @@
+{
+ "card": "Whims of the Fates",
+ "scenarios": [
+  {
+   "name": "whims-of-the-fates-starts-with-its-controller",
+   "cr": [
+    "101.4"
+   ],
+   "why": "'Starting with you': the caster separates first on another player's turn.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest",
+      "Mountain"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Vedalken Orrery",
+      "Island"
+     ],
+     "hand": [
+      "Whims of the Fates"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "RRRRRR"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Whims of the Fates"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 1,
+       "pick": [
+        "p1:Island"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

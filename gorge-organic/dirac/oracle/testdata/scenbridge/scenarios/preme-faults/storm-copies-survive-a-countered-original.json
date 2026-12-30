@@ -1,0 +1,78 @@
+{
+ "card": "Weather the Storm",
+ "scenarios": [
+  {
+   "name": "storm-copies-survive-a-countered-original",
+   "cr": [
+    "702.40a",
+    "113.7a"
+   ],
+   "why": "Countering a storm spell leaves its storm trigger, which still makes the copies.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Savannah Lions",
+      "Weather the Storm"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Cancel"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Savannah Lions"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Weather the Storm"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "UUU"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Cancel",
+     "targets": [
+      "p0:Weather the Storm"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "life": {
+        "p0": 23
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "card": "Amphibian Downpour",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "downpour-on-two-colour-creature-breathe-gains-1",
+   "cr": [
+    "613.1e",
+    "608.2h"
+   ],
+   "why": "Faithful Watchdog frogged is only blue: gain 1, not 2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Amphibian Downpour",
+      "Breathe Your Last"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Faithful Watchdog"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amphibian Downpour",
+     "mana": "UUU",
+     "targets": [
+      "p1:Faithful Watchdog"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p1:Faithful Watchdog"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21
+     }
+    },
+    {
+     "card": "p1:Faithful Watchdog",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "downpour-on-devoid-creature-breathe-gains-1",
+   "cr": [
+    "613.1e",
+    "608.2h"
+   ],
+   "why": "Frogged Chrysalis is blue as it last existed: gain 1.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Amphibian Downpour",
+      "Breathe Your Last"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Writhing Chrysalis"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amphibian Downpour",
+     "mana": "UUU",
+     "targets": [
+      "p1:Writhing Chrysalis"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p1:Writhing Chrysalis"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21
+     }
+    },
+    {
+     "card": "p1:Writhing Chrysalis",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

@@ -1,0 +1,443 @@
+{
+ "card": "Flare of Duplication",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "copy-of-one-target-line-keeps-one",
+   "cr": [
+    "115.7f",
+    "707.10"
+   ],
+   "why": "One target, two counters: the copy has one target too, so naming a second is not asked.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Ondu Knotmaster",
+      "Flare of Duplication"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ondu Knotmaster",
+     "mana": "WB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "adventure_alt"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flare of Duplication",
+     "mana": "RRR",
+     "targets": [
+      "p0:Ondu Knotmaster"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Savannah Lions"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    },
+    {
+     "card": "p0:Savannah Lions",
+     "pt": "4/3"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "pt": "3/3"
+    }
+   ]
+  },
+  {
+   "name": "copy-of-one-target-line-kept",
+   "cr": [
+    "707.10c"
+   ],
+   "why": "The one target kept: four counters.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Ondu Knotmaster",
+      "Flare of Duplication"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ondu Knotmaster",
+     "mana": "WB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "adventure_alt"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flare of Duplication",
+     "mana": "RRR",
+     "targets": [
+      "p0:Ondu Knotmaster"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "6/6"
+    }
+   ]
+  },
+  {
+   "name": "copy-of-two-target-line-keeps-two",
+   "cr": [
+    "115.7f",
+    "707.10"
+   ],
+   "why": "Two targets with one counter each; both changed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Ondu Knotmaster",
+      "Flare of Duplication"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ondu Knotmaster",
+     "mana": "WB",
+     "targets": [
+      "p0:Grizzly Bears",
+      "p0:Savannah Lions"
+     ],
+     "cast_mode": "adventure_alt"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flare of Duplication",
+     "mana": "RRR",
+     "targets": [
+      "p0:Ondu Knotmaster"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Hill Giant",
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "3/3"
+    },
+    {
+     "card": "p0:Savannah Lions",
+     "pt": "3/2"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "pt": "4/4"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "pt": "7/5"
+    }
+   ]
+  },
+  {
+   "name": "copy-of-two-target-line-one-changed",
+   "cr": [
+    "115.7d",
+    "707.10c"
+   ],
+   "why": "One kept, one changed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Ondu Knotmaster",
+      "Flare of Duplication"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ondu Knotmaster",
+     "mana": "WB",
+     "targets": [
+      "p0:Grizzly Bears",
+      "p0:Savannah Lions"
+     ],
+     "cast_mode": "adventure_alt"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flare of Duplication",
+     "mana": "RRR",
+     "targets": [
+      "p0:Ondu Knotmaster"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears",
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    },
+    {
+     "card": "p0:Savannah Lions",
+     "pt": "3/2"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "pt": "3/3"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "pt": "7/5"
+    }
+   ]
+  },
+  {
+   "name": "copy-of-no-target-spell-asks-nothing",
+   "cr": [
+    "115.7d",
+    "707.10"
+   ],
+   "why": "Cast with no target: the copy has none either.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Blessings of Nature",
+      "Flare of Duplication"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Blessings of Nature",
+     "mana": "GGGGG"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flare of Duplication",
+     "mana": "RRR",
+     "targets": [
+      "p0:Blessings of Nature"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "2/2"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "pt": "3/3"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "pt": "6/4"
+    }
+   ]
+  },
+  {
+   "name": "copy-keeps-a-target-that-left",
+   "cr": [
+    "115.7d",
+    "707.10c"
+   ],
+   "why": "A Bolt kills the Giant the Line aims at beside my Bears. The copy still counts it: it keeps both, or changes them one for one.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Ondu Knotmaster",
+      "Flare of Duplication",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ondu Knotmaster",
+     "mana": "WB",
+     "targets": [
+      "p0:Grizzly Bears",
+      "p1:Hill Giant"
+     ],
+     "cast_mode": "adventure_alt"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Hill Giant"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Flare of Duplication",
+     "mana": "RRR",
+     "targets": [
+      "p0:Ondu Knotmaster"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Hill Giant",
+        "p0:Savannah Lions"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "3/3"
+    }
+   ]
+  }
+ ]
+}

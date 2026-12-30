@@ -1,0 +1,163 @@
+{
+ "card": "Tamiyo, Inquisitive Student",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "a-token-copy-of-tamiyo-does-not-come-back",
+   "cr": [
+    "111.7",
+    "111.8",
+    "707.8a"
+   ],
+   "why": "The token copy is a double-faced token, but a token that left the battlefield can't come back. The legend rule keeps the token.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Tamiyo, Inquisitive Student",
+      "Island"
+     ],
+     "hand": [
+      "Cackling Counterpart",
+      "Ancestral Recall"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cackling Counterpart",
+     "mana": "UUU",
+     "targets": [
+      "p0:Tamiyo, Inquisitive Student"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:token:Tamiyo, Inquisitive Student"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ancestral Recall",
+     "mana": "U",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Tamiyo, Seasoned Scholar"
+     },
+     "eq": 0
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Tamiyo, Inquisitive Student"
+     },
+     "eq": 0
+    },
+    {
+     "card": "p0:Tamiyo, Inquisitive Student",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "a-clone-of-tamiyo-stays-in-exile",
+   "cr": [
+    "712.11a",
+    "707.2"
+   ],
+   "why": "Ruling: a single-faced card that is a copy can't enter transformed: Clone remains in exile. The real Tamiyo's controller drew nothing.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Clone",
+      "Ancestral Recall"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Tamiyo, Inquisitive Student"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Clone",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Tamiyo, Inquisitive Student"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ancestral Recall",
+     "mana": "U",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Clone",
+     "zone": "exile"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Tamiyo, Seasoned Scholar"
+     },
+     "eq": 0
+    },
+    {
+     "card": "p1:Tamiyo, Inquisitive Student",
+     "pt": "0/3",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

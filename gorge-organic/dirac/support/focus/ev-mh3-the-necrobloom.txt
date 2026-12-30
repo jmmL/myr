@@ -1,0 +1,3 @@
+# ev-mh3-the-necrobloom: The Necrobloom alone, 150 pairs
+# replay: kfuzz -synth std-mh3 -focus dirac/support/focus/ev-mh3-the-necrobloom.txt -seed 1 -first-pair 0 -pairs 150 -surface autopay|full -mulligans 0|1
+The Necrobloom

@@ -1,0 +1,20 @@
+# ev-mh3-a: the eighteen MH3 booster cards of thread A (groups 2 and 7 and Omo)
+# replay: kfuzz -synth std-mh3 -focus dirac/support/focus/ev-mh3-a.txt -seed 1 -first-pair 0 -pairs 300 -surface autopay|full -mulligans 0|1
+Aether Revolt
+Ajani, Nacatl Pariah
+Devourer of Destiny
+Disa the Restless
+Flare of Fortitude
+Grist, Voracious Larva
+Laelia, the Blade Reforged
+Nadu, Winged Wisdom
+Omo, Queen of Vesuva
+Orim's Chant
+Powerbalance
+Primal Prayers
+Ral, Monsoon Mage
+Ripples of Undeath
+Satya, Aetherflux Genius
+Spymaster's Vault
+Ugin's Binding
+Winter Moon

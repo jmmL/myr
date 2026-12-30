@@ -1,0 +1,229 @@
+{
+ "card": "Homunculus Horde",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "a-hasty-copy-copies-itself",
+   "cr": [
+    "707.2",
+    "707.3"
+   ],
+   "why": "Electroduplicate's Horde token makes a copy of itself, which is sacrificed at the end step as well. The card's own copy stays.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Homunculus Horde"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Electroduplicate",
+      "Quick Study"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Electroduplicate",
+     "mana": "RCC",
+     "targets": [
+      "p0:Homunculus Horde"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Quick Study",
+     "mana": "UCC"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Homunculus Horde"
+       },
+       "eq": 4
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Homunculus Horde"
+     },
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "name": "a-dead-hasty-copy-is-copied-as-it-was",
+   "cr": [
+    "608.2h",
+    "707.2"
+   ],
+   "why": "The hasty token dies with its trigger on the stack: the copy uses its last known information, the sacrifice included.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Homunculus Horde"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Electroduplicate",
+      "Quick Study"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "High Fae Trickster"
+     ],
+     "hand": [
+      "Burst Lightning",
+      "Burst Lightning"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Electroduplicate",
+     "mana": "RCC",
+     "targets": [
+      "p0:Homunculus Horde"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Burst Lightning",
+     "mana": "R",
+     "targets": [
+      "p0:Homunculus Horde"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Homunculus Horde"
+       },
+       "eq": 1
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Quick Study",
+     "mana": "UCC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Burst Lightning#2",
+     "mana": "R",
+     "targets": [
+      "p0:token:Homunculus Horde"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Homunculus Horde"
+       },
+       "eq": 1
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Homunculus Horde"
+     },
+     "eq": 0
+    }
+   ]
+  }
+ ]
+}

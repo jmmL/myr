@@ -1,0 +1,46 @@
+{
+ "card": "Baithook Angler",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "disturb-still-casts-the-back-face",
+   "cr": [
+    "702.146a",
+    "712.8a"
+   ],
+   "why": "Casting it with disturb from the graveyard puts Hook-Haunt Drifter onto the battlefield.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Baithook Angler"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Baithook Angler",
+     "mana": "UUUUU",
+     "cast_mode": "disturb"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Hook-Haunt Drifter"
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "card": "Unstable Amulet",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "amulet-exiled-unicorn-may-be-bestowed",
+   "cr": [
+    "702.103a",
+    "118.9"
+   ],
+   "why": "Same through the Amulet's permission.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Unstable Amulet",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Grizzly Bears"
+     ],
+     "library_top": [
+      "Nyxborn Unicorn"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": ""
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Unstable Amulet"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Unicorn",
+     "mana": "WCCC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

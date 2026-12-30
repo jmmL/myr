@@ -1,0 +1,120 @@
+{
+ "card": "Sorcerous Spyglass",
+ "family": "fdn-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "beside-authority-of-the-consuls",
+   "cr": [
+    "614.12",
+    "614.1c"
+   ],
+   "why": "Spyglass is cast while the other is on the battlefield; it enters and the game goes on.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains"
+     ],
+     "hand": [
+      "Sorcerous Spyglass"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Authority of the Consuls",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Sorcerous Spyglass",
+     "mana": "WW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        ""
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        ""
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Sorcerous Spyglass",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "beside-giada-font-of-hope",
+   "cr": [
+    "614.12",
+    "614.1c"
+   ],
+   "why": "Spyglass is cast while the other is on the battlefield; it enters and the game goes on.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains"
+     ],
+     "hand": [
+      "Sorcerous Spyglass"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Giada, Font of Hope",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Sorcerous Spyglass",
+     "mana": "WW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        ""
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        ""
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Sorcerous Spyglass",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

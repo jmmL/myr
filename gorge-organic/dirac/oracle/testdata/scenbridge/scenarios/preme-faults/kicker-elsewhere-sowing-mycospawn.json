@@ -1,0 +1,95 @@
+{
+ "card": "Sowing Mycospawn",
+ "scenarios": [
+  {
+   "name": "kicked-from-the-library-top",
+   "cr": [
+    "118.8",
+    "702.33a"
+   ],
+   "why": "Eladamri lets its controller cast creature spells from the top of the library.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Eladamri, Korvecdal"
+     ],
+     "library_top": [
+      "Sowing Mycospawn"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCGC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Sowing Mycospawn"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Sowing Mycospawn",
+        "label": "Cast Sowing Mycospawn (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Sowing Mycospawn",
+        "label": "Cast Sowing Mycospawn (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Sowing Mycospawn",
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Sowing Mycospawn",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Island",
+     "zone": "exile"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+# the spared-artifact improvise pool (CR 702.126a): carriers with coloured pips
+# beside artifacts worth more tapped for their mana, a cost reduction and a tax
+# (dirac/oracle/improvise_spare_test.go)
+Kappa Cannoneer
+Reverse Engineer
+Sweatworks Brawler
+Bastion Inventor
+Worn Powerstone
+Sol Ring
+Mind Stone
+Seat of the Synod
+Great Furnace
+Darksteel Citadel
+Sapphire Medallion
+Thorn of Amethyst
+Ornithopter
+Memnite
+Island
+Mountain
+Sphere of Resistance
+Inspiring Statuary
+Ponder
+Lightning Bolt
+Counterspell

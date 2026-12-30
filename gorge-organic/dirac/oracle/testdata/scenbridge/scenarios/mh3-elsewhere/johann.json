@@ -1,0 +1,47 @@
+{
+ "card": "Johann, Apprentice Sorcerer",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "johann-flare-free",
+   "cr": [
+    "118.9",
+    "601.2b"
+   ],
+   "why": "sacrifice from the library top, once",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Johann, Apprentice Sorcerer",
+      "Grizzly Bears"
+     ],
+     "library_top": [
+      "Flare of Cultivation",
+      "Lava Spike"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Flare of Cultivation"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ],
+ "covers": {}
+}

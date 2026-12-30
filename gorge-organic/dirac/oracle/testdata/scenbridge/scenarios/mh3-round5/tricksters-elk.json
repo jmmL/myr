@@ -1,0 +1,855 @@
+{
+ "card": "Trickster's Elk",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "after-a-steal-with-haste",
+   "cr": [
+    "613.1f",
+    "613.7"
+   ],
+   "why": "The loss of all abilities is newer than the haste, so the creature has no haste. ",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Infernal Captor",
+      "Trickster's Elk",
+      "Frogify",
+      "Expedite",
+      "Involuntary Employment"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Depth Defiler"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Infernal Captor",
+     "mana": "RRRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Depth Defiler"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trickster's Elk",
+     "mana": "GG",
+     "targets": [
+      "p1:Depth Defiler"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Depth Defiler",
+     "pt": "3/3",
+     "keywords": []
+    }
+   ]
+  },
+  {
+   "name": "before-a-steal-with-haste",
+   "cr": [
+    "613.1f",
+    "613.7"
+   ],
+   "why": "The haste is newer than the loss of all abilities, so the creature has it. ",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Infernal Captor",
+      "Trickster's Elk",
+      "Frogify",
+      "Expedite",
+      "Involuntary Employment"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Depth Defiler"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trickster's Elk",
+     "mana": "GG",
+     "targets": [
+      "p1:Depth Defiler"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Infernal Captor",
+     "mana": "RRRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Depth Defiler"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Depth Defiler",
+     "pt": "3/3",
+     "keywords": [
+      "Haste"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "after-a-steal-with-haste-of-a-frog",
+   "cr": [
+    "613.1f",
+    "613.7"
+   ],
+   "why": "The loss of all abilities is newer than the haste, so the creature has no haste. Frogify is the oldest effect of the three.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Infernal Captor",
+      "Trickster's Elk",
+      "Frogify",
+      "Expedite",
+      "Involuntary Employment"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Depth Defiler"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogify",
+     "mana": "UU",
+     "targets": [
+      "p1:Depth Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Infernal Captor",
+     "mana": "RRRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Depth Defiler"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trickster's Elk",
+     "mana": "GG",
+     "targets": [
+      "p1:Depth Defiler"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Depth Defiler",
+     "pt": "3/3",
+     "keywords": []
+    }
+   ]
+  },
+  {
+   "name": "between-frogify-and-a-steal-with-haste",
+   "cr": [
+    "613.1f",
+    "613.7"
+   ],
+   "why": "The haste is newer than the loss of all abilities, so the creature has it. ",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Infernal Captor",
+      "Trickster's Elk",
+      "Frogify",
+      "Expedite",
+      "Involuntary Employment"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Depth Defiler"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogify",
+     "mana": "UU",
+     "targets": [
+      "p1:Depth Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trickster's Elk",
+     "mana": "GG",
+     "targets": [
+      "p1:Depth Defiler"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Infernal Captor",
+     "mana": "RRRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Depth Defiler"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Depth Defiler",
+     "pt": "3/3",
+     "keywords": [
+      "Haste"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "between-two-steals-with-haste-of-a-frog",
+   "cr": [
+    "613.1f",
+    "613.7"
+   ],
+   "why": "Only the first of the two hastes is older than the loss.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Infernal Captor",
+      "Trickster's Elk",
+      "Frogify",
+      "Expedite",
+      "Involuntary Employment"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Depth Defiler"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogify",
+     "mana": "UU",
+     "targets": [
+      "p1:Depth Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Infernal Captor",
+     "mana": "RRRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Depth Defiler"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trickster's Elk",
+     "mana": "GG",
+     "targets": [
+      "p1:Depth Defiler"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Involuntary Employment",
+     "mana": "RRRR",
+     "targets": [
+      "p1:Depth Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Depth Defiler",
+     "pt": "3/3",
+     "keywords": [
+      "Haste"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "after-two-steals-with-haste-of-a-frog",
+   "cr": [
+    "613.1f",
+    "613.7"
+   ],
+   "why": "The loss of all abilities is newer than the haste, so the creature has no haste. ",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Infernal Captor",
+      "Trickster's Elk",
+      "Frogify",
+      "Expedite",
+      "Involuntary Employment"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Depth Defiler"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogify",
+     "mana": "UU",
+     "targets": [
+      "p1:Depth Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Infernal Captor",
+     "mana": "RRRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Depth Defiler"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Involuntary Employment",
+     "mana": "RRRR",
+     "targets": [
+      "p1:Depth Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trickster's Elk",
+     "mana": "GG",
+     "targets": [
+      "p1:Depth Defiler"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Depth Defiler",
+     "pt": "3/3",
+     "keywords": []
+    }
+   ]
+  },
+  {
+   "name": "between-a-steal-and-expedite-on-a-frog",
+   "cr": [
+    "613.1f",
+    "613.7"
+   ],
+   "why": "The haste is newer than the loss of all abilities, so the creature has it. ",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Infernal Captor",
+      "Trickster's Elk",
+      "Frogify",
+      "Expedite",
+      "Involuntary Employment"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Depth Defiler"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogify",
+     "mana": "UU",
+     "targets": [
+      "p1:Depth Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Infernal Captor",
+     "mana": "RRRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Depth Defiler"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trickster's Elk",
+     "mana": "GG",
+     "targets": [
+      "p1:Depth Defiler"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expedite",
+     "mana": "R",
+     "targets": [
+      "p1:Depth Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Depth Defiler",
+     "pt": "3/3",
+     "keywords": [
+      "Haste"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "after-a-steal-and-expedite-on-a-frog",
+   "cr": [
+    "613.1f",
+    "613.7"
+   ],
+   "why": "The loss of all abilities is newer than the haste, so the creature has no haste. ",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Infernal Captor",
+      "Trickster's Elk",
+      "Frogify",
+      "Expedite",
+      "Involuntary Employment"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Depth Defiler"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogify",
+     "mana": "UU",
+     "targets": [
+      "p1:Depth Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Infernal Captor",
+     "mana": "RRRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Depth Defiler"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expedite",
+     "mana": "R",
+     "targets": [
+      "p1:Depth Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trickster's Elk",
+     "mana": "GG",
+     "targets": [
+      "p1:Depth Defiler"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Depth Defiler",
+     "pt": "3/3",
+     "keywords": []
+    }
+   ]
+  },
+  {
+   "name": "between-expedite-and-a-steal-of-a-frog",
+   "cr": [
+    "613.1f",
+    "613.7"
+   ],
+   "why": "The haste is newer than the loss of all abilities, so the creature has it. ",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Infernal Captor",
+      "Trickster's Elk",
+      "Frogify",
+      "Expedite",
+      "Involuntary Employment"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Depth Defiler"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogify",
+     "mana": "UU",
+     "targets": [
+      "p1:Depth Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expedite",
+     "mana": "R",
+     "targets": [
+      "p1:Depth Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trickster's Elk",
+     "mana": "GG",
+     "targets": [
+      "p1:Depth Defiler"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Infernal Captor",
+     "mana": "RRRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Depth Defiler"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Depth Defiler",
+     "pt": "3/3",
+     "keywords": [
+      "Haste"
+     ]
+    }
+   ]
+  }
+ ]
+}

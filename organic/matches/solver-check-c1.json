@@ -1,0 +1,30 @@
+{
+ "_doc": "Safety check of c1 with the payment solver on against off, with c1's own network: 373 again, which played 355's start network. Is anything broken in searched play? How to read it: the experiment's report. It cannot show that the two are equal.",
+ "new": "organic/bots/c1w-solver.json",
+ "old": {
+  "fdn": "organic/bots/c1w.json",
+  "mh3": "organic/bots/c1w.json"
+ },
+ "mode": "search",
+ "sets": {
+  "fdn": {
+   "decks": "sealed",
+   "pairs": 300,
+   "seed": 37401
+  },
+  "mh3": {
+   "decks": "open",
+   "pairs": 300,
+   "seed": 37402
+  }
+ },
+ "looks": [
+  [
+   300,
+   1.96
+  ]
+ ],
+ "rule": "average",
+ "max_loss": 1.5,
+ "max_slower": 1.1
+}

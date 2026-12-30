@@ -1,0 +1,55 @@
+package dirac
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"testing"
+
+	"github.com/adams-shaun/gorge/dirac/cardset"
+	"github.com/adams-shaun/gorge/dirac/kop"
+)
+
+// TestEngineCostForced: a lone attacker is declared on a board where the change can matter (n exalted counters) and on
+// the same board without any. From two counters on, the new rule makes more triggers, so more time there is the rule
+// itself. Writes {case: [ns, allocations, triggers]}; ns is the fastest of five runs.
+func TestEngineCostForced(t *testing.T) {
+	out := os.Getenv("ENGINE_COST_FORCED")
+	if out == "" {
+		t.Skip("ENGINE_COST_FORCED is not set")
+	}
+	res := map[string][3]float64{}
+	for _, n := range []int{0, 1, 2, 3} {
+		sc, id := newSetScenTweak(t, "fdnblbmh3", []cardset.Entry{
+			{Name: "Emissary of Soulfire", Count: 2}, {Name: "Savannah Lions", Count: 4}, {Name: "Plains", Count: 8}}, nil)
+		lion := sc.perm(id["Savannah Lions"], 0)
+		for range 5 {
+			sc.perm(id["Plains"], 0)
+		}
+		p := &sc.s.perms[sc.slot(lion)]
+		if n > 0 {
+			p.addCtrN(sc.s, int(kop.CtrExalted), n)
+		}
+		p.flags |= pfAttacking
+		p.atk = TCode(PlayerTarget1)
+		sc.s.nAttackers = 1
+		best := [3]float64{1e18}
+		for range 5 {
+			r := testing.Benchmark(func(b *testing.B) {
+				b.ReportAllocs()
+				for range b.N {
+					sc.s.npend = 0
+					sc.s.fireAttacksGen(sc.k)
+				}
+			})
+			if ns := float64(r.T.Nanoseconds()) / float64(r.N); ns < best[0] {
+				best = [3]float64{ns, float64(r.AllocsPerOp()), float64(sc.s.npend)}
+			}
+		}
+		res[fmt.Sprintf("counters=%d", n)] = best
+	}
+	raw, _ := json.Marshal(res)
+	if err := os.WriteFile(out, raw, 0o644); err != nil {
+		t.Fatal(err)
+	}
+}

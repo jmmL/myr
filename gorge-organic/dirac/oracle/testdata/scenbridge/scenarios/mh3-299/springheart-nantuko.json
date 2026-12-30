@@ -1,0 +1,66 @@
+{
+ "source": "exp 299: MH3 mismatches between dirac and gorge (see dirac/docs/scenario-bridge.md)",
+ "scenarios": [
+  {
+   "name": "enchanted-creature-sacrificed-for-the-payment",
+   "cr": [
+    "608.2h"
+   ],
+   "why": "The enchanted creature is sacrificed for mana while its landfall payment is made: the token copies it as it last existed on the battlefield.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wild Cantor"
+     ],
+     "hand": [
+      "Springheart Nantuko",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Springheart Nantuko",
+     "targets": [
+      "p0:Wild Cantor"
+     ],
+     "mana": "GG",
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Forest"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 1 G"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Wild Cantor",
+      "token": true
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ],
+ "card": ""
+}

@@ -1,0 +1,79 @@
+{
+  "name": "Trophy_FDN_top_02796_UB",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck fe1b03f8a97e440b9f02df8e99508940:0, player win-rate bucket 0.62 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Aetherize",
+      "count": 1
+    },
+    {
+      "name": "Bigfin Bouncer",
+      "count": 4
+    },
+    {
+      "name": "Consuming Aberration",
+      "count": 1
+    },
+    {
+      "name": "Curator of Destinies",
+      "count": 2
+    },
+    {
+      "name": "Dismal Backwater",
+      "count": 1
+    },
+    {
+      "name": "Elementalist Adept",
+      "count": 2
+    },
+    {
+      "name": "Hero's Downfall",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 9
+    },
+    {
+      "name": "Macabre Waltz",
+      "count": 1
+    },
+    {
+      "name": "Refute",
+      "count": 2
+    },
+    {
+      "name": "Run Away Together",
+      "count": 1
+    },
+    {
+      "name": "Stab",
+      "count": 3
+    },
+    {
+      "name": "Strix Lookout",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 1
+    },
+    {
+      "name": "Uncharted Voyage",
+      "count": 2
+    },
+    {
+      "name": "Vampire Gourmand",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ]
+}

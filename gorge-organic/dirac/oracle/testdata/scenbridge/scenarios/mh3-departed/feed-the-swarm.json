@@ -1,0 +1,123 @@
+{
+ "card": "Feed the Swarm",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "feed-on-copy-loses-copied-mv",
+   "cr": [
+    "608.2h",
+    "707.2"
+   ],
+   "why": "Opponent's Copycrook copying Craw Wurm has mana value 6: lose 6.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Feed the Swarm"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Copycrook"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Feed the Swarm",
+     "mana": "BB",
+     "targets": [
+      "p1:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Copycrook",
+     "zone": "graveyard"
+    },
+    {
+     "life": {
+      "p0": 14
+     }
+    }
+   ]
+  },
+  {
+   "name": "feed-on-plain-creature",
+   "cr": [
+    "608.2h"
+   ],
+   "why": "Hill Giant: 4.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Feed the Swarm"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Feed the Swarm",
+     "mana": "BB",
+     "targets": [
+      "p1:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 16
+     }
+    }
+   ]
+  }
+ ]
+}

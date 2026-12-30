@@ -1,0 +1,5 @@
+# Cards dirac must not lower until gorge plays them correctly. One row per card:
+# card <TAB> gorge bug <TAB> the scenario that shows it (dirac/oracle/testdata/scenbridge/scenarios).
+# Found 21 Dec 2026 by the MH3 port scenarios. None lowers today. TestGorgeGateCardsNotLowered fails
+# once kgen lowers one: fix gorge first, make the named scenario pass (the scenario bridge
+# reports it "pass": go run ./dirac/oracle/cmd/scenbridge -suite), then delete the row in the same change.

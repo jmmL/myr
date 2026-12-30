@@ -1,0 +1,501 @@
+{
+ "card": "",
+ "family": "botmenu",
+ "author": "botmenu",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "voidpouncer-kicked",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "Kicked Voidpouncer costs {3}{R}{C}: Nightshade Dryad taps for {R}, then Phyrexian Tower takes it for {B}{B}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Snow-Covered Wastes",
+      "Phyrexian Tower",
+      "Plains",
+      "Nightshade Dryad"
+     ],
+     "hand": [
+      "Voidpouncer"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Snow-Covered Wastes",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "arbiter-beside-the-tower",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "Arbiter of Woe with improvise: one creature is its own sacrifice, the Tower takes the other for {B}{B}, the artifacts pay the {4}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Island",
+      "Phyrexian Tower",
+      "Savannah Lions",
+      "Nyxborn Unicorn",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic",
+      "Tormod's Crypt",
+      "Jayemdae Tome"
+     ],
+     "hand": [
+      "Arbiter of Woe"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Archway of Innovation",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "kami-sacrificed-for-its-own-ability",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "Kami of Jealous Thirst's {4}{B}: Phyrexian Tower takes the Kami itself for {B}{B} (CR 113.7a: the ability doesn't need its source).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Forest",
+      "Swamp",
+      "Swamp",
+      "Kami of Jealous Thirst"
+     ],
+     "hand": [
+      "Craw Wurm"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Phyrexian Tower",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "hydra-bestowed-with-a-petal",
+   "cr": [
+    "303.4a",
+    "601.2g",
+    "702.103b"
+   ],
+   "why": "Nyxborn Hydra bestowed on Blood Pet, the only creature, with X = 0: {G} from the Forest, {G} from Lotus Petal, the Pet left alone.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest",
+      "Lotus Petal",
+      "Blood Pet"
+     ],
+     "hand": [
+      "Nyxborn Hydra"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nyxborn Hydra",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "vault-on-the-creature-that-pays",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "Spymaster's Vault, {B}, {T}: the only {B} is Phyrexian Tower's for the only creature, which is the Vault's target: legal, and does nothing (CR 608.2b).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Spymaster's Vault",
+      "Phyrexian Tower",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Craw Wurm"
+     ]
+    },
+    "p1": {
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Spymaster's Vault",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "arbiter-with-one-creature",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "The only creature is Arbiter of Woe's own sacrifice, so the Tower can't take it for {B}{B} (CR 601.2h).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Swamp",
+      "Swamp",
+      "Snow-Covered Wastes",
+      "Snow-Covered Wastes",
+      "Phyrexian Tower",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Arbiter of Woe"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Swamp",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "vampire-that-would-adapt",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "Dreamdrinker Vampire's adapt, {1}{B}, paid by Phyrexian Tower taking the Vampire: legal, and nothing is left to put a counter on.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Dreamdrinker Vampire"
+     ],
+     "hand": [
+      "Craw Wurm"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Phyrexian Tower",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "bolt-suspended-with-a-petal",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "Rift Bolt suspended for {R} from Lotus Petal: a special action, nothing goes on the stack (CR 702.62a).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Lotus Petal"
+     ],
+     "hand": [
+      "Rift Bolt"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Lotus Petal",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "chalice-kicked-with-petals",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "Everflowing Chalice kicked once for {2} from two Lotus Petals.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Lotus Petal",
+      "Lotus Petal"
+     ],
+     "hand": [
+      "Everflowing Chalice"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Lotus Petal",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "nullkite-emerged-from-the-towers-creature",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "Emerge from the only other creature leaves the Tower nothing to take: {5}{R}{R} after the Lions, 6 from the lands and the Tower's {C} (CR 601.2h).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Herigast, Erupting Nullkite"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Phyrexian Tower",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "pteramander-priced-before-the-tower-takes-the-artifact",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "Adapt costs {1} less for Molten Gatekeeper, and still does once Phyrexian Tower sacrifices it: the price is fixed before mana is made (CR 601.2f, 602.2b).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Swamp",
+      "Swamp",
+      "Swamp",
+      "Swamp",
+      "Molten Gatekeeper",
+      "Etherium Pteramander"
+     ],
+     "hand": []
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Phyrexian Tower",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "stomp-paid-by-the-creature-that-deals-it",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "Stump Stomp paid with Blood Pet, which was to deal the damage: legal, but it does nothing (CR 608.2b).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain",
+      "Blood Pet"
+     ],
+     "hand": [
+      "Stump Stomp"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Mountain",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

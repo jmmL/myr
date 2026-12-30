@@ -1,0 +1,78 @@
+{
+ "card": "Profane Command",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "x-zero-returns-nothing",
+   "cr": [
+    "700.2a",
+    "601.2b",
+    "107.3b"
+   ],
+   "why": "BB pays only X = 0 and the graveyard creature has mana value 2.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Profane Command"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Profane Command",
+     "targets": [
+      "p1",
+      "p1:Hill Giant"
+     ],
+     "observe": {
+      "kind": "modes",
+      "has": [
+       "loses X life",
+       "-X/-X"
+      ],
+      "not": [
+       "Return target creature card"
+      ]
+     },
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "loses X life",
+        "-X/-X"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "0"
+       ]
+      }
+     ],
+     "mana": "BB"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Profane Command",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

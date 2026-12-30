@@ -1,0 +1,104 @@
+{
+ "card": "Six",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "retrace-permanent-card-on-your-turn",
+   "cr": [
+    "702.81a"
+   ],
+   "why": "During your turn a nonland permanent card in your graveyard has retrace: Grizzly Bears is cast from the graveyard by paying {1}{G} and discarding a land.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Six"
+     ],
+     "graveyard": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "no-retrace-on-opponents-turn",
+   "cr": [
+    "702.81a"
+   ],
+   "why": "Only during your turn: Ambush Viper (flash) is not castable from the graveyard in the opponent's upkeep.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Six"
+     ],
+     "graveyard": [
+      "Ambush Viper"
+     ],
+     "hand": [
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Ambush Viper"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

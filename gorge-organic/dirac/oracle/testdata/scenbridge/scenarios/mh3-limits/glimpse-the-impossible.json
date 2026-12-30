@@ -1,0 +1,121 @@
+{
+ "card": "Glimpse the Impossible",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "seven-in-a-turn-seven-end-step-triggers",
+   "cr": [
+    "603.7"
+   ],
+   "why": "Each Glimpse makes its own delayed trigger: 21 unplayed cards go to the graveyard and make 21 Spawns.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible",
+      "Glimpse the Impossible",
+      "Glimpse the Impossible",
+      "Glimpse the Impossible",
+      "Glimpse the Impossible",
+      "Glimpse the Impossible",
+      "Glimpse the Impossible"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible#2",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible#3",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible#4",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible#5",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible#6",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible#7",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Eldrazi Spawn Token",
+      "token": true
+     },
+     "eq": 21
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Glimpse the Impossible"
+     },
+     "eq": 7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "card": "Wumpus Aberration",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "stolen-with-c-generic",
+   "cr": [
+    "106.10",
+    "601.2h"
+   ],
+   "why": "{C} pays part of the {3}.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Abstruse Appropriation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Wumpus Aberration"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Abstruse Appropriation",
+     "mana": "WWBB",
+     "targets": [
+      "p1:Wumpus Aberration"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Wumpus Aberration",
+     "mana": "CGGG",
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "stolen-with-c-as-green",
+   "cr": [
+    "106.10",
+    "601.2h"
+   ],
+   "why": "{C} pays everything, one as green.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Abstruse Appropriation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Wumpus Aberration"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Abstruse Appropriation",
+     "mana": "WWBB",
+     "targets": [
+      "p1:Wumpus Aberration"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Wumpus Aberration",
+     "mana": "CCCC",
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "stolen-c-only-as-green",
+   "cr": [
+    "106.10",
+    "601.2h"
+   ],
+   "why": "The one {C} pays the {G}.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Abstruse Appropriation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Wumpus Aberration"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Abstruse Appropriation",
+     "mana": "WWBB",
+     "targets": [
+      "p1:Wumpus Aberration"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Wumpus Aberration",
+     "mana": "CRRR",
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "stolen-without-c",
+   "cr": [
+    "106.10",
+    "601.2h"
+   ],
+   "why": "No {C}: the trigger is there.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Abstruse Appropriation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Wumpus Aberration"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Abstruse Appropriation",
+     "mana": "WWBB",
+     "targets": [
+      "p1:Wumpus Aberration"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Wumpus Aberration",
+     "mana": "GGGG",
+     "expect": [
+      {
+       "stack_size": 2
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

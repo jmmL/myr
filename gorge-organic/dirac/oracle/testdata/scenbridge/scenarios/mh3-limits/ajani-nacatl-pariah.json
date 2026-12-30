@@ -1,0 +1,577 @@
+{
+ "card": "Ajani, Nacatl Pariah",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "two-cats-die-behind-30-triggers",
+   "cr": [
+    "603.2c"
+   ],
+   "why": "30 Scroll Thieves connect while two Cats die in the same combat: Ajani's one-or-more ability triggers once.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Craw Wurm",
+      "Craw Wurm"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ajani, Nacatl Pariah",
+      "Savannah Lions",
+      "Savannah Lions"
+     ],
+     "life": 200
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Scroll Thief",
+      "p0:Scroll Thief#2",
+      "p0:Scroll Thief#3",
+      "p0:Scroll Thief#4",
+      "p0:Scroll Thief#5",
+      "p0:Scroll Thief#6",
+      "p0:Scroll Thief#7",
+      "p0:Scroll Thief#8",
+      "p0:Scroll Thief#9",
+      "p0:Scroll Thief#10",
+      "p0:Scroll Thief#11",
+      "p0:Scroll Thief#12",
+      "p0:Scroll Thief#13",
+      "p0:Scroll Thief#14",
+      "p0:Scroll Thief#15",
+      "p0:Scroll Thief#16",
+      "p0:Scroll Thief#17",
+      "p0:Scroll Thief#18",
+      "p0:Scroll Thief#19",
+      "p0:Scroll Thief#20",
+      "p0:Scroll Thief#21",
+      "p0:Scroll Thief#22",
+      "p0:Scroll Thief#23",
+      "p0:Scroll Thief#24",
+      "p0:Scroll Thief#25",
+      "p0:Scroll Thief#26",
+      "p0:Scroll Thief#27",
+      "p0:Scroll Thief#28",
+      "p0:Scroll Thief#29",
+      "p0:Scroll Thief#30",
+      "p0:Craw Wurm",
+      "p0:Craw Wurm#2"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Savannah Lions",
+       "p0:Craw Wurm"
+      ],
+      [
+       "p1:Savannah Lions#2",
+       "p0:Craw Wurm#2"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "graveyard",
+      "name": "Savannah Lions"
+     },
+     "eq": 2
+    },
+    {
+     "life": {
+      "p1": 170
+     }
+    }
+   ]
+  },
+  {
+   "name": "two-cats-die-behind-31-triggers",
+   "cr": [
+    "603.2c"
+   ],
+   "why": "31 Scroll Thieves connect while two Cats die in the same combat: Ajani's one-or-more ability triggers once.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Craw Wurm",
+      "Craw Wurm"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ajani, Nacatl Pariah",
+      "Savannah Lions",
+      "Savannah Lions"
+     ],
+     "life": 200
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Scroll Thief",
+      "p0:Scroll Thief#2",
+      "p0:Scroll Thief#3",
+      "p0:Scroll Thief#4",
+      "p0:Scroll Thief#5",
+      "p0:Scroll Thief#6",
+      "p0:Scroll Thief#7",
+      "p0:Scroll Thief#8",
+      "p0:Scroll Thief#9",
+      "p0:Scroll Thief#10",
+      "p0:Scroll Thief#11",
+      "p0:Scroll Thief#12",
+      "p0:Scroll Thief#13",
+      "p0:Scroll Thief#14",
+      "p0:Scroll Thief#15",
+      "p0:Scroll Thief#16",
+      "p0:Scroll Thief#17",
+      "p0:Scroll Thief#18",
+      "p0:Scroll Thief#19",
+      "p0:Scroll Thief#20",
+      "p0:Scroll Thief#21",
+      "p0:Scroll Thief#22",
+      "p0:Scroll Thief#23",
+      "p0:Scroll Thief#24",
+      "p0:Scroll Thief#25",
+      "p0:Scroll Thief#26",
+      "p0:Scroll Thief#27",
+      "p0:Scroll Thief#28",
+      "p0:Scroll Thief#29",
+      "p0:Scroll Thief#30",
+      "p0:Scroll Thief#31",
+      "p0:Craw Wurm",
+      "p0:Craw Wurm#2"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Savannah Lions",
+       "p0:Craw Wurm"
+      ],
+      [
+       "p1:Savannah Lions#2",
+       "p0:Craw Wurm#2"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "graveyard",
+      "name": "Savannah Lions"
+     },
+     "eq": 2
+    },
+    {
+     "life": {
+      "p1": 169
+     }
+    }
+   ]
+  },
+  {
+   "name": "two-cats-die-behind-45-triggers",
+   "cr": [
+    "603.2c"
+   ],
+   "why": "45 Scroll Thieves connect while two Cats die in the same combat: Ajani's one-or-more ability triggers once.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Scroll Thief",
+      "Craw Wurm",
+      "Craw Wurm"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ajani, Nacatl Pariah",
+      "Savannah Lions",
+      "Savannah Lions"
+     ],
+     "life": 200
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Scroll Thief",
+      "p0:Scroll Thief#2",
+      "p0:Scroll Thief#3",
+      "p0:Scroll Thief#4",
+      "p0:Scroll Thief#5",
+      "p0:Scroll Thief#6",
+      "p0:Scroll Thief#7",
+      "p0:Scroll Thief#8",
+      "p0:Scroll Thief#9",
+      "p0:Scroll Thief#10",
+      "p0:Scroll Thief#11",
+      "p0:Scroll Thief#12",
+      "p0:Scroll Thief#13",
+      "p0:Scroll Thief#14",
+      "p0:Scroll Thief#15",
+      "p0:Scroll Thief#16",
+      "p0:Scroll Thief#17",
+      "p0:Scroll Thief#18",
+      "p0:Scroll Thief#19",
+      "p0:Scroll Thief#20",
+      "p0:Scroll Thief#21",
+      "p0:Scroll Thief#22",
+      "p0:Scroll Thief#23",
+      "p0:Scroll Thief#24",
+      "p0:Scroll Thief#25",
+      "p0:Scroll Thief#26",
+      "p0:Scroll Thief#27",
+      "p0:Scroll Thief#28",
+      "p0:Scroll Thief#29",
+      "p0:Scroll Thief#30",
+      "p0:Scroll Thief#31",
+      "p0:Scroll Thief#32",
+      "p0:Scroll Thief#33",
+      "p0:Scroll Thief#34",
+      "p0:Scroll Thief#35",
+      "p0:Scroll Thief#36",
+      "p0:Scroll Thief#37",
+      "p0:Scroll Thief#38",
+      "p0:Scroll Thief#39",
+      "p0:Scroll Thief#40",
+      "p0:Scroll Thief#41",
+      "p0:Scroll Thief#42",
+      "p0:Scroll Thief#43",
+      "p0:Scroll Thief#44",
+      "p0:Scroll Thief#45",
+      "p0:Craw Wurm",
+      "p0:Craw Wurm#2"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Savannah Lions",
+       "p0:Craw Wurm"
+      ],
+      [
+       "p1:Savannah Lions#2",
+       "p0:Craw Wurm#2"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "graveyard",
+      "name": "Savannah Lions"
+     },
+     "eq": 2
+    },
+    {
+     "life": {
+      "p1": 155
+     }
+    }
+   ]
+  }
+ ]
+}

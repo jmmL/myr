@@ -1,0 +1,171 @@
+{
+ "card": "Birthing Ritual",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "sacrificed-copy-of-wurm-finds-seven",
+   "cr": [
+    "608.2h",
+    "202.3"
+   ],
+   "why": "Crook as Craw Wurm: 6+1=7, Craw Wurm (6) may be put.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Birthing Ritual",
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Copycrook"
+     ],
+     "library_top": [
+      "Craw Wurm",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Continue"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Copycrook"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm#2"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm#2",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Copycrook",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "sacrificed-prototype-finds-five-not-six",
+   "cr": [
+    "608.2h",
+    "718.3b"
+   ],
+   "why": "Prototyped Frogmyr has mana value 4, so X is 5: the first creature offered is Air Elemental (5), not Craw Wurm (6).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Birthing Ritual"
+     ],
+     "hand": [
+      "Frogmyr Enforcer"
+     ],
+     "library_top": [
+      "Craw Wurm",
+      "Air Elemental",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Frogmyr Enforcer",
+     "mana": "RRRR",
+     "cast_mode": "prototype"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Continue"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Frogmyr Enforcer"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        ""
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Air Elemental",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "card": "Wrath of the Skies",
+ "family": "mh3-payments",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "two-paid",
+   "cr": [
+    "608.2",
+    "107.14"
+   ],
+   "why": "X = 2 gives two {E}; both paid: mana value 2 or less is destroyed, 4 is not.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Wrath of the Skies"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ornithopter",
+      "Memnite",
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wrath of the Skies",
+     "mana": "WWWW",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "2"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Ornithopter",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "nothing-paid",
+   "cr": [
+    "608.2",
+    "107.14"
+   ],
+   "why": "Paying nothing destroys each artifact, creature and enchantment with mana value 0.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Wrath of the Skies"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ornithopter",
+      "Memnite",
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wrath of the Skies",
+     "mana": "WWWW",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Ornithopter",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Memnite",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

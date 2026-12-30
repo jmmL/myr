@@ -1,0 +1,982 @@
+{
+ "card": "Ulamog, the Defiler",
+ "family": "mh3-round5",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "ward-paid-with-the-prison-shapeshifter-chosen",
+   "cr": [
+    "702.21a",
+    "610.3",
+    "614.12a",
+    "608.2n"
+   ],
+   "why": "Ulamog's ward is paid by sacrificing Static Prison: the Corrupted Shapeshifter it held comes back and its form is chosen before the ward trigger leaves the stack.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Static Prison",
+      "Static Prison",
+      "Lightning Bolt"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ulamog, the Defiler",
+      "Glorious Anthem",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Ulamog, the Defiler"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Static Prison",
+        "p0:Mountain"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Static Prison",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "1/13"
+    }
+   ]
+  },
+  {
+   "name": "ward-paid-with-two-prisons-shapeshifter-then-flute",
+   "cr": [
+    "702.21a",
+    "610.3",
+    "614.12a",
+    "608.2n"
+   ],
+   "why": "Ulamog's ward is paid by sacrificing Static Prison: the Shapeshifter's form, then the Disruptor Flute's name, are chosen before the ward trigger leaves the stack.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Static Prison",
+      "Static Prison",
+      "Lightning Bolt"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ulamog, the Defiler",
+      "Glorious Anthem",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter",
+      "Disruptor Flute"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Disruptor Flute",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Glorious Anthem"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison#2",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Disruptor Flute"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Ulamog, the Defiler"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Static Prison",
+        "p0:Static Prison#2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Static Prison",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "1/13"
+    }
+   ]
+  },
+  {
+   "name": "ward-paid-with-two-prisons-flute-then-shapeshifter",
+   "cr": [
+    "702.21a",
+    "610.3",
+    "614.12a",
+    "608.2n"
+   ],
+   "why": "Ulamog's ward is paid by sacrificing Static Prison: the Flute's name, then the Shapeshifter's form, are chosen before the ward trigger leaves the stack.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Static Prison",
+      "Static Prison",
+      "Lightning Bolt"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ulamog, the Defiler",
+      "Glorious Anthem",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Disruptor Flute",
+      "Corrupted Shapeshifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Disruptor Flute",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Glorious Anthem"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Disruptor Flute"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison#2",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Ulamog, the Defiler"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Static Prison",
+        "p0:Static Prison#2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Static Prison",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "1/13"
+    }
+   ]
+  },
+  {
+   "name": "ward-paid-with-two-prisons-shapeshifter-then-incubator",
+   "cr": [
+    "702.21a",
+    "610.3",
+    "614.12a",
+    "608.2n"
+   ],
+   "why": "Ulamog's ward is paid by sacrificing Static Prison: the Shapeshifter's form, then Urza's Incubator's type, are chosen before the ward trigger leaves the stack.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Static Prison",
+      "Static Prison",
+      "Lightning Bolt"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ulamog, the Defiler",
+      "Glorious Anthem",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter",
+      "Urza's Incubator"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Urza's Incubator",
+     "mana": "CCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Bear"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison#2",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Urza's Incubator"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Ulamog, the Defiler"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Static Prison",
+        "p0:Static Prison#2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Bear"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Static Prison",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "1/13"
+    }
+   ]
+  },
+  {
+   "name": "ward-paid-with-the-prison-copycrook-copies",
+   "cr": [
+    "702.21a",
+    "610.3",
+    "614.12a",
+    "608.2n"
+   ],
+   "why": "Ulamog's ward is paid by sacrificing Static Prison: the Copycrook it held chooses what it copies while still in exile before the ward trigger leaves the stack.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Static Prison",
+      "Static Prison",
+      "Lightning Bolt"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ulamog, the Defiler",
+      "Glorious Anthem",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Copycrook"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Copycrook"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Ulamog, the Defiler"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Static Prison",
+        "p0:Mountain"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Static Prison",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "ward-paid-with-two-prisons-shapeshifter-then-mirror",
+   "cr": [
+    "702.21a",
+    "610.3",
+    "614.12a",
+    "608.2n"
+   ],
+   "why": "Ulamog's ward is paid by sacrificing Static Prison: the Shapeshifter's form, then what Cursed Mirror copies, are chosen before the ward trigger leaves the stack.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Static Prison",
+      "Static Prison",
+      "Lightning Bolt"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ulamog, the Defiler",
+      "Glorious Anthem",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter",
+      "Cursed Mirror"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Cursed Mirror",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison#2",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Cursed Mirror"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Ulamog, the Defiler"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Static Prison",
+        "p0:Static Prison#2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Static Prison",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "1/13"
+    }
+   ]
+  }
+ ]
+}

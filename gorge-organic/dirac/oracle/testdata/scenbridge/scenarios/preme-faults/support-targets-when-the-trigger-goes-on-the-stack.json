@@ -1,0 +1,145 @@
+{
+ "card": "Aerie Auxiliary",
+ "scenarios": [
+  {
+   "name": "support-targets-when-the-trigger-goes-on-the-stack",
+   "cr": [
+    "701.41a",
+    "603.3d",
+    "702.11b"
+   ],
+   "why": "Support's creatures are targets chosen as the trigger goes on the stack, so an opponent's hexproof creature can't be one.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Aerie Auxiliary"
+     ],
+     "battlefield": [
+      "Bear Cub"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Sphinx of the Final Word"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WWWW"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Aerie Auxiliary"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "pt": "3/3"
+      },
+      {
+       "card": "p1:Sphinx of the Final Word",
+       "pt": "5/5"
+      },
+      {
+       "card": "p0:Aerie Auxiliary",
+       "pt": "3/3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "support-target-that-left-gets-nothing",
+   "cr": [
+    "701.41a",
+    "608.2b"
+   ],
+   "why": "The players can respond to the chosen targets: one that left is illegal, the other still gets its counter, and nobody picks again.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Aerie Auxiliary"
+     ],
+     "battlefield": [
+      "Bear Cub",
+      "Savannah Lions",
+      "Fire Elemental"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Unsummon"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WWWW"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Aerie Auxiliary"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p0:Bear Cub",
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "U"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Unsummon",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "zone": "hand"
+      },
+      {
+       "card": "p0:Savannah Lions",
+       "pt": "3/2"
+      },
+      {
+       "card": "p0:Fire Elemental",
+       "pt": "5/4"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

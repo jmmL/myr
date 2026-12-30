@@ -1,0 +1,739 @@
+{
+ "card": "Grist, Voracious Larva",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "pay-green-and-flip",
+   "cr": [
+    "603.2",
+    "712.14a"
+   ],
+   "why": "Unearth returns Grizzly Bears from your graveyard; {G} is paid and Grist returns as a planeswalker with loyalty 3.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grist, Voracious Larva"
+     ],
+     "graveyard": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Unearth",
+      "Llanowar Elves"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unearth",
+     "mana": "BG",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grist, Voracious Larva",
+     "zone": "battlefield",
+     "types": [
+      "Planeswalker"
+     ],
+     "no_types": [
+      "Creature"
+     ],
+     "counters": {
+      "LOYALTY": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "declining-to-pay",
+   "cr": [
+    "118.12"
+   ],
+   "why": "Not paid: Grist stays a creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grist, Voracious Larva"
+     ],
+     "graveyard": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Unearth",
+      "Llanowar Elves"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unearth",
+     "mana": "BG",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grist, Voracious Larva",
+     "types": [
+      "Creature"
+     ],
+     "no_types": [
+      "Planeswalker"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a-creature-from-hand-does-not-trigger",
+   "cr": [
+    "603.2"
+   ],
+   "why": "Llanowar Elves is cast from hand: no trigger, although {G} is there to pay.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grist, Voracious Larva"
+     ],
+     "graveyard": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Unearth",
+      "Llanowar Elves"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Llanowar Elves",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Llanowar Elves",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grist, Voracious Larva",
+     "types": [
+      "Creature"
+     ],
+     "no_types": [
+      "Planeswalker"
+     ]
+    },
+    {
+     "pool": {
+      "p0": "G"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-creature-from-the-opponents-graveyard-does-not-trigger",
+   "cr": [
+    "603.2"
+   ],
+   "why": "Vat Emergence puts the opponent's Grizzly Bears onto the battlefield on your side: it didn't enter from your graveyard.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grist, Voracious Larva"
+     ],
+     "hand": [
+      "Vat Emergence"
+     ]
+    },
+    "p1": {
+     "graveyard": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Vat Emergence",
+     "mana": "BBBBBG",
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    },
+    {
+     "card": "p0:Grist, Voracious Larva",
+     "types": [
+      "Creature"
+     ],
+     "no_types": [
+      "Planeswalker"
+     ]
+    },
+    {
+     "stack_size": 0
+    }
+   ]
+  },
+  {
+   "name": "plus-one-black-card-milled",
+   "cr": [
+    "606.4",
+    "122.1b"
+   ],
+   "why": "+1: a 1/1 black and green Insect; two black cards are milled, so it gets a deathtouch counter (one).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grist, Voracious Larva"
+     ],
+     "graveyard": [
+      "Memnite"
+     ],
+     "hand": [
+      "Unearth"
+     ],
+     "library_top": [
+      "Zombify",
+      "Zombify",
+      "Zombify"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unearth",
+     "mana": "BG",
+     "targets": [
+      "p0:Memnite"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Grist, Voracious Larva",
+       "types": [
+        "Planeswalker"
+       ],
+       "counters": {
+        "LOYALTY": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Grist, Voracious Larva",
+     "ability": "Create a 1/1 black and green Insect"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grist, Voracious Larva",
+     "counters": {
+      "LOYALTY": 4
+     }
+    },
+    {
+     "graveyard_size": {
+      "p0": 3
+     }
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Insect",
+      "token": true
+     },
+     "eq": 1
+    },
+    {
+     "card": "p0:token:Insect",
+     "pt": "1/1",
+     "colours": "BG",
+     "types": [
+      "Insect"
+     ],
+     "counters": {
+      "DEATHTOUCH": 1
+     },
+     "keywords": [
+      "Deathtouch"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "plus-one-one-black-of-two-milled",
+   "cr": [
+    "606.4",
+    "122.1b"
+   ],
+   "why": "+1 with Zombify and Grizzly Bears milled: one black card is enough for the counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grist, Voracious Larva"
+     ],
+     "graveyard": [
+      "Memnite"
+     ],
+     "hand": [
+      "Unearth"
+     ],
+     "library_top": [
+      "Zombify",
+      "Grizzly Bears",
+      "Zombify"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unearth",
+     "mana": "BG",
+     "targets": [
+      "p0:Memnite"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Grist, Voracious Larva",
+       "types": [
+        "Planeswalker"
+       ],
+       "counters": {
+        "LOYALTY": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Grist, Voracious Larva",
+     "ability": "Create a 1/1 black and green Insect"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Insect",
+     "counters": {
+      "DEATHTOUCH": 1
+     },
+     "keywords": [
+      "Deathtouch"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "plus-one-no-black-card-milled",
+   "cr": [
+    "606.4"
+   ],
+   "why": "+1 with two green cards milled: no counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grist, Voracious Larva"
+     ],
+     "graveyard": [
+      "Memnite"
+     ],
+     "hand": [
+      "Unearth"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unearth",
+     "mana": "BG",
+     "targets": [
+      "p0:Memnite"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Grist, Voracious Larva",
+       "types": [
+        "Planeswalker"
+       ],
+       "counters": {
+        "LOYALTY": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Grist, Voracious Larva",
+     "ability": "Create a 1/1 black and green Insect"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "graveyard_size": {
+      "p0": 3
+     }
+    },
+    {
+     "card": "p0:token:Insect",
+     "pt": "1/1",
+     "counters": {
+      "DEATHTOUCH": 0
+     },
+     "no_keywords": [
+      "Deathtouch"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "minus-two-destroys-an-artifact",
+   "cr": [
+    "606.4",
+    "701.8a"
+   ],
+   "why": "-2: destroy target artifact or enchantment.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grist, Voracious Larva"
+     ],
+     "graveyard": [
+      "Memnite"
+     ],
+     "hand": [
+      "Unearth"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unearth",
+     "mana": "BG",
+     "targets": [
+      "p0:Memnite"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Grist, Voracious Larva",
+       "types": [
+        "Planeswalker"
+       ],
+       "counters": {
+        "LOYALTY": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Grist, Voracious Larva",
+     "ability": "Destroy target artifact",
+     "targets": [
+      "p1:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Ornithopter",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grist, Voracious Larva",
+     "counters": {
+      "LOYALTY": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "minus-six-copies-every-creature-card-in-the-graveyard",
+   "cr": [
+    "606.4",
+    "707.2"
+   ],
+   "why": "Loyalty 3, then +1 three times, then -6: a 1/1 black and green Insect copy of Hill Giant and of Craw Wurm.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grist, Voracious Larva"
+     ],
+     "graveyard": [
+      "Memnite",
+      "Hill Giant",
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Unearth"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unearth",
+     "mana": "BG",
+     "targets": [
+      "p0:Memnite"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Grist, Voracious Larva",
+     "ability": "Create a 1/1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Grist, Voracious Larva",
+     "ability": "Create a 1/1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Grist, Voracious Larva",
+     "ability": "Create a 1/1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Grist, Voracious Larva",
+     "ability": "For each creature card"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Hill Giant"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Craw Wurm"
+     },
+     "eq": 1
+    },
+    {
+     "card": "p0:Grist, Voracious Larva",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,421 @@
+{
+ "card": "Perforating Artist",
+ "family": "mh3-round5",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "paid-with-the-exiler-of-a-shapeshifter-3-3",
+   "cr": [
+    "608.2c",
+    "118.12a",
+    "614.12a"
+   ],
+   "why": "Raid trigger answered by sacrificing the Banishing Light that held Corrupted Shapeshifter: the life is not lost, whatever form the Shapeshifter's owner picks.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Banishing Light"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Perforating Artist",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Banishing Light",
+     "mana": "WWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "declare-attackers",
+     "active": "p1"
+    },
+    {
+     "op": "attack",
+     "seat": 1,
+     "attackers": [
+      "p1:Perforating Artist"
+     ],
+     "defender": "p0"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "sacrifice a nonland"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Banishing Light"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 3/3 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "3/3"
+    },
+    {
+     "life": {
+      "p0": 17
+     }
+    }
+   ]
+  },
+  {
+   "name": "paid-with-the-exiler-of-a-shapeshifter-2-5",
+   "cr": [
+    "608.2c",
+    "118.12a",
+    "614.12a"
+   ],
+   "why": "Raid trigger answered by sacrificing the Banishing Light that held Corrupted Shapeshifter: the life is not lost, whatever form the Shapeshifter's owner picks.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Banishing Light"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Perforating Artist",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Banishing Light",
+     "mana": "WWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "declare-attackers",
+     "active": "p1"
+    },
+    {
+     "op": "attack",
+     "seat": 1,
+     "attackers": [
+      "p1:Perforating Artist"
+     ],
+     "defender": "p0"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "sacrifice a nonland"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Banishing Light"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "2/5"
+    },
+    {
+     "life": {
+      "p0": 17
+     }
+    }
+   ]
+  },
+  {
+   "name": "paid-with-the-exiler-of-a-shapeshifter-0-12",
+   "cr": [
+    "608.2c",
+    "118.12a",
+    "614.12a"
+   ],
+   "why": "Raid trigger answered by sacrificing the Banishing Light that held Corrupted Shapeshifter: the life is not lost, whatever form the Shapeshifter's owner picks.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Banishing Light"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Perforating Artist",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Banishing Light",
+     "mana": "WWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "declare-attackers",
+     "active": "p1"
+    },
+    {
+     "op": "attack",
+     "seat": 1,
+     "attackers": [
+      "p1:Perforating Artist"
+     ],
+     "defender": "p0"
+    },
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "sacrifice a nonland"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Banishing Light"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "0/12"
+    },
+    {
+     "life": {
+      "p0": 17
+     }
+    }
+   ]
+  }
+ ]
+}

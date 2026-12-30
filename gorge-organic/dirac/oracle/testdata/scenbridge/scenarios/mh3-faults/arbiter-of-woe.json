@@ -1,0 +1,273 @@
+{
+ "card": "Arbiter of Woe",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "the-tower-leaves-its-own-sacrifice-alone",
+   "cr": [
+    "601.2h",
+    "733.1"
+   ],
+   "why": "{4}{B}{B} with improvise from the Archway, {B}{B} floating, two artifacts tapped: the only creature is the spell's own sacrifice, so the Tower cannot take it and the cast is undone with Grizzly Bears alive.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Phyrexian Tower",
+      "Grizzly Bears",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic",
+      "Tormod's Crypt",
+      "Jayemdae Tome"
+     ],
+     "hand": [
+      "Arbiter of Woe"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Arbiter of Woe",
+     "mana": "BB",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone",
+        "p0:Fountain of Youth"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "the-tower-takes-a-second-creature",
+   "cr": [
+    "601.2g",
+    "601.2h",
+    "702.126a"
+   ],
+   "why": "As above with Hill Giant: Grizzly Bears pays the spell's sacrifice, Hill Giant the Tower's, and the spell is cast.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Phyrexian Tower",
+      "Grizzly Bears",
+      "Hill Giant",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic",
+      "Tormod's Crypt",
+      "Jayemdae Tome"
+     ],
+     "hand": [
+      "Arbiter of Woe"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Arbiter of Woe",
+     "mana": "BB",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone",
+        "p0:Fountain of Youth"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Phyrexian Tower"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Sacrifice"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "two-sacrifices-paid-with-taps-alone",
+   "cr": [
+    "601.2h",
+    "702.119a",
+    "702.126a"
+   ],
+   "why": "Control: three artifacts tapped pay the {3}, and the Tower is not needed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Phyrexian Tower",
+      "Herigast, Erupting Nullkite",
+      "Savannah Lions",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic",
+      "Tormod's Crypt"
+     ],
+     "hand": [
+      "Arbiter of Woe"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Arbiter of Woe",
+     "mana": "BB",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone",
+        "p0:Fountain of Youth",
+        "p0:Darksteel Relic"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Savannah Lions"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Herigast, Erupting Nullkite"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ],
+     "cast_mode": "emerged"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Savannah Lions",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Herigast, Erupting Nullkite",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

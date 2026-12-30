@@ -1,0 +1,97 @@
+{
+ "_doc": "Exp 345, screen: does the longer look of a10's search bundle (247) help the candidate on MH3, where it was never tried? No imagined games: both bots look one step ahead in 4 dealt worlds, the first with the longer look. 247's own screen, which gave 54.9% on Foundations with an uncapped look; Only MH3 is played. The two lists of imagined decks are the crown match's own (match_sets.py check writes them). Decides only whether the bundle is used on MH3 in 345-crown.",
+ "new": "organic/bots/345-c1-candidate.json",
+ "old": {
+  "fdn": "organic/bots/345-c1-candidate.json",
+  "mh3": "organic/bots/345-c1-candidate.json"
+ },
+ "mode": "raw",
+ "opening_rules": false,
+ "deciding": false,
+ "sets": {
+  "fdn": {
+   "decks": "open",
+   "pairs": 2000,
+   "seed": 34221
+  },
+  "mh3": {
+   "decks": "open",
+   "pairs": 2000,
+   "seed": 34222
+  }
+ },
+ "looks": [
+  [
+   2000,
+   1.96
+  ]
+ ],
+ "rule": null,
+ "extra": {
+  "fdn": {
+   "look_tau": [
+    0.03,
+    0.03
+   ],
+   "look_k": 4,
+   "look_ext": [
+    true,
+    false
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "all_options": true,
+   "opp_all_options": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "opp_belief": 28366,
+   "opp_belief_pool": "draft-zero/data/gorge/pool.tsv"
+  },
+  "mh3": {
+   "look_tau": [
+    0.03,
+    0.03
+   ],
+   "look_k": 4,
+   "look_ext": [
+    true,
+    false
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "all_options": true,
+   "opp_all_options": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "opp_belief": 28366,
+   "opp_belief_pools": [
+    "organic/runs/345-crown/belief/gorge-mh3/pool.tsv",
+    "draft-zero/data/gorge/pool.tsv"
+   ],
+   "unbiased_deal": true,
+   "opp_unbiased_deal": true,
+   "seen_worlds": true,
+   "opp_seen_worlds": true
+  }
+ }
+}

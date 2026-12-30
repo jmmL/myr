@@ -1,0 +1,270 @@
+{
+ "card": "Bloodsoaked Insight",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "three-life-lost-three-less",
+   "cr": [
+    "601.2f",
+    "609.4b"
+   ],
+   "why": "After a Lightning Bolt it costs {3} less: three red mana don't pay for it, four do. The opponent's top three cards are exiled, and Grizzly Bears is cast with red mana.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Bloodsoaked Insight",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Grizzly Bears",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "life": {
+        "p1": 17
+       }
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RRR",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Bloodsoaked Insight"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Grizzly Bears",
+       "zone": "exile"
+      },
+      {
+       "card": "p1:Forest",
+       "zone": "exile"
+      },
+      {
+       "card": "p1:Island",
+       "zone": "exile"
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "play",
+        "card": "p1:Forest"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "play",
+        "card": "p1:Island"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Grizzly Bears",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "no-life-lost-six-mana-is-short",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "No life lost this turn: six mana don't pay {5}{B/R}{B/R}.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Bloodsoaked Insight",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Grizzly Bears",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RRRRRR"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Bloodsoaked Insight"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "no-life-lost-seven-mana-pays",
+   "cr": [
+    "601.2f"
+   ],
+   "why": "No life lost this turn: seven mana pay for it.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Bloodsoaked Insight",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Grizzly Bears",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RRRRRRR",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Bloodsoaked Insight"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "exile",
+      "name": ""
+     },
+     "eq": 3
+    }
+   ]
+  },
+  {
+   "name": "played-as-a-land-it-enters-tapped",
+   "cr": [
+    "712.9",
+    "614.1c"
+   ],
+   "why": "Played as Sanguine Morass it enters tapped.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Bloodsoaked Insight",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Grizzly Bears",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Bloodsoaked Insight",
+     "zone": "battlefield",
+     "types": [
+      "Land"
+     ],
+     "tapped": true
+    }
+   ]
+  }
+ ]
+}

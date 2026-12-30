@@ -1,0 +1,169 @@
+{
+ "card": "Bloodsoaked Insight",
+ "family": "mh3-missing",
+ "author": "Oracle text + CR",
+ "scenarios": [
+  {
+   "name": "exiled-cards-played-with-mana-of-any-type",
+   "cr": [
+    "609.4b",
+    "601.3b",
+    "305.1"
+   ],
+   "why": "Red mana casts the exiled Grizzly Bears ({1}{G}), and the exiled Forest is the turn's land.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Bloodsoaked Insight"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Grizzly Bears",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "RRRRRRR",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Grizzly Bears",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p1:Forest"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Forest"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "playable-until-the-end-of-the-next-turn",
+   "cr": [
+    "611.2a"
+   ],
+   "why": "On the caster's next turn the exiled creature can still be cast; the turn after that it can't.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Bloodsoaked Insight"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Grizzly Bears",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "RRRRRRR",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RR",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Grizzly Bears"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RR"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p1:Grizzly Bears"
+     },
+     "want": false
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "exile"
+    }
+   ]
+  }
+ ]
+}

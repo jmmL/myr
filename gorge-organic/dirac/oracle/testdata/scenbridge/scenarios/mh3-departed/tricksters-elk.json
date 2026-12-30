@@ -1,0 +1,79 @@
+{
+ "card": "Trickster's Elk",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "elk-on-devoid-creature-is-green-for-breathe-your-last",
+   "cr": [
+    "613.1e",
+    "604.3"
+   ],
+   "why": "Devoid applies first (CDA), the Elk makes it green: gain 1.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trickster's Elk",
+      "Breathe Your Last"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Writhing Chrysalis"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trickster's Elk",
+     "mana": "GG",
+     "targets": [
+      "p1:Writhing Chrysalis"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "",
+     "expect": [
+      {
+       "card": "p1:Writhing Chrysalis",
+       "pt": "3/3",
+       "colours": "G"
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p1:Writhing Chrysalis"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21
+     }
+    },
+    {
+     "card": "p1:Writhing Chrysalis",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

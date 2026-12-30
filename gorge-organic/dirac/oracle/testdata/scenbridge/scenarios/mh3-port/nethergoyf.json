@@ -1,0 +1,113 @@
+{
+ "card": "Nethergoyf",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "pt-counts-card-types",
+   "cr": [
+    "604.3",
+    "205.2a"
+   ],
+   "why": "Instant, land and creature among graveyard cards: 3/4.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nethergoyf"
+     ],
+     "graveyard": [
+      "Lightning Bolt",
+      "Island",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "card": "p0:Nethergoyf",
+     "pt": "3/4"
+    }
+   ]
+  },
+  {
+   "name": "escape-with-four-types-in-three-cards",
+   "cr": [
+    "702.138a",
+    "205.2a"
+   ],
+   "why": "Ornithopter is an artifact and a creature: with Island and Lightning Bolt the three exiled cards hold four card types, enough to escape.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Nethergoyf",
+      "Ornithopter",
+      "Island",
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nethergoyf",
+     "mana": "BBB",
+     "cast_mode": "escape"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nethergoyf",
+     "zone": "battlefield",
+     "pt": "0/1"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "exile",
+      "name": ""
+     },
+     "eq": 3
+    }
+   ]
+  },
+  {
+   "name": "no-escape-with-three-types",
+   "cr": [
+    "702.138a"
+   ],
+   "why": "Only instant, land and creature among the other cards: escape is not castable.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Nethergoyf",
+      "Grizzly Bears",
+      "Island",
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "BBB"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Nethergoyf"
+     },
+     "want": false
+    }
+   ]
+  }
+ ]
+}

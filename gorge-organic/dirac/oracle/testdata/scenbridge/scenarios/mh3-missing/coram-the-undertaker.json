@@ -1,0 +1,347 @@
+{
+ "card": "Coram, the Undertaker",
+ "family": "mh3-missing",
+ "author": "Oracle text + CR",
+ "scenarios": [
+  {
+   "name": "land-and-spell-from-graveyards",
+   "cr": [
+    "305.1",
+    "601.3b"
+   ],
+   "why": "After Coram's attack milled a card from each player, you play the opponent's milled land and cast your milled creature, both from graveyards.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Coram, the Undertaker"
+     ],
+     "library_top": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Coram, the Undertaker"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p1:Island"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Island"
+     },
+     "eq": 1
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "one-spell-each-turn",
+   "cr": [
+    "601.3b"
+   ],
+   "why": "One spell each turn: after casting the opponent's milled Grizzly Bears, the milled Hill Giant can't be cast, but a land still can be played.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Coram, the Undertaker"
+     ],
+     "hand": [
+      "Thought Scour"
+     ],
+     "library_top": [
+      "Plains",
+      "Island",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Grizzly Bears",
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thought Scour",
+     "mana": "U",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GGRRRR",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Grizzly Bears"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Hill Giant"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Grizzly Bears"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Grizzly Bears",
+       "zone": "battlefield"
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RRRR"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p1:Hill Giant"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "only-cards-from-a-library-this-turn",
+   "cr": [
+    "601.3b"
+   ],
+   "why": "A card that was already in a graveyard can't be cast.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Coram, the Undertaker"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Grizzly Bears"
+     },
+     "want": false
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "play",
+      "card": "p0:Forest"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "only-during-your-turn",
+   "cr": [
+    "601.3b"
+   ],
+   "why": "During the opponent's turn a milled instant can't be cast.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Coram, the Undertaker"
+     ],
+     "hand": [
+      "Thought Scour"
+     ],
+     "library_top": [
+      "Plains",
+      "Shock",
+      "Shock",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thought Scour",
+     "mana": "U",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Shock"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "primal-prayers-pays-for-the-graveyard-spell",
+   "cr": [
+    "118.9",
+    "601.2b",
+    "601.3b"
+   ],
+   "why": "Coram lets the milled Grizzly Bears be cast; Primal Prayers' {E} replaces its mana cost in any zone it may be cast from. One {E} is one spell, and Coram allows one a turn.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Coram, the Undertaker",
+      "Primal Prayers"
+     ],
+     "hand": [
+      "Thought Scour"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Hill Giant",
+      "Swamp"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thought Scour",
+     "mana": "U",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "cast_mode": "alternative"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Hill Giant"
+     },
+     "want": false
+    }
+   ]
+  }
+ ]
+}

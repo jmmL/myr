@@ -1,0 +1,356 @@
+{
+ "card": "Copycrook",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "two-authorities-after-the-copy",
+   "turn": 2,
+   "cr": [
+    "616.1c",
+    "616.1f"
+   ],
+   "why": "The copy is applied first and the two taps commute, so nothing is ordered.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Authority of the Consuls",
+      "Authority of the Consuls"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Territory Culler"
+     ],
+     "hand": [
+      "Copycrook"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Copycrook",
+     "mana": "UUCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Territory Culler"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Copycrook",
+     "zone": "battlefield",
+     "tapped": true,
+     "pt": "7/5"
+    }
+   ]
+  },
+  {
+   "name": "one-authority-after-the-copy",
+   "turn": 2,
+   "cr": [
+    "616.1c",
+    "616.1f"
+   ],
+   "why": "The copy is applied first.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Authority of the Consuls"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Territory Culler"
+     ],
+     "hand": [
+      "Copycrook"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Copycrook",
+     "mana": "UUCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Territory Culler"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Copycrook",
+     "zone": "battlefield",
+     "tapped": true,
+     "pt": "7/5"
+    }
+   ]
+  },
+  {
+   "name": "mirror-becomes-creature-auth",
+   "cr": [
+    "616.1c",
+    "616.1f"
+   ],
+   "why": "Cursed Mirror is a creature once it has copied one, so it enters tapped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Cursed Mirror"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Authority of the Consuls"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cursed Mirror",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Cursed Mirror",
+     "tapped": true,
+     "pt": "6/4"
+    }
+   ]
+  },
+  {
+   "name": "mirror-becomes-creature-veloc",
+   "cr": [
+    "616.1c",
+    "616.1f"
+   ],
+   "why": "Cursed Mirror is a creature once it has copied one, so the Velocipede adds its counters.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Thunderous Velocipede",
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Cursed Mirror"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cursed Mirror",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Cursed Mirror",
+     "pt": "9/7"
+    }
+   ]
+  },
+  {
+   "name": "copycrook-big-veloc",
+   "cr": [
+    "616.1c",
+    "616.1f"
+   ],
+   "why": "The counters read the mana value it has as the copy: 6, so three.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Thunderous Velocipede",
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Copycrook"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Copycrook",
+     "pt": "9/7"
+    }
+   ]
+  },
+  {
+   "name": "copycrook-small-veloc",
+   "cr": [
+    "616.1c",
+    "616.1f"
+   ],
+   "why": "The copy's mana value is 2, so one counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Thunderous Velocipede",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Copycrook"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Copycrook",
+     "pt": "3/3"
+    }
+   ]
+  },
+  {
+   "name": "crewed-vehicle-copy-auth",
+   "cr": [
+    "616.1c",
+    "616.1f"
+   ],
+   "why": "The copy of a crewed Vehicle is not a creature, so it enters untapped, and as a Vehicle it gets the counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Thunderous Velocipede",
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Copycrook"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Authority of the Consuls"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Thunderous Velocipede"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Thunderous Velocipede"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Copycrook",
+     "zone": "battlefield",
+     "tapped": false,
+     "counters": {
+      "P1P1": 1
+     }
+    }
+   ]
+  }
+ ]
+}

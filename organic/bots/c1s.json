@@ -1,0 +1,92 @@
+{
+ "name": "c1s",
+ "_doc": "c1's settings and opening rules with run 339's last save as the network, widened to the card list of 27 Dec (355's start network, start355.orgw). It is NOT c1's own network (avg5.orgw), which the opening rules were fitted to. For the match solver-check only; the bot people play stays c1.json.",
+ "net": "organic/bots/345/start355.orgw",
+ "worlds": {
+  "fdn": 56,
+  "mh3": 64
+ },
+ "rules": {
+  "fdn": {
+   "open_rule": "organic/bots/345/fdn/open_rule_7a0209b3c59a.json",
+   "bottom_rule": "organic/runs/200-mulligan/bottom_fit/bottom_rule.json"
+  },
+  "mh3": {
+   "open_rule": "organic/bots/345/mh3/open_rule_529b07f12a67.json",
+   "bottom_rule": "organic/runs/200-mulligan/bottom_fit/bottom_rule.json"
+  }
+ },
+ "raw_settings": {
+  "keep_hand": [
+   true,
+   false
+  ],
+  "all_options": true
+ },
+ "search_settings": {
+  "fdn": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "unbiased_deal": true,
+   "opp_unbiased_deal": true,
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true
+  },
+  "mh3": {
+   "look_ext": [
+    true,
+    true
+   ],
+   "look_ext_combat_cap": 4,
+   "look_ext_rule": {
+    "priority": 0.95,
+    "attackers": 0.95,
+    "blockers": 0.95,
+    "target": 0.95,
+    "modes": 0,
+    "choose": 0.95,
+    "trig-order": 0
+   },
+   "playout_drop_z": [
+    2,
+    2
+   ],
+   "playout_max_asks": [
+    10000,
+    10000
+   ],
+   "cache_key128": true,
+   "keep_hand": [
+    true,
+    true
+   ],
+   "all_options": true,
+   "opp_all_options": true
+  }
+ }
+}

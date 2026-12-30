@@ -1,0 +1,83 @@
+{
+ "card": "Nulldrifter",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "normal-cast-draws-two-and-stays",
+   "cr": [
+    "603.2",
+    "601.2"
+   ],
+   "why": "Cast for {7}: the cast trigger draws two and the 4/4 stays.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Nulldrifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nulldrifter",
+     "mana": "CCCCCCC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nulldrifter",
+     "zone": "battlefield",
+     "pt": "4/4"
+    },
+    {
+     "hand_size": {
+      "p0": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "evoked-draws-two-then-sacrificed",
+   "cr": [
+    "702.74a",
+    "603.2"
+   ],
+   "why": "Evoked for {2}{U}: the cast trigger still draws two, and it is sacrificed when it enters.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Nulldrifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nulldrifter",
+     "mana": "UUU",
+     "cast_mode": "evoked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nulldrifter",
+     "zone": "graveyard"
+    },
+    {
+     "hand_size": {
+      "p0": 2
+     }
+    }
+   ]
+  }
+ ]
+}

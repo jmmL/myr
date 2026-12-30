@@ -1,0 +1,762 @@
+{
+ "card": "Witness Protection",
+ "family": "fdn-text",
+ "author": "claude",
+ "covers": {
+  "angel-becomes-a-businessperson": [
+   "Witness Protection/1",
+   "Witness Protection/2"
+  ],
+  "can-be-blocked-by-a-ground-creature": [
+   "Witness Protection/2"
+  ],
+  "artifact-creature-loses-artifact-and-thopter": [
+   "Witness Protection/2"
+  ],
+  "loses-its-activated-ability": [
+   "Witness Protection/2"
+  ],
+  "loses-its-dies-trigger": [
+   "Witness Protection/2"
+  ],
+  "counters-and-pumps-still-apply": [
+   "Witness Protection/2"
+  ],
+  "shared-new-name": [
+   "Witness Protection/2"
+  ],
+  "leaves-with-the-aura": [
+   "Witness Protection/2"
+  ],
+  "enchants-only-creatures": [
+   "Witness Protection/1"
+  ],
+  "shared-new-name-other-target": [
+   "Witness Protection/2"
+  ]
+ },
+ "scenarios": [
+  {
+   "name": "control-echoing-truth-on-real-namesakes",
+   "cr": [
+    "201.2a"
+   ],
+   "why": "Control for shared-new-name: two real Bears both return.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Echoing Truth"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Echoing Truth",
+     "mana": "UU",
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "hand"
+    },
+    {
+     "card": "p1:Grizzly Bears#2",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "angel-becomes-a-businessperson",
+   "cr": [
+    "613.1c",
+    "613.1d",
+    "613.1e",
+    "613.4b"
+   ],
+   "why": "No abilities, green and white Citizen creature, 1/1, new name.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Witness Protection"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Serra Angel"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection",
+     "mana": "U",
+     "targets": [
+      "p1:Serra Angel"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Serra Angel",
+     "pt": "1/1",
+     "colours": "WG",
+     "types": [
+      "Creature",
+      "Citizen"
+     ],
+     "no_types": [
+      "Angel"
+     ],
+     "no_keywords": [
+      "Flying",
+      "Vigilance"
+     ]
+    },
+    {
+     "card": "p0:Witness Protection",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "can-be-blocked-by-a-ground-creature",
+   "cr": [
+    "702.9b"
+   ],
+   "why": "Flying is gone.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Witness Protection"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Wind Drake"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection",
+     "mana": "U",
+     "targets": [
+      "p1:Wind Drake"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "attack",
+     "seat": 1,
+     "attackers": [
+      "p1:Wind Drake"
+     ],
+     "defender": "p0"
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p0:Grizzly Bears",
+       "p1:Wind Drake"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Wind Drake",
+     "zone": "graveyard"
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "artifact-creature-loses-artifact-and-thopter",
+   "cr": [
+    "205.1a"
+   ],
+   "why": "It loses all other card types and creature types.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Witness Protection"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection",
+     "mana": "U",
+     "targets": [
+      "p1:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Ornithopter",
+     "pt": "1/1",
+     "colours": "GW",
+     "types": [
+      "Creature",
+      "Citizen"
+     ],
+     "no_types": [
+      "Artifact",
+      "Thopter"
+     ],
+     "no_keywords": [
+      "Flying"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "loses-its-activated-ability",
+   "cr": [
+    "613.1f"
+   ],
+   "why": "Prodigal Pyromancer can't ping.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Prodigal Pyromancer"
+     ],
+     "hand": [
+      "Witness Protection"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection",
+     "mana": "U",
+     "targets": [
+      "p0:Prodigal Pyromancer"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Prodigal Pyromancer"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Prodigal Pyromancer",
+     "pt": "1/1",
+     "colours": "GW"
+    }
+   ]
+  },
+  {
+   "name": "loses-its-dies-trigger",
+   "cr": [
+    "613.1f",
+    "603.10a"
+   ],
+   "why": "Doomed Traveler leaves no Spirit.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Doomed Traveler"
+     ],
+     "hand": [
+      "Witness Protection",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection",
+     "mana": "U",
+     "targets": [
+      "p0:Doomed Traveler"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Doomed Traveler"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Doomed Traveler",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Spirit Token"
+     },
+     "eq": 0
+    },
+    {
+     "card": "p0:Witness Protection",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "counters-and-pumps-still-apply",
+   "cr": [
+    "613.4c"
+   ],
+   "why": "Base 1/1, then +1/+1 counter and Giant Growth: 5/5.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Witness Protection",
+      "Giant Growth"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ],
+     "counters": {
+      "Craw Wurm": {
+       "P1P1": 1
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection",
+     "mana": "U",
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth",
+     "mana": "G",
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "pt": "5/5"
+    }
+   ]
+  },
+  {
+   "name": "legend-supertype-stays",
+   "cr": [
+    "205.4a",
+    "704.5j"
+   ],
+   "why": "Two legends both named Legitimate Businessperson under one controller: the legend rule takes one.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Witness Protection",
+      "Witness Protection"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Isamaru, Hound of Konda",
+      "Kari Zev, Skyship Raider"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection",
+     "mana": "U",
+     "targets": [
+      "p1:Isamaru, Hound of Konda"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection#2",
+     "mana": "U",
+     "targets": [
+      "p1:Kari Zev, Skyship Raider"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "graveyard_size": {
+      "p1": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "shared-new-name",
+   "cr": [
+    "201.2a"
+   ],
+   "why": "Echoing Truth on one Businessperson also returns the other: same name.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Witness Protection",
+      "Witness Protection",
+      "Echoing Truth"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Serra Angel",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection",
+     "mana": "U",
+     "targets": [
+      "p1:Serra Angel"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection#2",
+     "mana": "U",
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Echoing Truth",
+     "mana": "UU",
+     "targets": [
+      "p1:Serra Angel"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Serra Angel",
+     "zone": "hand"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "leaves-with-the-aura",
+   "cr": [
+    "611.3a"
+   ],
+   "why": "Destroying the Aura restores the Angel.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Witness Protection",
+      "Disenchant"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Serra Angel"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection",
+     "mana": "U",
+     "targets": [
+      "p1:Serra Angel"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Disenchant",
+     "mana": "WW",
+     "targets": [
+      "p0:Witness Protection"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Serra Angel",
+     "pt": "4/4",
+     "colours": "W",
+     "types": [
+      "Angel"
+     ],
+     "keywords": [
+      "Flying",
+      "Vigilance"
+     ]
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Serra Angel"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "enchants-only-creatures",
+   "cr": [
+    "303.4a",
+    "702.5a"
+   ],
+   "why": "A land or artifact can't be enchanted; your own creature can.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island",
+      "Rod of Ruin",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Witness Protection"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection",
+     "mana": "U",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ],
+     "observe": {
+      "kind": "target",
+      "has": [
+       "Grizzly Bears"
+      ],
+      "not": [
+       "Island",
+       "Rod of Ruin"
+      ]
+     }
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "1/1",
+     "colours": "GW"
+    }
+   ]
+  },
+  {
+   "name": "shared-new-name-other-target",
+   "cr": [
+    "201.2a"
+   ],
+   "why": "Echoing Truth on one Businessperson also returns the other: same name.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Witness Protection",
+      "Witness Protection",
+      "Echoing Truth"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Serra Angel",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection",
+     "mana": "U",
+     "targets": [
+      "p1:Serra Angel"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection#2",
+     "mana": "U",
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Echoing Truth",
+     "mana": "UU",
+     "targets": [
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Serra Angel",
+     "zone": "hand"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "hand"
+    }
+   ]
+  }
+ ]
+}

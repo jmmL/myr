@@ -1,0 +1,1295 @@
+{
+ "card": "Inspiring Statuary",
+ "family": "rules",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "bestow-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Nyxborn Unicorn"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Unicorn",
+     "mana": "W",
+     "cast_mode": "bestowed",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      }
+     ],
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "bestow-improvised-taxed",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Nyxborn Unicorn"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Unicorn",
+     "mana": "W",
+     "cast_mode": "bestowed",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      }
+     ],
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "overload-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Fangs of Kalonia"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fangs of Kalonia",
+     "mana": "GG",
+     "cast_mode": "overloaded",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "overload-improvised-taxed",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Fangs of Kalonia"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fangs of Kalonia",
+     "mana": "GG",
+     "cast_mode": "overloaded",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "evoke-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Mulldrifter"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Mulldrifter",
+     "mana": "U",
+     "cast_mode": "evoked",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Mulldrifter",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "emerge-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Wretched Gryff"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wretched Gryff",
+     "mana": "U",
+     "cast_mode": "emerged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Wretched Gryff",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "flashback-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter"
+     ],
+     "graveyard": [
+      "Think Twice"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Think Twice",
+     "mana": "U",
+     "cast_mode": "flashback",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Think Twice",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "dash-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Goblin Heelcutter"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Heelcutter",
+     "mana": "R",
+     "cast_mode": "dashed",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Goblin Heelcutter",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "impending-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary"
+     ],
+     "hand": [
+      "Overlord of the Floodpits"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Overlord of the Floodpits",
+     "mana": "UU",
+     "cast_mode": "impended",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Overlord of the Floodpits",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "alternative-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary"
+     ],
+     "hand": [
+      "Baleful Mastery"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Baleful Mastery",
+     "mana": "B",
+     "cast_mode": "alternative",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary"
+       ]
+      }
+     ],
+     "targets": [
+      "p1:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "blitz-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary"
+     ],
+     "hand": [
+      "Jaxis, the Troublemaker"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Jaxis, the Troublemaker",
+     "mana": "R",
+     "cast_mode": "blitzed",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Jaxis, the Troublemaker",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "cleave-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Fierce Retribution"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fierce Retribution",
+     "mana": "W",
+     "cast_mode": "cleaved",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      }
+     ],
+     "targets": [
+      "p1:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "surge-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary"
+     ],
+     "hand": [
+      "Boulder Salvo",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ],
+     "answers": []
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Boulder Salvo",
+     "mana": "R",
+     "cast_mode": "surged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary"
+       ]
+      }
+     ],
+     "targets": [
+      "p1:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "no"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "emerge-sacrifices-a-tapped-artifact-creature",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Wretched Gryff"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wretched Gryff",
+     "mana": "U",
+     "cast_mode": "emerged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Wretched Gryff",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "bestow-convoked-white-creature",
+   "cr": [
+    "601.2f",
+    "702.51a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Party Thrasher",
+      "Savannah Lions",
+      "Hill Giant",
+      "Hill Giant",
+      "Hill Giant",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Nyxborn Unicorn",
+      "Forest",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Unicorn",
+     "mana": "",
+     "cast_mode": "bestowed",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Savannah Lions",
+        "Hill Giant",
+        "Hill Giant",
+        "Hill Giant"
+       ]
+      }
+     ],
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "no"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "overload-convoked",
+   "cr": [
+    "601.2f",
+    "702.51a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Party Thrasher",
+      "Grizzly Bears",
+      "Hill Giant",
+      "Hill Giant",
+      "Hill Giant",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Fangs of Kalonia",
+      "Forest",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fangs of Kalonia",
+     "mana": "GG",
+     "cast_mode": "overloaded",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant",
+        "Hill Giant",
+        "Hill Giant",
+        "Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "no"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "flashback-improvised-and-delved",
+   "cr": [
+    "601.2f",
+    "702.66a",
+    "702.126a"
+   ],
+   "why": "Improvise and convoke taps pay an alternative cost as part of the total cost (CR 601.2f, 702.51a, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Lier, Disciple of the Drowned",
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "graveyard": [
+      "Treasure Cruise",
+      "Shock",
+      "Shock",
+      "Shock",
+      "Shock"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Treasure Cruise",
+     "mana": "U",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Shock",
+        "Shock",
+        "Shock",
+        "Shock"
+       ]
+      }
+     ],
+     "cast_mode": "flashback"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Treasure Cruise",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "flashback-taps-three-creatures-itself",
+   "cr": [
+    "118.3",
+    "601.2h",
+    "702.126a"
+   ],
+   "why": "Battle Screech's flashback taps three white creatures: with two Thorns the same creatures cannot pay {2} by improvise too",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary",
+      "Court Homunculus",
+      "Court Homunculus",
+      "Court Homunculus"
+     ],
+     "graveyard": [
+      "Battle Screech"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst",
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Battle Screech"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "escape-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a",
+    "702.138a"
+   ],
+   "why": "Convoke and improvise taps pay an escape cost as part of the total cost (CR 601.2f, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter"
+     ],
+     "graveyard": [
+      "Nethergoyf",
+      "Grizzly Bears",
+      "Lightning Bolt",
+      "Memnite",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nethergoyf",
+     "mana": "B",
+     "cast_mode": "escape",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears",
+        "p0:Lightning Bolt",
+        "p0:Memnite",
+        "p0:Forest"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nethergoyf",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "escape-improvised-taxed",
+   "cr": [
+    "601.2f",
+    "702.126a",
+    "702.138a"
+   ],
+   "why": "Convoke and improvise taps pay an escape cost as part of the total cost (CR 601.2f, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "graveyard": [
+      "Nethergoyf",
+      "Grizzly Bears",
+      "Lightning Bolt",
+      "Memnite",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Sphere of Resistance"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nethergoyf",
+     "mana": "B",
+     "cast_mode": "escape",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears",
+        "p0:Lightning Bolt",
+        "p0:Memnite",
+        "p0:Forest"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nethergoyf",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "escape-improvise-one-short",
+   "cr": [
+    "601.2f",
+    "702.126a",
+    "702.138a"
+   ],
+   "why": "Convoke and improvise taps pay an escape cost as part of the total cost (CR 601.2f, 702.126a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Inspiring Statuary"
+     ],
+     "graveyard": [
+      "Nethergoyf",
+      "Grizzly Bears",
+      "Lightning Bolt",
+      "Memnite",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "B"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Nethergoyf"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "escape-cruise-4-shocks-two-artifacts-short",
+   "cr": [
+    "702.66a",
+    "702.138a"
+   ],
+   "why": "Eight cards are needed, five for delve and three for the escape cost, and there are fewer (CR 702.66a, 702.138a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Underworld Breach",
+      "Inspiring Statuary",
+      "Ornithopter"
+     ],
+     "graveyard": [
+      "Treasure Cruise",
+      "Shock",
+      "Shock",
+      "Shock",
+      "Shock"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Treasure Cruise"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "escape-cruise-5-shocks-two-artifacts-short",
+   "cr": [
+    "702.66a",
+    "702.138a"
+   ],
+   "why": "Eight cards are needed, five for delve and three for the escape cost, and there are fewer (CR 702.66a, 702.138a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Underworld Breach",
+      "Inspiring Statuary",
+      "Ornithopter"
+     ],
+     "graveyard": [
+      "Treasure Cruise",
+      "Shock",
+      "Shock",
+      "Shock",
+      "Shock",
+      "Shock"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Treasure Cruise"
+     },
+     "want": false
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

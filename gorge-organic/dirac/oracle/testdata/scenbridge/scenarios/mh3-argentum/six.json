@@ -1,0 +1,232 @@
+{
+ "card": "Six",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "attack-mills-three-land-to-hand",
+   "cr": [
+    "603.2",
+    "701.17a"
+   ],
+   "why": "Attacking mills three; the milled land may go to hand and the others stay in the graveyard.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Six"
+     ],
+     "library_top": [
+      "Forest",
+      "Grizzly Bears",
+      "Lightning Bolt",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Six"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Forest",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Lightning Bolt",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "library"
+    }
+   ]
+  },
+  {
+   "name": "retrace-permanent-not-instant",
+   "cr": [
+    "702.81a"
+   ],
+   "why": "With {1}{G} and a land to discard, Grizzly Bears is castable from the graveyard; Lightning Bolt is not even with {R}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Six"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Lightning Bolt"
+     ],
+     "hand": [
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GGR",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Lightning Bolt"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "cast_mode": "retrace",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Island",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "no-land-to-discard-no-retrace",
+   "cr": [
+    "702.81a",
+    "601.2h"
+   ],
+   "why": "Lightning Bolt is the only card in hand, and retrace asks for a land card.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Six"
+     ],
+     "graveyard": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Grizzly Bears"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "no-retrace-on-opponents-turn",
+   "cr": [
+    "702.81a"
+   ],
+   "why": "Ambush Viper has flash, but on the opponent's turn it has no retrace.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Six"
+     ],
+     "graveyard": [
+      "Ambush Viper"
+     ],
+     "hand": [
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:Ambush Viper"
+     },
+     "want": false
+    }
+   ]
+  }
+ ]
+}

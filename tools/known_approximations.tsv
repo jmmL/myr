@@ -1,0 +1,38 @@
+# Stand-ins declared in the engine's comments: what each assumes. Checked by `python3 tools/card_spec.py approximations GORGE`.
+# file<TAB>the comment line (without //)<TAB>what it stands in for. Delete the line when the stand-in goes.
+# Better than a new line here: make the card translator refuse what it cannot do.
+dirac/act_endure.go	a token doubler: no pool card has one	Endure stops the game if a token doubler is present. Breaks when a set adds one that Endure can meet.
+dirac/ctr_addedthisturn.go	crewed Vehicle could differ (no pool card exercises it)	Whether it was a creature is read at placement; an animated land or crewed Vehicle could differ from gorge.
+dirac/filter_combatwords.go	a second combat in one turn (no pool card has one) could differ.	No per-combat history: a second combat in one turn could be read wrongly.
+dirac/gen.go	a planeswalker subtype no pool card of a pool without Ugin planeswalkers carries (Haven of the Spirit Dragon's Planeswalker.Ugin target; gorge predicateTypeWords)	Ugin is left out of pools with no Ugin planeswalker.
+dirac/kgen/atomcompile.go	no pool card: only the typed words and the corpus creature types are known	Without a pool, only typed words and corpus creature types count as subtypes.
+dirac/kgen/filter.go	as an approximation of Forge's host-specific MayPlaySource — it	MayPlaySource does not record which card granted the permission (copies gorge).
+dirac/kgen/gen.go	lines; the pool's own type lines miss words no pool card carries, Room and	Subtypes come from the pool's type lines plus the corpus's non-creature words.
+dirac/kgen/gen.go	a creature type no pool card carries (Spider-Ham's Jackal): an	A creature type only Changeling could give is added when a card names it.
+dirac/kgen/gen.go	a non-creature subtype no pool card carries: gorge's	A non-creature subtype no pool card has matches nothing, in both engines.
+dirac/kgen/lower.go	approximation): the life paid for the printed Phyrexian pips	Compleated: life paid for Phyrexian pips does not lower the planeswalker's starting loyalty.
+dirac/kgen/lower_cantblockattacking.go	that lapse is an approximation here. It is the haste or power-compare form of ValidBlocker$ (Speed, Young Avenger;	A 'can't block' grant lapses if the target changes zone; gorge keeps it.
+dirac/kgen/lower_delayedsetdmg.go	approximation).	Not one: the comment says the difference is gorge's fault. Remove when the comment is reworded.
+dirac/kgen/lower_hexproofability.go	static is marked (kop.CantTgtHexproof). The kernel plays no card that lets a	Hexproof from abilities is a can't-be-targeted rule: wrong once a card lets a player ignore hexproof.
+dirac/kgen/lower_sharedpumpall.go	SVar-only is therefore a known approximation (gorge shares it, the kernel	A shared keyword spelled only inside an SVar is not granted (gorge grants it).
+dirac/kgen/trig_spellcast.go	the flag-only approximation of Forge's host-specific	MayPlaySource does not record which card granted the permission (copies gorge).
+dirac/kop/triggers.go	the cast's FlagMayPlay: the flag-only approximation of Forge's	MayPlaySource does not record which card granted the permission (copies gorge).
+dirac/kw_paradigm.go	known approximation, copied as is) as a free cast to its owner while	Paradigm casts the exiled card itself, not a copy (copies gorge).
+dirac/mana_othersac.go	mana-value change is not modelled on either side; no supported card makes	Continuous mana-value changes are ignored when picking a permanent to sacrifice for mana.
+dirac/static_plprot.go	Not modelled, the same approximation plProtected names	Player protection is not applied to damage with no source (same as gorge).
+dirac/static_roletokens.go	the other; no pool card doubles a Role.	A token doubler with a Role stops the game.
+engine/effects/defined_lost_board.go	the battlefield, the same approximation every LKI qualifier read makes.	A permanent that left is matched by its printed face, not as it last existed.
+engine/effects/diguntil.go	planechase approximation). The ordinary library scan remains the	Planechase's planar deck does not exist.
+engine/effects/immediate.go	resolution -- an accepted approximation that made the target an untargeted	Some reflexive triggers resolve inside the spawning effect, with no window to respond.
+engine/rules/combat.go	the deterministic approximation is: every blocker	Without trample, damage beyond lethal goes to the last blocker; the attacker does not choose.
+engine/rules/combat.go	greedy approximation. Trample's excess-to-player	Trample's excess to the player is divided for the attacker, not chosen.
+engine/rules/combat.go	election inside the same step -- a disclosed approximation: nothing can	Exert is asked just after attacks, with no way to respond in between.
+engine/rules/genesis.go	see the "Known approximations" row in AGENTS.md.	The coin-toss winner does not choose who starts.
+engine/rules/oracle_run.go	deliberately unbuilt (the "Known approximations" row in AGENTS.md). The	Test fixtures cannot name the starting player; a seed is searched instead.
+engine/rules/station.go	zone (its printed power there): an approximation of CR 608.2h's last known	Station reads a departed creature's printed power, not its last known power.
+dirac/feat/effect.go	read from gorge's IR. It is an approximation: only the first spell ability	A network input only: a spell's effect is read from its first ability, not later links or modes.
+dirac/kgen/lower_cantblockby.go	forms this is an approximation (a target	A 'can't block' restriction lapses if the creature leaves and returns; gorge keeps it.
+dirac/mana_foreignask.go	approximated here.	A trigger whose controller changes mid-play may be asked of the wrong seat in the look-ahead.
+dirac/mana_tapsdefer.go	unsaturated is deliberate, an approximation that may still	The deferred-tap search may keep looking past gorge's budget.
+dirac/search/gorgevocab.go	has no mana taps, so the point is posed at once. It is an approximation: a	Search's decision points leave out a cast that floated mana would also pay.
+engine/rules/trigmatch/actions.go	can only be a play under a permission to play from there (CR 305.1). Known	'Played through this card's permission' is read as 'played from somewhere other than hand'.

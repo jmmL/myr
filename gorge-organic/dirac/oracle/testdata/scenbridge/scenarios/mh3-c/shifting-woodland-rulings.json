@@ -1,0 +1,135 @@
+{
+ "card": "Shifting Woodland",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "counters-stay-and-nothing-enters",
+   "cr": [
+    "707.4",
+    "603.6a"
+   ],
+   "why": "Ruling: counters on it stay, and \"when this enters\" abilities of the copied card do not apply.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Shifting Woodland"
+     ],
+     "counters": {
+      "Shifting Woodland": {
+       "P1P1": 2
+      }
+     },
+     "graveyard": [
+      "Elvish Visionary",
+      "Forest",
+      "Lightning Bolt",
+      "Lava Axe"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Shifting Woodland",
+     "ability": "becomes a copy",
+     "mana": "CCGG",
+     "targets": [
+      "p0:Elvish Visionary"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Shifting Woodland",
+     "zone": "battlefield",
+     "pt": "3/3"
+    },
+    {
+     "hand_size": {
+      "p0": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "enters-tapped-without-a-forest",
+   "cr": [
+    "614.1c"
+   ],
+   "why": "Printed text: it enters tapped unless you control a Forest. The opponent's Forest does not count.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island"
+     ],
+     "hand": [
+      "Shifting Woodland"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Shifting Woodland"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Shifting Woodland",
+     "zone": "battlefield",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "enters-untapped-beside-a-forest",
+   "cr": [
+    "614.1c"
+   ],
+   "why": "Printed text: you control a Forest, so it enters untapped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest"
+     ],
+     "hand": [
+      "Shifting Woodland"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Shifting Woodland"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Shifting Woodland",
+     "zone": "battlefield",
+     "tapped": false
+    }
+   ]
+  }
+ ]
+}

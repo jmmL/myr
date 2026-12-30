@@ -1,0 +1,253 @@
+{
+ "card": "Reiterating Bolt",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "raptor-free-bolt-can-be-replicated",
+   "cr": [
+    "118.9d",
+    "702.56a"
+   ],
+   "why": "Raptor: {E}{E} replaces the mana cost, {E}{E}{E} replicate is an additional cost: 3 + 3 damage on two creatures.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Amped Raptor"
+     ],
+     "library_top": [
+      "Reiterating Bolt"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 3
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant",
+      "Riddle Gate Gargoyle"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amped Raptor",
+     "mana": "RC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "replicate once"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Riddle Gate Gargoyle"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Riddle Gate Gargoyle",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "glimpsed-replicated",
+   "cr": [
+    "702.56a",
+    "601.2b"
+   ],
+   "why": "Replicate is an additional cost, payable when cast from exile.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Reiterating Bolt",
+      "Forest",
+      "Island"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 3
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant",
+      "Riddle Gate Gargoyle"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reiterating Bolt",
+     "mana": "RR",
+     "targets": [
+      "p1:Hill Giant"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "replicate once"
+       ]
+      }
+     ],
+     "cast_mode": "replicated"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Riddle Gate Gargoyle"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Riddle Gate Gargoyle",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "laelia-exiled-bolt-replicated",
+   "cr": [
+    "702.56a",
+    "601.2b"
+   ],
+   "why": "Laelia's permission is to play the card; replicate is an additional cost.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Laelia, the Blade Reforged"
+     ],
+     "library_top": [
+      "Reiterating Bolt"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 3
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant",
+      "Riddle Gate Gargoyle"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Laelia, the Blade Reforged"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reiterating Bolt",
+     "mana": "RR",
+     "targets": [
+      "p1:Hill Giant"
+     ],
+     "cast_mode": "replicated",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "replicate once"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Riddle Gate Gargoyle"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Riddle Gate Gargoyle",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

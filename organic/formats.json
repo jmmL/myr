@@ -1,0 +1,36 @@
+{
+ "_doc": "The sets we play: what each one IS. match_sets.py, ladder_sets.py, deck_lists.py and gate.py read this; a plan or a training pool only names sets from here. A new set is one more entry here, its booster list (organic/boosters) and its deck pool. The order of the entries is the order of every report. organic/formats.py reads it. pool: the old table of decks, before December 2026: it lacks draftable cards, so the loaders refuse it unless OLD_DECKS names it; FDN sealed decks are still marked in it. open_lists: the folder of complete deck lists (organic/deck_lists.py) whose held-out decks a match plays as open. sealed: the crown decks, never used for anything else: 'manifest' marks some of the pool's eval decks (exp 280), 'lists' is a file with the decks themselves (organic/sealed_lists.py), 'retired' earlier such files, whose drafts stay out of lists and whose matches can be read at their own commit. imagined: whose training decks the search imagines the opponent from; imagined_lists: a file with those decks (organic/imagined_lists.py), in place of the pool's. engine: settings every match on this set has. spread: of a pair's score, for sizing matches. anchors: the raw ladder's opponents, weakest first. champion: the set's entry in organic/bots/current.json (gate.py). train_wr: decks of players this good were training decks before 25 Dec 2026 and stay so.",
+ "organic_set": "fdnblbmh3",
+ "sets": {
+  "fdn": {
+   "code": "FDN",
+   "champion": "foundations",
+   "name": "Foundations",
+   "pool": "draft-zero/data/gorge/pool.tsv",
+   "min_deck": 40,
+   "train_wr": 0.6,
+   "sealed": {"lists": "organic/sealed/fdn-30dec.tsv", "manifest": "organic/runs/280-searched-anchors/crown_decks.tsv"},
+   "open_lists": "organic/pools/bo1-dec27",
+   "imagined": ["fdn"],
+   "imagined_lists": "organic/imagined/fdn.tsv.gz",
+   "engine": {},
+   "spread": 0.25,
+   "anchors": ["a3", "a4", "a5", "a6", "a7", "a9"],
+   "ladder_deals": "organic/runs/080-a5/L/config.json"
+  },
+  "mh3": {
+   "code": "MH3",
+   "champion": "mh3",
+   "name": "Modern Horizons 3",
+   "pool": "draft-zero/data/gorge-mh3/pool.tsv",
+   "min_deck": 40,
+   "sealed": {"lists": "organic/sealed/mh3-30dec.tsv", "retired": ["organic/sealed/mh3.tsv"]},
+   "open_lists": "organic/pools/bo1-dec27",
+   "imagined": ["mh3", "fdn"],
+   "imagined_lists": "organic/imagined/mh3.tsv.gz",
+   "engine": {"panic_stop_frac": 0.02, "stall_skip": true, "unbiased_deal": true, "opp_unbiased_deal": true, "seen_worlds": true, "opp_seen_worlds": true},
+   "spread": 0.262,
+   "anchors": ["a7", "M2", "J2", "K2"]
+  }
+ }
+}

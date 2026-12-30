@@ -1,0 +1,85 @@
+{
+ "card": "Mnemonic Nexus",
+ "scenarios": [
+  {
+   "name": "each-player-shuffles-starting-with-the-active-player",
+   "cr": [
+    "101.4"
+   ],
+   "why": "Both engines shuffle the libraries in turn order from the active player, so the two decks end in the same order.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest"
+     ],
+     "hand": [
+      "Mnemonic Nexus"
+     ],
+     "graveyard": [
+      "Air Elemental",
+      "Craw Wurm"
+     ],
+     "library": [
+      "Forest",
+      "Island",
+      "Swamp",
+      "Mountain",
+      "Plains",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Forest"
+     ],
+     "graveyard": [
+      "Serra Angel",
+      "Shivan Dragon"
+     ],
+     "library": [
+      "Forest",
+      "Island",
+      "Swamp",
+      "Mountain",
+      "Plains",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCU"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Mnemonic Nexus"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Air Elemental",
+       "zone": "library"
+      },
+      {
+       "card": "p1:Serra Angel",
+       "zone": "library"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

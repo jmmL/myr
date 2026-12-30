@@ -1,0 +1,115 @@
+{
+  "name": "Trophy_FDN_top_06036_WB",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 966b342a3c6e44dda6cc20e9f0a9dc8f:0, player win-rate bucket 0.76 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Angel of Finality",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Angel",
+      "count": 1
+    },
+    {
+      "name": "Divine Resilience",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 1
+    },
+    {
+      "name": "Elenda, Saint of Dusk",
+      "count": 1
+    },
+    {
+      "name": "Fake Your Own Death",
+      "count": 1
+    },
+    {
+      "name": "Fiendish Panda",
+      "count": 1
+    },
+    {
+      "name": "Giada, Font of Hope",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 1
+    },
+    {
+      "name": "Hungry Ghoul",
+      "count": 1
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 1
+    },
+    {
+      "name": "Macabre Waltz",
+      "count": 1
+    },
+    {
+      "name": "Marauding Blight-Priest",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Prideful Parent",
+      "count": 1
+    },
+    {
+      "name": "Raise the Past",
+      "count": 1
+    },
+    {
+      "name": "Ravenous Amulet",
+      "count": 1
+    },
+    {
+      "name": "Resolute Reinforcements",
+      "count": 1
+    },
+    {
+      "name": "Sanguine Syphoner",
+      "count": 1
+    },
+    {
+      "name": "Scoured Barrens",
+      "count": 1
+    },
+    {
+      "name": "Squad Rallier",
+      "count": 1
+    },
+    {
+      "name": "Stab",
+      "count": 1
+    },
+    {
+      "name": "Sun-Blessed Healer",
+      "count": 1
+    },
+    {
+      "name": "Swamp",
+      "count": 7
+    },
+    {
+      "name": "Vanguard Seraph",
+      "count": 1
+    },
+    {
+      "name": "Youthful Valkyrie",
+      "count": 1
+    }
+  ]
+}

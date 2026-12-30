@@ -1,0 +1,156 @@
+{
+  "card": "Frogmyr Enforcer",
+  "family": "mh3-costs",
+  "author": "botmenu",
+  "covers": {},
+  "scenarios": [
+    {
+      "name": "prototype-from-hand-only-a-petal-makes-red",
+      "cr": [
+        "601.2g"
+      ],
+      "why": "Frogmyr Enforcer's prototype costs {R} with three artifacts, Lotus Petal among them",
+      "setup": {
+        "p0": {
+          "battlefield": [
+            "Lotus Petal",
+            "Ornithopter",
+            "Ornithopter",
+            "Swamp"
+          ],
+          "hand": [
+            "Frogmyr Enforcer"
+          ]
+        },
+        "p1": {
+          "battlefield": [
+            "Craw Wurm"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "op": "pass_to",
+          "seat": 0,
+          "step": "begin-combat",
+          "active": "p0"
+        }
+      ],
+      "expect": [
+        {
+          "card": "p0:Lotus Petal",
+          "zone": "battlefield"
+        }
+      ]
+    },
+    {
+      "name": "prototype-from-exile-only-a-petal-makes-red",
+      "cr": [
+        "601.2g"
+      ],
+      "why": "The same from exile",
+      "setup": {
+        "p0": {
+          "battlefield": [
+            "Lotus Petal",
+            "Ornithopter",
+            "Ornithopter",
+            "Swamp"
+          ],
+          "hand": [
+            "Glimpse the Impossible"
+          ],
+          "library_top": [
+            "Frogmyr Enforcer",
+            "Buried Alive",
+            "Forest"
+          ]
+        },
+        "p1": {
+          "battlefield": [
+            "Craw Wurm"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p0:Glimpse the Impossible",
+          "mana": "CCR",
+          "targets": []
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "pass_to",
+          "seat": 0,
+          "step": "begin-combat",
+          "active": "p0"
+        }
+      ],
+      "expect": [
+        {
+          "card": "p0:Frogmyr Enforcer",
+          "zone": "exile"
+        }
+      ]
+    },
+    {
+      "name": "prototype-from-exile-a-mountain-makes-red",
+      "cr": [
+        "601.2g"
+      ],
+      "why": "The same from exile, a Mountain pays",
+      "setup": {
+        "p0": {
+          "battlefield": [
+            "Mountain",
+            "Ornithopter",
+            "Ornithopter",
+            "Ornithopter",
+            "Swamp"
+          ],
+          "hand": [
+            "Glimpse the Impossible"
+          ],
+          "library_top": [
+            "Frogmyr Enforcer",
+            "Buried Alive",
+            "Forest"
+          ]
+        },
+        "p1": {
+          "battlefield": [
+            "Craw Wurm"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p0:Glimpse the Impossible",
+          "mana": "CCR",
+          "targets": []
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "pass_to",
+          "seat": 0,
+          "step": "begin-combat",
+          "active": "p0"
+        }
+      ],
+      "expect": [
+        {
+          "card": "p0:Frogmyr Enforcer",
+          "zone": "exile"
+        }
+      ]
+    }
+  ]
+}

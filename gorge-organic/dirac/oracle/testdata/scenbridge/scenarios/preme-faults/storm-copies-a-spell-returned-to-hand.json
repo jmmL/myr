@@ -1,0 +1,78 @@
+{
+ "card": "Savannah Lions",
+ "scenarios": [
+  {
+   "name": "storm-copies-a-spell-returned-to-hand",
+   "cr": [
+    "608.2h",
+    "702.40a"
+   ],
+   "why": "Narset's Reversal returns the storm spell with storm still waiting: storm copies it as it last was on the stack.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Savannah Lions",
+      "Weather the Storm"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Narset's Reversal"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Savannah Lions"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Weather the Storm"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "UU"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Narset's Reversal",
+     "targets": [
+      "p0:Weather the Storm"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "life": {
+        "p0": 23
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

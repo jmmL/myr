@@ -1,0 +1,125 @@
+{
+ "card": "Trash the Town",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "spree-mode-paid-by-improvise",
+   "cr": [
+    "702.172a",
+    "601.2b"
+   ],
+   "why": "The {2} mode is payable by tapping two artifacts",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trash the Town"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trash the Town",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "two +1/+1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "spree-mode-paid-by-delve",
+   "cr": [
+    "702.172a",
+    "601.2b"
+   ],
+   "why": "The {2} mode is payable by delving two cards",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trash the Town"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Teval, Arbiter of Virtue",
+      "Forest"
+     ],
+     "graveyard": [
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trash the Town",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "two +1/+1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Island",
+        "Island"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  }
+ ]
+}

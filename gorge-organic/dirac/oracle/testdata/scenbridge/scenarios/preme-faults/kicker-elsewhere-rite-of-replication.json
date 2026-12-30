@@ -1,0 +1,90 @@
+{
+ "card": "Rite of Replication",
+ "scenarios": [
+  {
+   "name": "kicked-for-free-with-omniscience",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d"
+   ],
+   "why": "Five tokens for the kicker {5} alone.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Omniscience",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Rite of Replication"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Rite of Replication"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Rite of Replication",
+        "label": "Cast Rite of Replication (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Rite of Replication",
+        "label": "Cast Rite of Replication (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rite of Replication",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 6
+    }
+   ]
+  }
+ ]
+}

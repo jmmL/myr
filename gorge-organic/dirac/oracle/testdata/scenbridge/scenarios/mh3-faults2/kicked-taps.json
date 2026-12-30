@@ -1,0 +1,301 @@
+{
+ "card": "Burst Lightning",
+ "family": "rules",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "burst-kicked-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "CR 702.126a: improvise taps pay the kicker as the rest of the total cost",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Burst Lightning"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Burst Lightning",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      }
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 20,
+      "p1": 16
+     }
+    }
+   ]
+  },
+  {
+   "name": "burst-kicked-improvised-taxed",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "CR 702.126a: improvise taps pay the kicker as the rest of the total cost",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Burst Lightning"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Burst Lightning",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      }
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 20,
+      "p1": 16
+     }
+    }
+   ]
+  },
+  {
+   "name": "roil-kicked-improvised",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "CR 702.126a: improvise taps pay the kicker as the rest of the total cost",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Into the Roil"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Into the Roil",
+     "cast_mode": "kicked",
+     "mana": "UU",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter"
+       ]
+      }
+     ],
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "battlemage-kicked1",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "CR 702.126a: improvise taps pay the kicker as the rest of the total cost",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Wastescape Battlemage"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "library": [
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Sol Ring"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wastescape Battlemage",
+     "cast_mode": "kicked1",
+     "mana": "CG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Wastescape Battlemage",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "battlemage-kickedboth",
+   "cr": [
+    "601.2f",
+    "702.126a"
+   ],
+   "why": "CR 702.126a: improvise taps pay the kicker as the rest of the total cost",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Wastescape Battlemage"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "library": [
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Sol Ring"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wastescape Battlemage",
+     "cast_mode": "kickedboth",
+     "mana": "CGU",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Wastescape Battlemage",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

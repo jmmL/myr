@@ -1,0 +1,92 @@
+{
+ "card": "Ghostly Flicker",
+ "family": "mh3-faults",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "yavimaya-makes-no-forest-for-a-check-land-beside-it",
+   "cr": [
+    "614.12"
+   ],
+   "why": "Yavimaya returns with Crag, Plains stays: no Forest before event",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Yavimaya, Cradle of Growth",
+      "Rootbound Crag",
+      "Plains"
+     ],
+     "hand": [
+      "Ghostly Flicker"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ghostly Flicker",
+     "mana": "UUU",
+     "targets": [
+      "p0:Yavimaya, Cradle of Growth",
+      "p0:Rootbound Crag"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Rootbound Crag",
+     "zone": "battlefield",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "urborg-makes-no-swamp-for-a-check-land-beside-it",
+   "cr": [
+    "614.12"
+   ],
+   "why": "Urborg returns with Drowned Catacomb, Plains stays",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Urborg, Tomb of Yawgmoth",
+      "Drowned Catacomb",
+      "Plains"
+     ],
+     "hand": [
+      "Ghostly Flicker"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ghostly Flicker",
+     "mana": "UUU",
+     "targets": [
+      "p0:Urborg, Tomb of Yawgmoth",
+      "p0:Drowned Catacomb"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Drowned Catacomb",
+     "zone": "battlefield",
+     "tapped": true
+    }
+   ]
+  }
+ ]
+}

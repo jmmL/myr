@@ -1,0 +1,3 @@
+# ev-mh3-solitude: Solitude, held back in fx-mh3 and std-mh3 by other cards' bad games
+# replay: kfuzz -synth std-mh3 -focus dirac/support/focus/ev-mh3-solitude.txt -seed 1 -first-pair 0 -pairs 150 -surface autopay|full -mulligans 0|1
+Solitude

@@ -1,0 +1,47 @@
+{
+ "card": "Dream's Grip",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "one-permanent-may-be-the-target-of-both-modes",
+   "cr": [
+    "702.42a",
+    "700.2a",
+    "601.2c"
+   ],
+   "why": "Each mode has its own target, and the same permanent may be both: with one permanent in play entwine is allowed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island"
+     ],
+     "hand": [
+      "Dream's Grip"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Dream's Grip",
+        "label": "Cast Dream's Grip (entwined)"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

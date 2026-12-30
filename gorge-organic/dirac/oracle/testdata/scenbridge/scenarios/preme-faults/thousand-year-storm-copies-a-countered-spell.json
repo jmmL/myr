@@ -1,0 +1,81 @@
+{
+ "card": "Thousand-Year Storm",
+ "scenarios": [
+  {
+   "name": "thousand-year-storm-copies-a-countered-spell",
+   "cr": [
+    "113.7a",
+    "707.10"
+   ],
+   "why": "Thousand-Year Storm still copies a spell that was countered before its trigger resolved (card ruling).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Thousand-Year Storm"
+     ],
+     "hand": [
+      "Think Twice",
+      "Boltwave"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Cancel"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UU"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Think Twice"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Boltwave"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "UUU"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Cancel",
+     "targets": [
+      "p0:Boltwave"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "life": {
+        "p1": 17
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

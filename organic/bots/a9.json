@@ -1,0 +1,15 @@
+{
+ "name": "a9",
+ "_doc": "The Foundations champion (exp 305) in the joint format, so that it can sit in one engine with joint networks. It plays Foundations exactly as the original file does (300 games compared, 24 Dec). Made by `run_sets.sh anchors`.",
+ "net": "organic/runs/joint-anchors/a9.orgw",
+ "worlds": 56,
+ "rules": {
+  "fdn": {
+   "open_rule": "organic/runs/305-crown-206/final/open_rule_23bb195e9fd2.json",
+   "bottom_rule": "organic/runs/200-mulligan/bottom_fit/bottom_rule.json"
+  }
+ },
+ "search_settings": {
+  "fdn": {}
+ }
+}

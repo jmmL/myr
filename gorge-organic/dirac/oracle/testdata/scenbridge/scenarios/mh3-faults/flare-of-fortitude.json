@@ -1,0 +1,153 @@
+{
+ "card": "Flare of Fortitude",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "extort-gains-nothing-from-flared-opponent",
+   "cr": [
+    "702.101a",
+    "119.8"
+   ],
+   "why": "No life is lost, so extort gains nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Sorin of House Markov // Sorin, Ravenous Neonate",
+      "Mountain",
+      "Swamp",
+      "Swamp"
+     ],
+     "life": 10,
+     "hand": [
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Flare of Fortitude"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Flare of Fortitude",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "B"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 10,
+      "p1": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "gray-merchant-gains-nothing-from-flared-opponent",
+   "cr": [
+    "119.8",
+    "608.2h"
+   ],
+   "why": "Their life total can't change, so no life is lost this way and none is gained.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain"
+     ],
+     "life": 10,
+     "hand": [
+      "Gray Merchant of Asphodel"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Flare of Fortitude"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Flare of Fortitude",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Gray Merchant of Asphodel",
+     "mana": "BBBBB"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 10,
+      "p1": 20
+     }
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

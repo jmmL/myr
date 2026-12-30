@@ -1,0 +1,386 @@
+{
+ "card": "Subtlety",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "creature-spell-to-the-top",
+   "cr": [
+    "608.2d",
+    "401.4"
+   ],
+   "why": "Flash it in under a creature spell: the spell's owner, the opponent, chooses the top.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Subtlety"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Grizzly Bears"
+     ],
+     "library": [
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Subtlety",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p1:Grizzly Bears"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Top"
+       ],
+       "seat": 1
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Subtlety",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "creature-spell-to-the-bottom",
+   "cr": [
+    "608.2d",
+    "401.4"
+   ],
+   "why": "The same with the bottom chosen.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Subtlety"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Grizzly Bears"
+     ],
+     "library": [
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Subtlety",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p1:Grizzly Bears"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Bottom"
+       ],
+       "seat": 1
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Subtlety",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "no-target",
+   "cr": [
+    "601.2c"
+   ],
+   "why": "Up to one: with no creature or planeswalker spell on the stack it just enters.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Subtlety"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Subtlety",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Subtlety",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "evoked-tucks-then-is-sacrificed",
+   "cr": [
+    "702.74a"
+   ],
+   "why": "Evoked by exiling a blue card: the trigger still happens and Subtlety is sacrificed.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Subtlety",
+      "Divination"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Grizzly Bears"
+     ],
+     "library": [
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Subtlety",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Divination"
+       ]
+      }
+     ],
+     "cast_mode": "evoked"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p1:Grizzly Bears"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Subtlety: sacrifice it (evoked)",
+        "Subtlety: When CARDNAME enters, choose up to one target creature spell or planeswalker spell. Its owner puts it on the top or bottom of their library."
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Top"
+       ],
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Subtlety",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Divination",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "a-spell-that-cannot-be-countered",
+   "cr": [
+    "701.6a",
+    "608.2b"
+   ],
+   "why": "Official ruling: the spell put into its owner's library isn't countered, so this works on a spell that can't be countered (Carnage Tyrant).",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Subtlety"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Carnage Tyrant"
+     ],
+     "library": [
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Carnage Tyrant",
+     "mana": "GGGGGG"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Subtlety",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p1:Carnage Tyrant"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Top"
+       ],
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Carnage Tyrant",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Subtlety",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

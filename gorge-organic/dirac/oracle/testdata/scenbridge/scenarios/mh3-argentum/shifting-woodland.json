@@ -1,0 +1,177 @@
+{
+ "card": "Shifting Woodland",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "no-delirium-no-copy",
+   "cr": [
+    "602.5",
+    "602.1b"
+   ],
+   "why": "Three card types in the graveyard: the ability can't be activated.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Shifting Woodland"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Forest",
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GGGG"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "ability",
+      "card": "p0:Shifting Woodland",
+      "label": "becomes a copy"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "copies-until-end-of-turn",
+   "cr": [
+    "707.2",
+    "514.2"
+   ],
+   "why": "With four card types it becomes a 2/2 Grizzly Bears; the card stays in the graveyard, and the next turn it is a land again.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Shifting Woodland"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Forest",
+      "Lightning Bolt",
+      "Lava Axe"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Shifting Woodland",
+     "mana": "GGGG",
+     "ability": "becomes a copy",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Shifting Woodland",
+       "pt": "2/2",
+       "types": [
+        "Creature",
+        "Bear"
+       ],
+       "no_types": [
+        "Land"
+       ]
+      },
+      {
+       "card": "p0:Grizzly Bears",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Shifting Woodland",
+     "types": [
+      "Land"
+     ],
+     "no_types": [
+      "Creature"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "only-permanent-cards-are-targets",
+   "cr": [
+    "115.1"
+   ],
+   "why": "Lightning Bolt and Lava Axe are not permanent cards.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Shifting Woodland"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Forest",
+      "Lightning Bolt",
+      "Lava Axe"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GGGG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "ability",
+        "card": "p0:Shifting Woodland",
+        "label": "becomes a copy"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Shifting Woodland",
+     "mana": "",
+     "ability": "becomes a copy",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "observe": {
+      "kind": "target",
+      "has": [
+       "Grizzly Bears",
+       "Forest"
+      ],
+      "not": [
+       "Lightning Bolt",
+       "Lava Axe"
+      ]
+     }
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

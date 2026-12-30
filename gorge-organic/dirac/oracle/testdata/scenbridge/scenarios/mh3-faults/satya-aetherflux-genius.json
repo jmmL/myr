@@ -1,0 +1,91 @@
+{
+ "card": "Satya, Aetherflux Genius",
+ "family": "mh3-faults",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "copy-of-a-face-down-creature-is-tapped-and-attacking",
+   "cr": [
+    "110.5b",
+    "707.2"
+   ],
+   "why": "Satya copies a manifested land: a 2/2 token, tapped and attacking",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius"
+     ],
+     "hand": [
+      "Kozilek, the Broken Reality",
+      "Island",
+      "Swamp"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kozilek, the Broken Reality",
+     "mana": "CCCCCCCCCC",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island",
+        "p0:Swamp"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius",
+      "p0:Island"
+     ],
+     "defender": "p1",
+     "targets": [
+      "p0:Island"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:#1",
+     "tapped": true
+    }
+   ]
+  }
+ ]
+}

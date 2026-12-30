@@ -1,0 +1,297 @@
+{
+  "source": "recorded games where dirac and gorge disagreed, traced 26 Dec 2026 against the printed cards",
+  "scenarios": [
+    {
+      "name": "relive-the-past-case-sees-the-other-entering",
+      "cr": [
+        "603.6a"
+      ],
+      "why": "The Case and the Millstone enter together, so the Case's life trigger sees the Millstone enter as well as itself: two triggers.",
+      "setup": {
+        "p0": {
+          "hand": [
+            "Relive the Past"
+          ],
+          "battlefield": [
+            "Forest"
+          ],
+          "graveyard": [
+            "Case of the Uneaten Feast",
+            "Millstone"
+          ],
+          "library": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "p1": {}
+      },
+      "steps": [
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p0:Relive the Past",
+          "targets": [
+            "p0:Millstone",
+            "p0:Case of the Uneaten Feast"
+          ],
+          "mana": "GGGGGGW"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "resolve"
+        }
+      ],
+      "expect": [
+        {
+          "count": {
+            "seat": 0,
+            "zone": "battlefield",
+            "name": "Millstone"
+          },
+          "eq": 1
+        },
+        {
+          "life": {
+            "p0": 22
+          }
+        }
+      ]
+    },
+    {
+      "name": "relive-the-past-case-alone",
+      "cr": [
+        "603.6a"
+      ],
+      "why": "The Case sees itself enter: one trigger.",
+      "setup": {
+        "p0": {
+          "hand": [
+            "Relive the Past"
+          ],
+          "battlefield": [
+            "Forest"
+          ],
+          "graveyard": [
+            "Case of the Uneaten Feast"
+          ],
+          "library": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "p1": {}
+      },
+      "steps": [
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p0:Relive the Past",
+          "targets": [
+            "p0:Case of the Uneaten Feast"
+          ],
+          "mana": "GGGGGGW"
+        },
+        {
+          "op": "resolve"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "p0": 21
+          }
+        }
+      ]
+    },
+    {
+      "name": "relive-the-past-case-with-a-land",
+      "cr": [
+        "603.6a"
+      ],
+      "why": "The land becomes a creature as it enters beside the Case: the Case triggers for both.",
+      "setup": {
+        "p0": {
+          "hand": [
+            "Relive the Past"
+          ],
+          "battlefield": [
+            "Forest"
+          ],
+          "graveyard": [
+            "Swamp",
+            "Case of the Uneaten Feast"
+          ],
+          "library": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "p1": {}
+      },
+      "steps": [
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p0:Relive the Past",
+          "targets": [
+            "p0:Swamp",
+            "p0:Case of the Uneaten Feast"
+          ],
+          "mana": "GGGGGGW"
+        },
+        {
+          "op": "resolve"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "p0": 22
+          }
+        }
+      ]
+    },
+    {
+      "name": "relive-the-past-without-a-case",
+      "cr": [
+        "603.6a"
+      ],
+      "why": "Nothing that watches creatures enter is there: no life.",
+      "setup": {
+        "p0": {
+          "hand": [
+            "Relive the Past"
+          ],
+          "battlefield": [
+            "Forest"
+          ],
+          "graveyard": [
+            "Millstone",
+            "Swamp"
+          ],
+          "library": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "p1": {}
+      },
+      "steps": [
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p0:Relive the Past",
+          "targets": [
+            "p0:Millstone",
+            "p0:Swamp"
+          ],
+          "mana": "GGGGGGW"
+        },
+        {
+          "op": "resolve"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "p0": 20
+          }
+        }
+      ]
+    },
+    {
+      "name": "relive-the-past-case-already-out",
+      "cr": [
+        "603.6a"
+      ],
+      "why": "A Case already on the battlefield triggers for each of the two.",
+      "setup": {
+        "p0": {
+          "hand": [
+            "Relive the Past"
+          ],
+          "battlefield": [
+            "Case of the Uneaten Feast"
+          ],
+          "graveyard": [
+            "Millstone",
+            "Swamp"
+          ],
+          "library": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "p1": {}
+      },
+      "steps": [
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p0:Relive the Past",
+          "targets": [
+            "p0:Millstone",
+            "p0:Swamp"
+          ],
+          "mana": "GGGGGGW"
+        },
+        {
+          "op": "resolve"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "p0": 22
+          }
+        }
+      ]
+    }
+  ]
+}

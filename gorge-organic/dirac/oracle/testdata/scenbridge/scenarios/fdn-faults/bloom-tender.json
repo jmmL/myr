@@ -1,0 +1,554 @@
+{
+ "card": "Bloom Tender",
+ "family": "fdn-faults",
+ "author": "claude",
+ "covers": {
+  "bloom-tender-pays-a-spike": [
+   "Bloom Tender/1"
+  ],
+  "faeburrow-elder-pays-a-spike": [
+   "Bloom Tender/1"
+  ],
+  "three-colours-pay-a-mana-leak": [
+   "Bloom Tender/1"
+  ],
+  "bloom-tender-pays-an-attack-tax": [
+   "Bloom Tender/1"
+  ],
+  "each-colour-tap-keeps-the-badgermole-extra-mana": [
+   "Bloom Tender/1"
+  ],
+  "extra-mana-pays-a-mana-leak": [
+   "Bloom Tender/1"
+  ],
+  "each-colour-tap-keeps-the-leyline-extra-mana": [
+   "Bloom Tender/1"
+  ],
+  "vigilant-elder-pays-its-own-attack-tax": [
+   "Bloom Tender/1"
+  ],
+  "vigilant-elder-and-a-land-pay-the-attack-tax": [
+   "Bloom Tender/1"
+  ],
+  "granted-vigilance-mana-creature-pays-its-own-tax": [
+   "Bloom Tender/1"
+  ]
+ },
+ "scenarios": [
+  {
+   "name": "bloom-tender-pays-a-spike",
+   "cr": [
+    "605.3a"
+   ],
+   "why": "Bloom Tender's mana pays a cost asked during resolution.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bloom Tender"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Force Spike"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Force Spike",
+     "mana": "U",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Bloom Tender",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "faeburrow-elder-pays-a-spike",
+   "cr": [
+    "605.3a"
+   ],
+   "why": "Same for Faeburrow Elder.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Faeburrow Elder"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Force Spike"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Force Spike",
+     "mana": "U",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Faeburrow Elder",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "three-colours-pay-a-mana-leak",
+   "cr": [
+    "605.3a"
+   ],
+   "why": "One tap makes all three colours, so it pays {3}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bloom Tender",
+      "Savannah Lions",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Mana Leak"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Mana Leak",
+     "mana": "UU",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Bloom Tender",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "bloom-tender-pays-an-attack-tax",
+   "cr": [
+    "508.1g",
+    "605.3a"
+   ],
+   "why": "W and G from one tap pay Ghostly Prison's {2}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bloom Tender",
+      "Savannah Lions"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ghostly Prison"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Savannah Lions"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 18
+     }
+    },
+    {
+     "card": "p0:Bloom Tender",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "each-colour-tap-keeps-the-badgermole-extra-mana",
+   "cr": [
+    "605.3a"
+   ],
+   "why": "A tap that pays a tax also makes the extra mana from Badgermole Cub.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bloom Tender",
+      "Savannah Lions",
+      "Badgermole Cub"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ghostly Prison"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Savannah Lions"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "extra-mana-pays-a-mana-leak",
+   "cr": [
+    "605.3a"
+   ],
+   "why": "The extra mana counts towards a cost asked during resolution.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bloom Tender",
+      "Badgermole Cub",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Mana Leak"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Mana Leak",
+     "mana": "UU",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "each-colour-tap-keeps-the-leyline-extra-mana",
+   "cr": [
+    "605.3a"
+   ],
+   "why": "Leyline of Abundance adds to a tax payment.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bloom Tender",
+      "Savannah Lions",
+      "Leyline of Abundance"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ghostly Prison"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Savannah Lions"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "vigilant-elder-pays-its-own-attack-tax",
+   "cr": [
+    "605.3a"
+   ],
+   "why": "A vigilant attacker stays untapped and can tap for its own tax (CR 508.1f, 508.1i).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Faeburrow Elder"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ghostly Prison"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Faeburrow Elder"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "vigilant-elder-and-a-land-pay-the-attack-tax",
+   "cr": [
+    "605.3a"
+   ],
+   "why": "The same beside a second source.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Faeburrow Elder",
+      "Plains"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ghostly Prison"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Faeburrow Elder"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "granted-vigilance-mana-creature-pays-its-own-tax",
+   "cr": [
+    "605.3a"
+   ],
+   "why": "The same with vigilance granted by another permanent.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Llanowar Elves",
+      "Forest",
+      "Serra's Blessing"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ghostly Prison"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Llanowar Elves"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 19
+     }
+    }
+   ]
+  }
+ ]
+}

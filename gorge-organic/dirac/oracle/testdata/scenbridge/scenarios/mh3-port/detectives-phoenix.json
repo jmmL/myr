@@ -1,0 +1,104 @@
+{
+ "card": "Detective's Phoenix",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "bestow-from-graveyard-collecting-evidence",
+   "cr": [
+    "702.103a",
+    "701.59a"
+   ],
+   "why": "From the graveyard, bestow for {R} plus collect evidence 6 (Serra Angel 5 + Grizzly Bears 2): Memnite gets +2/+2, flying and haste.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Memnite"
+     ],
+     "graveyard": [
+      "Detective's Phoenix",
+      "Serra Angel",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix",
+     "mana": "R",
+     "cast_mode": "bestowed",
+     "targets": [
+      "p0:Memnite"
+     ],
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "p0:Serra Angel",
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Memnite",
+     "pt": "3/3",
+     "keywords": [
+      "Flying",
+      "Haste"
+     ]
+    },
+    {
+     "card": "p0:Detective's Phoenix",
+     "zone": "battlefield",
+     "no_types": [
+      "Creature"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "normal-cast-from-hand",
+   "cr": [
+    "601.2"
+   ],
+   "why": "From hand it is an ordinary 2/2 flier with haste for {2}{R}.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Detective's Phoenix"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Detective's Phoenix",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Detective's Phoenix",
+     "zone": "battlefield",
+     "pt": "2/2",
+     "keywords": [
+      "Flying",
+      "Haste"
+     ]
+    }
+   ]
+  }
+ ]
+}

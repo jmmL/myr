@@ -1,0 +1,5 @@
+family: TrigFlags6
+name: Tf6CastHandBound
+value: 2
+status: active
+doc: Tf6CastHandBound (Trigger.Flags6): an ETB trigger of the card itself whose body reads ConditionDefined$ TriggeredCard | ConditionPresent$ Card.wasCastFromYourHandByYou (Amped Raptor's "then if you cast it from your hand"): as it triggers, the pending trigger's x is 1 when the entering object is the resolving spell its controller cast from their own hand, else 0 (gorge reads the permanent's kept CastInfo; dirac/trig_castprovenance.go bindTrigCastHand), and the body's condition reads x. Never with Tf2XBound, Tf2SpentBound or Tf3ConvergeBound (they share x).

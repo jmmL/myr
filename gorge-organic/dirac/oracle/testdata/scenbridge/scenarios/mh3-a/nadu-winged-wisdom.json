@@ -1,0 +1,347 @@
+{
+ "card": "Nadu, Winged Wisdom",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "twice-each-turn-land-to-battlefield-nonland-to-hand",
+   "cr": [
+    "603.2",
+    "603.3"
+   ],
+   "why": "Three spells target Nadu in one turn. The first two reveal a land (battlefield) and a nonland (hand); the third triggers nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nadu, Winged Wisdom",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Giant Growth",
+      "Giant Growth",
+      "Giant Growth",
+      "Giant Growth"
+     ],
+     "library_top": [
+      "Island",
+      "Centaur Courser",
+      "Swamp",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth",
+     "mana": "G",
+     "targets": [
+      "p0:Nadu, Winged Wisdom"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Island",
+       "zone": "battlefield"
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth#2",
+     "mana": "G",
+     "targets": [
+      "p0:Nadu, Winged Wisdom"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Centaur Courser",
+       "zone": "hand"
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth#3",
+     "mana": "G",
+     "targets": [
+      "p0:Nadu, Winged Wisdom"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Swamp",
+     "zone": "library"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Swamp"
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "each-creature-counts-its-own-two-triggers",
+   "cr": [
+    "603.2"
+   ],
+   "why": "Nadu's own two triggers are spent; Grizzly Bears has its own copy of the ability, which still triggers.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nadu, Winged Wisdom",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Giant Growth",
+      "Giant Growth",
+      "Giant Growth",
+      "Giant Growth"
+     ],
+     "library_top": [
+      "Island",
+      "Centaur Courser",
+      "Swamp",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth",
+     "mana": "G",
+     "targets": [
+      "p0:Nadu, Winged Wisdom"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth#2",
+     "mana": "G",
+     "targets": [
+      "p0:Nadu, Winged Wisdom"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth#3",
+     "mana": "G",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Swamp",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "nadu-that-left-and-came-back-gives-a-fresh-ability",
+   "cr": [
+    "400.7",
+    "603.2h"
+   ],
+   "why": "Grizzly Bears has triggered twice. Cloudshift makes Nadu a new object, so the ability it gives Grizzly Bears now has not triggered: the next spell reveals the Swamp.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nadu, Winged Wisdom",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Giant Growth",
+      "Giant Growth",
+      "Giant Growth",
+      "Giant Growth",
+      "Cloudshift"
+     ],
+     "library_top": [
+      "Centaur Courser",
+      "Craw Wurm",
+      "Hill Giant",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth",
+     "mana": "G",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth#2",
+     "mana": "G",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cloudshift",
+     "mana": "W",
+     "targets": [
+      "p0:Nadu, Winged Wisdom"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth#4",
+     "mana": "G",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Swamp",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "the-same-nadu-gives-no-third-trigger",
+   "cr": [
+    "603.2h"
+   ],
+   "why": "The control: with Nadu targeted but not moved, Grizzly Bears' third spell of the turn triggers nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nadu, Winged Wisdom",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Giant Growth",
+      "Giant Growth",
+      "Giant Growth",
+      "Giant Growth",
+      "Cloudshift"
+     ],
+     "library_top": [
+      "Centaur Courser",
+      "Craw Wurm",
+      "Hill Giant",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth",
+     "mana": "G",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth#2",
+     "mana": "G",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth#3",
+     "mana": "G",
+     "targets": [
+      "p0:Nadu, Winged Wisdom"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Giant Growth#4",
+     "mana": "G",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Swamp",
+     "zone": "library"
+    }
+   ]
+  }
+ ]
+}

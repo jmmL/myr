@@ -1,0 +1,211 @@
+{
+ "source": "exp 299: MH3 mismatches between dirac and gorge (see dirac/docs/scenario-bridge.md)",
+ "scenarios": [
+  {
+   "name": "fanatic-alone-with-an-island",
+   "cr": [
+    "605.3a"
+   ],
+   "why": "Springheart Nantuko's {1}{G} is paid with Fanatic's mana as its trigger resolves; both engines use the same one of its two abilities",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island",
+      "Fanatic of Rhonas",
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Springheart Nantuko",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Springheart Nantuko",
+     "targets": [
+      "p0:Fanatic of Rhonas"
+     ],
+     "mana": "GG",
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Swamp"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 1 G"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Fanatic of Rhonas",
+      "token": true
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "fanatic-behind-three-islands",
+   "cr": [
+    "605.3a"
+   ],
+   "why": "Springheart Nantuko's {1}{G} is paid with Fanatic's mana as its trigger resolves; both engines use the same one of its two abilities",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island",
+      "Island",
+      "Island",
+      "Fanatic of Rhonas",
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Springheart Nantuko",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Springheart Nantuko",
+     "targets": [
+      "p0:Fanatic of Rhonas"
+     ],
+     "mana": "GG",
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Swamp"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 1 G"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Fanatic of Rhonas",
+      "token": true
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "fanatic-no-big-creature",
+   "cr": [
+    "605.3a"
+   ],
+   "why": "Springheart Nantuko's {1}{G} is paid with Fanatic's mana as its trigger resolves; both engines use the same one of its two abilities",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island",
+      "Fanatic of Rhonas"
+     ],
+     "hand": [
+      "Springheart Nantuko",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Springheart Nantuko",
+     "targets": [
+      "p0:Fanatic of Rhonas"
+     ],
+     "mana": "GG",
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Swamp"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 1 G"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "begin-combat",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Fanatic of Rhonas",
+      "token": true
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ],
+ "card": "Fanatic of Rhonas"
+}

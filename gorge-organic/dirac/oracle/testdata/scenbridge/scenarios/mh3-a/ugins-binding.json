@@ -1,0 +1,290 @@
+{
+ "card": "Ugin's Binding",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "returns-target-nonland-permanent",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "Return target nonland permanent you don't control to its owner's hand.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Ugin's Binding"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ugin's Binding",
+     "mana": "CCU",
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Ugin's Binding",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "big-colorless-spell-exile-it-and-bounce-all",
+   "cr": [
+    "603.2",
+    "603.12"
+   ],
+   "why": "Casting a colorless spell of mana value 7 or more: Ugin's Binding may be exiled from the graveyard, and then every nonland permanent you don't control returns to hand. Lands and your own permanents stay.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Ugin's Binding"
+     ],
+     "hand": [
+      "Pathrazer of Ulamog"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Ornithopter",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Pathrazer of Ulamog",
+     "mana": "CCCCCCCCCCC",
+     "expect": [
+      {
+       "stack_size": 2
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ugin's Binding",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "hand"
+    },
+    {
+     "card": "p1:Ornithopter",
+     "zone": "hand"
+    },
+    {
+     "card": "p1:Forest",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Pathrazer of Ulamog",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "declining-leaves-it-in-the-graveyard",
+   "cr": [
+    "603.12"
+   ],
+   "why": "The exile is optional: declined, nothing is bounced.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Ugin's Binding"
+     ],
+     "hand": [
+      "Pathrazer of Ulamog"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Ornithopter",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Pathrazer of Ulamog",
+     "mana": "CCCCCCCCCCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ugin's Binding",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Ornithopter",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "colored-mana-value-seven-does-not-trigger",
+   "cr": [
+    "105.2",
+    "603.2"
+   ],
+   "why": "Whiptail Wurm has mana value 7 but is green.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Ugin's Binding"
+     ],
+     "hand": [
+      "Whiptail Wurm"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Whiptail Wurm",
+     "mana": "CCCCCCG",
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ugin's Binding",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "cheap-colorless-spell-does-not-trigger",
+   "cr": [
+    "202.3",
+    "603.2"
+   ],
+   "why": "Ornithopter is colorless but has mana value 0.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Ugin's Binding"
+     ],
+     "hand": [
+      "Ornithopter"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Ornithopter",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ornithopter",
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ugin's Binding",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

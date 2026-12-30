@@ -1,0 +1,135 @@
+{
+  "card": "Glasswing Grace",
+  "family": "mh3-costs",
+  "author": "rehearsal",
+  "covers": {},
+  "scenarios": [
+    {
+      "name": "a-spawn-given-to-the-tower-makes-no-mana-too",
+      "cr": [
+        "601.2c",
+        "601.2h",
+        "701.21a"
+      ],
+      "why": "Two Eldrazi Spawn, Phyrexian Tower and two Swamps pay {3}{W/B}{W/B} only with both Spawn gone, so no creature is left to enchant and the cast is on neither menu.",
+      "setup": {
+        "p0": {
+          "battlefield": [
+            "Phyrexian Tower",
+            "Swamp",
+            "Swamp"
+          ],
+          "hand": [
+            "Drowner of Truth",
+            "Consign to Memory",
+            "Glasswing Grace"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p0:Drowner of Truth",
+          "mana": "GGGGGGC"
+        },
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p0:Consign to Memory",
+          "targets": [
+            "p0:Drowner of Truth"
+          ],
+          "mana": "U"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "pass_to",
+          "seat": 0,
+          "step": "begin-combat",
+          "active": "p0"
+        }
+      ],
+      "expect": [
+        {
+          "card": "p0:Glasswing Grace",
+          "zone": "hand"
+        },
+        {
+          "count": {
+            "seat": 0,
+            "zone": "battlefield",
+            "name": "Eldrazi Spawn Token"
+          },
+          "eq": 2
+        }
+      ]
+    },
+    {
+      "name": "a-third-swamp-leaves-a-spawn-to-enchant",
+      "cr": [
+        "601.2c",
+        "601.2h",
+        "701.21a"
+      ],
+      "why": "The same with a third Swamp: one Spawn stays.",
+      "setup": {
+        "p0": {
+          "battlefield": [
+            "Phyrexian Tower",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ],
+          "hand": [
+            "Drowner of Truth",
+            "Consign to Memory",
+            "Glasswing Grace"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p0:Drowner of Truth",
+          "mana": "GGGGGGC"
+        },
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p0:Consign to Memory",
+          "targets": [
+            "p0:Drowner of Truth"
+          ],
+          "mana": "U"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "pass_to",
+          "seat": 0,
+          "step": "begin-combat",
+          "active": "p0"
+        }
+      ],
+      "expect": [
+        {
+          "card": "p0:Glasswing Grace",
+          "zone": "hand"
+        },
+        {
+          "count": {
+            "seat": 0,
+            "zone": "battlefield",
+            "name": "Eldrazi Spawn Token"
+          },
+          "eq": 2
+        }
+      ]
+    }
+  ]
+}

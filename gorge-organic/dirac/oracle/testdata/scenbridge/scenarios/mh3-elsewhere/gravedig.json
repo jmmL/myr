@@ -1,0 +1,84 @@
+{
+ "card": "Gravedig",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "glimpsed-entwined",
+   "cr": [
+    "702.42a",
+    "601.2b"
+   ],
+   "why": "Entwine is an additional cost: Zombie and the creature card back.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Gravedig",
+      "Forest",
+      "Island"
+     ],
+     "graveyard": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Gravedig",
+     "mana": "BBBB",
+     "cast_mode": "entwined",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Zombie",
+        "Return target"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0",
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Zombie Token",
+      "token": true
+     },
+     "eq": 1
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "hand"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

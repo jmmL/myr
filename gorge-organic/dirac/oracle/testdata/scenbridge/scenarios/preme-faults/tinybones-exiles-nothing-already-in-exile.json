@@ -1,0 +1,93 @@
+{
+ "card": "Tinybones, Bauble Burglar",
+ "scenarios": [
+  {
+   "name": "tinybones-exiles-nothing-already-in-exile",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "Tinybones exiles a discarded card \"from their graveyard\". One that Dryad Militant sent to exile instead stays there without a stash counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain",
+      "Mountain"
+     ],
+     "hand": [
+      "Thrill of Possibility",
+      "Burst Lightning"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Dryad Militant",
+      "Tinybones, Bauble Burglar"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CR"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thrill of Possibility",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Burst Lightning"
+       ],
+       "seat": 0
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Burst Lightning",
+       "zone": "exile"
+      },
+      {
+       "stack_size": 2
+      },
+      {
+       "trigger_on_stack": "p1:Tinybones, Bauble Burglar"
+      },
+      {
+       "card": "p0:Thrill of Possibility",
+       "zone": "stack"
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Burst Lightning",
+       "zone": "exile",
+       "counters": {
+        "STASH": 0
+       }
+      },
+      {
+       "card": "p0:Thrill of Possibility",
+       "zone": "exile"
+      },
+      {
+       "hand_size": {
+        "p0": 2
+       }
+      },
+      {
+       "graveyard_size": {
+        "p0": 0
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

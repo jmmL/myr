@@ -1,0 +1,388 @@
+{
+ "card": "Eladamri, Korvecdal",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "creature-card-from-hand-enters",
+   "cr": [
+    "602.2b",
+    "400.7"
+   ],
+   "why": "{G}, Eladamri and two creatures tapped: Craw Wurm goes from hand to the battlefield.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Eladamri, Korvecdal",
+      "Centaur Courser",
+      "Centaur Courser"
+     ],
+     "hand": [
+      "Craw Wurm"
+     ],
+     "library_top": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Eladamri, Korvecdal",
+     "ability": "Reveal a card",
+     "mana": "G",
+     "expect": [
+      {
+       "card": "p0:Eladamri, Korvecdal",
+       "tapped": true
+      },
+      {
+       "card": "p0:Centaur Courser",
+       "tapped": true
+      },
+      {
+       "card": "p0:Centaur Courser#2",
+       "tapped": true
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "library"
+    }
+   ]
+  },
+  {
+   "name": "top-card-instead-of-hand",
+   "cr": [
+    "608.2d"
+   ],
+   "why": "No card from hand: the top card, Grizzly Bears, is revealed and enters.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Eladamri, Korvecdal",
+      "Centaur Courser",
+      "Centaur Courser"
+     ],
+     "hand": [
+      "Craw Wurm"
+     ],
+     "library_top": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Eladamri, Korvecdal",
+     "ability": "Reveal a card",
+     "mana": "G",
+     "expect": [
+      {
+       "card": "p0:Eladamri, Korvecdal",
+       "tapped": true
+      },
+      {
+       "card": "p0:Centaur Courser",
+       "tapped": true
+      },
+      {
+       "card": "p0:Centaur Courser#2",
+       "tapped": true
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "revealed-noncreature-stays-in-hand",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "Forest is revealed from hand and stays there.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Eladamri, Korvecdal",
+      "Centaur Courser",
+      "Centaur Courser"
+     ],
+     "hand": [
+      "Forest"
+     ],
+     "library_top": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Eladamri, Korvecdal",
+     "ability": "Reveal a card",
+     "mana": "G",
+     "expect": [
+      {
+       "card": "p0:Eladamri, Korvecdal",
+       "tapped": true
+      },
+      {
+       "card": "p0:Centaur Courser",
+       "tapped": true
+      },
+      {
+       "card": "p0:Centaur Courser#2",
+       "tapped": true
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Forest"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Forest",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "library"
+    }
+   ]
+  },
+  {
+   "name": "noncreature-top-card-stays",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "Empty hand, Forest on top: it is revealed and stays the next card to be drawn.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Eladamri, Korvecdal",
+      "Centaur Courser",
+      "Centaur Courser"
+     ],
+     "hand": [],
+     "library_top": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Eladamri, Korvecdal",
+     "ability": "Reveal a card",
+     "mana": "G",
+     "expect": [
+      {
+       "card": "p0:Eladamri, Korvecdal",
+       "tapped": true
+      },
+      {
+       "card": "p0:Centaur Courser",
+       "tapped": true
+      },
+      {
+       "card": "p0:Centaur Courser#2",
+       "tapped": true
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Forest",
+       "zone": "library"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Forest",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "creature-spell-from-the-top",
+   "cr": [
+    "601.3"
+   ],
+   "why": "Grizzly Bears on top of the library is cast for {1}{G}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Eladamri, Korvecdal",
+      "Centaur Courser",
+      "Centaur Courser"
+     ],
+     "hand": [],
+     "library_top": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Grizzly Bears"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "only-during-your-turn",
+   "cr": [
+    "602.5"
+   ],
+   "why": "Offered on your turn, not on the opponent's.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Eladamri, Korvecdal",
+      "Centaur Courser",
+      "Centaur Courser"
+     ],
+     "hand": [
+      "Craw Wurm"
+     ],
+     "library_top": []
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Eladamri, Korvecdal",
+        "label": "Reveal a card"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "G"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Eladamri, Korvecdal",
+      "label": "Reveal a card"
+     },
+     "want": false
+    }
+   ]
+  }
+ ]
+}

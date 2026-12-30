@@ -1,0 +1,22 @@
+# the Emerge cards (CR 702.119a, the kernel's emerge cast; dirac/oracle
+# sets_emerge_lowers_test.go TestSetsEmergeLowers) beside the rituals that
+# float their mana and the creatures they sacrifice
+Wretched Gryff
+Vexing Scuttler
+Elder Deep-Fiend
+Abundant Maw
+Mockery of Nature
+Cresting Mosasaurus
+Lashweed Lurker
+Channel the Suns
+Dark Ritual
+Chittering Rats
+Burglar Rat
+Ornithopter
+Llanowar Elves
+Ambush Viper
+Craw Wurm
+Spined Wurm
+Island
+Swamp
+Forest

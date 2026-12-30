@@ -1,0 +1,79 @@
+{
+  "name": "Trophy_FDN_top_05239_WU",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 44892e8edcec4298af62021a9f87c657:0, player win-rate bucket 0.68 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Banishing Light",
+      "count": 1
+    },
+    {
+      "name": "Bigfin Bouncer",
+      "count": 2
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 1
+    },
+    {
+      "name": "Claws Out",
+      "count": 1
+    },
+    {
+      "name": "Faebloom Trick",
+      "count": 2
+    },
+    {
+      "name": "Felidar Savior",
+      "count": 2
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 2
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 2
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Joust Through",
+      "count": 1
+    },
+    {
+      "name": "Make Your Move",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Prideful Parent",
+      "count": 2
+    },
+    {
+      "name": "Quick-Draw Katana",
+      "count": 1
+    },
+    {
+      "name": "Strix Lookout",
+      "count": 2
+    },
+    {
+      "name": "Uncharted Voyage",
+      "count": 1
+    },
+    {
+      "name": "Youthful Valkyrie",
+      "count": 2
+    }
+  ]
+}

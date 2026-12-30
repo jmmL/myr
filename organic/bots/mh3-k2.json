@@ -1,0 +1,16 @@
+{
+ "name": "mh3-k2",
+ "_doc": "301's final joint network with search: the MH3 bot from 24 to 26 Dec 2026 (still the one in Battlesphere) (won 311). Its MH3 opening rules (exp 313) were added on 24 Dec for matches that hadn't been prepared yet; they are fitted to K2, so a new network needs its own (organic/run_313.sh). It has none for Foundations.",
+ "rules": {
+  "mh3": {
+   "from": "organic/runs/313-mh3-opening/mh3-k2/rules.json"
+  }
+ },
+ "net": "organic/runs/301-mh3-joint-more/K2/final.orgw",
+ "net_sha256": "f8a592f76457d07ac90c1f20091e5da6bb720dfcdc3ec0aa4636da4191ead5ff",
+ "worlds": 64,
+ "search_settings": {
+  "fdn": {},
+  "mh3": {}
+ }
+}

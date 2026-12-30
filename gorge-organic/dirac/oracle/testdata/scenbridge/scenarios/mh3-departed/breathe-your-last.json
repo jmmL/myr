@@ -1,0 +1,566 @@
+{
+ "card": "Breathe Your Last",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "on-crook-copy-of-devoid-chrysalis-gains-nothing",
+   "cr": [
+    "707.2a",
+    "702.114a",
+    "608.2h"
+   ],
+   "why": "The copy of Writhing Chrysalis is colourless: destroying it gains 0, though the card under it is blue.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Writhing Chrysalis"
+     ],
+     "hand": [
+      "Copycrook",
+      "Breathe Your Last"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Writhing Chrysalis"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Copycrook",
+     "zone": "graveyard"
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Eldrazi Spawn Token"
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "on-colourless-creature-frogged-blue-gains-one",
+   "cr": [
+    "608.2h",
+    "613.1e"
+   ],
+   "why": "Amphibian Downpour made the Chrysalis blue: destroying it gains 1.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Writhing Chrysalis"
+     ],
+     "hand": [
+      "Amphibian Downpour",
+      "Breathe Your Last"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amphibian Downpour",
+     "mana": "UUU",
+     "targets": [
+      "p0:Writhing Chrysalis"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p0:Writhing Chrysalis"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Writhing Chrysalis",
+     "zone": "graveyard"
+    },
+    {
+     "life": {
+      "p0": 21
+     }
+    }
+   ]
+  },
+  {
+   "name": "on-crook-copy-of-two-colour-gargoyle-gains-two",
+   "cr": [
+    "707.2a",
+    "608.2h"
+   ],
+   "why": "Crook (blue) copying Riddle Gate Gargoyle is white and blue: gain 2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Riddle Gate Gargoyle"
+     ],
+     "hand": [
+      "Copycrook",
+      "Breathe Your Last"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Riddle Gate Gargoyle"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Copycrook",
+     "zone": "graveyard"
+    },
+    {
+     "life": {
+      "p0": 22
+     }
+    }
+   ]
+  },
+  {
+   "name": "breathe-on-elked-multicolour-gains-1",
+   "cr": [
+    "613.1e",
+    "608.2h"
+   ],
+   "why": "Elk'd Watchdog is only green as it last existed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest",
+      "Forest"
+     ],
+     "hand": [
+      "Trickster's Elk",
+      "Breathe Your Last"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Faithful Watchdog"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trickster's Elk",
+     "mana": "GG",
+     "targets": [
+      "p1:Faithful Watchdog"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p1:Faithful Watchdog"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21
+     }
+    }
+   ]
+  },
+  {
+   "name": "breathe-on-elked-white-creature-gains-1-green",
+   "cr": [
+    "613.1e",
+    "608.2h"
+   ],
+   "why": "Savannah Lions Elk'd is green only: 1 (printed colour would give 1 too; see two-colour test).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest",
+      "Forest"
+     ],
+     "hand": [
+      "Trickster's Elk",
+      "Breathe Your Last"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Savannah Lions"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trickster's Elk",
+     "mana": "GG",
+     "targets": [
+      "p1:Savannah Lions"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p1:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21
+     }
+    }
+   ]
+  },
+  {
+   "name": "breathe-on-manifested-card-gains-0",
+   "cr": [
+    "708.2a"
+   ],
+   "why": "Face down: no colours. Only the first Breathe (green Bears) gains 1.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Guardian of the Forgotten",
+      "Grizzly Bears",
+      "Swamp",
+      "Plains"
+     ],
+     "counters": {
+      "Grizzly Bears": {
+       "P1P1": 1
+      }
+     },
+     "hand": [
+      "Breathe Your Last",
+      "Breathe Your Last"
+     ],
+     "library_top": [
+      "Faithful Watchdog"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last#2",
+     "mana": "BBB",
+     "targets": [
+      "p0:Faithful Watchdog"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21
+     }
+    }
+   ]
+  },
+  {
+   "name": "token-copy-colours",
+   "cr": [
+    "608.2h",
+    "111.7"
+   ],
+   "why": "Eternalized Fanatic is black only: gain 1.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Fanatic of Rhonas"
+     ],
+     "hand": [
+      "Breathe Your Last"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Fanatic of Rhonas",
+     "ability": "ternalize",
+     "mana": "GGGG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p0:token:Fanatic of Rhonas"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21
+     }
+    }
+   ]
+  },
+  {
+   "name": "rest-in-peace-exiles-elked",
+   "cr": [
+    "608.2h",
+    "614.6"
+   ],
+   "why": "Destroyed, exiled instead: still its last colours.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Leyline of the Void"
+     ],
+     "hand": [
+      "Breathe Your Last",
+      "Amphibian Downpour"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Faithful Watchdog"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amphibian Downpour",
+     "mana": "UUU",
+     "targets": [
+      "p1:Faithful Watchdog"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p1:Faithful Watchdog"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21
+     }
+    }
+   ]
+  },
+  {
+   "name": "breathe-on-red-white-ajani-gains-two",
+   "cr": [
+    "105.2b",
+    "204.1",
+    "712.8"
+   ],
+   "why": "Ajani, Nacatl Avenger is red and white (colour indicator): gain 2.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Lightning Bolt",
+      "Breathe Your Last"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ajani, Nacatl Pariah // Ajani, Nacatl Avenger",
+      "Savannah Lions"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Ajani, Nacatl Avenger",
+       "counters": {
+        "LOYALTY": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p1:Ajani, Nacatl Avenger"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "graveyard",
+      "name": "Ajani, Nacatl Pariah"
+     },
+     "eq": 1
+    },
+    {
+     "life": {
+      "p0": 22
+     }
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

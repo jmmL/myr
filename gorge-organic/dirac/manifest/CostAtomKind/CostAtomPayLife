@@ -1,0 +1,5 @@
+family: CostAtomKind
+name: CostAtomPayLife
+value: 10
+status: active
+doc: CostAtomPayLife: pay N life (gorge's paylife proposal). Dirac: loseLife.

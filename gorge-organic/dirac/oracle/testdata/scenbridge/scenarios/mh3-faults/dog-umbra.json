@@ -1,0 +1,1107 @@
+{
+ "card": "Dog Umbra",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "two-umbras-you-choose-one",
+   "cr": [
+    "702.89a",
+    "616.1"
+   ],
+   "why": "Ruling: only one of two umbra-armor Auras is destroyed, of the creature's controller's choice: here Dog Umbra.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Dog Umbra",
+      "Hyena Umbra",
+      "Murder"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Dog Umbra"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "two-umbras-you-choose-the-other",
+   "cr": [
+    "702.89a",
+    "616.1"
+   ],
+   "why": "The other choice: Hyena Umbra goes, Dog Umbra stays.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Dog Umbra",
+      "Hyena Umbra",
+      "Murder"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hyena"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "two-umbras-lethal-damage-you-choose",
+   "cr": [
+    "702.89a",
+    "616.1",
+    "704.5g"
+   ],
+   "why": "Lethal damage is a state-based destruction: the controller picks Hyena Umbra.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Dog Umbra",
+      "Hyena Umbra",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hyena"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "second-destruction-takes-the-other-unasked",
+   "cr": [
+    "702.89a",
+    "616.1"
+   ],
+   "why": "After one is destroyed only one applies: no question, and the third destruction kills.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Dog Umbra",
+      "Hyena Umbra",
+      "Murder",
+      "Murder"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Dog Umbra"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder#2",
+     "mana": "BBB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "destroy-all-you-choose",
+   "cr": [
+    "702.89a",
+    "616.1"
+   ],
+   "why": "A destroy-all asks too, and only one Aura goes.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Dog Umbra",
+      "Hyena Umbra",
+      "Wrath of God"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wrath of God",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hyena"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "indestructible-is-never-asked",
+   "cr": [
+    "702.12b",
+    "702.89a"
+   ],
+   "why": "An indestructible creature would not be destroyed: no question, both Auras stay.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Darksteel Myr"
+     ],
+     "hand": [
+      "Dog Umbra",
+      "Hyena Umbra",
+      "Murder"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WW",
+     "targets": [
+      "p0:Darksteel Myr"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Darksteel Myr"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBB",
+     "targets": [
+      "p0:Darksteel Myr"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Darksteel Myr",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "regeneration-shield-goes-before-the-umbras",
+   "cr": [
+    "701.19a",
+    "616.1"
+   ],
+   "why": "With a regeneration shield the engines use it first (one legal choice under CR 616.1); both Auras stay and nothing is asked.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Drudge Skeletons"
+     ],
+     "hand": [
+      "Dog Umbra",
+      "Hyena Umbra",
+      "Murder"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WW",
+     "targets": [
+      "p0:Drudge Skeletons"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Drudge Skeletons"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Drudge Skeletons",
+     "mana": "B"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBB",
+     "targets": [
+      "p0:Drudge Skeletons"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Drudge Skeletons",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "one-umbra-is-never-asked",
+   "cr": [
+    "702.89a",
+    "616.1"
+   ],
+   "why": "One umbra armor Aura applies without a question.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Dog Umbra",
+      "Murder"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "bearers-controller-chooses-an-opponents-umbra",
+   "cr": [
+    "702.89a",
+    "616.1"
+   ],
+   "why": "The creature's controller, not the Aura's, chooses: p1 keeps their own Aura and gives up p0's.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Hyena Umbra",
+      "Murder"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Spider Umbra"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Spider Umbra",
+     "mana": "GGG",
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBB",
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hyena"
+       ],
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Spider Umbra",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "destroy-all-both-players-choose",
+   "cr": [
+    "702.89a",
+    "616.1",
+    "101.4"
+   ],
+   "why": "Each creature's controller chooses for their own creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Dog Umbra",
+      "Hyena Umbra",
+      "Wrath of God"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "hand": [
+      "Spider Umbra",
+      "Snake Umbra"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Spider Umbra",
+     "mana": "GGG",
+     "targets": [
+      "p1:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Snake Umbra",
+     "mana": "GGG",
+     "targets": [
+      "p1:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wrath of God",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Dog Umbra"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Snake Umbra"
+       ],
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Snake Umbra",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Spider Umbra",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "combat-damage-you-choose",
+   "cr": [
+    "702.89a",
+    "616.1",
+    "704.5g"
+   ],
+   "why": "Lethal combat damage: the controller picks.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Dog Umbra",
+      "Hyena Umbra"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Grizzly Bears"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "declare-blockers",
+     "active": "p0"
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Craw Wurm",
+       "p0:Grizzly Bears"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hyena"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hyena Umbra",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "opponent-loses-in-the-same-check-no-question",
+   "cr": [
+    "704.3",
+    "104.2a",
+    "702.89a"
+   ],
+   "why": "The damage kills p1 and is lethal to the creature: one check finds both, the game ends and no Aura is chosen.",
+   "setup": {
+    "p0": {
+     "life": 20,
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Dog Umbra",
+      "Hyena Umbra",
+      "Inferno"
+     ]
+    },
+    "p1": {
+     "life": 5
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Inferno",
+     "mana": "RRRRRRR"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 14,
+      "p1": -1
+     }
+    }
+   ]
+  },
+  {
+   "name": "controller-loses-in-the-same-check-no-question",
+   "cr": [
+    "704.3",
+    "800.4a",
+    "702.89a"
+   ],
+   "why": "The creature's controller loses in the check that would destroy it: they choose nothing.",
+   "setup": {
+    "p0": {
+     "life": 5,
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Dog Umbra",
+      "Hyena Umbra",
+      "Inferno"
+     ]
+    },
+    "p1": {
+     "life": 20
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hyena Umbra",
+     "mana": "W",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Inferno",
+     "mana": "RRRRRRR"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": -1,
+      "p1": 14
+     }
+    }
+   ]
+  }
+ ]
+}

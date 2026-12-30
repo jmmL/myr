@@ -1,0 +1,1170 @@
+{
+"Abyssal Harvester": {
+"kind": "creature"
+},
+"Accursed Marauder": {
+"kind": "creature-help"
+},
+"Adventuring Gear": {
+"kind": "help"
+},
+"Aegis Turtle": {
+"kind": "creature"
+},
+"Aerie Auxiliary": {
+"kind": "creature-help"
+},
+"Affectionate Indrik": {
+"kind": "creature-help"
+},
+"Ajani Fells the Godsire": {
+"kind": "help"
+},
+"Ajani's Pridemate": {
+"kind": "creature"
+},
+"Ajani, Caller of the Pride": {
+"kind": "help"
+},
+"Akroma's Memorial": {
+"kind": "help"
+},
+"Alesha, Who Laughs at Fate": {
+"kind": "creature"
+},
+"Angel of Finality": {
+"kind": "creature"
+},
+"Angel of the Ruins": {
+"kind": "creature"
+},
+"Annoyed Altisaur": {
+"kind": "creature"
+},
+"Anthem of Champions": {
+"kind": "help"
+},
+"Apothecary Stomper": {
+"kind": "creature-help"
+},
+"Arahbo, the First Fang": {
+"kind": "creature-help"
+},
+"Arbiter of Woe": {
+"kind": "creature"
+},
+"Arcbound Condor": {
+"kind": "creature"
+},
+"Archmage of Runes": {
+"kind": "creature"
+},
+"Argent Dais": {
+"kind": "rest"
+},
+"Armasaur Guide": {
+"kind": "creature"
+},
+"Ashling, Flame Dancer": {
+"kind": "creature"
+},
+"Ashroot Animist": {
+"kind": "creature"
+},
+"Authority of the Consuls": {
+"kind": "rest"
+},
+"Axgard Cavalry": {
+"kind": "creature"
+},
+"Balmor, Battlemage Captain": {
+"kind": "creature"
+},
+"Banishing Light": {
+"kind": "help"
+},
+"Banner of Kinship": {
+"kind": "help"
+},
+"Basking Broodscale": {
+"kind": "creature"
+},
+"Battlesong Berserker": {
+"kind": "creature-help"
+},
+"Beast-Kin Ranger": {
+"kind": "creature"
+},
+"Bespoke Battlewagon": {
+"kind": "rest"
+},
+"Bigfin Bouncer": {
+"kind": "creature-help"
+},
+"Billowing Shriekmass": {
+"kind": "creature"
+},
+"Birthing Ritual": {
+"kind": "rest"
+},
+"Blanchwood Armor": {
+"kind": "help"
+},
+"Blasphemous Edict": {
+"kind": "rest"
+},
+"Bloodthirsty Conqueror": {
+"kind": "creature"
+},
+"Bloom Tender": {
+"kind": "creature"
+},
+"Boggart Trawler": {
+"kind": "creature"
+},
+"Boltwave": {
+"kind": "rest"
+},
+"Branching Evolution": {
+"kind": "rest"
+},
+"Breaker of Creation": {
+"kind": "creature"
+},
+"Breya, Etherium Shaper": {
+"kind": "creature"
+},
+"Bridgeworks Battle": {
+"kind": "help"
+},
+"Burglar Rat": {
+"kind": "creature"
+},
+"Buried Alive": {
+"kind": "rest"
+},
+"Burnished Hart": {
+"kind": "creature"
+},
+"Bushwhack": {
+"kind": "help"
+},
+"Cackling Prowler": {
+"kind": "creature"
+},
+"Campus Guide": {
+"kind": "creature"
+},
+"Cat Collector": {
+"kind": "creature"
+},
+"Cephalid Inkmage": {
+"kind": "creature"
+},
+"Chandra, Flameshaper": {
+"kind": "rest"
+},
+"Chthonian Nightmare": {
+"kind": "rest"
+},
+"Clinquant Skymage": {
+"kind": "creature"
+},
+"Colossal Dreadmask": {
+"kind": "rest"
+},
+"Conduit Goblin": {
+"kind": "creature-help"
+},
+"Consuming Aberration": {
+"kind": "creature"
+},
+"Copycrook": {
+"kind": "creature"
+},
+"Corrupted Shapeshifter": {
+"kind": "creature"
+},
+"Courageous Goblin": {
+"kind": "creature"
+},
+"Crackling Cyclops": {
+"kind": "creature"
+},
+"Cranial Ram": {
+"kind": "rest"
+},
+"Crypt Feaster": {
+"kind": "creature"
+},
+"Crystal Barricade": {
+"kind": "creature"
+},
+"Curator of Destinies": {
+"kind": "creature"
+},
+"Cursed Mirror": {
+"kind": "help"
+},
+"Cursed Wombat": {
+"kind": "creature"
+},
+"Cyclops Superconductor": {
+"kind": "creature"
+},
+"Dauntless Veteran": {
+"kind": "creature"
+},
+"Day of Judgment": {
+"kind": "rest"
+},
+"Dazzling Angel": {
+"kind": "creature"
+},
+"Decree of Justice": {
+"kind": "rest"
+},
+"Deem Inferior": {
+"kind": "help"
+},
+"Deep Analysis": {
+"kind": "draw"
+},
+"Depth Defiler": {
+"kind": "creature-help"
+},
+"Diregraf Ghoul": {
+"kind": "creature"
+},
+"Disciple of Freyalise": {
+"kind": "creature"
+},
+"Distinguished Conjurer": {
+"kind": "creature"
+},
+"Doubling Season": {
+"kind": "rest"
+},
+"Dragon Trainer": {
+"kind": "creature"
+},
+"Drake Hatcher": {
+"kind": "creature"
+},
+"Drakuseth, Maw of Flames": {
+"kind": "creature"
+},
+"Dreadmobile": {
+"kind": "rest"
+},
+"Dreadwing Scavenger": {
+"kind": "creature"
+},
+"Dreamdrinker Vampire": {
+"kind": "creature"
+},
+"Dreamtide Whale": {
+"kind": "creature"
+},
+"Drossclaw": {
+"kind": "rest"
+},
+"Drowner of Truth": {
+"kind": "creature"
+},
+"Drownyard Lurker": {
+"kind": "creature"
+},
+"Dwynen's Elite": {
+"kind": "creature"
+},
+"Dwynen, Gilt-Leaf Daen": {
+"kind": "creature-help"
+},
+"Eager Trufflesnout": {
+"kind": "creature"
+},
+"Eaten Alive": {
+"kind": "help"
+},
+"Echoes of Eternity": {
+"kind": "rest"
+},
+"Eldrazi Linebreaker": {
+"kind": "creature-help"
+},
+"Eldrazi Ravager": {
+"kind": "creature"
+},
+"Eldrazi Repurposer": {
+"kind": "creature"
+},
+"Electroduplicate": {
+"kind": "help"
+},
+"Elenda, Saint of Dusk": {
+"kind": "creature"
+},
+"Elfsworn Giant": {
+"kind": "creature"
+},
+"Elvish Archdruid": {
+"kind": "creature-help"
+},
+"Elvish Regrower": {
+"kind": "creature"
+},
+"Emerald Medallion": {
+"kind": "rest"
+},
+"Empyrean Eagle": {
+"kind": "creature-help"
+},
+"Emrakul's Messenger": {
+"kind": "creature"
+},
+"Envoy of the Ancestors": {
+"kind": "creature-help"
+},
+"Erudite Wizard": {
+"kind": "creature"
+},
+"Etali, Primal Storm": {
+"kind": "creature"
+},
+"Etherium Pteramander": {
+"kind": "creature"
+},
+"Evolution Witness": {
+"kind": "creature"
+},
+"Exemplar of Light": {
+"kind": "creature"
+},
+"Expanding Ooze": {
+"kind": "creature"
+},
+"Expel the Unworthy": {
+"kind": "help"
+},
+"Exsanguinate": {
+"kind": "rest"
+},
+"Extravagant Replication": {
+"kind": "rest"
+},
+"Faithful Watchdog": {
+"kind": "creature"
+},
+"Fanatic of Rhonas": {
+"kind": "creature"
+},
+"Fanged Flames": {
+"kind": "help"
+},
+"Fangs of Kalonia": {
+"kind": "help"
+},
+"Felidar Savior": {
+"kind": "creature-help"
+},
+"Felling Blow": {
+"kind": "help"
+},
+"Fetid Gargantua": {
+"kind": "creature"
+},
+"Fiend Artisan": {
+"kind": "creature"
+},
+"Fiendish Panda": {
+"kind": "creature"
+},
+"Firebrand Archer": {
+"kind": "creature"
+},
+"Firespitter Whelp": {
+"kind": "creature"
+},
+"Fishing Pole": {
+"kind": "rest"
+},
+"Flare of Cultivation": {
+"kind": "rest"
+},
+"Fledgling Dragon": {
+"kind": "creature"
+},
+"Frenzied Goblin": {
+"kind": "creature"
+},
+"Frogmyr Enforcer": {
+"kind": "creature"
+},
+"Furnace Hellkite": {
+"kind": "creature"
+},
+"Garruk's Uprising": {
+"kind": "help"
+},
+"Genesis Wave": {
+"kind": "rest"
+},
+"Genku, Future Shaper": {
+"kind": "creature"
+},
+"Ghalta, Primal Hunger": {
+"kind": "creature"
+},
+"Giada, Font of Hope": {
+"kind": "creature"
+},
+"Glaring Fleshraker": {
+"kind": "creature"
+},
+"Glasswing Grace": {
+"kind": "help"
+},
+"Gleaming Barrier": {
+"kind": "creature"
+},
+"Glimpse the Impossible": {
+"kind": "draw"
+},
+"Glyph Elemental": {
+"kind": "creature",
+"bestow": "help"
+},
+"Gnarlid Colony": {
+"kind": "creature-help"
+},
+"Goblin Boarders": {
+"kind": "raid"
+},
+"Goblin Bushwhacker": {
+"kind": "creature-help"
+},
+"Goblin Negotiation": {
+"kind": "help"
+},
+"Golden-Tail Trainer": {
+"kind": "creature"
+},
+"Goldvein Pick": {
+"kind": "help"
+},
+"Good-Fortune Unicorn": {
+"kind": "creature"
+},
+"Gorehorn Raider": {
+"kind": "raid"
+},
+"Grappling Kraken": {
+"kind": "creature"
+},
+"Gravedig": {
+"kind": "draw"
+},
+"Grim Servant": {
+"kind": "creature"
+},
+"Grow from the Ashes": {
+"kind": "rest"
+},
+"Guarded Heir": {
+"kind": "creature"
+},
+"Guardian of the Forgotten": {
+"kind": "creature"
+},
+"Guide of Souls": {
+"kind": "creature-help"
+},
+"Gutless Plunderer": {
+"kind": "raid"
+},
+"Hare Apparent": {
+"kind": "creature"
+},
+"Healer's Hawk": {
+"kind": "creature"
+},
+"Heartfire Immolator": {
+"kind": "creature"
+},
+"Helpful Hunter": {
+"kind": "creature"
+},
+"Heraldic Banner": {
+"kind": "help"
+},
+"Heroic Reinforcements": {
+"kind": "help"
+},
+"Hexgold Slith": {
+"kind": "creature"
+},
+"High-Society Hunter": {
+"kind": "creature"
+},
+"Homunculus Horde": {
+"kind": "creature"
+},
+"Horrid Shadowspinner": {
+"kind": "creature"
+},
+"Horrific Assault": {
+"kind": "help"
+},
+"Hungry Ghoul": {
+"kind": "creature"
+},
+"Hydra Trainer": {
+"kind": "creature"
+},
+"Icewind Elemental": {
+"kind": "creature"
+},
+"Idol of False Gods": {
+"kind": "rest"
+},
+"Imprisoned in the Moon": {
+"kind": "help"
+},
+"Imskir Iron-Eater": {
+"kind": "creature"
+},
+"Incinerating Blast": {
+"kind": "help"
+},
+"Indebted Spirit": {
+"kind": "creature",
+"bestow": "help"
+},
+"Infernal Captor": {
+"kind": "creature-help"
+},
+"Infernal Vessel": {
+"kind": "creature"
+},
+"Infestation Sage": {
+"kind": "creature"
+},
+"Inspiration from Beyond": {
+"kind": "draw"
+},
+"Inspired Inventor": {
+"kind": "creature-help"
+},
+"Inspiring Paladin": {
+"kind": "creature-help"
+},
+"Involuntary Employment": {
+"kind": "help"
+},
+"It That Heralds the End": {
+"kind": "creature-help"
+},
+"Jolted Awake": {
+"kind": "rest"
+},
+"Juggernaut": {
+"kind": "creature"
+},
+"Junk Diver": {
+"kind": "creature"
+},
+"Kaito, Cunning Infiltrator": {
+"kind": "help"
+},
+"Kami of Jealous Thirst": {
+"kind": "creature"
+},
+"Kappa Cannoneer": {
+"kind": "creature"
+},
+"Kellan, Planar Trailblazer": {
+"kind": "creature"
+},
+"Kiora, the Rising Tide": {
+"kind": "creature"
+},
+"Koma, World-Eater": {
+"kind": "creature"
+},
+"Kozilek's Unsealing": {
+"kind": "rest"
+},
+"Krenko, Mob Boss": {
+"kind": "creature"
+},
+"Kudo, King Among Bears": {
+"kind": "creature-help"
+},
+"Kykar, Zephyr Awakener": {
+"kind": "creature"
+},
+"Lathril, Blade of the Elves": {
+"kind": "creature"
+},
+"Leyline Axe": {
+"kind": "help"
+},
+"Lightshell Duo": {
+"kind": "creature"
+},
+"Liliana, Dreadhorde General": {
+"kind": "rest"
+},
+"Lion Umbra": {
+"kind": "help"
+},
+"Llanowar Elves": {
+"kind": "creature"
+},
+"Loot, Exuberant Explorer": {
+"kind": "creature"
+},
+"Lunar Insight": {
+"kind": "draw"
+},
+"Macabre Waltz": {
+"kind": "draw"
+},
+"Malevolent Rumble": {
+"kind": "draw"
+},
+"Mandibular Kite": {
+"kind": "rest"
+},
+"Marauding Blight-Priest": {
+"kind": "creature"
+},
+"Marionette Apprentice": {
+"kind": "creature"
+},
+"Metastatic Evangel": {
+"kind": "creature"
+},
+"Meteor Golem": {
+"kind": "creature-help"
+},
+"Meteoric Mace": {
+"kind": "help"
+},
+"Micromancer": {
+"kind": "creature"
+},
+"Midnight Snack": {
+"kind": "rest"
+},
+"Mild-Mannered Librarian": {
+"kind": "creature"
+},
+"Mindless Conscription": {
+"kind": "rest"
+},
+"Mischievous Mystic": {
+"kind": "creature"
+},
+"Mocking Sprite": {
+"kind": "creature"
+},
+"Mogg Mob": {
+"kind": "creature"
+},
+"Molten Gatekeeper": {
+"kind": "creature"
+},
+"Monstrous Vortex": {
+"kind": "rest"
+},
+"Mossborn Hydra": {
+"kind": "creature"
+},
+"Muldrotha, the Gravetide": {
+"kind": "creature"
+},
+"Muster the Departed": {
+"kind": "rest"
+},
+"Nadier's Nightblade": {
+"kind": "creature"
+},
+"Needletooth Pack": {
+"kind": "creature"
+},
+"Nessian Hornbeetle": {
+"kind": "creature"
+},
+"Nightshade Dryad": {
+"kind": "creature"
+},
+"Nine-Lives Familiar": {
+"kind": "creature"
+},
+"Niv-Mizzet, Visionary": {
+"kind": "creature"
+},
+"Nulldrifter": {
+"kind": "creature"
+},
+"Nyxborn Hydra": {
+"kind": "creature",
+"bestow": "help"
+},
+"Nyxborn Unicorn": {
+"kind": "creature",
+"bestow": "help"
+},
+"Obstinate Gargoyle": {
+"kind": "creature"
+},
+"Ocelot Pride": {
+"kind": "creature"
+},
+"Omniscience": {
+"kind": "rest"
+},
+"Ondu Knotmaster": {
+"kind": "creature"
+},
+"Ophiomancer": {
+"kind": "creature"
+},
+"Overrun": {
+"kind": "help"
+},
+"Painful Quandary": {
+"kind": "rest"
+},
+"Paradise Druid": {
+"kind": "creature"
+},
+"Party Thrasher": {
+"kind": "creature"
+},
+"Path of Annihilation": {
+"kind": "rest"
+},
+"Pearl-Ear, Imperial Advisor": {
+"kind": "creature"
+},
+"Perforating Artist": {
+"kind": "creature"
+},
+"Petrifying Meddler": {
+"kind": "creature-help"
+},
+"Phyrexian Arena": {
+"kind": "draw"
+},
+"Phyrexian Ironworks": {
+"kind": "rest"
+},
+"Pilfer": {
+"kind": "rest"
+},
+"Pinnacle Monk": {
+"kind": "creature"
+},
+"Preposterous Proportions": {
+"kind": "help"
+},
+"Prideful Parent": {
+"kind": "creature"
+},
+"Priest of Titania": {
+"kind": "creature"
+},
+"Progenitus": {
+"kind": "creature"
+},
+"Propagator Drone": {
+"kind": "creature"
+},
+"Proud Pack-Rhino": {
+"kind": "creature-help"
+},
+"Psychic Frog": {
+"kind": "creature"
+},
+"Quakestrider Ceratops": {
+"kind": "creature"
+},
+"Quest for the Necropolis": {
+"kind": "rest"
+},
+"Quick-Draw Katana": {
+"kind": "help"
+},
+"Quilled Greatwurm": {
+"kind": "creature-help"
+},
+"Raise the Past": {
+"kind": "rest"
+},
+"Ral and the Implicit Maze": {
+"kind": "help"
+},
+"Ravenous Amulet": {
+"kind": "rest"
+},
+"Reassembling Skeleton": {
+"kind": "creature"
+},
+"Reclamation Sage": {
+"kind": "creature"
+},
+"Recruiter of the Guard": {
+"kind": "creature"
+},
+"Reef Worm": {
+"kind": "creature"
+},
+"Refurbished Familiar": {
+"kind": "creature"
+},
+"Reiterating Bolt": {
+"kind": "help"
+},
+"Retrofitted Transmogrant": {
+"kind": "creature"
+},
+"Revenge of the Rats": {
+"kind": "rest"
+},
+"Riddle Gate Gargoyle": {
+"kind": "creature-help"
+},
+"Rise of the Dark Realms": {
+"kind": "rest"
+},
+"Rite of the Dragoncaller": {
+"kind": "rest"
+},
+"Roil Cartographer": {
+"kind": "creature"
+},
+"Rosecot Knight": {
+"kind": "creature"
+},
+"Rune-Scarred Demon": {
+"kind": "creature"
+},
+"Rune-Sealed Wall": {
+"kind": "creature"
+},
+"Sage of the Unknowable": {
+"kind": "creature"
+},
+"Sanguine Syphoner": {
+"kind": "creature"
+},
+"Savannah Lions": {
+"kind": "creature"
+},
+"Scavenging Ooze": {
+"kind": "creature"
+},
+"Scrawling Crawler": {
+"kind": "creature"
+},
+"Scurrilous Sentry": {
+"kind": "creature"
+},
+"Scurry of Gremlins": {
+"kind": "rest"
+},
+"Searslicer Goblin": {
+"kind": "creature"
+},
+"Seeker's Folly": {
+"kind": "help"
+},
+"Seismic Rupture": {
+"kind": "rest"
+},
+"Self-Reflection": {
+"kind": "rest"
+},
+"Serra Angel": {
+"kind": "creature"
+},
+"Serum Visionary": {
+"kind": "creature"
+},
+"Sevinne's Reclamation": {
+"kind": "rest"
+},
+"Shadow of the Second Sun": {
+"kind": "rest"
+},
+"Shilgengar, Sire of Famine": {
+"kind": "creature"
+},
+"Shivan Dragon": {
+"kind": "creature"
+},
+"Shrieking Drake": {
+"kind": "creature"
+},
+"Sire of Seven Deaths": {
+"kind": "creature"
+},
+"Skittering Precursor": {
+"kind": "creature"
+},
+"Skoa, Embermage": {
+"kind": "creature-help"
+},
+"Skyknight Squire": {
+"kind": "creature"
+},
+"Skyship Buccaneer": {
+"kind": "raid"
+},
+"Slagstorm": {
+"kind": "rest"
+},
+"Slumbering Cerberus": {
+"kind": "creature"
+},
+"Smelted Chargebug": {
+"kind": "creature"
+},
+"Snapping Voidcraw": {
+"kind": "creature"
+},
+"Sneaky Snacker": {
+"kind": "creature"
+},
+"Solar Transformer": {
+"kind": "rest"
+},
+"Solemn Simulacrum": {
+"kind": "creature"
+},
+"Solstice Zealot": {
+"kind": "creature"
+},
+"Sorin of House Markov": {
+"kind": "creature"
+},
+"Soul-Shackled Zombie": {
+"kind": "creature"
+},
+"Sower of Chaos": {
+"kind": "creature-help"
+},
+"Sowing Mycospawn": {
+"kind": "creature"
+},
+"Spawn-Gang Commander": {
+"kind": "creature"
+},
+"Sphinx's Tutelage": {
+"kind": "rest"
+},
+"Spinner of Souls": {
+"kind": "creature"
+},
+"Spitfire Lagac": {
+"kind": "creature"
+},
+"Springheart Nantuko": {
+"kind": "creature",
+"bestow": "help"
+},
+"Squad Rallier": {
+"kind": "creature"
+},
+"Static Prison": {
+"kind": "help"
+},
+"Strength of the Harvest": {
+"kind": "help"
+},
+"Strix Lookout": {
+"kind": "creature"
+},
+"Stromkirk Bloodthief": {
+"kind": "creature"
+},
+"Strongbox Raider": {
+"kind": "raid"
+},
+"Stump Stomp": {
+"kind": "help"
+},
+"Sun-Blessed Healer": {
+"kind": "creature"
+},
+"Sundering Eruption": {
+"kind": "help"
+},
+"Suppression Ray": {
+"kind": "help"
+},
+"Swiftblade Vindicator": {
+"kind": "creature"
+},
+"Swiftfoot Boots": {
+"kind": "help"
+},
+"Sylvan Safekeeper": {
+"kind": "creature"
+},
+"Sylvan Scavenging": {
+"kind": "rest"
+},
+"Tamiyo, Inquisitive Student": {
+"kind": "creature"
+},
+"Tatyova, Benthic Druid": {
+"kind": "creature"
+},
+"Temperamental Oozewagg": {
+"kind": "creature-help"
+},
+"Tempest Harvester": {
+"kind": "creature"
+},
+"Temporal Manipulation": {
+"kind": "rest"
+},
+"Territory Culler": {
+"kind": "creature"
+},
+"The Hunger Tide Rises": {
+"kind": "rest"
+},
+"Thief of Existence": {
+"kind": "creature"
+},
+"Thousand-Year Storm": {
+"kind": "rest"
+},
+"Thriving Skyclaw": {
+"kind": "creature"
+},
+"Tinybones, Bauble Burglar": {
+"kind": "creature"
+},
+"Titans' Vanguard": {
+"kind": "creature-help"
+},
+"Tolarian Terror": {
+"kind": "creature"
+},
+"Toxic Deluge": {
+"kind": "rest"
+},
+"Tragic Banshee": {
+"kind": "raid"
+},
+"Treetop Snarespinner": {
+"kind": "creature"
+},
+"Trickster's Elk": {
+"kind": "creature",
+"bestow": "help"
+},
+"Triton Wavebreaker": {
+"kind": "creature",
+"bestow": "help"
+},
+"Twinflame Tyrant": {
+"kind": "creature-help"
+},
+"Twisted Riddlekeeper": {
+"kind": "creature-help"
+},
+"Urza's Incubator": {
+"kind": "rest"
+},
+"Valkyrie's Call": {
+"kind": "rest"
+},
+"Vampire Gourmand": {
+"kind": "creature"
+},
+"Vampire Nighthawk": {
+"kind": "creature"
+},
+"Vampire Soulcaller": {
+"kind": "creature"
+},
+"Vanguard Seraph": {
+"kind": "creature"
+},
+"Vengeful Bloodwitch": {
+"kind": "creature"
+},
+"Vexing Bauble": {
+"kind": "rest"
+},
+"Victimize": {
+"kind": "rest"
+},
+"Vivien Reid": {
+"kind": "rest"
+},
+"Voltstorm Angel": {
+"kind": "creature-help"
+},
+"Wardens of the Cycle": {
+"kind": "creature"
+},
+"Warped Tusker": {
+"kind": "creature"
+},
+"Warren Soultrader": {
+"kind": "creature"
+},
+"Wary Thespian": {
+"kind": "creature"
+},
+"White Orchid Phantom": {
+"kind": "creature"
+},
+"Wight of the Reliquary": {
+"kind": "creature"
+},
+"Wildwood Scourge": {
+"kind": "creature"
+},
+"Witch Enchanter": {
+"kind": "creature"
+},
+"Witness Protection": {
+"kind": "help"
+},
+"Worn Powerstone": {
+"kind": "rest"
+},
+"Wrath of the Skies": {
+"kind": "rest"
+},
+"Writhing Chrysalis": {
+"kind": "creature"
+},
+"Wumpus Aberration": {
+"kind": "creature"
+},
+"Wurmcoil Larva": {
+"kind": "creature"
+},
+"Youthful Valkyrie": {
+"kind": "creature"
+},
+"Zimone, Paradox Sculptor": {
+"kind": "creature-help"
+},
+"Zombify": {
+"kind": "rest"
+},
+"Zul Ashur, Lich Lord": {
+"kind": "creature"
+}
+}

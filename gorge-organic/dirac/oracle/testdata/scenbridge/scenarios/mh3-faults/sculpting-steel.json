@@ -1,0 +1,86 @@
+{
+ "card": "Sculpting Steel",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "craft-on-a-copy-leaves-it-in-exile",
+   "cr": [
+    "702.167a",
+    "712.11a"
+   ],
+   "why": "Sculpting Steel copying Spring-Loaded Sawblades activates craft: it is exiled as a cost and can't come back transformed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ornithopter"
+     ],
+     "hand": [
+      "Sculpting Steel"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Spring-Loaded Sawblades"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Sculpting Steel",
+     "mana": "CCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Spring-Loaded Sawblades"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Sculpting Steel",
+     "ability": "transformed",
+     "mana": "WWWW",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Sculpting Steel",
+     "zone": "exile"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Bladewheel Chariot"
+     },
+     "eq": 0
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "exile"
+    }
+   ]
+  }
+ ]
+}

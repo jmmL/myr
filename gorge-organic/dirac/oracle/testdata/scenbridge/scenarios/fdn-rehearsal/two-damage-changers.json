@@ -1,0 +1,507 @@
+{
+ "card": "Twinflame Tyrant",
+ "family": "fdn-rehearsal",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "drakuseth-three-hits-two-tyrants",
+   "cr": [
+    "616.1"
+   ],
+   "why": "4 and 3 and 3, doubled twice: 16, 12 and 12.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Drakuseth, Maw of Flames",
+      "Twinflame Tyrant",
+      "Twinflame Tyrant"
+     ]
+    },
+    "p1": {
+     "life": 60,
+     "battlefield": [
+      "Ghalta, Primal Hunger",
+      "Colossal Dreadmaw"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Drakuseth, Maw of Flames"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Ghalta, Primal Hunger",
+        "p1:Colossal Dreadmaw"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 44
+     }
+    },
+    {
+     "card": "p1:Ghalta, Primal Hunger",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Colossal Dreadmaw",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "drakuseth-tyrant-against-barricade",
+   "cr": [
+    "616.1"
+   ],
+   "why": "The Barricade prevents noncombat damage to the other creature, not to itself.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Drakuseth, Maw of Flames",
+      "Twinflame Tyrant"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant",
+      "Crystal Barricade"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Drakuseth, Maw of Flames"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Crystal Barricade"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Hill Giant",
+     "zone": "battlefield",
+     "damage": 0
+    },
+    {
+     "card": "p1:Crystal Barricade",
+     "zone": "graveyard"
+    },
+    {
+     "life": {
+      "p1": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "chandra-divides-eight-two-tyrants",
+   "cr": [
+    "616.1"
+   ],
+   "why": "2 to each of four, doubled twice: 8 each.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Chandra, Flameshaper",
+      "Twinflame Tyrant",
+      "Twinflame Tyrant"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm",
+      "Colossal Dreadmaw",
+      "Hill Giant",
+      "Ghalta, Primal Hunger"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Chandra, Flameshaper",
+     "ability": "8 damage",
+     "targets": [
+      "p1:Craw Wurm",
+      "p1:Colossal Dreadmaw",
+      "p1:Hill Giant",
+      "p1:Ghalta, Primal Hunger"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Craw Wurm",
+        "Colossal Dreadmaw",
+        "Hill Giant",
+        "Ghalta, Primal Hunger"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Colossal Dreadmaw",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Ghalta, Primal Hunger",
+     "damage": 8
+    }
+   ]
+  },
+  {
+   "name": "negotiation-counts-twice-doubled-excess",
+   "cr": [
+    "616.1"
+   ],
+   "why": "5 doubled twice is 20; 18 more than a 2/2 needs.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Twinflame Tyrant",
+      "Twinflame Tyrant"
+     ],
+     "hand": [
+      "Goblin Negotiation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Negotiation",
+     "mana": "RRCCCCC",
+     "targets": [
+      "p1:Grizzly Bears"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Goblin Token",
+      "token": true
+     },
+     "eq": 18
+    }
+   ]
+  },
+  {
+   "name": "negotiation-prevented-has-no-excess",
+   "cr": [
+    "616.1"
+   ],
+   "why": "The Barricade prevents all of it, however often it is doubled.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Twinflame Tyrant"
+     ],
+     "hand": [
+      "Goblin Negotiation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Crystal Barricade"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Negotiation",
+     "mana": "RRCCCCC",
+     "targets": [
+      "p1:Grizzly Bears"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "battlefield",
+     "damage": 0
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Goblin Token",
+      "token": true
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "bite-two-tyrants",
+   "cr": [
+    "616.1"
+   ],
+   "why": "2 doubled twice is 8.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Twinflame Tyrant",
+      "Twinflame Tyrant"
+     ],
+     "hand": [
+      "Bite Down"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ghalta, Primal Hunger"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bite Down",
+     "mana": "GC",
+     "targets": [
+      "p0:Grizzly Bears",
+      "p1:Ghalta, Primal Hunger"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Ghalta, Primal Hunger",
+     "damage": 8
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "damage": 0
+    }
+   ]
+  },
+  {
+   "name": "fight-two-tyrants-each-side",
+   "cr": [
+    "616.1"
+   ],
+   "why": "Each side's Tyrants double what its own creature deals: 12 and 24.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Hill Giant",
+      "Twinflame Tyrant",
+      "Twinflame Tyrant"
+     ],
+     "hand": [
+      "Bushwhack"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm",
+      "Twinflame Tyrant",
+      "Twinflame Tyrant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bushwhack",
+     "mana": "G",
+     "targets": [
+      "p0:Hill Giant",
+      "p1:Craw Wurm"
+     ],
+     "answers": [
+      {
+       "kind": "modes",
+       "pick": [
+        "fights"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "negotiation-excess-over-damage-already-there",
+   "cr": [
+    "616.1",
+    "120.10"
+   ],
+   "why": "Burst Lightning's 2 is 8 on the 12/12, so 4 more is lethal; 3 doubled twice is 12, 8 of it excess.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Twinflame Tyrant",
+      "Twinflame Tyrant"
+     ],
+     "hand": [
+      "Burst Lightning",
+      "Goblin Negotiation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ghalta, Primal Hunger"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Burst Lightning",
+     "mana": "R",
+     "targets": [
+      "p1:Ghalta, Primal Hunger"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Goblin Negotiation",
+     "mana": "RRCCC",
+     "targets": [
+      "p1:Ghalta, Primal Hunger"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Ghalta, Primal Hunger",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Goblin Token",
+      "token": true
+     },
+     "eq": 8
+    }
+   ]
+  }
+ ]
+}

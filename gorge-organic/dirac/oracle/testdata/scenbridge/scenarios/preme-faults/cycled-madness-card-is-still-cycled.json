@@ -1,0 +1,63 @@
+{
+ "card": "Ichor Slick",
+ "scenarios": [
+  {
+   "name": "cycled-madness-card-is-still-cycled",
+   "cr": [
+    "702.29c",
+    "702.35a"
+   ],
+   "why": "A madness card that goes to exile as it is cycled was still cycled: Drannith Stinger deals its damage.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Drannith Stinger",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Ichor Slick"
+     ],
+     "library_top": [
+      "Swamp",
+      "Swamp",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCC"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Ichor Slick",
+     "ability": "Cycling"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "life": {
+        "p1": 19
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

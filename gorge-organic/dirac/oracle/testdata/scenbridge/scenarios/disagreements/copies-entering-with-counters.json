@@ -1,0 +1,148 @@
+{
+ "source": "games where dirac and gorge disagreed, 25 December survey",
+ "scenarios": [
+  {
+   "name": "clone-of-gorma-enters-with-one-counter",
+   "cr": [
+    "614.12"
+   ],
+   "why": "Memnite died, so the original Gorma gives the entering copy one counter. The line the copy brings is about a group, so it does not apply to the copy's own entry. The second counter is the copy's dies trigger, for the original lost to the legend rule.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Gorma, the Gullet",
+      "Memnite"
+     ],
+     "hand": [
+      "Clone",
+      "Shock"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Memnite"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Clone",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Gorma, the Gullet"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Clone"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Clone",
+     "zone": "battlefield",
+     "pt": "3/3"
+    }
+   ]
+  },
+  {
+   "name": "clone-of-dust-animus-reads-its-own-condition",
+   "cr": [
+    "614.12",
+    "707.5"
+   ],
+   "why": "Five untapped lands: the copy enters with two +1/+1 counters and a lifelink counter, as Dust Animus says.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Dust Animus",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains"
+     ],
+     "hand": [
+      "Clone"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Clone",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Dust Animus"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Clone",
+     "zone": "battlefield",
+     "pt": "4/5"
+    }
+   ]
+  }
+ ]
+}

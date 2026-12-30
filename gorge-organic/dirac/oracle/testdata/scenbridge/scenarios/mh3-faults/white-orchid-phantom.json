@@ -1,0 +1,361 @@
+{
+ "card": "White Orchid Phantom",
+ "family": "mh3-faults",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "destroys-their-land-and-they-search",
+   "cr": [
+    "603.6a",
+    "701.8a"
+   ],
+   "why": "Tranquil Cove destroyed; its controller fetches a basic tapped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains"
+     ],
+     "hand": [
+      "White Orchid Phantom"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Tranquil Cove"
+     ],
+     "library_top": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:White Orchid Phantom",
+     "mana": "WW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Tranquil Cove"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Forest"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Tranquil Cove",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Forest",
+     "zone": "battlefield",
+     "tapped": true
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Forest"
+     },
+     "eq": 0
+    },
+    {
+     "card": "p0:White Orchid Phantom",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "they-may-decline",
+   "cr": [
+    "603.5"
+   ],
+   "why": "May: nothing found.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains"
+     ],
+     "hand": [
+      "White Orchid Phantom"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Tranquil Cove"
+     ],
+     "library_top": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:White Orchid Phantom",
+     "mana": "WW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Tranquil Cove"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Tranquil Cove",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Forest"
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "declining-does-not-shuffle",
+   "cr": [
+    "603.5",
+    "701.23a"
+   ],
+   "why": "Declining the search leaves their library alone: they draw the card that was on top.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains"
+     ],
+     "hand": [
+      "White Orchid Phantom"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Tranquil Cove"
+     ],
+     "library_top": [
+      "Serra Angel"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:White Orchid Phantom",
+     "mana": "WW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Tranquil Cove"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Serra Angel",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "indestructible-still-searches",
+   "cr": [
+    "702.12b"
+   ],
+   "why": "Ruling: Darksteel Citadel stays and they still search.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains"
+     ],
+     "hand": [
+      "White Orchid Phantom"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Darksteel Citadel"
+     ],
+     "library_top": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:White Orchid Phantom",
+     "mana": "WW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Darksteel Citadel"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Forest"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Darksteel Citadel",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Forest",
+     "zone": "battlefield",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "your-own-land-you-search",
+   "cr": [
+    "701.8a"
+   ],
+   "why": "Your nonbasic land: you search.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains",
+      "Tranquil Cove"
+     ],
+     "hand": [
+      "White Orchid Phantom"
+     ],
+     "library_top": [
+      "Island"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:White Orchid Phantom",
+     "mana": "WW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Tranquil Cove"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Tranquil Cove",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "battlefield",
+     "tapped": true
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Forest"
+     },
+     "eq": 0
+    }
+   ]
+  }
+ ]
+}

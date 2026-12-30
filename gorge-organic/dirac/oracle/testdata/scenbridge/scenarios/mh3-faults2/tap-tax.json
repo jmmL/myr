@@ -1,0 +1,587 @@
+{
+ "card": "Twilight's Call",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "tap-tax-A-two-dev",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "A-two-dev",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant",
+      "Runeclaw Bear"
+     ],
+     "graveyard": [
+      "Mycoloth",
+      "Thunder-Thrash Elder"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Runeclaw Bear"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Runeclaw Bear",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Mycoloth",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "tap-tax-A-two-dev-land-last",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "A-two-dev-land-last",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant",
+      "Runeclaw Bear"
+     ],
+     "graveyard": [
+      "Mycoloth",
+      "Thunder-Thrash Elder",
+      "Swamp"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Runeclaw Bear"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Runeclaw Bear",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Mycoloth",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "tap-tax-A-dev-none-then-dev",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "A-dev-none-then-dev",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "graveyard": [
+      "Mycoloth",
+      "Thunder-Thrash Elder",
+      "Swamp"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": []
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Mycoloth",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "tap-tax-A-one-dev-bear-before",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "A-one-dev-bear-before",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant",
+      "Runeclaw Bear"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Mycoloth",
+      "Thunder-Thrash Elder",
+      "Swamp"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Runeclaw Bear"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Runeclaw Bear",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Mycoloth",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "tap-tax-A-cross-seat-owner",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "A-cross-seat-owner",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "graveyard": [
+      "Mycoloth",
+      "Swamp"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Runeclaw Bear"
+     ],
+     "graveyard": [
+      "Thunder-Thrash Elder",
+      "Swamp"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Runeclaw Bear"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Runeclaw Bear",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "tap-tax-improvise-tax",
+   "cr": [
+    "601.2b"
+   ],
+   "why": "improvise-tax",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Cultivate"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "graveyard": []
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cultivate",
+     "targets": [],
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "tap-tax-improvise-tax-spree",
+   "cr": [
+    "601.2b"
+   ],
+   "why": "improvise-tax-spree",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trash the Town"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "graveyard": []
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trash the Town",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "mana": "GG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "two +1/+1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "tap-tax-improvise-tax-spree-2",
+   "cr": [
+    "601.2b"
+   ],
+   "why": "improvise-tax-spree-2",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Trash the Town"
+     ],
+     "battlefield": [
+      "Grizzly Bears",
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "graveyard": []
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst",
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trash the Town",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "two +1/+1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "tap-tax-improvise-floor",
+   "cr": [
+    "601.2b"
+   ],
+   "why": "improvise-floor",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Cultivate"
+     ],
+     "battlefield": [
+      "Inspiring Statuary",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "graveyard": []
+    },
+    "p1": {
+     "battlefield": [
+      "Trinisphere"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cultivate",
+     "targets": [],
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Inspiring Statuary",
+        "Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "tap-tax-convoke-tax",
+   "cr": [
+    "601.2b"
+   ],
+   "why": "convoke-tax",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Scatter the Seeds"
+     ],
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "graveyard": []
+    },
+    "p1": {
+     "battlefield": [
+      "Thorn of Amethyst"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Scatter the Seeds",
+     "targets": [],
+     "mana": "GGGGG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

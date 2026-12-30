@@ -1,0 +1,80 @@
+{
+ "card": "Sorin of House Markov",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "a-clone-of-sorin-stays-in-exile",
+   "cr": [
+    "712.11a"
+   ],
+   "why": "Ruling: a single-faced copy can't enter transformed.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Clone",
+      "Chaplain's Blessing"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Sorin of House Markov"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Clone",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Sorin of House Markov"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Chaplain's Blessing",
+     "mana": "W"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Clone",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Sorin of House Markov",
+     "pt": "1/4",
+     "zone": "battlefield"
+    },
+    {
+     "life": {
+      "p0": 25
+     }
+    }
+   ]
+  }
+ ]
+}

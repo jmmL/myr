@@ -1,0 +1,1657 @@
+{
+ "card": "Proud Pack-Rhino",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "one-shield-counter-stops-two-blockers-at-once",
+   "cr": [
+    "122.1c",
+    "510.2"
+   ],
+   "why": "All simultaneous combat damage is prevented and only one of the two shield counters goes.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains",
+      "Plains",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Proud Pack-Rhino"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ],
+     "player_counters": null
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Hill Giant"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Grizzly Bears",
+       "p0:Hill Giant"
+      ],
+      [
+       "p1:Grizzly Bears#2",
+       "p0:Hill Giant"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield",
+     "damage": 0
+    },
+    {
+     "card": "p0:Hill Giant",
+     "counters": {
+      "SHIELD": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "two-shield-counters-two-blockers-remove-one",
+   "cr": [
+    "122.1c",
+    "510.2"
+   ],
+   "why": "Two shield counters (Rhino, then proliferate from a second Rhino). Simultaneous damage from two blockers removes only one.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Proud Pack-Rhino",
+      "Proud Pack-Rhino"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino#2",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Proliferate"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Hill Giant",
+       "counters": {
+        "SHIELD": 2
+       }
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Hill Giant"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Grizzly Bears",
+       "p0:Hill Giant"
+      ],
+      [
+       "p1:Grizzly Bears#2",
+       "p0:Hill Giant"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield",
+     "damage": 0
+    },
+    {
+     "card": "p0:Hill Giant",
+     "counters": {
+      "SHIELD": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "rhino-shield-and-umbra-use-umbra",
+   "cr": [
+    "616.1",
+    "122.1c",
+    "702.89a"
+   ],
+   "why": "Two replacements of one destruction: the creature's controller chooses.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Swamp",
+      "Swamp",
+      "Swamp",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Proud Pack-Rhino",
+      "Dog Umbra",
+      "Breathe Your Last"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Dog Umbra"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "life": {
+      "p0": 21
+     }
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "counters": {
+      "SHIELD": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "rhino-shield-and-umbra-use-shield",
+   "cr": [
+    "616.1",
+    "122.1c",
+    "702.89a"
+   ],
+   "why": "Two replacements of one destruction: the creature's controller chooses.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Swamp",
+      "Swamp",
+      "Swamp",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Proud Pack-Rhino",
+      "Dog Umbra",
+      "Breathe Your Last"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Breathe Your Last",
+     "mana": "BBB",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "life": {
+      "p0": 21
+     }
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "counters": {
+      "SHIELD": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "signature-slam-from-three-creatures-spends-one",
+   "cr": [
+    "122.1c",
+    "120.3"
+   ],
+   "why": "Three modified creatures deal damage at the same time: one prevention, one of two counters goes.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Hill Giant",
+      "Gray Ogre"
+     ],
+     "hand": [
+      "Proud Pack-Rhino",
+      "Proud Pack-Rhino",
+      "Signature Slam",
+      "Rancor",
+      "Rancor"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino#2",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Craw Wurm",
+       "counters": {
+        "SHIELD": 2
+       }
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rancor",
+     "mana": "G",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rancor#2",
+     "mana": "G",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Signature Slam",
+     "mana": "GGG",
+     "targets": [
+      "p0:Gray Ogre",
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "battlefield",
+     "damage": 0
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "counters": {
+      "SHIELD": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "signature-slam-last-counter-stops-all-three",
+   "cr": [
+    "122.1c"
+   ],
+   "why": "The same with one counter: no damage at all.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Hill Giant",
+      "Gray Ogre"
+     ],
+     "hand": [
+      "Proud Pack-Rhino",
+      "Signature Slam",
+      "Rancor"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rancor",
+     "mana": "G",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Signature Slam",
+     "mana": "GGG",
+     "targets": [
+      "p0:Gray Ogre",
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "battlefield",
+     "damage": 0
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "counters": {
+      "SHIELD": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "two-spells-spend-two-counters",
+   "cr": [
+    "122.1c"
+   ],
+   "why": "Damage at different times: each spell spends its own counter, and the third lands.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "hand": [
+      "Proud Pack-Rhino",
+      "Proud Pack-Rhino",
+      "Shock",
+      "Shock",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino#2",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Hill Giant",
+       "counters": {
+        "SHIELD": 1
+       }
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#2",
+     "mana": "R",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Hill Giant",
+       "counters": {
+        "SHIELD": 0
+       }
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock#3",
+     "mana": "R",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield",
+     "damage": 2
+    },
+    {
+     "card": "p0:Hill Giant",
+     "counters": {
+      "SHIELD": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "first-strike-and-regular-damage-are-two-times",
+   "cr": [
+    "122.1c",
+    "510.4"
+   ],
+   "why": "First-strike damage and regular damage are dealt at different times: two counters go.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "hand": [
+      "Proud Pack-Rhino",
+      "Proud Pack-Rhino"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Youthful Knight",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino#2",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Hill Giant"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Youthful Knight",
+       "p0:Hill Giant"
+      ],
+      [
+       "p1:Grizzly Bears",
+       "p0:Hill Giant"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield",
+     "damage": 0
+    },
+    {
+     "card": "p0:Hill Giant",
+     "counters": {
+      "SHIELD": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "lethal-damage-is-no-effect",
+   "cr": [
+    "122.1c",
+    "704.5g"
+   ],
+   "why": "Damaged 2, then the counter, then -2/-2: lethal damage is a state-based action, not an effect, so the counter does not save it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "hand": [
+      "Shock",
+      "Proud Pack-Rhino",
+      "Disfigure"
+     ]
+    },
+    "p1": {
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Disfigure",
+     "mana": "B",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "lethal-damage-uses-the-umbra-unasked",
+   "cr": [
+    "122.1c",
+    "702.89a",
+    "704.5g"
+   ],
+   "why": "The same with Dog Umbra: umbra armor saves it, the shield counter is neither offered nor spent.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "hand": [
+      "Shock",
+      "Proud Pack-Rhino",
+      "Dog Umbra",
+      "Disfigure"
+     ]
+    },
+    "p1": {
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WC",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Disfigure",
+     "mana": "B",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield",
+     "damage": 0
+    },
+    {
+     "card": "p0:Hill Giant",
+     "counters": {
+      "SHIELD": 1
+     }
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "destroy-all-asks-for-each-creature",
+   "cr": [
+    "616.1",
+    "101.4"
+   ],
+   "why": "Each creature has a counter and an umbra: a separate choice for each.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Hill Giant",
+      "Grizzly Bears",
+      "Gray Ogre"
+     ],
+     "hand": [
+      "Proud Pack-Rhino",
+      "Proud Pack-Rhino",
+      "Dog Umbra",
+      "Dog Umbra",
+      "Day of Judgment"
+     ]
+    },
+    "p1": {
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino#2",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WC",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra#2",
+     "mana": "WC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Day of Judgment",
+     "mana": "WWCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Dog Umbra#2"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "counters": {
+      "SHIELD": 0
+     }
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "counters": {
+      "SHIELD": 1
+     }
+    },
+    {
+     "card": "p0:Dog Umbra#2",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Gray Ogre",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "two-targets-destroyed-together",
+   "cr": [
+    "616.1"
+   ],
+   "why": "One spell destroys both: the first keeps its counter, the second its umbra.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Hill Giant",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Proud Pack-Rhino",
+      "Proud Pack-Rhino",
+      "Dog Umbra",
+      "Dog Umbra",
+      "Reckless Spite"
+     ]
+    },
+    "p1": {
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino#2",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WC",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra#2",
+     "mana": "WC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reckless Spite",
+     "mana": "BBC",
+     "targets": [
+      "p0:Hill Giant",
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Dog Umbra"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "shield"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "counters": {
+      "SHIELD": 1
+     }
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "counters": {
+      "SHIELD": 0
+     }
+    },
+    {
+     "card": "p0:Dog Umbra#2",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "two-umbras-and-a-counter",
+   "cr": [
+    "616.1"
+   ],
+   "why": "Three ways to save it, one is used.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "hand": [
+      "Proud Pack-Rhino",
+      "Dog Umbra",
+      "Lion Umbra",
+      "Murder"
+     ]
+    },
+    "p1": {
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WC",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lion Umbra",
+     "mana": "GG",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBC",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Lion Umbra"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "counters": {
+      "SHIELD": 1
+     }
+    },
+    {
+     "card": "p0:Lion Umbra",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Dog Umbra",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "destroyed-twice-uses-both",
+   "cr": [
+    "616.1"
+   ],
+   "why": "The first Murder takes the counter, the second the umbra without a question, the third kills.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Hill Giant"
+     ],
+     "hand": [
+      "Proud Pack-Rhino",
+      "Dog Umbra",
+      "Murder",
+      "Murder",
+      "Murder"
+     ]
+    },
+    "p1": {
+     "battlefield": []
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Proud Pack-Rhino",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dog Umbra",
+     "mana": "WC",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBC",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "shield"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Hill Giant",
+       "counters": {
+        "SHIELD": 0
+       }
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder#2",
+     "mana": "BBC",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Dog Umbra",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:Hill Giant",
+       "zone": "battlefield"
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder#3",
+     "mana": "BBC",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

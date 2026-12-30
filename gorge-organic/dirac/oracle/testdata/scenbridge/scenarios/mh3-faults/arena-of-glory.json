@@ -1,0 +1,86 @@
+{
+ "card": "Arena of Glory",
+ "family": "mh3-faults",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "arena-of-glory-needs-red-for-its-exert",
+   "cr": [
+    "602.2b",
+    "601.2h"
+   ],
+   "why": "K'rrik costs {4}{B/P}{B/P}{B/P}. At 5 life two pips are paid with life, so five mana is needed; Swamp, Forest, Arena of Glory and an Eldrazi Spawn make four, because nothing else makes the {R} that Arena of Glory's exert ability costs.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Swamp",
+      "Forest",
+      "Arena of Glory",
+      "Nadier's Nightblade"
+     ],
+     "hand": [
+      "K'rrik, Son of Yawgmoth",
+      "Eldrazi Repurposer"
+     ],
+     "life": 5,
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Eldrazi Repurposer",
+     "mana": "CCG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p0:K'rrik, Son of Yawgmoth"
+     },
+     "want": false
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Eldrazi Spawn Token",
+      "token": true
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ]
+}

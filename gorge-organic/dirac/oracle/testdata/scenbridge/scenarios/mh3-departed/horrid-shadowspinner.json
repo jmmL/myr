@@ -1,0 +1,370 @@
+{
+ "card": "Horrid Shadowspinner",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "shadowspinner-killed-with-trigger-waiting-draws-last-known-power",
+   "cr": [
+    "608.2h"
+   ],
+   "why": "Power 4 (two counters) as it last existed: draw 4, discard 4.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Horrid Shadowspinner"
+     ],
+     "hand": [
+      "Fell the Profane"
+     ],
+     "counters": {
+      "Horrid Shadowspinner": {
+       "P1P1": 2
+      }
+     },
+     "library_top": [
+      "Forest",
+      "Island",
+      "Plains",
+      "Mountain"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Horrid Shadowspinner"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fell the Profane",
+     "mana": "BBBB",
+     "targets": [
+      "p0:Horrid Shadowspinner"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Forest",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Island",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Plains",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Mountain",
+     "zone": "graveyard"
+    },
+    {
+     "hand_size": {
+      "p0": 0
+     }
+    },
+    {
+     "life": {
+      "p1": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "shadowspinner-bounced-draws-last-known-power",
+   "cr": [
+    "608.2h"
+   ],
+   "why": "Bounced, not killed: still last known power 4: draw 4 with the Spinner in hand (5 cards), discard 4; the default discard keeps the last card drawn.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Horrid Shadowspinner",
+      "Essence Reliquary"
+     ],
+     "counters": {
+      "Horrid Shadowspinner": {
+       "P1P1": 2
+      }
+     },
+     "library_top": [
+      "Forest",
+      "Island",
+      "Plains",
+      "Mountain"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Horrid Shadowspinner"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Essence Reliquary",
+     "targets": [
+      "p0:Horrid Shadowspinner"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Mountain",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Forest",
+     "zone": "graveyard"
+    },
+    {
+     "hand_size": {
+      "p0": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "copy-of-spinner-killed-draws-last-known-power",
+   "cr": [
+    "608.2h",
+    "113.7a"
+   ],
+   "why": "Crook copying the Spinner, killed with its trigger waiting: draw 2, discard 2; the Crook's own connive draws and discards 1 more.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Horrid Shadowspinner"
+     ],
+     "hand": [
+      "Copycrook",
+      "Fell the Profane"
+     ],
+     "library_top": [
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Horrid Shadowspinner"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Copycrook"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fell the Profane",
+     "mana": "BBBB",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Mountain"
+     },
+     "eq": 3
+    }
+   ]
+  },
+  {
+   "name": "shadowspinner-died-at-minus-one-power-may-draw-zero",
+   "cr": [
+    "107.1b",
+    "608.2h"
+   ],
+   "why": "Killed by -3/-3, it was last a -1/0: a negative count is zero, so the choice to draw is still there; it draws and discards nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Horrid Shadowspinner"
+     ],
+     "hand": [
+      "Wither and Bloom",
+      "Mountain"
+     ],
+     "library_top": [
+      "Forest",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Horrid Shadowspinner"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wither and Bloom",
+     "mana": "BB",
+     "targets": [
+      "p0:Horrid Shadowspinner"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "draw"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "hand_size": {
+      "p0": 1
+     }
+    },
+    {
+     "card": "p0:Mountain",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Horrid Shadowspinner",
+     "zone": "graveyard"
+    },
+    {
+     "life": {
+      "p0": 20,
+      "p1": 20
+     }
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

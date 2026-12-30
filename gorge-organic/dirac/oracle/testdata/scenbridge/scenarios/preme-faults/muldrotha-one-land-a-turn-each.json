@@ -1,0 +1,131 @@
+{
+ "card": "Muldrotha, the Gravetide",
+ "scenarios": [
+  {
+   "name": "muldrotha-one-land-a-turn-each",
+   "cr": [
+    "400.7",
+    "305.2"
+   ],
+   "why": "Muldrotha allows one land and one spell of each permanent type a turn, also with an additional land play. A new Muldrotha allows each again.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Muldrotha, the Gravetide",
+      "Loot, Exuberant Explorer",
+      "Plains",
+      "Plains",
+      "Island",
+      "Island",
+      "Swamp",
+      "Forest",
+      "Mountain",
+      "Mountain",
+      "Mountain"
+     ],
+     "hand": [
+      "Unsummon"
+     ],
+     "graveyard": [
+      "Forest",
+      "Forest",
+      "Savannah Lions",
+      "Savannah Lions"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Forest#2"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Savannah Lions"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "targets": [
+      "p0:Muldrotha, the Gravetide"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Muldrotha, the Gravetide",
+       "zone": "hand"
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCBGU"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Muldrotha, the Gravetide"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Forest#3"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Savannah Lions#2"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Forest#2",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p0:Forest#3",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p0:Savannah Lions",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p0:Savannah Lions#2",
+       "zone": "battlefield"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

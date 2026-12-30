@@ -1,0 +1,292 @@
+{
+ "card": "Faceless Butcher",
+ "scenarios": [
+  {
+   "name": "exile-by-a-departed-source-is-permanent",
+   "cr": [
+    "400.7",
+    "607.2a"
+   ],
+   "why": "If Faceless Butcher leaves before its enters ability resolves, that creature is exiled for good, also when the Butcher comes back and leaves again.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Swamp",
+      "Swamp",
+      "Swamp",
+      "Swamp",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains"
+     ],
+     "hand": [
+      "Faceless Butcher",
+      "Disenchant"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Bear Cub",
+      "Savannah Lions",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Swamp",
+      "Swamp",
+      "Swamp"
+     ],
+     "hand": [
+      "Stasis Snare",
+      "Hero's Downfall"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCBB"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Faceless Butcher"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Bear Cub"
+       ],
+       "seat": 0
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Faceless Butcher",
+       "zone": "battlefield"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Faceless Butcher"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "CWW"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Stasis Snare"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Faceless Butcher"
+       ],
+       "seat": 1
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Faceless Butcher",
+       "zone": "exile"
+      },
+      {
+       "card": "p1:Bear Cub",
+       "zone": "battlefield"
+      },
+      {
+       "stack_size": 2
+      },
+      {
+       "trigger_on_stack": "p0:Faceless Butcher"
+      },
+      {
+       "trigger_on_stack": "p0:Faceless Butcher"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Faceless Butcher",
+       "zone": "exile"
+      },
+      {
+       "card": "p1:Bear Cub",
+       "zone": "exile"
+      },
+      {
+       "card": "p1:Savannah Lions",
+       "zone": "battlefield"
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CW"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Disenchant",
+     "targets": [
+      "p1:Stasis Snare"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Savannah Lions"
+       ],
+       "seat": 0
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p1:Stasis Snare",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p0:Faceless Butcher",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p1:Bear Cub",
+       "zone": "exile"
+      },
+      {
+       "card": "p1:Savannah Lions",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "CBB"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Hero's Downfall",
+     "targets": [
+      "p0:Faceless Butcher"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Faceless Butcher",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p1:Stasis Snare",
+       "zone": "graveyard"
+      },
+      {
+       "card": "p1:Savannah Lions",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p1:Bear Cub",
+       "zone": "exile"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

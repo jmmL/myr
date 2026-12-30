@@ -1,0 +1,1532 @@
+{
+ "card": "Aether Revolt",
+ "family": "mh3-faults",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "slam-two-modified-with-1-revolts",
+   "cr": [
+    "616.1",
+    "614.5"
+   ],
+   "why": "Each hit gets +2 from each Revolt (order doesn't matter).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Savannah Lions",
+      "Hill Giant",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Signature Slam",
+      "Unsummon"
+     ],
+     "counters": {
+      "Savannah Lions": {
+       "P1P1": 1
+      },
+      "Hill Giant": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Colossal Dreadmaw",
+      "Siege Mastodon",
+      "Darksteel Colossus"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Signature Slam",
+     "mana": "GGG",
+     "targets": [
+      "p0:Hill Giant",
+      "p1:Darksteel Colossus"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Darksteel Colossus",
+     "damage": 12
+    }
+   ]
+  },
+  {
+   "name": "slam-two-modified-with-2-revolts",
+   "cr": [
+    "616.1",
+    "614.5"
+   ],
+   "why": "Each hit gets +2 from each Revolt (order doesn't matter).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Aether Revolt",
+      "Savannah Lions",
+      "Hill Giant",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Signature Slam",
+      "Unsummon"
+     ],
+     "counters": {
+      "Savannah Lions": {
+       "P1P1": 1
+      },
+      "Hill Giant": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Colossal Dreadmaw",
+      "Siege Mastodon",
+      "Darksteel Colossus"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Signature Slam",
+     "mana": "GGG",
+     "targets": [
+      "p0:Hill Giant",
+      "p1:Darksteel Colossus"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Darksteel Colossus",
+     "damage": 16
+    }
+   ]
+  },
+  {
+   "name": "slam-two-modified-one-revolt-on-a-shielded-creature",
+   "cr": [
+    "122.1c",
+    "616.1"
+   ],
+   "why": "All prevented, one counter gone.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Savannah Lions",
+      "Hill Giant",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Signature Slam",
+      "Unsummon"
+     ],
+     "counters": {
+      "Savannah Lions": {
+       "P1P1": 1
+      },
+      "Hill Giant": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Proud Pack-Rhino"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Proud Pack-Rhino",
+     "mana": "WWWWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Put a shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Signature Slam",
+     "mana": "GGG",
+     "targets": [
+      "p0:Hill Giant",
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "pt": "6/4",
+     "damage": 0
+    }
+   ]
+  },
+  {
+   "name": "slam-two-modified-no-revolt-on-a-shielded-creature",
+   "cr": [
+    "122.1c",
+    "616.1"
+   ],
+   "why": "All prevented, one counter gone.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Savannah Lions",
+      "Hill Giant",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Signature Slam",
+      "Unsummon"
+     ],
+     "counters": {
+      "Savannah Lions": {
+       "P1P1": 1
+      },
+      "Hill Giant": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Proud Pack-Rhino"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Proud Pack-Rhino",
+     "mana": "WWWWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Put a shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Signature Slam",
+     "mana": "GGG",
+     "targets": [
+      "p0:Hill Giant",
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "pt": "6/4",
+     "damage": 0
+    }
+   ]
+  },
+  {
+   "name": "fury-splits-with-two-revolts",
+   "cr": [
+    "616.1"
+   ],
+   "why": "4 damage 2 and 2, +2 from each Revolt: 6 each.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Aether Revolt",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Fury",
+      "Unsummon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Darksteel Colossus",
+      "Colossal Dreadmaw"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fury",
+     "mana": "RRRRR"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Darksteel Colossus",
+        "p1:Colossal Dreadmaw"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Colossal Dreadmaw",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "fury-splits-shielded-last-1-revolts",
+   "cr": [
+    "122.1c",
+    "616.1"
+   ],
+   "why": "The shielded creature takes nothing and loses its counter; the other takes 2 (4 with the Revolt).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Fury",
+      "Unsummon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm",
+      "Colossal Dreadmaw"
+     ],
+     "hand": [
+      "Proud Pack-Rhino"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Proud Pack-Rhino",
+     "mana": "WWWWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Put a shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fury",
+     "mana": "RRRRR"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Colossal Dreadmaw",
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "battlefield",
+     "damage": 0
+    },
+    {
+     "card": "p1:Colossal Dreadmaw",
+     "damage": 4
+    }
+   ]
+  },
+  {
+   "name": "fury-splits-shielded-first-1-revolts",
+   "cr": [
+    "122.1c",
+    "616.1"
+   ],
+   "why": "The shielded creature takes nothing and loses its counter; the other takes 2 (4 with the Revolt).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Fury",
+      "Unsummon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm",
+      "Colossal Dreadmaw"
+     ],
+     "hand": [
+      "Proud Pack-Rhino"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Proud Pack-Rhino",
+     "mana": "WWWWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Put a shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fury",
+     "mana": "RRRRR"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm",
+        "p1:Colossal Dreadmaw"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "battlefield",
+     "damage": 0
+    },
+    {
+     "card": "p1:Colossal Dreadmaw",
+     "damage": 4
+    }
+   ]
+  },
+  {
+   "name": "slam-three-hits-two-revolts",
+   "cr": [
+    "616.1"
+   ],
+   "why": "Three hits (3, 4 and 3), +4 each: 22.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Aether Revolt",
+      "Savannah Lions",
+      "Hill Giant",
+      "Gray Ogre",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Signature Slam",
+      "Unsummon"
+     ],
+     "counters": {
+      "Savannah Lions": {
+       "P1P1": 1
+      },
+      "Gray Ogre": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Darksteel Colossus"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Signature Slam",
+     "mana": "GGG",
+     "targets": [
+      "p0:Hill Giant",
+      "p1:Darksteel Colossus"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Darksteel Colossus",
+     "damage": 22
+    }
+   ]
+  },
+  {
+   "name": "slam-three-hits-two-revolts-shield",
+   "cr": [
+    "616.1",
+    "122.1c"
+   ],
+   "why": "Three simultaneous hits, one counter of two goes.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Aether Revolt",
+      "Savannah Lions",
+      "Hill Giant",
+      "Gray Ogre",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Signature Slam",
+      "Unsummon"
+     ],
+     "counters": {
+      "Savannah Lions": {
+       "P1P1": 1
+      },
+      "Gray Ogre": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Proud Pack-Rhino",
+      "Proud Pack-Rhino"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Proud Pack-Rhino",
+     "mana": "WWWWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Put a shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Proud Pack-Rhino#2",
+     "mana": "WWWWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Put a shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Signature Slam",
+     "mana": "GGG",
+     "targets": [
+      "p0:Hill Giant",
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "damage": 0,
+     "counters": {
+      "SHIELD": 1
+     },
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "slam-lifelink-hit-with-two-revolts",
+   "cr": [
+    "702.15e",
+    "616.1"
+   ],
+   "why": "The lifelinker's 1+1 power, +4, gains 6.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Aether Revolt",
+      "Healer's Hawk",
+      "Hill Giant",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Signature Slam",
+      "Unsummon"
+     ],
+     "counters": {
+      "Healer's Hawk": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Darksteel Colossus"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Signature Slam",
+     "mana": "GGG",
+     "targets": [
+      "p0:Hill Giant",
+      "p1:Darksteel Colossus"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Darksteel Colossus",
+     "damage": 14
+    },
+    {
+     "life": {
+      "p0": 26
+     }
+    }
+   ]
+  },
+  {
+   "name": "fight-their-two-revolts",
+   "cr": [
+    "616.1",
+    "701.14a"
+   ],
+   "why": "My 3/3+2 fights; only their hit is increased, and it is the second one.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Darksteel Colossus"
+     ],
+     "hand": [
+      "Bridgeworks Battle",
+      "Unsummon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Aether Revolt",
+      "Aether Revolt",
+      "Craw Wurm",
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p1:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bridgeworks Battle",
+     "mana": "GGG",
+     "targets": [
+      "p0:Darksteel Colossus",
+      "p1:Craw Wurm"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Darksteel Colossus",
+     "damage": 10,
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "fight-both-with-two-revolts",
+   "cr": [
+    "616.1",
+    "701.14a"
+   ],
+   "why": "Each side's hit has two Revolts: both are asked.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Aether Revolt",
+      "Darksteel Colossus",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Bridgeworks Battle",
+      "Unsummon",
+      "Unsummon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Aether Revolt",
+      "Aether Revolt",
+      "Phyrexian Colossus",
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon#2",
+     "mana": "U",
+     "targets": [
+      "p1:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bridgeworks Battle",
+     "mana": "GGG",
+     "targets": [
+      "p0:Darksteel Colossus",
+      "p1:Phyrexian Colossus"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Phyrexian Colossus",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Darksteel Colossus",
+     "damage": 12,
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "fury-lifelink-two-revolts-gains-once",
+   "cr": [
+    "702.15e",
+    "616.1"
+   ],
+   "why": "6 and 6 dealt at once: one gain of 12, so one counter on Ajani's Pridemate.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Aether Revolt",
+      "True Conviction",
+      "Ajani's Pridemate",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Fury",
+      "Unsummon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Darksteel Colossus",
+      "Phyrexian Colossus"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fury",
+     "mana": "RRRRR"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Darksteel Colossus",
+        "p1:Phyrexian Colossus"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Darksteel Colossus",
+     "damage": 6
+    },
+    {
+     "card": "p0:Ajani's Pridemate",
+     "counters": {
+      "P1P1": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "mogg-mob-shielded-second-of-three",
+   "cr": [
+    "616.1",
+    "122.1c"
+   ],
+   "why": "1 each, +2: the shielded one takes nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Mogg Mob"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm",
+      "Colossal Dreadmaw",
+      "Darksteel Colossus"
+     ],
+     "hand": [
+      "Proud Pack-Rhino"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Proud Pack-Rhino",
+     "mana": "WWWWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Put a shield counter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Craw Wurm"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mogg Mob",
+     "ability": "3 damage divided",
+     "targets": [
+      "p1:Colossal Dreadmaw",
+      "p1:Craw Wurm",
+      "p1:Darksteel Colossus"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Colossal Dreadmaw",
+     "damage": 3
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "damage": 0,
+     "counters": {
+      "SHIELD": 0
+     },
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Darksteel Colossus",
+     "damage": 3
+    }
+   ]
+  },
+  {
+   "name": "slam-revolt-beside-a-doubler",
+   "cr": [
+    "616.1e"
+   ],
+   "why": "The Revolt first, then the doubling, for each hit: (4+2)x2 and (3+2)x2... in the order picked.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Twinflame Tyrant",
+      "Savannah Lions",
+      "Hill Giant",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Signature Slam",
+      "Unsummon"
+     ],
+     "counters": {
+      "Savannah Lions": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Darksteel Colossus"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Signature Slam",
+     "mana": "GGG",
+     "targets": [
+      "p0:Hill Giant",
+      "p1:Darksteel Colossus"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Aether Revolt"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Aether Revolt"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Darksteel Colossus",
+     "damage": 22
+    }
+   ]
+  },
+  {
+   "name": "sweep-lifelink-gains-once",
+   "cr": [
+    "702.15e"
+   ],
+   "why": "Damage to several creatures and players at once: one life gain, one counter on Ajani's Pridemate.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "True Conviction",
+      "Ajani's Pridemate",
+      "Thrashing Wumpus",
+      "Swamp",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Unsummon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm",
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Thrashing Wumpus",
+     "ability": "damage"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ajani's Pridemate",
+     "counters": {
+      "P1P1": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "sweep-lifelink-gains-once-asked-hit-by-hit",
+   "cr": [
+    "702.15e"
+   ],
+   "why": "Damage to several creatures and players at once: one life gain, one counter on Ajani's Pridemate.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "True Conviction",
+      "Ajani's Pridemate",
+      "Thrashing Wumpus",
+      "Aether Revolt",
+      "Aether Revolt",
+      "Ornithopter",
+      "Swamp",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Unsummon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm",
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Thrashing Wumpus",
+     "ability": "damage"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ajani's Pridemate",
+     "counters": {
+      "P1P1": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "damage-after-the-ask-is-still-its-source-s",
+   "cr": [
+    "616.1"
+   ],
+   "why": "Sengir Vampire's 1 damage, +4, kills after the order question: it dealt that damage, so it grows.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Aether Revolt",
+      "Aether Revolt",
+      "Sengir Vampire",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Hermetic Study",
+      "Unsummon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Ornithopter"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Hermetic Study",
+     "mana": "UU",
+     "targets": [
+      "p0:Sengir Vampire"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Sengir Vampire",
+     "ability": "1 damage",
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Sengir Vampire",
+     "counters": {
+      "P1P1": 1
+     }
+    }
+   ]
+  }
+ ]
+}

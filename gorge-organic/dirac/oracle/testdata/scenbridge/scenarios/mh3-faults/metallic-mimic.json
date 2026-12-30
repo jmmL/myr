@@ -1,0 +1,294 @@
+{
+ "card": "Metallic Mimic",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "no-counter-for-a-creature-entering-beside-it",
+   "cr": [
+    "614.12"
+   ],
+   "why": "The Mimic was not in play before the Shapeshifter entered with it.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Raise the Past"
+     ],
+     "graveyard": [
+      "Metallic Mimic",
+      "Three Tree Mascot"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Raise the Past",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Shapeshifter"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Three Tree Mascot",
+     "pt": "2/1"
+    }
+   ]
+  },
+  {
+   "name": "mimic-copies-beside-a-counterpart",
+   "cr": [
+    "603.6a"
+   ],
+   "why": "the two copies enter together: neither gives the other a counter",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Anointed Procession"
+     ],
+     "hand": [
+      "Metallic Mimic",
+      "Cackling Counterpart"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Metallic Mimic",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Goblin"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cackling Counterpart",
+     "mana": "UUU",
+     "targets": [
+      "p0:Metallic Mimic"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Shapeshifter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Shapeshifter"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Metallic Mimic#1",
+     "pt": "2/1"
+    },
+    {
+     "card": "p0:token:Metallic Mimic#2",
+     "pt": "2/1"
+    }
+   ]
+  },
+  {
+   "name": "mimic-copy-of-mirrorlake",
+   "cr": [
+    "603.6a"
+   ],
+   "why": "as above with a counter each",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Littjara Mirrorlake",
+      "Anointed Procession"
+     ],
+     "hand": [
+      "Metallic Mimic"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Metallic Mimic",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Goblin"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GGUUU"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Littjara Mirrorlake",
+     "ability": "Create",
+     "targets": [
+      "p0:Metallic Mimic"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Shapeshifter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Shapeshifter"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Metallic Mimic#1",
+     "pt": "3/2"
+    },
+    {
+     "card": "p0:token:Metallic Mimic#2",
+     "pt": "3/2"
+    }
+   ]
+  },
+  {
+   "name": "mimic-copy-beside-a-warden",
+   "cr": [
+    "603.6a"
+   ],
+   "why": "enters triggers across the ask",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Littjara Mirrorlake",
+      "Anointed Procession",
+      "Soul Warden"
+     ],
+     "hand": [
+      "Metallic Mimic"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Metallic Mimic",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Goblin"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GGUUU"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Littjara Mirrorlake",
+     "ability": "Create",
+     "targets": [
+      "p0:Metallic Mimic"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Shapeshifter"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 23
+     }
+    },
+    {
+     "stack_size": 0
+    }
+   ]
+  }
+ ]
+}

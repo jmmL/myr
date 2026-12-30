@@ -1,0 +1,262 @@
+{
+ "card": "Kynaios and Tiro of Meletis",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "both-put-a-land",
+   "cr": [
+    "101.4"
+   ],
+   "why": "Both players choose, then both lands move; no one draws for abstaining.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Kynaios and Tiro of Meletis"
+     ],
+     "hand": [
+      "Forest"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Mountain"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Forest"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Mountain"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Forest",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Mountain",
+     "zone": "battlefield"
+    },
+    {
+     "hand_size": {
+      "p1": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "opponent-declines-and-draws",
+   "cr": [
+    "101.4"
+   ],
+   "why": "The opponent puts no land and draws.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Kynaios and Tiro of Meletis"
+     ],
+     "hand": [
+      "Forest"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Mountain"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Forest"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": []
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Forest",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Mountain",
+     "zone": "hand"
+    },
+    {
+     "hand_size": {
+      "p1": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "controller-declines",
+   "cr": [
+    "101.4"
+   ],
+   "why": "The controller puts no land and does not draw for it; the opponent's enters, so they do not draw.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Kynaios and Tiro of Meletis"
+     ],
+     "hand": [
+      "Forest"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Mountain"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": []
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Mountain"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Mountain",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Forest",
+     "zone": "hand"
+    },
+    {
+     "hand_size": {
+      "p1": 0
+     }
+    },
+    {
+     "hand_size": {
+      "p0": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "two-as-enters-lands",
+   "cr": [
+    "101.4",
+    "614.12"
+   ],
+   "why": "Both players choose a land with an as-enters payment before either is asked to pay.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Kynaios and Tiro of Meletis"
+     ],
+     "hand": [
+      "Steam Vents"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Breeding Pool"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "end",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Steam Vents"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Breeding Pool"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Don't pay"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Don't pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Steam Vents",
+     "zone": "battlefield",
+     "tapped": true
+    },
+    {
+     "card": "p1:Breeding Pool",
+     "zone": "battlefield",
+     "tapped": true
+    }
+   ]
+  }
+ ]
+}

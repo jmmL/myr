@@ -1,0 +1,127 @@
+{
+ "card": "Drowner of Truth",
+ "family": "mh3-a",
+ "author": "from the printed text",
+ "scenarios": [
+  {
+   "name": "countered-spell-still-makes-its-tokens",
+   "cr": [
+    "603.4",
+    "608.2h"
+   ],
+   "why": "{C} was spent to cast it. The cast trigger resolves after the spell has been countered and still makes two Eldrazi Spawn: what was spent can't change.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Drowner of Truth"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Counterspell"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Drowner of Truth",
+     "mana": "CCCCCGU"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Counterspell",
+     "mana": "UU",
+     "targets": [
+      "p0:Drowner of Truth"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Drowner of Truth",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Eldrazi Spawn",
+      "token": true
+     },
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "name": "countered-spell-no-colourless-no-tokens",
+   "cr": [
+    "603.4"
+   ],
+   "why": "The control: no {C} was spent, so nothing triggers.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Drowner of Truth"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Counterspell"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Drowner of Truth",
+     "mana": "GGGGGGU"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Counterspell",
+     "mana": "UU",
+     "targets": [
+      "p0:Drowner of Truth"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Drowner of Truth",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Eldrazi Spawn",
+      "token": true
+     },
+     "eq": 0
+    }
+   ]
+  }
+ ]
+}

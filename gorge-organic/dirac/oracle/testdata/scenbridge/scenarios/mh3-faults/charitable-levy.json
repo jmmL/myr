@@ -1,0 +1,209 @@
+{
+ "card": "Charitable Levy",
+ "family": "mh3-faults",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "third-counter-sacrifices-draws-and-fetches",
+   "cr": [
+    "701.21a",
+    "121.1"
+   ],
+   "why": "Third spell: sacrificed, draw one, Plains onto the battlefield tapped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Charitable Levy",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain"
+     ],
+     "hand": [
+      "Lightning Bolt",
+      "Shock",
+      "Lava Spike"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Plains"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "RR",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "RR",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lava Spike",
+     "mana": "RR",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Plains"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Charitable Levy",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "hand"
+    },
+    {
+     "hand_size": {
+      "p0": 1
+     }
+    },
+    {
+     "card": "p0:Plains",
+     "zone": "battlefield",
+     "tapped": true
+    },
+    {
+     "life": {
+      "p1": 12
+     }
+    }
+   ]
+  },
+  {
+   "name": "search-may-be-declined",
+   "cr": [
+    "603.5"
+   ],
+   "why": "Then you may search: nothing taken.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Charitable Levy",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain"
+     ],
+     "hand": [
+      "Lightning Bolt",
+      "Shock",
+      "Lava Spike"
+     ],
+     "library_top": [
+      "Grizzly Bears",
+      "Plains"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "RR",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "RR",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lava Spike",
+     "mana": "RR",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Charitable Levy",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "hand"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Plains"
+     },
+     "eq": 0
+    }
+   ]
+  }
+ ]
+}

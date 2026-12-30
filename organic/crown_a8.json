@@ -1,0 +1,18 @@
+{
+ "_doc": "Config keys that make model 1 (the baseline seat) play the a8 crown (CROWNED_BOT.md, crowned 2026-12-20). Merge into a match's Env config; model 0's entries are the challenger's (here: a7 plain). Needs a library with open_rule and playout_look_tau (gorge claude/214-a8-sel or later); playout_cache_mb (exp 142, adopted 2026-12-20: identical moves, ~4% faster) needs claude/142-a8 or the merged build claude/245-unify (exp 245). playout_cache_mb is one Env setting, so it applies to both seats' play-out searches (moves unchanged).",
+ "open_rule": [
+  "",
+  "organic/runs/200-mulligan/open_fit/open_rule.json"
+ ],
+ "bottom_rule": [
+  "",
+  "organic/runs/200-mulligan/bottom_fit/bottom_rule.json"
+ ],
+ "playout_look_tau": [
+  0.0,
+  0.03
+ ],
+ "playout_look_k": 1,
+ "opp_playout": 64,
+ "playout_cache_mb": 4
+}

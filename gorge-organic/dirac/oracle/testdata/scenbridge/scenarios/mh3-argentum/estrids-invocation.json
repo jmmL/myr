@@ -1,0 +1,696 @@
+{
+ "card": "Estrid's Invocation",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "copied-choice-is-its-own",
+   "cr": [
+    "614.12a",
+    "707.5",
+    "707.6"
+   ],
+   "why": "Steely Resolve names Goblin; the Invocation enters as a copy of it and makes its own choice, Bear.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Steely Resolve",
+      "Estrid's Invocation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Raging Goblin"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Steely Resolve",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Goblin"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Raging Goblin",
+       "keywords": [
+        "Shroud"
+       ]
+      },
+      {
+       "card": "p1:Grizzly Bears",
+       "no_keywords": [
+        "Shroud"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Steely Resolve"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Bear"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Raging Goblin",
+     "keywords": [
+      "Shroud"
+     ]
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "keywords": [
+      "Shroud"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "copied-aura-chooses-its-own-creature",
+   "cr": [
+    "303.4f",
+    "707.5"
+   ],
+   "why": "Copying your Holy Strength (+1/+2) it enters attached to a creature you choose, here the opponent's Grizzly Bears.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Holy Strength"
+     ],
+     "attached": [
+      {
+       "card": "Holy Strength",
+       "to": "p0:Grizzly Bears"
+      }
+     ],
+     "hand": [
+      "Estrid's Invocation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Holy Strength"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "3/4"
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "pt": "3/4"
+    }
+   ]
+  },
+  {
+   "name": "the-opponents-enchantment-can-not-be-copied",
+   "cr": [
+    "707.5"
+   ],
+   "why": "The opponent's Glorious Anthem is the only other enchantment: nothing to copy, the Invocation enters as itself.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Estrid's Invocation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Glorious Anthem"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Estrid's Invocation",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "2/2"
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "pt": "3/3"
+    }
+   ]
+  },
+  {
+   "name": "upkeep-exile-fresh-copy-and-host",
+   "cr": [
+    "400.7j",
+    "303.4f",
+    "400.7"
+   ],
+   "why": "In your upkeep it is exiled and returned, copies Holy Strength again and is attached to another creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Holy Strength"
+     ],
+     "attached": [
+      {
+       "card": "Holy Strength",
+       "to": "p0:Grizzly Bears"
+      }
+     ],
+     "hand": [
+      "Estrid's Invocation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Holy Strength"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Grizzly Bears",
+       "pt": "4/6"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Holy Strength"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "3/4"
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "pt": "3/4"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": ""
+     },
+     "eq": 3
+    }
+   ]
+  },
+  {
+   "name": "upkeep-exile-asks-the-choice-again",
+   "cr": [
+    "614.12a",
+    "707.6"
+   ],
+   "why": "Chosen Goblin first; after the upkeep exile it copies Steely Resolve again and chooses Bear.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Steely Resolve",
+      "Estrid's Invocation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Raging Goblin"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Steely Resolve",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Goblin"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Raging Goblin",
+       "keywords": [
+        "Shroud"
+       ]
+      },
+      {
+       "card": "p1:Grizzly Bears",
+       "no_keywords": [
+        "Shroud"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Steely Resolve"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Goblin"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Steely Resolve"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Bear"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Raging Goblin",
+     "keywords": [
+      "Shroud"
+     ]
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "keywords": [
+      "Shroud"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "declining-the-upkeep-exile",
+   "cr": [
+    "603.5"
+   ],
+   "why": "Not exiled: the copied Aura stays on its creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Holy Strength"
+     ],
+     "attached": [
+      {
+       "card": "Holy Strength",
+       "to": "p0:Grizzly Bears"
+      }
+     ],
+     "hand": [
+      "Estrid's Invocation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Holy Strength"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/6"
+    }
+   ]
+  },
+  {
+   "name": "not-copying-means-no-upkeep-trigger",
+   "cr": [
+    "707.9a"
+   ],
+   "why": "Entered as itself it has no abilities: nothing happens in your upkeep.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Holy Strength"
+     ],
+     "attached": [
+      {
+       "card": "Holy Strength",
+       "to": "p0:Grizzly Bears"
+      }
+     ],
+     "hand": [
+      "Estrid's Invocation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "choose",
+       "pick": [
+        "Enter as itself"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Estrid's Invocation",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "3/4"
+    }
+   ]
+  },
+  {
+   "name": "returned-to-hand-it-stays-there",
+   "cr": [
+    "400.7",
+    "603.6"
+   ],
+   "why": "Boomerang returns it to hand in response to its upkeep trigger: the trigger doesn't exile the card from hand.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Holy Strength"
+     ],
+     "attached": [
+      {
+       "card": "Holy Strength",
+       "to": "p0:Grizzly Bears"
+      }
+     ],
+     "hand": [
+      "Estrid's Invocation",
+      "Boomerang"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Estrid's Invocation",
+     "mana": "UUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Holy Strength"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Boomerang",
+     "mana": "UU",
+     "targets": [
+      "p0:Estrid's Invocation"
+     ],
+     "expect": [
+      {
+       "stack_size": 2
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Estrid's Invocation",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "3/4"
+    }
+   ]
+  }
+ ]
+}

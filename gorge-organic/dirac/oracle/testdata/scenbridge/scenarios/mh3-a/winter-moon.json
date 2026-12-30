@@ -1,0 +1,282 @@
+{
+ "card": "Winter Moon",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "one-nonbasic-land-untaps",
+   "cr": [
+    "502.3"
+   ],
+   "why": "The opponent, whom it binds too, has three tapped nonbasic lands: two are kept tapped and only Adarkar Wastes untaps. Both basic lands untap.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Winter Moon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Karplusan Forest",
+      "Shivan Reef",
+      "Adarkar Wastes",
+      "Plains",
+      "Forest"
+     ],
+     "tapped": [
+      "Karplusan Forest",
+      "Shivan Reef",
+      "Adarkar Wastes",
+      "Plains",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "begin-combat",
+     "active": "p0",
+     "expect": [
+      {
+       "card": "p1:Karplusan Forest",
+       "tapped": true
+      },
+      {
+       "card": "p1:Plains",
+       "tapped": true
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Karplusan Forest",
+        "p1:Shivan Reef"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Karplusan Forest",
+     "tapped": true
+    },
+    {
+     "card": "p1:Shivan Reef",
+     "tapped": true
+    },
+    {
+     "card": "p1:Adarkar Wastes",
+     "tapped": false
+    },
+    {
+     "card": "p1:Plains",
+     "tapped": false
+    },
+    {
+     "card": "p1:Forest",
+     "tapped": false
+    }
+   ]
+  },
+  {
+   "name": "a-single-nonbasic-land-untaps",
+   "cr": [
+    "502.3"
+   ],
+   "why": "One tapped nonbasic land untaps as usual.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Winter Moon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Karplusan Forest",
+      "Plains",
+      "Forest"
+     ],
+     "tapped": [
+      "Karplusan Forest",
+      "Plains",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "begin-combat",
+     "active": "p0",
+     "expect": [
+      {
+       "card": "p1:Karplusan Forest",
+       "tapped": true
+      },
+      {
+       "card": "p1:Plains",
+       "tapped": true
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Karplusan Forest",
+     "tapped": false
+    },
+    {
+     "card": "p1:Plains",
+     "tapped": false
+    }
+   ]
+  },
+  {
+   "name": "beside-static-orb-both-limits-hold",
+   "cr": [
+    "502.3"
+   ],
+   "why": "Winter Moon lets one nonbasic land untap, Static Orb two permanents in all. The opponent keeps Karplusan Forest tapped for the first and Plains for the second: Shivan Reef and Island untap.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Winter Moon",
+      "Static Orb"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Karplusan Forest",
+      "Shivan Reef",
+      "Plains",
+      "Island"
+     ],
+     "tapped": [
+      "Karplusan Forest",
+      "Shivan Reef",
+      "Plains",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1",
+     "answers": [
+      {
+       "kind": "choose",
+       "seat": 1,
+       "pick": [
+        "p1:Karplusan Forest"
+       ]
+      },
+      {
+       "kind": "choose",
+       "seat": 1,
+       "pick": [
+        "p1:Plains"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Karplusan Forest",
+     "zone": "battlefield",
+     "tapped": true
+    },
+    {
+     "card": "p1:Plains",
+     "zone": "battlefield",
+     "tapped": true
+    },
+    {
+     "card": "p1:Shivan Reef",
+     "zone": "battlefield",
+     "tapped": false
+    },
+    {
+     "card": "p1:Island",
+     "zone": "battlefield",
+     "tapped": false
+    }
+   ]
+  },
+  {
+   "name": "beside-static-orb-basics-only",
+   "cr": [
+    "502.3"
+   ],
+   "why": "With basic lands only, Winter Moon asks nothing and Static Orb still holds: two of the three untap.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Winter Moon",
+      "Static Orb"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Plains",
+      "Forest",
+      "Island"
+     ],
+     "tapped": [
+      "Plains",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1",
+     "answers": [
+      {
+       "kind": "choose",
+       "seat": 1,
+       "pick": [
+        "p1:Forest"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Forest",
+     "zone": "battlefield",
+     "tapped": true
+    },
+    {
+     "card": "p1:Plains",
+     "zone": "battlefield",
+     "tapped": false
+    },
+    {
+     "card": "p1:Island",
+     "zone": "battlefield",
+     "tapped": false
+    }
+   ]
+  }
+ ]
+}

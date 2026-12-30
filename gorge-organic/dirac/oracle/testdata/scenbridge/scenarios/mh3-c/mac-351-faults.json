@@ -1,0 +1,384 @@
+{
+ "card": "",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "amped-raptor-spell-targets-as-a-spell",
+   "cr": [
+    "702.11d",
+    "601.2c",
+    "118.9"
+   ],
+   "why": "Volatile Stormdrake has hexproof from abilities only. The card Amped Raptor exiles is cast as a spell, so Ugin's Binding can target the Drake although a trigger is resolving.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Emissary of Soulfire",
+      "Amped Raptor"
+     ],
+     "library": [
+      "Ugin's Binding",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Volatile Stormdrake"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Emissary of Soulfire",
+     "mana": "WUU"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amped Raptor",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p1:Volatile Stormdrake"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Volatile Stormdrake",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Ugin's Binding",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "amped-raptor-spell-convoked-under-a-tax",
+   "cr": [
+    "702.51a",
+    "118.9",
+    "601.2f"
+   ],
+   "why": "The Bolt Amped Raptor's energy casts has convoke from Party Thrasher and costs {1} more under Charitable Levy: the creature tapped for convoke pays that {1}, and the Mountain stays untapped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain"
+     ],
+     "hand": [
+      "Party Thrasher",
+      "Amped Raptor"
+     ],
+     "library": [
+      "Reiterating Bolt",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Charitable Levy",
+      "Grizzly Bears"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Party Thrasher",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amped Raptor",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p1:Grizzly Bears"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Amped Raptor"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Amped Raptor",
+     "tapped": true
+    },
+    {
+     "card": "p0:Mountain",
+     "tapped": false
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "satya-token-another-player-controls-stays",
+   "cr": [
+    "701.21a",
+    "603.7"
+   ],
+   "why": "Satya's copy of Volatile Stormdrake is exchanged for the opponent's Bears as it enters. At the end step its first controller declines to pay, and can't sacrifice a token the opponent controls.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Volatile Stormdrake"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Volatile Stormdrake"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p1:Grizzly Bears"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Don't pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Volatile Stormdrake"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Volatile Stormdrake"
+     },
+     "eq": 1
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "eminence-trigger-misses-a-returned-commander-creature",
+   "cr": [
+    "400.7",
+    "603.4"
+   ],
+   "why": "Edgar Markov's eminence trigger checks that Edgar is on the battlefield as it resolves. Cloudshift returned him as a new object, so no Vampire is made.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Edgar Markov"
+     ],
+     "hand": [
+      "Vampire Nighthawk",
+      "Cloudshift"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Vampire Nighthawk",
+     "mana": "BBB",
+     "expect": [
+      {
+       "stack_size": 2
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cloudshift",
+     "targets": [
+      "p0:Edgar Markov"
+     ],
+     "mana": "W"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "stack_size": 0
+    },
+    {
+     "card": "p0:Edgar Markov",
+     "zone": "battlefield"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Vampire Token"
+     },
+     "eq": 0
+    }
+   ]
+  }
+ ]
+}

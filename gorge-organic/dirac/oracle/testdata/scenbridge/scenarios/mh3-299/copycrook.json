@@ -1,0 +1,88 @@
+{
+ "source": "exp 299: MH3 mismatches between dirac and gorge (see dirac/docs/scenario-bridge.md)",
+ "scenarios": [
+  {
+   "name": "copy-of-an-attack-conniver-connives-twice",
+   "cr": [
+    "603.2",
+    "707.9"
+   ],
+   "why": "Copycrook copying Scurrilous Sentry has two abilities that trigger when it attacks. gorge used to drop one of the two (secondaryYields paired them by SVar name).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Scurrilous Sentry",
+      "Fervor"
+     ],
+     "hand": [
+      "Copycrook",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Scurrilous Sentry"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Copycrook"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Island"
+     },
+     "eq": 3
+    }
+   ]
+  }
+ ],
+ "card": ""
+}

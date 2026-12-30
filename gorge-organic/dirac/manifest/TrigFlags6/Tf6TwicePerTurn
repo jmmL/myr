@@ -1,0 +1,5 @@
+family: TrigFlags6
+name: Tf6TwicePerTurn
+value: 4
+status: active
+doc: Tf6TwicePerTurn (Trigger.Flags6), always beside TfOncePerTurn: the line triggers only twice each turn (ActivationLimit$ 2; gorge triggerActivationLimitAllows counts the queued triggers of the line per source object and granting permanent). Nadu, Winged Wisdom's granted BecomesTarget line. The first use is the once-per-turn record, the second raises that record's second-use bit (dirac/trig_twiceperturn.go), so a creature takes one record however often it is targeted.

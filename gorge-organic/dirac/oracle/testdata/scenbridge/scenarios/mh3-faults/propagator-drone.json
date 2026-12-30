@@ -1,0 +1,325 @@
+{
+ "card": "Propagator Drone",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "two-tokens-made-together-see-each-other-enter",
+   "cr": [
+    "603.6a",
+    "702.100a"
+   ],
+   "why": "Wurmcoil Larva dies: a 1/2 and a 2/1 Wurm enter at the same time. Both have evolve from the Drone, and each sees the other enter: the 1/2 has less power, the 2/1 less toughness. Two evolve triggers; the Wurms end as 2/3 and 3/2.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Propagator Drone",
+      "Wurmcoil Larva"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Wurmcoil Larva"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Phyrexian Wurm Token",
+        "token": true
+       },
+       "eq": 2
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Phyrexian Wurm Token",
+      "token": true
+     },
+     "eq": 2
+    },
+    {
+     "card": "p0:token:Phyrexian Wurm Token",
+     "pt": "2/3"
+    },
+    {
+     "card": "p0:token:Phyrexian Wurm Token#2",
+     "pt": "3/2"
+    },
+    {
+     "card": "p0:Propagator Drone",
+     "pt": "2/2"
+    }
+   ]
+  },
+  {
+   "name": "the-first-token-alone-does-not-evolve-itself",
+   "cr": [
+    "702.100a",
+    "111.1"
+   ],
+   "why": "One Eldrazi Spawn made alone sees no other creature enter: it stays 0/1. A second Spawn is not bigger: neither evolves.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Propagator Drone"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Propagator Drone",
+     "mana": "CCCG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Propagator Drone",
+     "mana": "CCCG"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Eldrazi Spawn Token",
+      "token": true
+     },
+     "eq": 2
+    },
+    {
+     "card": "p0:token:Eldrazi Spawn Token",
+     "pt": "0/1"
+    },
+    {
+     "card": "p0:token:Eldrazi Spawn Token#2",
+     "pt": "0/1"
+    }
+   ]
+  },
+  {
+   "name": "four-tokens-of-a-doubled-list",
+   "cr": [
+    "603.6a",
+    "702.100a",
+    "614.1a"
+   ],
+   "why": "With Doubling Season the Larva leaves two of each Wurm, all at once: every Wurm sees the two of the other kind, eight evolve triggers, none from its own kind.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Propagator Drone",
+      "Doubling Season",
+      "Wurmcoil Larva"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Wurmcoil Larva"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "trigger_order",
+       "pick": [
+        "Evolve",
+        "Evolve",
+        "Evolve",
+        "Evolve",
+        "Evolve",
+        "Evolve",
+        "Evolve",
+        "Evolve"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "expect": [
+      {
+       "stack_size": 8
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Phyrexian Wurm Token",
+      "token": true
+     },
+     "eq": 4
+    }
+   ]
+  },
+  {
+   "name": "a-token-already-there-sees-both",
+   "cr": [
+    "603.6a",
+    "702.100a"
+   ],
+   "why": "A Spawn (0/1) in play sees both Wurms enter: two triggers, the first makes it 1/2; the 2/1 Wurm or the evolved 1/2 is still bigger, so it ends 2/3.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Propagator Drone",
+      "Wurmcoil Larva"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Propagator Drone",
+     "mana": "CCCG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Wurmcoil Larva"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "trigger_order",
+       "pick": [
+        "Evolve",
+        "Evolve",
+        "Evolve",
+        "Evolve"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "expect": [
+      {
+       "stack_size": 4
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Phyrexian Wurm Token",
+      "token": true
+     },
+     "eq": 2
+    }
+   ]
+  }
+ ]
+}

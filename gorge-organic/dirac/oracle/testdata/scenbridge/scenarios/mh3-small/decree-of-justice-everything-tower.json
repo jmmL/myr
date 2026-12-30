@@ -1,0 +1,125 @@
+{
+ "card": "Decree of Justice",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "decree-everything-tower-plain-lands-too",
+   "cr": [
+    "107.3",
+    "605.3a"
+   ],
+   "why": "A Phyrexian Tower that Omo made every land type taps once: for one mana, or with its sacrifice for {B}{B}",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Plains",
+      "Plains",
+      "Omo, Queen of Vesuva"
+     ],
+     "hand": [
+      "Decree of Justice"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Omo, Queen of Vesuva"
+     ],
+     "defender": "p1",
+     "targets": [
+      "p0:Phyrexian Tower"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Decree of Justice",
+     "ability": "ycling",
+     "mana": "CCW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Decree of Justice",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "decree-everything-tower-tower-alone",
+   "cr": [
+    "107.3",
+    "605.3a"
+   ],
+   "why": "A Phyrexian Tower that Omo made every land type taps once: for one mana, or with its sacrifice for {B}{B}",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Omo, Queen of Vesuva"
+     ],
+     "hand": [
+      "Decree of Justice"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Omo, Queen of Vesuva"
+     ],
+     "defender": "p1",
+     "targets": [
+      "p0:Phyrexian Tower"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "seat": 0,
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Decree of Justice",
+     "ability": "ycling",
+     "mana": "CCW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Decree of Justice",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

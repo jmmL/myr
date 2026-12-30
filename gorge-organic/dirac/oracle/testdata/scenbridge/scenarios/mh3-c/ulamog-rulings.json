@@ -1,0 +1,320 @@
+{
+ "card": "Ulamog, the Defiler",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "countered-the-exile-still-happens",
+   "cr": [
+    "603.2",
+    "112.7a"
+   ],
+   "why": "Ruling: if Ulamog leaves the stack in response, its cast trigger still resolves as normal.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Ulamog, the Defiler"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Counterspell"
+     ],
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "count": {
+        "seat": 1,
+        "zone": "library",
+        "name": ""
+       },
+       "eq": 39
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ulamog, the Defiler",
+     "mana": "CCCCCCCCCC"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Counterspell",
+     "mana": "UU",
+     "targets": [
+      "p0:Ulamog, the Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ulamog, the Defiler",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "library",
+      "name": ""
+     },
+     "eq": 19
+    }
+   ]
+  },
+  {
+   "name": "ward-two-permanents-paid",
+   "cr": [
+    "702.21a"
+   ],
+   "why": "The player who targets it may sacrifice two permanents: the spell resolves.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ulamog, the Defiler"
+     ],
+     "counters": {
+      "Ulamog, the Defiler": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {
+     "hand": [
+      "Murder"
+     ],
+     "battlefield": [
+      "Forest",
+      "Grizzly Bears",
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Murder",
+     "mana": "BBB",
+     "targets": [
+      "p0:Ulamog, the Defiler"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ],
+       "seat": 1
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Forest",
+        "p1:Grizzly Bears"
+       ],
+       "seat": 1
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ulamog, the Defiler",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Forest",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "ward-with-one-permanent-counters",
+   "cr": [
+    "702.21a",
+    "118.3"
+   ],
+   "why": "With one permanent the cost cannot be paid: the spell is countered and nothing is sacrificed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ulamog, the Defiler"
+     ],
+     "counters": {
+      "Ulamog, the Defiler": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {
+     "hand": [
+      "Murder"
+     ],
+     "battlefield": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Murder",
+     "mana": "BBB",
+     "targets": [
+      "p0:Ulamog, the Defiler"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ulamog, the Defiler",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Forest",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Murder",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "annihilator-counts-as-it-resolves",
+   "cr": [
+    "702.86a",
+    "608.2h"
+   ],
+   "why": "Official ruling: the number of +1/+1 counters when annihilator resolves decides. Ulamog attacks with one counter; Snakeskin Veil adds one in response, so the opponent sacrifices two of three permanents.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ulamog, the Defiler"
+     ],
+     "counters": {
+      "Ulamog, the Defiler": {
+       "P1P1": 1
+      }
+     },
+     "hand": [
+      "Snakeskin Veil"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Ulamog, the Defiler"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Snakeskin Veil",
+     "mana": "G",
+     "targets": [
+      "p0:Ulamog, the Defiler"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Island",
+        "p1:Island#2"
+       ],
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": ""
+     },
+     "eq": 1
+    },
+    {
+     "card": "p0:Ulamog, the Defiler",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 2
+     }
+    }
+   ]
+  }
+ ]
+}

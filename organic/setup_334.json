@@ -1,0 +1,33 @@
+{
+ "what": "Exp 334: the start, the engine and its switches (match_extra: both sides play with them; match_extra_a9: only this run's save, a9's network never learned them). The only file to change when the engine changes; then run test_334.py and have it reviewed.",
+ "start": "organic/runs/301-mh3-joint-more/K2/final.pt",
+ "start_sha256": "6eab72c74c057738ea8a3b21245dcc45b5ad6b42af480e7cd995758c5f337f86",
+ "engine": "organic/runs/334-scaling/engine/engine334.tgz",
+ "engine_sha256": "32a71d1545b1b90c9b182bc88595d8dbe00aaf7d95e72103d8b7d68f6602e073",
+ "engine_needs": [
+  "ORGANIC_LEANROW",
+  "ORGANIC_AVX512",
+  "gonetCMode",
+  "opp_all_options",
+  "keep_hand"
+ ],
+ "train_flags": [
+  "--all-options",
+  "--keep-hand"
+ ],
+ "match_extra": {
+  "all_options": true,
+  "opp_all_options": true,
+  "keep_hand": [
+   true,
+   true
+  ]
+ },
+ "match_extra_a9": {
+  "all_options": true,
+  "keep_hand": [
+   true,
+   false
+  ]
+ }
+}

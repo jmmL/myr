@@ -1,0 +1,314 @@
+{
+ "card": "Accursed Marauder",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {
+  "cast-each-player-gives-up-a-nontoken-creature": [
+   "Accursed Marauder/1"
+  ],
+  "alone-it-sacrifices-itself": [
+   "Accursed Marauder/1"
+  ],
+  "tokens-and-noncreatures-are-safe": [
+   "Accursed Marauder/1"
+  ]
+ },
+ "scenarios": [
+  {
+   "name": "cast-each-player-gives-up-a-nontoken-creature",
+   "cr": [
+    "603.6a",
+    "701.21a"
+   ],
+   "why": "Both players choose one of their own nontoken creatures; Marauder stays if another is chosen.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Accursed Marauder"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant",
+      "Savannah Lions"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Accursed Marauder",
+     "mana": "BB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Savannah Lions"
+       ],
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Savannah Lions",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Accursed Marauder",
+     "pt": "2/1",
+     "colours": "B",
+     "types": [
+      "Creature",
+      "Zombie",
+      "Warrior"
+     ]
+    },
+    {
+     "life": {
+      "p0": 20,
+      "p1": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "alone-it-sacrifices-itself",
+   "cr": [
+    "701.21a"
+   ],
+   "why": "With no other creature its controller must sacrifice Marauder; the opponent's only creature goes too.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Accursed Marauder"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Serra Angel",
+      "Ornithopter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Accursed Marauder",
+     "mana": "BB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Serra Angel"
+       ],
+       "seat": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Accursed Marauder",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Serra Angel",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Ornithopter",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "tokens-and-noncreatures-are-safe",
+   "cr": [
+    "701.21a",
+    "111.1"
+   ],
+   "why": "Raise the Alarm's Soldiers are tokens: the opponent has no nontoken creature and gives up nothing, Rod of Ruin included.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Accursed Marauder"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Rod of Ruin"
+     ],
+     "hand": [
+      "Raise the Alarm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Raise the Alarm",
+     "mana": "WW"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Accursed Marauder",
+     "mana": "BB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Soldier Token",
+      "token": true
+     },
+     "eq": 2
+    },
+    {
+     "card": "p1:Rod of Ruin",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Accursed Marauder",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "another-creature-entering-does-nothing",
+   "cr": [
+    "603.2"
+   ],
+   "why": "Only Marauder's own entering counts.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ornithopter"
+     ],
+     "hand": [
+      "Accursed Marauder",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ornithopter",
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Accursed Marauder",
+     "mana": "BB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Ornithopter"
+       ],
+       "seat": 0
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Ornithopter"
+       ],
+       "seat": 1
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "stack_size": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Accursed Marauder",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

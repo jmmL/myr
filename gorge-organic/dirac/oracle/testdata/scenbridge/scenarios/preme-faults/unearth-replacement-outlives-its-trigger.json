@@ -1,0 +1,96 @@
+{
+ "card": "Molten Gatekeeper",
+ "scenarios": [
+  {
+   "name": "unearth-replacement-outlives-its-trigger",
+   "cr": [
+    "702.84a"
+   ],
+   "why": "An unearthed creature is exiled instead of leaving the battlefield even after its end-step trigger was countered.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Molten Gatekeeper"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Stifle",
+      "Unsummon"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Molten Gatekeeper"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "U"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Stifle",
+     "targets": [
+      "p0:ability:Molten Gatekeeper"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Molten Gatekeeper",
+       "zone": "battlefield"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "U"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Unsummon",
+     "targets": [
+      "p0:Molten Gatekeeper"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Molten Gatekeeper",
+       "zone": "exile"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "card": "Fangs of Kalonia",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "glimpsed-overloaded",
+   "cr": [
+    "702.96a",
+    "118.9"
+   ],
+   "why": "Overload is an alternative cost.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Fangs of Kalonia",
+      "Forest",
+      "Island"
+     ],
+     "graveyard": []
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fangs of Kalonia",
+     "mana": "GGGGGG",
+     "cast_mode": "overloaded"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p0:Hill Giant",
+     "counters": {
+      "P1P1": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "glimpsed-overload-with-no-creature-is-offered",
+   "cr": [
+    "702.96a",
+    "118.9"
+   ],
+   "why": "Without a creature only the overloaded cast is legal, and it must be offered.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Fangs of Kalonia",
+      "Forest",
+      "Island"
+     ],
+     "graveyard": []
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "GGGGGG",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Fangs of Kalonia"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ],
+ "covers": {}
+}

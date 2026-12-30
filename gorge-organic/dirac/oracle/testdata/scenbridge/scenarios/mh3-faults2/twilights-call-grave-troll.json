@@ -1,0 +1,127 @@
+{
+ "card": "Twilight's Call",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "grave-troll-counts-the-cards-returned-with-it",
+   "cr": [
+    "614.12"
+   ],
+   "why": "CR 614.12: the count is made before Twilight's Call moves any card, so the Troll, Bears and Giant all count",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Hill Giant",
+      "Golgari Grave-Troll"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Golgari Grave-Troll",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "grave-troll-counts-what-returns-before-and-after-it",
+   "cr": [
+    "614.12"
+   ],
+   "why": "CR 614.12: the count is made before Twilight's Call moves any card, so the Troll, Bears and Giant all count",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "graveyard": [
+      "Golgari Grave-Troll",
+      "Grizzly Bears",
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Golgari Grave-Troll",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "grave-troll-moved-last",
+   "cr": [
+    "614.12"
+   ],
+   "why": "CR 614.12: the count is made before Twilight's Call moves any card, so the Troll, Bears and Giant all count",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Twilight's Call"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Golgari Grave-Troll",
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Golgari Grave-Troll",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 3
+     }
+    }
+   ]
+  }
+ ]
+}

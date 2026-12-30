@@ -1,0 +1,54 @@
+{
+ "source": "games where dirac and gorge disagreed, 25 December survey",
+ "scenarios": [
+  {
+   "name": "bestow-whose-payment-would-eat-its-only-target",
+   "cr": [
+    "303.4a",
+    "601.2g",
+    "702.103b"
+   ],
+   "why": "The largest X sacrifices Blood Pet, the only creature, and nothing pays {G}{G} without a sacrifice. Neither engine plans the bestowed cast by itself; a player still can, by using Forest and Lotus Petal first.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest",
+      "Lotus Petal",
+      "Blood Pet"
+     ],
+     "hand": [
+      "Nyxborn Hydra",
+      "Island"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Island"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nyxborn Hydra",
+     "zone": "hand"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,417 @@
+{
+ "card": "Mossborn Hydra",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "three-hundred-each-both-die",
+   "cr": [
+    "704.5g",
+    "120.3e"
+   ],
+   "why": "Damage equal to toughness is lethal, above 255 too (each also has the counter it enters with).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mossborn Hydra"
+     ],
+     "counters": {
+      "Mossborn Hydra": {
+       "P1P1": 300
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Mossborn Hydra"
+     ],
+     "counters": {
+      "Mossborn Hydra": {
+       "P1P1": 300
+      }
+     },
+     "life": 1000
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Mossborn Hydra"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Mossborn Hydra",
+       "p0:Mossborn Hydra"
+      ]
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Mossborn Hydra",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Mossborn Hydra",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "one-short-survives",
+   "cr": [
+    "704.5g",
+    "120.3e"
+   ],
+   "why": "Damage one short of toughness does not destroy. The Hydra tramples: the lethal share, the first answer, goes to the blocker.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mossborn Hydra"
+     ],
+     "counters": {
+      "Mossborn Hydra": {
+       "P1P1": 300
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Mossborn Hydra"
+     ],
+     "counters": {
+      "Mossborn Hydra": {
+       "P1P1": 299
+      }
+     },
+     "life": 1000
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Mossborn Hydra"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Mossborn Hydra",
+       "p0:Mossborn Hydra"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Mossborn Hydra",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Mossborn Hydra",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "five-hundred-against-three-hundred",
+   "cr": [
+    "704.5g",
+    "120.3e"
+   ],
+   "why": "The smaller dies and the bigger lives. The Hydra tramples: the lethal share, the first answer, goes to the blocker.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mossborn Hydra"
+     ],
+     "counters": {
+      "Mossborn Hydra": {
+       "P1P1": 500
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Mossborn Hydra"
+     ],
+     "counters": {
+      "Mossborn Hydra": {
+       "P1P1": 300
+      }
+     },
+     "life": 1000
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Mossborn Hydra"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Mossborn Hydra",
+       "p0:Mossborn Hydra"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Mossborn Hydra",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Mossborn Hydra",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "damage-adds-up-past-255",
+   "cr": [
+    "704.5g",
+    "514.2"
+   ],
+   "why": "Shock finishes a Hydra two damage short of dying;. The Hydra tramples: the lethal share, the first answer, goes to the blocker.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mossborn Hydra"
+     ],
+     "counters": {
+      "Mossborn Hydra": {
+       "P1P1": 300
+      }
+     },
+     "hand": [
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Mossborn Hydra"
+     ],
+     "counters": {
+      "Mossborn Hydra": {
+       "P1P1": 298
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Mossborn Hydra"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Mossborn Hydra",
+       "p0:Mossborn Hydra"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0",
+     "expect": [
+      {
+       "card": "p0:Mossborn Hydra",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p1:Mossborn Hydra",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Mossborn Hydra"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Mossborn Hydra",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "damage-wears-off",
+   "cr": [
+    "514.2"
+   ],
+   "why": "The damage is gone the turn after: a Shock then does nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mossborn Hydra"
+     ],
+     "counters": {
+      "Mossborn Hydra": {
+       "P1P1": 300
+      }
+     },
+     "hand": [
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Mossborn Hydra"
+     ],
+     "counters": {
+      "Mossborn Hydra": {
+       "P1P1": 298
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Mossborn Hydra"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Mossborn Hydra",
+       "p0:Mossborn Hydra"
+      ]
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shock",
+     "mana": "R",
+     "targets": [
+      "p0:Mossborn Hydra"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Mossborn Hydra",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

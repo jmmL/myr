@@ -1,0 +1,140 @@
+{
+ "card": "",
+ "scenarios": [
+  {
+   "name": "explorer-that-left-still-explores-a-land",
+   "cr": [
+    "701.44c"
+   ],
+   "why": "A creature that left the battlefield before it explores still explores, so whenever-a-creature-explores abilities trigger.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Merfolk Cave-Diver",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain"
+     ],
+     "hand": [
+      "Brazen Buccaneers"
+     ],
+     "library_top": [
+      "Plains",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Mountain"
+     ],
+     "hand": [
+      "Burst Lightning"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCR"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Brazen Buccaneers"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Brazen Buccaneers"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "R"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Burst Lightning",
+     "targets": [
+      "p0:Brazen Buccaneers"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "pass",
+     "seat": 0,
+     "expect": [
+      {
+       "card": "p0:Brazen Buccaneers",
+       "zone": "graveyard"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Brazen Buccaneers"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Plains",
+       "zone": "hand"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Merfolk Cave-Diver"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "stack_size": 0
+      },
+      {
+       "card": "p0:Merfolk Cave-Diver",
+       "pt": "3/4"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

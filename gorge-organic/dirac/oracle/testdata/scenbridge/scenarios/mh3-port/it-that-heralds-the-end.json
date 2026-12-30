@@ -1,0 +1,47 @@
+{
+ "card": "It That Heralds the End",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "reduces-colorless-seven-and-pumps",
+   "cr": [
+    "601.2f",
+    "613.4c"
+   ],
+   "why": "Nulldrifter is a colorless spell of mana value 7, so it costs {6}; once on the battlefield it gets +1/+1 as another colorless creature.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "It That Heralds the End"
+     ],
+     "hand": [
+      "Nulldrifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nulldrifter",
+     "mana": "CCCCCC"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nulldrifter",
+     "zone": "battlefield",
+     "pt": "5/5"
+    },
+    {
+     "card": "p0:It That Heralds the End",
+     "pt": "2/2"
+    }
+   ]
+  }
+ ]
+}

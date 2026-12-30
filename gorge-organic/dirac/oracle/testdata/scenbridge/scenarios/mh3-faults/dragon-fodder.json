@@ -1,0 +1,145 @@
+{
+ "card": "Dragon Fodder",
+ "family": "mh3-faults",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "mirrormind-crown-copies-do-not-count-each-other",
+   "cr": [
+    "603.6a"
+   ],
+   "why": "first token a copy, second a plain Goblin of the same event",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mirrormind Crown",
+      "Master Biomancer"
+     ],
+     "hand": [
+      "Dragon Fodder"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UU"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mirrormind Crown",
+     "ability": "Equip",
+     "targets": [
+      "p0:Master Biomancer"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dragon Fodder",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Master Biomancer"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Master Biomancer#1",
+     "pt": "4/6"
+    },
+    {
+     "card": "p0:token:Goblin Token#1",
+     "pt": "3/3"
+    }
+   ]
+  },
+  {
+   "name": "mirrormind-crown-doubled-copies-do-not-count-each-other",
+   "cr": [
+    "603.6a"
+   ],
+   "why": "one Goblin doubled: two copies at once",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mirrormind Crown",
+      "Master Biomancer",
+      "Anointed Procession"
+     ],
+     "hand": [
+      "Dragon Fodder"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UU"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Mirrormind Crown",
+     "ability": "Equip",
+     "targets": [
+      "p0:Master Biomancer"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dragon Fodder",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Anointed Procession"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Master Biomancer"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Master Biomancer#1",
+     "pt": "4/6"
+    },
+    {
+     "card": "p0:token:Master Biomancer#2",
+     "pt": "4/6"
+    }
+   ]
+  }
+ ]
+}

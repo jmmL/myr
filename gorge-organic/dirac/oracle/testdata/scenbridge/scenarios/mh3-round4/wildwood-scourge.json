@@ -1,0 +1,262 @@
+{
+ "card": "Wildwood Scourge",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "scourge-returns-with-a-creature-with-counters",
+   "cr": [
+    "603.2",
+    "603.6a",
+    "122.6"
+   ],
+   "why": "They enter at the same time, so the Scourge sees the counters the Watchdog entered with: one trigger, one +1/+1 counter (Glorious Anthem keeps the 0/0 alive).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Glorious Anthem"
+     ],
+     "hand": [
+      "Raise the Past"
+     ],
+     "graveyard": [
+      "Faithful Watchdog",
+      "Wildwood Scourge"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Raise the Past",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Wildwood Scourge",
+     "pt": "2/2",
+     "counters": {
+      "P1P1": 1
+     }
+    },
+    {
+     "card": "p0:Faithful Watchdog",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "creature-with-counters-returns-after-scourge",
+   "cr": [
+    "603.2",
+    "603.6a",
+    "122.6"
+   ],
+   "why": "They enter at the same time, so the Scourge sees the counters the Watchdog entered with: one trigger, one +1/+1 counter (Glorious Anthem keeps the 0/0 alive).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Glorious Anthem"
+     ],
+     "hand": [
+      "Raise the Past"
+     ],
+     "graveyard": [
+      "Wildwood Scourge",
+      "Faithful Watchdog"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Raise the Past",
+     "mana": "WWWW"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Wildwood Scourge",
+     "pt": "2/2",
+     "counters": {
+      "P1P1": 1
+     }
+    },
+    {
+     "card": "p0:Faithful Watchdog",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "cursed-mirror-enters-as-a-creature-with-counters",
+   "cr": [
+    "707.5",
+    "122.6"
+   ],
+   "why": "Cursed Mirror enters as Faithful Watchdog, another creature you control, with three +1/+1 counters: the Scourge triggers once.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Glorious Anthem",
+      "Wildwood Scourge"
+     ],
+     "hand": [
+      "Cursed Mirror"
+     ],
+     "counters": {
+      "Wildwood Scourge": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {
+     "battlefield": [
+      "Faithful Watchdog"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cursed Mirror",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Faithful Watchdog"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Wildwood Scourge",
+     "pt": "3/3",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p0:Cursed Mirror",
+     "pt": "4/4",
+     "counters": {
+      "P1P1": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "one-trigger-for-a-riot-counter-and-an-added-one",
+   "cr": [
+    "614.1c",
+    "122.6"
+   ],
+   "why": "Grizzly Bears enters with Neoform's counter and its riot counter in one event: the Scourge triggers once.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Glorious Anthem",
+      "Wildwood Scourge",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Neoform",
+      "Rhythm of the Wild"
+     ],
+     "library_top": [
+      "Grizzly Bears"
+     ],
+     "counters": {
+      "Wildwood Scourge": {
+       "P1P1": 1
+      }
+     }
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Rhythm of the Wild",
+     "mana": "RGG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Neoform",
+     "mana": "GU",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Savannah Lions"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "counter"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "5/5",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p0:Wildwood Scourge",
+     "pt": "3/3",
+     "counters": {
+      "P1P1": 2
+     }
+    }
+   ]
+  }
+ ]
+}

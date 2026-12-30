@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_30974_WU",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck fdba071b6a4f4930955a0da5e230fb15:0, player win-rate bucket 0.64 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Ajani's Pridemate",
+      "count": 1
+    },
+    {
+      "name": "Banishing Light",
+      "count": 2
+    },
+    {
+      "name": "Bigfin Bouncer",
+      "count": 2
+    },
+    {
+      "name": "Cat Collector",
+      "count": 1
+    },
+    {
+      "name": "Divine Resilience",
+      "count": 1
+    },
+    {
+      "name": "Erudite Wizard",
+      "count": 1
+    },
+    {
+      "name": "Evolving Wilds",
+      "count": 1
+    },
+    {
+      "name": "Faebloom Trick",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 2
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 3
+    },
+    {
+      "name": "Homunculus Horde",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 7
+    },
+    {
+      "name": "Luminous Rebuke",
+      "count": 1
+    },
+    {
+      "name": "Lunar Insight",
+      "count": 1
+    },
+    {
+      "name": "Make Your Move",
+      "count": 1
+    },
+    {
+      "name": "Mischievous Mystic",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 8
+    },
+    {
+      "name": "Spectral Sailor",
+      "count": 1
+    },
+    {
+      "name": "Tolarian Terror",
+      "count": 2
+    },
+    {
+      "name": "Tranquil Cove",
+      "count": 1
+    }
+  ]
+}

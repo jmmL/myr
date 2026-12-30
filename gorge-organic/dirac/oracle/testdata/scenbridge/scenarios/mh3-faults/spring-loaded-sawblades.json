@@ -1,0 +1,55 @@
+{
+ "card": "Spring-Loaded Sawblades",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "craft-on-the-real-card-returns-it-transformed",
+   "cr": [
+    "702.167a",
+    "712.11a"
+   ],
+   "why": "The double-faced card returns as Bladewheel Chariot.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Spring-Loaded Sawblades",
+      "Ornithopter"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Spring-Loaded Sawblades",
+     "ability": "transformed",
+     "mana": "WWWW",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Ornithopter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Bladewheel Chariot"
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ]
+}

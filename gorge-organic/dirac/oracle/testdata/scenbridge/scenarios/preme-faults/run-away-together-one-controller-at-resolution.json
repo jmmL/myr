@@ -1,0 +1,91 @@
+{
+ "card": "Run Away Together",
+ "scenarios": [
+  {
+   "name": "run-away-together-one-controller-at-resolution",
+   "cr": [
+    "608.2b"
+   ],
+   "why": "If one player controls both targets as Run Away Together resolves, both are illegal and it does nothing (card ruling).",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Confiscate",
+      "Run Away Together"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Bear Cub",
+      "Savannah Lions"
+     ],
+     "hand": [
+      "Disenchant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UUUUUU"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Confiscate",
+     "targets": [
+      "p1:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UU"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Run Away Together",
+     "targets": [
+      "p1:Bear Cub",
+      "p1:Savannah Lions"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "WW"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Disenchant",
+     "targets": [
+      "p0:Confiscate"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Bear Cub",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p1:Savannah Lions",
+       "zone": "battlefield"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

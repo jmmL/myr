@@ -1,0 +1,270 @@
+{
+ "card": "Bloodsoaked Insight",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "insight-exiled-unicorn-bestowed",
+   "cr": [
+    "702.103a",
+    "118.9",
+    "609.4b"
+   ],
+   "why": "Bestow {3}{W} from exile, with mana of any type.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Bloodsoaked Insight"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Nyxborn Unicorn",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "BBCCCCC",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Nyxborn Unicorn",
+     "mana": "CCCC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "foreign-granted-emerge",
+   "cr": [
+    "601.2a",
+    "702.119a"
+   ],
+   "why": "Herigast gives a creature spell you cast emerge, an opponent's card too (CR 601.2a, 702.119a)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Bloodsoaked Insight"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Serra Angel",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "BBCCCCC",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Serra Angel",
+     "mana": "WW",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ],
+     "cast_mode": "emerged"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Serra Angel",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "foreign-granted-emerge-any-type",
+   "cr": [
+    "601.2a",
+    "702.119a"
+   ],
+   "why": "The same, with the permission's mana of any type (CR 609.4b)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Bloodsoaked Insight"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Serra Angel",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "BBCCCCC",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Serra Angel",
+     "mana": "CC",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ],
+     "cast_mode": "emerged"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Serra Angel",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "foreign-emerge-any-type",
+   "cr": [
+    "601.2a",
+    "702.119a"
+   ],
+   "why": "An emerge cost paid with mana of any type (CR 118.9, 609.4b)",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Bloodsoaked Insight"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Wretched Gryff",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "BBCCCCC",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Wretched Gryff",
+     "mana": "C",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      }
+     ],
+     "cast_mode": "emerged"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Wretched Gryff",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

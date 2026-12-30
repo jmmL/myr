@@ -1,0 +1,169 @@
+{
+ "set": "MH3",
+ "corpus": "766a56bb",
+ "sha256": "190356f5397c8b39e776216bc3c986be4cdaac90ca85601fb77627e0a4e1d050",
+ "library_sha256": "98120e2c6607eeb372ae62aed2454dd18a3f1b181e02e87705341205c21751d1",
+ "card_tables_sha256": "231ad6d69f6bd471b0523e98f83ff192f03dda0a86be5e8415208729d4823985",
+ "left_out": {
+  "sealed": 611,
+  "same list twice": 169,
+  "refused against itself": 0
+ },
+ "train": {
+  "decks": 147085,
+  "drafts": 118459,
+  "copies_a_deck": {
+   "common": 16.175,
+   "uncommon": 8.576,
+   "rare": 1.891,
+   "mythic": 0.42
+  },
+  "players_win_rate": {
+   "50-55%": 0.311,
+   "55-60%": 0.209,
+   "60%+": 0.228,
+   "under 50%": 0.251,
+   "unknown": 0.001
+  },
+  "colours": {
+   "WR": 0.12,
+   "UG": 0.1,
+   "UB": 0.083,
+   "URG": 0.082,
+   "RG": 0.08,
+   "BR": 0.068,
+   "WG": 0.064,
+   "WUR": 0.062,
+   "BG": 0.058,
+   "WU": 0.045,
+   "WB": 0.045,
+   "UR": 0.041
+  },
+  "mean_size": 40.1
+ },
+ "held": {
+  "decks": 15828,
+  "drafts": 12753,
+  "copies_a_deck": {
+   "common": 16.165,
+   "uncommon": 8.598,
+   "rare": 1.906,
+   "mythic": 0.425
+  },
+  "players_win_rate": {
+   "50-55%": 0.313,
+   "55-60%": 0.204,
+   "60%+": 0.229,
+   "under 50%": 0.253,
+   "unknown": 0.001
+  },
+  "colours": {
+   "WR": 0.117,
+   "UG": 0.1,
+   "UB": 0.084,
+   "RG": 0.079,
+   "URG": 0.079,
+   "BR": 0.073,
+   "WUR": 0.064,
+   "WG": 0.061,
+   "BG": 0.056,
+   "WU": 0.047,
+   "WB": 0.044,
+   "UR": 0.04
+  },
+  "mean_size": 40.1
+ },
+ "all_decks_in_17lands": {
+  "decks": 163693,
+  "drafts": 131813,
+  "copies_a_deck": {
+   "common": 16.173,
+   "uncommon": 8.578,
+   "rare": 1.893,
+   "mythic": 0.42
+  },
+  "players_win_rate": {
+   "50-55%": 0.311,
+   "55-60%": 0.209,
+   "60%+": 0.228,
+   "under 50%": 0.251,
+   "unknown": 0.001
+  },
+  "colours": {
+   "WR": 0.12,
+   "UG": 0.1,
+   "UB": 0.083,
+   "URG": 0.082,
+   "RG": 0.08,
+   "BR": 0.068,
+   "WG": 0.063,
+   "WUR": 0.062,
+   "BG": 0.057,
+   "WU": 0.045,
+   "WB": 0.045,
+   "UR": 0.041
+  },
+  "mean_size": 40.1
+ },
+ "booster_cards": 326,
+ "playable": 326,
+ "not_playable": [],
+ "playable_but_in_no_training_deck": [],
+ "fewest_training_decks": [
+  [
+   39,
+   "Disruptor Flute"
+  ],
+  [
+   41,
+   "Winter Moon"
+  ],
+  [
+   60,
+   "Jyoti, Moag Ancient"
+  ],
+  [
+   94,
+   "Kaalia of the Vast"
+  ],
+  [
+   97,
+   "Meltdown"
+  ],
+  [
+   118,
+   "Pearl Medallion"
+  ],
+  [
+   140,
+   "Sapphire Medallion"
+  ],
+  [
+   146,
+   "Harbinger of the Seas"
+  ],
+  [
+   161,
+   "Emerald Medallion"
+  ],
+  [
+   176,
+   "Charitable Levy"
+  ],
+  [
+   179,
+   "Prismatic Ending"
+  ],
+  [
+   202,
+   "Orim's Chant"
+  ]
+ ],
+ "under_half_as_often_as_real": [],
+ "random_match_ups": 20000,
+ "random_match_ups_refused": 0,
+ "refused_pairs": [],
+ "left_out_sha256": "f124861200f99cc1b42b131b3ac0ee86c911827e45599d02b8073f79fa93bb6f",
+ "allowed": {},
+ "sealed_sha256": "d976579735239df295ce343c95c69c12bcdd723ef51f3f31ee11030c8cd56668"
+}

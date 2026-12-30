@@ -1,0 +1,192 @@
+{
+ "card": "Copycrook",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "copy-of-face-down-is-a-nameless-2-2",
+   "cr": [
+    "708.2a",
+    "707.2"
+   ],
+   "why": "Copy a manifested card: a nameless colourless 2/2 with mana value 0, so Expel without kicker exiles it and no life is gained.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Guardian of the Forgotten",
+      "Grizzly Bears"
+     ],
+     "counters": {
+      "Grizzly Bears": {
+       "P1P1": 1
+      }
+     },
+     "hand": [
+      "Lightning Bolt",
+      "Copycrook",
+      "Expel the Unworthy"
+     ],
+     "library_top": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WW",
+     "expect": [
+      {
+       "card": "p0:Copycrook",
+       "pt": "2/2",
+       "colours": ""
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "mana": "",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Copycrook",
+     "zone": "exile"
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Guardian of the Forgotten"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "control-expel-on-face-down-original-gains-nothing",
+   "cr": [
+    "708.2a",
+    "202.3a"
+   ],
+   "why": "Expel the manifested card itself: mana value 0, no life.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Guardian of the Forgotten",
+      "Grizzly Bears"
+     ],
+     "counters": {
+      "Grizzly Bears": {
+       "P1P1": 1
+      }
+     },
+     "hand": [
+      "Lightning Bolt",
+      "Expel the Unworthy"
+     ],
+     "library_top": [
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "mana": "WW",
+     "targets": [
+      "p0:Hill Giant"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "exile"
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Guardian of the Forgotten"
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

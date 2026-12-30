@@ -1,0 +1,3 @@
+#!/bin/sh
+# Print named Go definitions; see tools/codeshow/main.go. Options go before PATH.
+exec go run "$(dirname "$0")/codeshow/main.go" -- "$@"

@@ -1,0 +1,27 @@
+e.dcfg = dirac.PlayConfig()
+e.dcfg.AutoTrample = true
+e.dcfg.Mulligans = uint8(cfg.Mulligans)
+e.dcfg.PlanFees = !cfg.OldFees
+e.dcfg.HandSmoother = uint8(cfg.HandSmoother)
+c := e.dcfg
+func (e *Env) gameConfig(sl *slot) dirac.Config {
+	c := e.dcfg
+	for p := uint8(0); p < 2; p++ {
+		if m := sl.seatModel(p); m == 0 && e.cfg.AllOptions || m == 1 && e.cfg.OppAllOptions {
+			c.OfferAll |= 1 << p
+		}
+		if m := int(sl.seatModel(p)); m < len(e.cfg.KeepHand) && e.cfg.KeepHand[m] {
+			c.KeepHand |= 1 << p
+		}
+		if m := int(sl.seatModel(p)); m < len(e.cfg.Solver) && e.cfg.Solver[m] {
+			c.Solver |= 1 << p
+		}
+		if m := int(sl.seatModel(p)); m < len(e.cfg.SacMana) && e.cfg.SacMana[m] {
+			c.SacMana |= 1 << p
+		}
+		if m := int(sl.seatModel(p)); m < len(e.cfg.SacTreasure) && e.cfg.SacTreasure[m] {
+			c.SacTreasure |= 1 << p
+		}
+	}
+	return c
+}

@@ -1,0 +1,114 @@
+{
+ "card": "Cayth, Famed Mechanist",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "granted-fabricate-counter",
+   "cr": [
+    "702.123a",
+    "613.1f"
+   ],
+   "why": "Grizzly Bears has fabricate 1 from Cayth: a +1/+1 counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Cayth, Famed Mechanist"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "counter"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "3/3",
+     "counters": {
+      "P1P1": 1
+     }
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Servo",
+      "token": true
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "granted-fabricate-servo",
+   "cr": [
+    "702.123a",
+    "613.1f"
+   ],
+   "why": "Grizzly Bears has fabricate 1 from Cayth: a 1/1 Servo instead of the counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Cayth, Famed Mechanist"
+     ],
+     "hand": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Grizzly Bears",
+     "mana": "GG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Servo"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "2/2"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Servo",
+      "token": true
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ]
+}

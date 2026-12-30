@@ -1,0 +1,69 @@
+{
+ "card": "Rosheen, Roaring Prophet",
+ "family": "fx-355",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "split-second-leaves-the-reveal-mana",
+   "cr": [
+    "702.61b",
+    "605.3a"
+   ],
+   "why": "Sudden Shock has split second: while it is on the stack only mana abilities can be activated, and Rosheen's is one.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "hand": [
+      "Sudden Shock",
+      "Blaze"
+     ],
+     "library": [
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "library": [
+      "Forest",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Sudden Shock",
+     "mana": "CR",
+     "targets": [
+      "p1"
+     ],
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "activate",
+        "card": "p0:Rosheen, Roaring Prophet"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 18
+     }
+    }
+   ]
+  }
+ ]
+}

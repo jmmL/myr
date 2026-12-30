@@ -1,0 +1,57 @@
+{
+ "card": "Madame Null, Power Broker",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "null-may-pay-zero-life-for-a-creature-of-negative-power",
+   "cr": [
+    "107.1b"
+   ],
+   "why": "Char-Rumbler is -1/3: life equal to its power is zero life, so the choice to pay is offered, and no life moves and no counter lands.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Madame Null, Power Broker"
+     ],
+     "hand": [
+      "Char-Rumbler"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Char-Rumbler",
+     "mana": "RRRR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 20,
+      "p1": 20
+     }
+    },
+    {
+     "card": "p0:Char-Rumbler",
+     "pt": "-1/3"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

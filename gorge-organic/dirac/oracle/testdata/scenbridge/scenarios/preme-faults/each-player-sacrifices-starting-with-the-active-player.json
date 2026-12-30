@@ -1,0 +1,98 @@
+{
+ "card": "Accursed Marauder",
+ "scenarios": [
+  {
+   "name": "each-player-sacrifices-starting-with-the-active-player",
+   "cr": [
+    "101.4",
+    "701.21a"
+   ],
+   "why": "Ruling of 7 June 2024: the player whose turn it is chooses first, the next player knows that choice, then both creatures are sacrificed at the same time, so Blood Artist sees both die.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Blood Artist",
+      "Savannah Lions"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Accursed Marauder",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Ephemerate"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "W"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Ephemerate",
+     "targets": [
+      "p1:Accursed Marauder"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "p0:Blood Artist"
+       ]
+      },
+      {
+       "kind": "any",
+       "seat": 1,
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "target",
+       "seat": 0,
+       "pick": [
+        "p1"
+       ]
+      },
+      {
+       "kind": "target",
+       "seat": 0,
+       "pick": [
+        "p1"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "life": {
+        "p0": 22,
+        "p1": 18
+       }
+      },
+      {
+       "card": "p0:Savannah Lions",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p1:Accursed Marauder",
+       "zone": "battlefield"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

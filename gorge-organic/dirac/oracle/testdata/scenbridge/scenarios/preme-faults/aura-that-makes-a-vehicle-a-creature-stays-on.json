@@ -1,0 +1,62 @@
+{
+ "card": "Witness Protection",
+ "scenarios": [
+  {
+   "name": "aura-that-makes-a-vehicle-a-creature-stays-on",
+   "cr": [
+    "303.4m",
+    "704.5m"
+   ],
+   "why": "Witness Protection makes the crewed Vehicle a creature itself, so it stays attached when crew wears off.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Cultivator's Caravan",
+      "Highborn Vampire"
+     ],
+     "hand": [
+      "Witness Protection"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Cultivator's Caravan",
+     "ability": "Crew"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Witness Protection",
+     "targets": [
+      "p0:Cultivator's Caravan"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "expect": [
+      {
+       "card": "p0:Witness Protection",
+       "zone": "battlefield"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

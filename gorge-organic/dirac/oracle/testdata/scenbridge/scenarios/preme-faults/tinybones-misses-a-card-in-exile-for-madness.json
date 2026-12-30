@@ -1,0 +1,123 @@
+{
+ "card": "Tinybones, Bauble Burglar",
+ "scenarios": [
+  {
+   "name": "tinybones-misses-a-card-in-exile-for-madness",
+   "cr": [
+    "702.35a"
+   ],
+   "why": "If Tinybones resolves while a discarded card waits in exile for its madness, it does nothing: the card is not in the graveyard.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Hell Mongrel",
+      "Swamp",
+      "Swamp",
+      "Swamp"
+     ],
+     "hand": [
+      "Hell Mongrel"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Tinybones, Bauble Burglar"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Hell Mongrel",
+     "ability_index": 0,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hell Mongrel#2"
+       ],
+       "seat": 0
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Hell Mongrel#2",
+       "zone": "exile"
+      },
+      {
+       "stack_size": 3
+      },
+      {
+       "trigger_on_stack": "p1:Tinybones, Bauble Burglar"
+      },
+      {
+       "trigger_on_stack": "p0:Hell Mongrel#2"
+      },
+      {
+       "trigger_on_stack": "p0:Hell Mongrel"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Hell Mongrel#2",
+       "zone": "exile",
+       "counters": {
+        "STASH": 0
+       }
+      },
+      {
+       "stack_size": 2
+      },
+      {
+       "trigger_on_stack": "p0:Hell Mongrel#2"
+      },
+      {
+       "trigger_on_stack": "p0:Hell Mongrel"
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ],
+       "seat": 0
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Hell Mongrel#2",
+       "zone": "graveyard",
+       "counters": {
+        "STASH": 0
+       }
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Hell Mongrel"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

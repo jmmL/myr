@@ -1,0 +1,88 @@
+{
+ "card": "Fanatic of Rhonas",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "eternalized-token-has-mana-value-0",
+   "cr": [
+    "702.129a",
+    "707.9b",
+    "202.3a"
+   ],
+   "why": "Token: black 4/4, no mana cost: unkicked Expel may target it and gains nothing.",
+   "setup": {
+    "p0": {
+     "graveyard": [
+      "Fanatic of Rhonas"
+     ],
+     "hand": [
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Fanatic of Rhonas",
+     "ability": "ternalize",
+     "mana": "GGGG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WW",
+     "expect": [
+      {
+       "card": "p0:token:Fanatic of Rhonas",
+       "pt": "4/4",
+       "colours": "B",
+       "types": [
+        "Zombie",
+        "Snake",
+        "Druid"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Expel the Unworthy",
+     "mana": "",
+     "targets": [
+      "p0:token:Fanatic of Rhonas"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Fanatic of Rhonas"
+     },
+     "eq": 0
+    },
+    {
+     "card": "p0:Fanatic of Rhonas",
+     "zone": "exile"
+    },
+    {
+     "life": {
+      "p0": 20
+     }
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

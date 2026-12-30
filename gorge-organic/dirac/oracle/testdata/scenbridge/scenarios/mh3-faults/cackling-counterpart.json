@@ -1,0 +1,158 @@
+{
+ "card": "Cackling Counterpart",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "doubled-copy-enters-as-one-event",
+   "cr": [
+    "614.12"
+   ],
+   "why": "CR 614.12, 616.1: Doubling Season makes two copies at once and doubles the counters of each.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Doubling Season",
+      "Master Biomancer"
+     ],
+     "hand": [
+      "Cackling Counterpart"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cackling Counterpart",
+     "mana": "UUU",
+     "targets": [
+      "p0:Master Biomancer"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Master Biomancer#1",
+     "pt": "6/8"
+    },
+    {
+     "card": "p0:token:Master Biomancer#2",
+     "pt": "6/8"
+    }
+   ]
+  },
+  {
+   "name": "extra-copy-enters-beside-the-first",
+   "cr": [
+    "614.12"
+   ],
+   "why": "CR 614.12: Anointed Procession's second copy enters with the first.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Anointed Procession",
+      "Master Biomancer"
+     ],
+     "hand": [
+      "Cackling Counterpart"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cackling Counterpart",
+     "mana": "UUU",
+     "targets": [
+      "p0:Master Biomancer"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Master Biomancer#1",
+     "pt": "4/6"
+    },
+    {
+     "card": "p0:token:Master Biomancer#2",
+     "pt": "4/6"
+    }
+   ]
+  },
+  {
+   "name": "copies-of-different-tokens-enter-together",
+   "cr": [
+    "614.12"
+   ],
+   "why": "CR 614.12: the two copies are one event, so each counts only the three Biomancers already there.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Master Biomancer"
+     ],
+     "hand": [
+      "Cackling Counterpart",
+      "Cackling Counterpart",
+      "Second Harvest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cackling Counterpart",
+     "mana": "UUU",
+     "targets": [
+      "p0:Master Biomancer"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cackling Counterpart#2",
+     "mana": "UUU",
+     "targets": [
+      "p0:Master Biomancer"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Second Harvest",
+     "mana": "GGGG"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:token:Master Biomancer#3",
+     "pt": "16/18"
+    },
+    {
+     "card": "p0:token:Master Biomancer#4",
+     "pt": "16/18"
+    }
+   ]
+  }
+ ]
+}

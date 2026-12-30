@@ -1,0 +1,356 @@
+[
+ {
+  "name": "Llanowar Elves",
+  "mana_cost": "{G}",
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "{T}: Add {G}.",
+  "power": "1",
+  "toughness": "1",
+  "colors": [
+   "G"
+  ],
+  "layout": "normal"
+ },
+ {
+  "name": "Brazen Borrower // Petty Theft",
+  "mana_cost": "{1}{U}{U} // {1}{U}",
+  "type_line": "Creature — Faerie Rogue // Instant — Adventure",
+  "power": "3",
+  "toughness": "1",
+  "colors": [
+   "U"
+  ],
+  "layout": "adventure",
+  "card_faces": [
+   {
+    "name": "Brazen Borrower",
+    "mana_cost": "{1}{U}{U}",
+    "type_line": "Creature — Faerie Rogue",
+    "oracle_text": "Flash\nFlying\nThis creature can block only creatures with flying.",
+    "power": "3",
+    "toughness": "1"
+   },
+   {
+    "name": "Petty Theft",
+    "mana_cost": "{1}{U}",
+    "type_line": "Instant — Adventure",
+    "oracle_text": "Return target nonland permanent an opponent controls to its owner's hand."
+   }
+  ]
+ },
+ {
+  "name": "Delver of Secrets // Insectile Aberration",
+  "type_line": "Creature — Human Wizard // Creature — Human Insect",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Delver of Secrets",
+    "mana_cost": "{U}",
+    "type_line": "Creature — Human Wizard",
+    "oracle_text": "At the beginning of your upkeep, look at the top card of your library. You may reveal that card. If an instant or sorcery card is revealed this way, transform this creature.",
+    "power": "1",
+    "toughness": "1",
+    "colors": [
+     "U"
+    ]
+   },
+   {
+    "name": "Insectile Aberration",
+    "mana_cost": "",
+    "type_line": "Creature — Human Insect",
+    "oracle_text": "Flying",
+    "power": "3",
+    "toughness": "2",
+    "colors": [
+     "U"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Fire // Ice",
+  "mana_cost": "{1}{R} // {1}{U}",
+  "type_line": "Instant // Instant",
+  "colors": [
+   "R",
+   "U"
+  ],
+  "layout": "split",
+  "card_faces": [
+   {
+    "name": "Fire",
+    "mana_cost": "{1}{R}",
+    "type_line": "Instant",
+    "oracle_text": "Fire deals 2 damage divided as you choose among one or two targets."
+   },
+   {
+    "name": "Ice",
+    "mana_cost": "{1}{U}",
+    "type_line": "Instant",
+    "oracle_text": "Tap target permanent.\nDraw a card."
+   }
+  ]
+ },
+ {
+  "name": "Bruna, the Fading Light",
+  "mana_cost": "{5}{W}{W}",
+  "type_line": "Legendary Creature — Angel Horror",
+  "oracle_text": "When you cast this spell, you may return target Angel or Human creature card from your graveyard to the battlefield.\nFlying, vigilance\n(Melds with Gisela, the Broken Blade.)",
+  "power": "5",
+  "toughness": "7",
+  "colors": [
+   "W"
+  ],
+  "layout": "meld",
+  "all_parts": [
+   {
+    "component": "combo_piece",
+    "name": "Eldritch Moon Checklist"
+   },
+   {
+    "component": "meld_result",
+    "name": "Brisela, Voice of Nightmares"
+   },
+   {
+    "component": "meld_part",
+    "name": "Bruna, the Fading Light"
+   },
+   {
+    "component": "meld_part",
+    "name": "Gisela, the Broken Blade"
+   }
+  ]
+ },
+ {
+  "name": "Brisela, Voice of Nightmares",
+  "mana_cost": "",
+  "type_line": "Legendary Creature — Eldrazi Angel",
+  "oracle_text": "Flying, first strike, vigilance, lifelink\nYour opponents can't cast spells with mana value 3 or less.",
+  "power": "9",
+  "toughness": "10",
+  "colors": [],
+  "layout": "meld",
+  "all_parts": [
+   {
+    "component": "meld_result",
+    "name": "Brisela, Voice of Nightmares"
+   },
+   {
+    "component": "meld_part",
+    "name": "Bruna, the Fading Light"
+   },
+   {
+    "component": "meld_part",
+    "name": "Gisela, the Broken Blade"
+   }
+  ]
+ },
+ {
+  "name": "Ajani, Nacatl Pariah // Ajani, Nacatl Avenger",
+  "type_line": "Legendary Creature — Cat Warrior // Legendary Planeswalker — Ajani",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Ajani, Nacatl Pariah",
+    "mana_cost": "{1}{W}",
+    "type_line": "Legendary Creature — Cat Warrior",
+    "oracle_text": "When Ajani enters, create a 2/1 white Cat Warrior creature token.\nWhenever one or more other Cats you control die, you may exile Ajani, then return him to the battlefield transformed under his owner's control.",
+    "power": "1",
+    "toughness": "2",
+    "colors": [
+     "W"
+    ]
+   },
+   {
+    "name": "Ajani, Nacatl Avenger",
+    "mana_cost": "",
+    "type_line": "Legendary Planeswalker — Ajani",
+    "oracle_text": "+2: Put a +1/+1 counter on each Cat you control.\n0: Create a 2/1 white Cat Warrior creature token. When you do, if you control a red permanent other than Ajani, he deals damage equal to the number of creatures you control to any target.\n−4: Each opponent chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest.",
+    "loyalty": "3",
+    "colors": [
+     "R",
+     "W"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Invasion of Zendikar // Awakened Skyclave",
+  "type_line": "Battle — Siege // Creature — Elemental",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Invasion of Zendikar",
+    "mana_cost": "{3}{G}",
+    "type_line": "Battle — Siege",
+    "oracle_text": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+    "defense": "3",
+    "colors": [
+     "G"
+    ]
+   },
+   {
+    "name": "Awakened Skyclave",
+    "mana_cost": "",
+    "type_line": "Creature — Elemental",
+    "oracle_text": "Vigilance, haste\nAs long as this creature is on the battlefield, it's a land in addition to its other types.\n{T}: Add one mana of any color.",
+    "power": "4",
+    "toughness": "4",
+    "colors": [
+     "G"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Kazandu Mammoth // Kazandu Valley",
+  "type_line": "Creature — Elephant // Land",
+  "layout": "modal_dfc",
+  "card_faces": [
+   {
+    "name": "Kazandu Mammoth",
+    "mana_cost": "{1}{G}{G}",
+    "type_line": "Creature — Elephant",
+    "oracle_text": "Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.",
+    "power": "3",
+    "toughness": "3",
+    "colors": [
+     "G"
+    ]
+   },
+   {
+    "name": "Kazandu Valley",
+    "mana_cost": "",
+    "type_line": "Land",
+    "oracle_text": "This land enters tapped.\n{T}: Add {G}.",
+    "colors": []
+   }
+  ]
+ },
+ {
+  "name": "Marang River Regent // Coil and Catch",
+  "mana_cost": "{4}{U}{U} // {3}{U}",
+  "type_line": "Creature — Dragon // Instant — Omen",
+  "power": "6",
+  "toughness": "7",
+  "colors": [
+   "U"
+  ],
+  "layout": "adventure",
+  "card_faces": [
+   {
+    "name": "Marang River Regent",
+    "mana_cost": "{4}{U}{U}",
+    "type_line": "Creature — Dragon",
+    "oracle_text": "Flying\nWhen this creature enters, return up to two other target nonland permanents to their owners' hands.",
+    "power": "6",
+    "toughness": "7"
+   },
+   {
+    "name": "Coil and Catch",
+    "mana_cost": "{3}{U}",
+    "type_line": "Instant — Omen",
+    "oracle_text": "Draw three cards, then discard a card. (Then shuffle this card into its owner's library.)"
+   }
+  ]
+ },
+ {
+  "name": "Bottomless Pool // Locker Room",
+  "mana_cost": "{U} // {4}{U}",
+  "type_line": "Enchantment — Room // Enchantment — Room",
+  "colors": [
+   "U"
+  ],
+  "layout": "split",
+  "card_faces": [
+   {
+    "name": "Bottomless Pool",
+    "mana_cost": "{U}",
+    "type_line": "Enchantment — Room",
+    "oracle_text": "When you unlock this door, return up to one target creature to its owner's hand.\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)"
+   },
+   {
+    "name": "Locker Room",
+    "mana_cost": "{4}{U}",
+    "type_line": "Enchantment — Room",
+    "oracle_text": "Whenever one or more creatures you control deal combat damage to a player, draw a card.\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)"
+   }
+  ]
+ },
+ {
+  "name": "Karn Liberated",
+  "mana_cost": "{7}",
+  "type_line": "Legendary Planeswalker — Karn",
+  "oracle_text": "+4: Target player exiles a card from their hand.\n−3: Exile target permanent.\n−14: Restart the game, leaving in exile all non-Aura permanent cards exiled with Karn. Then put those cards onto the battlefield under your control.",
+  "loyalty": "6",
+  "colors": [],
+  "layout": "normal"
+ },
+ {
+  "name": "Phoenix Fleet Airship",
+  "mana_cost": "{2}{B}{B}",
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "Flying\nAt the beginning of your end step, if you sacrificed a permanent this turn, create a token that's a copy of this Vehicle.\nAs long as you control eight or more permanents named Phoenix Fleet Airship, this Vehicle is an artifact creature.\nCrew 1",
+  "power": "4",
+  "toughness": "4",
+  "colors": [
+   "B"
+  ],
+  "layout": "normal"
+ },
+ {
+  "name": "Sorin of House Markov // Sorin, Ravenous Neonate",
+  "type_line": "Legendary Creature — Human Noble // Legendary Planeswalker — Sorin",
+  "layout": "transform",
+  "card_faces": [
+   {
+    "name": "Sorin of House Markov",
+    "mana_cost": "{1}{B}",
+    "type_line": "Legendary Creature — Human Noble",
+    "oracle_text": "Lifelink\nExtort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\nAt the beginning of each of your postcombat main phases, if you gained 3 or more life this turn, exile Sorin, then return him to the battlefield transformed under his owner's control.",
+    "power": "1",
+    "toughness": "4",
+    "colors": [
+     "B"
+    ]
+   },
+   {
+    "name": "Sorin, Ravenous Neonate",
+    "mana_cost": "",
+    "type_line": "Legendary Planeswalker — Sorin",
+    "oracle_text": "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\n+2: Create a Food token.\n−1: Sorin deals damage equal to the amount of life you gained this turn to any target.\n−6: Gain control of target creature. It becomes a Vampire in addition to its other types. Put a lifelink counter on it if you control a white permanent other than that creature or Sorin.",
+    "loyalty": "3",
+    "colors": [
+     "B",
+     "W"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Twin // Twin",
+  "layout": "reversible_card",
+  "card_faces": [
+   {
+    "name": "Twin",
+    "type_line": "Creature",
+    "oracle_text": "Flying",
+    "power": "1",
+    "toughness": "1",
+    "colors": [
+     "W"
+    ]
+   },
+   {
+    "name": "Twin",
+    "type_line": "Creature",
+    "oracle_text": "Flying",
+    "power": "1",
+    "toughness": "1",
+    "colors": [
+     "W"
+    ]
+   }
+  ]
+ }
+]

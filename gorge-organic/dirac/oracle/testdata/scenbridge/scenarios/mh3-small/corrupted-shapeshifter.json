@@ -1,0 +1,147 @@
+{
+ "card": "Corrupted Shapeshifter",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "shapeshifter-auth-veloc",
+   "cr": [
+    "616.1c",
+    "616.1f"
+   ],
+   "why": "The shape sets only power, toughness and keywords, so the order cannot matter and nothing is asked.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Thunderous Velocipede"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Authority of the Consuls"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "3/3"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Corrupted Shapeshifter",
+     "pt": "4/4",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "shape-veloc",
+   "cr": [
+    "616.1c",
+    "616.1f"
+   ],
+   "why": "The shape sets only power, toughness and keywords, so the order cannot matter and nothing is asked.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Thunderous Velocipede"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "3/3"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Corrupted Shapeshifter",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "shape-auth",
+   "cr": [
+    "616.1c",
+    "616.1f"
+   ],
+   "why": "The shape sets only power, toughness and keywords, so the order cannot matter and nothing is asked.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Corrupted Shapeshifter"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Authority of the Consuls"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "3/3"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Corrupted Shapeshifter",
+     "pt": "3/3",
+     "tapped": true
+    }
+   ]
+  }
+ ]
+}

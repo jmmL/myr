@@ -1,0 +1,820 @@
+{
+ "card": "Thief of Existence",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {
+  "devoid-and-body": [
+   "Thief of Existence/1"
+  ],
+  "exiles-their-artifact-on-cast": [
+   "Thief of Existence/2"
+  ],
+  "leaving-makes-the-opponent-draw": [
+   "Thief of Existence/2"
+  ],
+  "bounced-also-draws": [
+   "Thief of Existence/2"
+  ],
+  "no-exile-no-gained-ability": [
+   "Thief of Existence/2"
+  ],
+  "wrong-things-cannot-be-exiled": [
+   "Thief of Existence/2"
+  ],
+  "mana-value-four-is-allowed": [
+   "Thief of Existence/2"
+  ],
+  "another-creature-leaving-draws-nothing": [
+   "Thief of Existence/2"
+  ]
+ },
+ "scenarios": [
+  {
+   "name": "devoid-and-body",
+   "cr": [
+    "702.114a"
+   ],
+   "why": "Colourless 3/4.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Thief of Existence"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [],
+   "expect": [
+    {
+     "card": "p0:Thief of Existence",
+     "pt": "3/4",
+     "colours": "",
+     "types": [
+      "Eldrazi"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "exiles-their-artifact-on-cast",
+   "cr": [
+    "603.2"
+   ],
+   "why": "Sol Ring exiled before Thief resolves; Glorious Anthem stays.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Forest",
+      "Forest"
+     ],
+     "hand": [
+      "Thief of Existence"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Sol Ring",
+      "Glorious Anthem"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thief of Existence",
+     "mana": "CGG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Sol Ring"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p1:Sol Ring",
+       "zone": "exile"
+      },
+      {
+       "card": "p0:Thief of Existence",
+       "zone": "stack"
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Thief of Existence",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Sol Ring",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Glorious Anthem",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "leaving-makes-the-opponent-draw",
+   "cr": [
+    "603.10a"
+   ],
+   "why": "Gained ability: when it dies the opponent draws one.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Forest",
+      "Forest",
+      "Swamp",
+      "Swamp",
+      "Swamp"
+     ],
+     "hand": [
+      "Thief of Existence",
+      "Murder"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Sol Ring"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thief of Existence",
+     "mana": "CGG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Sol Ring"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBB",
+     "targets": [
+      "p0:Thief of Existence"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Thief of Existence",
+     "zone": "graveyard"
+    },
+    {
+     "hand_size": {
+      "p1": 1
+     }
+    },
+    {
+     "hand_size": {
+      "p0": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "bounced-also-draws",
+   "cr": [
+    "603.6c"
+   ],
+   "why": "Leaving for the hand counts.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Forest",
+      "Forest",
+      "Island"
+     ],
+     "hand": [
+      "Thief of Existence",
+      "Unsummon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Sol Ring"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thief of Existence",
+     "mana": "CGG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Sol Ring"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Thief of Existence"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Thief of Existence",
+     "zone": "hand"
+    },
+    {
+     "hand_size": {
+      "p1": 1
+     }
+    },
+    {
+     "hand_size": {
+      "p0": 1
+     }
+    },
+    {
+     "card": "p1:Sol Ring",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "no-exile-no-gained-ability",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "No target chosen: leaving draws nothing.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Forest",
+      "Forest",
+      "Island"
+     ],
+     "hand": [
+      "Thief of Existence",
+      "Unsummon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Sol Ring"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thief of Existence",
+     "mana": "CGG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": []
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Thief of Existence"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "hand_size": {
+      "p1": 0
+     }
+    },
+    {
+     "card": "p1:Sol Ring",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "wrong-things-cannot-be-exiled",
+   "cr": [
+    "115.1"
+   ],
+   "why": "Creatures, lands, mana value 5 and your own permanents are not targets.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Forest",
+      "Forest",
+      "Sol Ring"
+     ],
+     "hand": [
+      "Thief of Existence"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Glorious Anthem",
+      "Gilded Lotus",
+      "Grizzly Bears",
+      "Tranquil Cove"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thief of Existence",
+     "mana": "CGG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Glorious Anthem"
+       ]
+      }
+     ],
+     "observe": {
+      "kind": "target",
+      "not": [
+       "Gilded Lotus",
+       "Grizzly Bears",
+       "Tranquil Cove",
+       "Sol Ring"
+      ]
+     }
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Glorious Anthem",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Gilded Lotus",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Sol Ring",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "mana-value-four-is-allowed",
+   "cr": [
+    "202.3"
+   ],
+   "why": "Jace's Sanctum (4).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Forest",
+      "Forest"
+     ],
+     "hand": [
+      "Thief of Existence"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Jace's Sanctum"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thief of Existence",
+     "mana": "CGG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Jace's Sanctum"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Jace's Sanctum",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "another-creature-leaving-draws-nothing",
+   "cr": [
+    "603.10a"
+   ],
+   "why": "Only Thief itself.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Forest",
+      "Forest",
+      "Island",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Thief of Existence",
+      "Unsummon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Sol Ring"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thief of Existence",
+     "mana": "CGG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Sol Ring"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p0:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "hand_size": {
+      "p1": 0
+     }
+    },
+    {
+     "card": "p0:Thief of Existence",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "dress-down-after-the-grant-takes-it",
+   "cr": [
+    "400.7a",
+    "613.7"
+   ],
+   "why": "Dress Down's timestamp is later than the grant's: ability lost",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Thief of Existence",
+      "Dress Down"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Mind Stone"
+     ],
+     "hand": [
+      "Lightning Bolt",
+      "Terminate"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thief of Existence",
+     "mana": "CCG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Mind Stone"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dress Down",
+     "mana": "UU"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "BR"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Terminate",
+     "targets": [
+      "p0:Thief of Existence"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Thief of Existence",
+       "zone": "graveyard"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "hand_size": {
+      "p0": 1,
+      "p1": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-blinked-thief-has-lost-the-ability",
+   "cr": [
+    "400.7a",
+    "613.7"
+   ],
+   "why": "leaves: one draw; the returned one has none",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Thief of Existence",
+      "Cloudshift"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Mind Stone"
+     ],
+     "hand": [
+      "Terminate"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thief of Existence",
+     "mana": "CCG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Mind Stone"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cloudshift",
+     "mana": "W",
+     "targets": [
+      "p0:Thief of Existence"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "BR"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Terminate",
+     "targets": [
+      "p0:Thief of Existence"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "hand_size": {
+      "p1": 1
+     }
+    },
+    {
+     "card": "p0:Thief of Existence",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "a-copy-of-the-thief-lacks-the-ability",
+   "cr": [
+    "707.2"
+   ],
+   "why": "",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Thief of Existence",
+      "Clone"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Mind Stone"
+     ],
+     "hand": [
+      "Terminate"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Thief of Existence",
+     "mana": "CCG",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Mind Stone"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Clone",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Thief of Existence"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "mana",
+     "seat": 1,
+     "mana": "BR"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Terminate",
+     "targets": [
+      "p0:Clone"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "hand_size": {
+      "p1": 0
+     }
+    },
+    {
+     "card": "p0:Clone",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

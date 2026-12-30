@@ -1,0 +1,26 @@
+# Standard-20 set codes, from gorge-compliance declared.json, and TRC, a Commander set
+# played two-player for evidence, and MH3 (Modern Horizons 3), the first non-Standard draft set
+# added for play (myr add-a-set track, 2026-12-14).
+BIG
+BLB
+DFT
+DSK
+ECL
+EOE
+FDN
+FIN
+FRA
+HOB
+LCI
+MH3
+MKM
+MSH
+OTJ
+SOS
+SPM
+TDM
+TLA
+TMT
+TRC
+TRK
+WOE

@@ -1,0 +1,60 @@
+{
+ "card": "Nyxborn Unicorn",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "glimpsed-bestowed",
+   "cr": [
+    "702.103a",
+    "118.9"
+   ],
+   "why": "Bestow is an alternative cost; 'play' without 'free' allows it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Nyxborn Unicorn",
+      "Forest",
+      "Island"
+     ],
+     "graveyard": []
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Unicorn",
+     "mana": "WWWW",
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

@@ -1,0 +1,141 @@
+{
+ "card": "Glimpse the Impossible",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "a-modal-card-is-played-as-its-land",
+   "cr": [
+    "712.9",
+    "305.1"
+   ],
+   "why": "'You may play those cards': Pinnacle Monk may be played as Mystic Peak, and that uses the land drop.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible",
+      "Mountain"
+     ],
+     "library_top": [
+      "Pinnacle Monk",
+      "Hill Giant",
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Pinnacle Monk",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "play",
+        "card": "p0:Mountain"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Mystic Peak",
+     "tapped": false
+    },
+    {
+     "life": {
+      "p0": 17
+     }
+    }
+   ]
+  },
+  {
+   "name": "not-as-a-land-after-a-land-drop",
+   "cr": [
+    "305.2"
+   ],
+   "why": "With the land drop used, the exiled Pinnacle Monk is castable only.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible",
+      "Mountain"
+     ],
+     "library_top": [
+      "Pinnacle Monk",
+      "Hill Giant",
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "play",
+     "seat": 0,
+     "card": "p0:Mountain"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RRRRR",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "play",
+        "card": "p0:Pinnacle Monk"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Pinnacle Monk"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

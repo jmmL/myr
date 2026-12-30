@@ -1,0 +1,83 @@
+{
+  "name": "Trophy_FDN_top_21065_WU",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck c7696a69d9714c3ca83976bf18a28d60:0, player win-rate bucket 0.60 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Banishing Light",
+      "count": 1
+    },
+    {
+      "name": "Bigfin Bouncer",
+      "count": 1
+    },
+    {
+      "name": "Cephalid Inkmage",
+      "count": 1
+    },
+    {
+      "name": "Empyrean Eagle",
+      "count": 1
+    },
+    {
+      "name": "Felidar Savior",
+      "count": 2
+    },
+    {
+      "name": "Fleeting Distraction",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 2
+    },
+    {
+      "name": "Guarded Heir",
+      "count": 1
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Kykar, Zephyr Awakener",
+      "count": 2
+    },
+    {
+      "name": "Luminous Rebuke",
+      "count": 3
+    },
+    {
+      "name": "Mischievous Mystic",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 9
+    },
+    {
+      "name": "Prideful Parent",
+      "count": 1
+    },
+    {
+      "name": "Sun-Blessed Healer",
+      "count": 2
+    },
+    {
+      "name": "Think Twice",
+      "count": 1
+    },
+    {
+      "name": "Uncharted Voyage",
+      "count": 1
+    },
+    {
+      "name": "Witness Protection",
+      "count": 1
+    }
+  ]
+}

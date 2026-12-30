@@ -1,0 +1,199 @@
+{
+ "card": "Archway of Innovation",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "ten-uses-then-one-spell",
+   "cr": [
+    "702.126a"
+   ],
+   "why": "Ten uses before a spell: the next spell has improvise, the one after it has not.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Archway of Innovation",
+      "Archway of Innovation",
+      "Archway of Innovation",
+      "Archway of Innovation",
+      "Archway of Innovation",
+      "Archway of Innovation",
+      "Archway of Innovation",
+      "Archway of Innovation",
+      "Archway of Innovation",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter",
+      "Ornithopter"
+     ],
+     "hand": [
+      "Divination",
+      "Divination"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability": "improvise",
+     "mana": "U"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation#2",
+     "ability": "improvise",
+     "mana": "U"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation#3",
+     "ability": "improvise",
+     "mana": "U"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation#4",
+     "ability": "improvise",
+     "mana": "U"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation#5",
+     "ability": "improvise",
+     "mana": "U"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation#6",
+     "ability": "improvise",
+     "mana": "U"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation#7",
+     "ability": "improvise",
+     "mana": "U"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation#8",
+     "ability": "improvise",
+     "mana": "U"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation#9",
+     "ability": "improvise",
+     "mana": "U"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation#10",
+     "ability": "improvise",
+     "mana": "U"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Divination"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Divination",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Ornithopter",
+        "p0:Ornithopter#2"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Divination#2"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "graveyard",
+      "name": "Divination"
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ]
+}

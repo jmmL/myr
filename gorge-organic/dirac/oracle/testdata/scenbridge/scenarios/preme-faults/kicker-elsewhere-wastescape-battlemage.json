@@ -1,0 +1,451 @@
+{
+ "card": "Wastescape Battlemage",
+ "scenarios": [
+  {
+   "name": "first-kicker-from-exile",
+   "cr": [
+    "702.33a",
+    "702.33b"
+   ],
+   "why": "Each kicker of an and/or pair may be paid when the card is cast from exile.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Wastescape Battlemage",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Glorious Anthem",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "CCR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wastescape Battlemage",
+     "mana": "CCG",
+     "cast_mode": "kicked1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Glorious Anthem",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Wastescape Battlemage",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "second-kicker-from-exile",
+   "cr": [
+    "702.33a",
+    "702.33b"
+   ],
+   "why": "Each kicker of an and/or pair may be paid when the card is cast from exile.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Wastescape Battlemage",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Glorious Anthem",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "CCR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wastescape Battlemage",
+     "mana": "CCCU",
+     "cast_mode": "kicked2"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Glorious Anthem",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Wastescape Battlemage",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "both-kicker-from-exile",
+   "cr": [
+    "702.33a",
+    "702.33b"
+   ],
+   "why": "Each kicker of an and/or pair may be paid when the card is cast from exile.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Wastescape Battlemage",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Glorious Anthem",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "CCR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wastescape Battlemage",
+     "mana": "CCCUG",
+     "cast_mode": "kickedboth"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Glorious Anthem",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Wastescape Battlemage",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "first-kicker-when-cast-with-etali",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b",
+    "702.33b"
+   ],
+   "why": "Etali casts the exiled card without paying its mana cost; either kicker, or both, may be paid.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Etali, Primal Storm",
+      "Forest",
+      "Island",
+      "Wastes"
+     ],
+     "library_top": [
+      "Wastescape Battlemage"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Glorious Anthem",
+      "Craw Wurm"
+     ],
+     "library_top": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Etali, Primal Storm"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Wastescape Battlemage"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked 1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Glorious Anthem",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Wastescape Battlemage",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "both-kicker-when-cast-with-etali",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b",
+    "702.33b"
+   ],
+   "why": "Etali casts the exiled card without paying its mana cost; either kicker, or both, may be paid.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Etali, Primal Storm",
+      "Forest",
+      "Island",
+      "Wastes"
+     ],
+     "library_top": [
+      "Wastescape Battlemage"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Glorious Anthem",
+      "Craw Wurm"
+     ],
+     "library_top": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Etali, Primal Storm"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Wastescape Battlemage"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked both"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Glorious Anthem",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Wastescape Battlemage",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "first-kicker-with-etali-without-blue-mana",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b",
+    "702.33b"
+   ],
+   "why": "Without blue mana the first kicker can still be paid.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Etali, Primal Storm",
+      "Forest",
+      "Forest"
+     ],
+     "library_top": [
+      "Wastescape Battlemage"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Glorious Anthem",
+      "Craw Wurm"
+     ],
+     "library_top": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Etali, Primal Storm"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Wastescape Battlemage"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked 1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Glorious Anthem",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Wastescape Battlemage",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "card": "Ojer Axonil, Deepest Might",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "a-real-ojer-returns-tapped-and-transformed",
+   "cr": [
+    "712.11a"
+   ],
+   "why": "The double-faced card dies and returns tapped with its back face up.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ojer Axonil, Deepest Might"
+     ],
+     "hand": [
+      "Lightning Bolt",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Ojer Axonil, Deepest Might"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt#2",
+     "mana": "R",
+     "targets": [
+      "p0:Ojer Axonil, Deepest Might"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Temple of Power"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "a-clone-of-ojer-stays-in-the-graveyard",
+   "cr": [
+    "712.11a",
+    "707.2"
+   ],
+   "why": "The Clone card isn't double-faced: the return does nothing and it stays in the graveyard.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Clone",
+      "Lightning Bolt",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ojer Axonil, Deepest Might"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Clone",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Ojer Axonil, Deepest Might"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:Clone"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt#2",
+     "mana": "R",
+     "targets": [
+      "p0:Clone"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Clone",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Temple of Power"
+     },
+     "eq": 0
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "battlefield",
+      "name": "Ojer Axonil, Deepest Might"
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ]
+}

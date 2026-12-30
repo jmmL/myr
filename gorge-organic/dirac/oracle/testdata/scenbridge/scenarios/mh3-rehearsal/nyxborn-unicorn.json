@@ -1,0 +1,66 @@
+{
+ "card": "Nyxborn Unicorn",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "bestowed-with-retrace",
+   "cr": [
+    "118.9d",
+    "702.81a",
+    "702.103a"
+   ],
+   "why": "Six gives the card retrace in my turn: bestowed for its bestow cost, a land discarded beside it.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Six",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Forest"
+     ],
+     "graveyard": [
+      "Nyxborn Unicorn"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Unicorn",
+     "mana": "WWWW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed_retrace"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    },
+    {
+     "card": "p0:Forest",
+     "zone": "graveyard"
+    },
+    {
+     "hand_size": {
+      "p0": 0
+     }
+    }
+   ]
+  }
+ ]
+}

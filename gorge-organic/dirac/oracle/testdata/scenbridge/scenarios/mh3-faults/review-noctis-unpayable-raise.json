@@ -1,0 +1,1 @@
+{"card": "Noctis, Prince of Lucis", "family": "mh3-faults", "author": "claude", "scenarios": [{"name": "noctis-unpayable-raise", "cr": ["712.11b"], "why": "review finding", "setup": {"p0": {"battlefield": ["Noctis, Prince of Lucis"], "graveyard": ["Halvar, God of Battle"], "life": 2}, "p1": {}}, "steps": [{"op": "mana", "seat": 0, "mana": "CW"}], "expect": []}]}

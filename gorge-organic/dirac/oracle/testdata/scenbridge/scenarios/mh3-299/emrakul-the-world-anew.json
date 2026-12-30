@@ -1,0 +1,117 @@
+{
+ "source": "exp 299: MH3 mismatches between dirac and gorge (see dirac/docs/scenario-bridge.md)",
+ "scenarios": [
+  {
+   "name": "graveyard-ability-targets-it",
+   "cr": [
+    "702.16b",
+    "113.7"
+   ],
+   "why": "An activated ability of a card in a graveyard has a card, not a spell, for its source: protection from spells does not stop Wither and Bloom's ability.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emrakul, the World Anew",
+      "Swamp",
+      "Swamp"
+     ],
+     "graveyard": [
+      "Wither and Bloom"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "ability",
+      "card": "p0:Wither and Bloom"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "reinforce-from-hand-targets-it",
+   "cr": [
+    "702.16b",
+    "113.7"
+   ],
+   "why": "Reinforce is an activated ability of a card in hand, no spell.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emrakul, the World Anew",
+      "Forest",
+      "Forest",
+      "Forest"
+     ],
+     "hand": [
+      "Fowl Strike"
+     ]
+    }
+   },
+   "steps": [],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "ability",
+      "card": "p0:Fowl Strike"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "cast-trigger-does-not-target-it",
+   "cr": [
+    "702.16b",
+    "113.7"
+   ],
+   "why": "The source of a 'when you cast this spell' trigger is the spell on the stack, so protection from spells stops it: Petrifying Meddler may only take the Bear.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emrakul, the World Anew",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Petrifying Meddler"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Petrifying Meddler",
+     "mana": "UUUUU",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "tapped": true
+    },
+    {
+     "card": "p0:Emrakul, the World Anew",
+     "tapped": false
+    }
+   ]
+  }
+ ],
+ "card": ""
+}

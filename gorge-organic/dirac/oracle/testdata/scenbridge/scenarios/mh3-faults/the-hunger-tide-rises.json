@@ -1,0 +1,308 @@
+{
+ "card": "The Hunger Tide Rises",
+ "family": "mh3-faults",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "mana-value-equal-to-number-sacrificed",
+   "cr": [
+    "202.3"
+   ],
+   "why": "Three Insects and Bears sacrificed: Hill Giant (4) comes from the library.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "The Hunger Tide Rises"
+     ],
+     "library_top": [
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Hill Giant"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:The Hunger Tide Rises",
+     "mana": "GGG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:token:Insect Token#1",
+        "p0:token:Insect Token#2",
+        "p0:token:Insect Token#3",
+        "p0:Grizzly Bears"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Search the library"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Insect Token"
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "a-sacrificed-token-is-no-card",
+   "cr": [
+    "108.2b",
+    "111.8"
+   ],
+   "why": "A sacrificed Insect is not a creature card and can't come back: with nothing else there, nothing enters.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "The Hunger Tide Rises"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:The Hunger Tide Rises",
+     "mana": "GGG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:token:Insect Token#1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Search the graveyard"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Insect Token",
+      "token": true
+     },
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "name": "a-sacrificed-token-cannot-return",
+   "cr": [
+    "108.2b",
+    "111.8"
+   ],
+   "why": "A sacrificed Insect is not a creature card and can't come back: with nothing else there, nothing enters.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "The Hunger Tide Rises"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:The Hunger Tide Rises",
+     "mana": "GGG"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:token:Insect Token#1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Search the graveyard"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Insect Token",
+      "token": true
+     },
+     "eq": 2
+    }
+   ]
+  }
+ ]
+}

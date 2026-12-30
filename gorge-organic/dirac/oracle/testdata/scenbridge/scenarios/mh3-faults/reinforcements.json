@@ -1,0 +1,80 @@
+{
+ "card": "Reinforcements",
+ "family": "mh3-faults",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "the-owner-orders-the-three-cards",
+   "cr": [
+    "401.4",
+    "608.2b"
+   ],
+   "why": "The three targets go on top in the order their owner picks; the first pick is drawn first.",
+   "setup": {
+    "p0": {
+     "battlefield": [],
+     "hand": [
+      "Reinforcements"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Hill Giant",
+      "Serra Angel"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Reinforcements",
+     "mana": "W",
+     "targets": [
+      "p0:Grizzly Bears",
+      "p0:Hill Giant",
+      "p0:Serra Angel"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant",
+        "Serra Angel",
+        "Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Serra Angel",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "library"
+    }
+   ]
+  }
+ ]
+}

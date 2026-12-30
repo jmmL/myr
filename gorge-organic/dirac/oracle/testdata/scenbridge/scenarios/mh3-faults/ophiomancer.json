@@ -1,0 +1,299 @@
+{
+ "card": "Ophiomancer",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "omo-creature-is-a-snake-so-no-token",
+   "cr": [
+    "603.4",
+    "613.1d"
+   ],
+   "why": "Omo makes the Bears every creature type before the first upkeep with Ophiomancer: a Snake is controlled, no token.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island",
+      "Island",
+      "Forest",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Omo, Queen of Vesuva",
+      "Ophiomancer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Omo, Queen of Vesuva",
+     "mana": "GGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ophiomancer",
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Snake Token"
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "omo-creature-still-a-snake-on-own-upkeep",
+   "cr": [
+    "603.4",
+    "613.1d"
+   ],
+   "why": "The same on both players' upkeeps.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island",
+      "Island",
+      "Forest",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Omo, Queen of Vesuva",
+      "Ophiomancer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Omo, Queen of Vesuva",
+     "mana": "GGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ophiomancer",
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Snake Token"
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "omo-makes-ophiomancer-itself-a-snake",
+   "cr": [
+    "603.4",
+    "613.1d"
+   ],
+   "why": "Ophiomancer with the everything counter is itself a Snake.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island",
+      "Island",
+      "Forest",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Omo, Queen of Vesuva",
+      "Ophiomancer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ophiomancer",
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Omo, Queen of Vesuva",
+     "mana": "GGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Ophiomancer"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Snake Token"
+     },
+     "eq": 0
+    }
+   ]
+  },
+  {
+   "name": "omo-marks-only-a-land-control",
+   "cr": [
+    "603.4",
+    "613.1d"
+   ],
+   "why": "Control: no creature takes the counter, so a Snake is made on the next upkeep.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Island",
+      "Island",
+      "Forest",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Omo, Queen of Vesuva",
+      "Ophiomancer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Omo, Queen of Vesuva",
+     "mana": "GGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Island"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": []
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ophiomancer",
+     "mana": "BBB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Snake Token"
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

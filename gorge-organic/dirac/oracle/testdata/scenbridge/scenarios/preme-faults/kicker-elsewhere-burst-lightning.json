@@ -1,0 +1,1271 @@
+{
+ "card": "Burst Lightning",
+ "scenarios": [
+  {
+   "name": "kicked-with-granted-flashback",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "702.34a"
+   ],
+   "why": "Sphinx gives flashback with a cost equal to the mana cost; the kicker is paid on top, and the card is exiled afterwards.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Sphinx of Forgotten Lore"
+     ],
+     "graveyard": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Sphinx of Forgotten Lore"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Burst Lightning"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RCCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Burst Lightning"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Burst Lightning",
+        "label": "Cast Burst Lightning (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Burst Lightning",
+        "label": "Cast Burst Lightning (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Burst Lightning",
+     "targets": [
+      "p1"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 16
+     }
+    },
+    {
+     "card": "p0:Burst Lightning",
+     "zone": "exile"
+    }
+   ]
+  },
+  {
+   "name": "kicked-for-free-with-omniscience",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d"
+   ],
+   "why": "Without paying the mana cost, an additional cost may still be paid.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Omniscience"
+     ],
+     "hand": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Burst Lightning"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Burst Lightning",
+        "label": "Cast Burst Lightning (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Burst Lightning",
+        "label": "Cast Burst Lightning (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Burst Lightning",
+     "targets": [
+      "p1"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 16
+     }
+    },
+    {
+     "card": "p0:Burst Lightning",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "kicked-when-cast-with-cascade",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b",
+    "702.85a"
+   ],
+   "why": "Cascade casts the card without paying its mana cost; the kicker may still be paid, with mana made as the spell is cast.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 16
+     }
+    },
+    {
+     "card": "p0:Burst Lightning",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "kicked-when-cast-with-cascade-from-floating-mana",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b",
+    "702.85a"
+   ],
+   "why": "The kicker is paid from mana already floating.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCC"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 16
+     }
+    },
+    {
+     "card": "p0:Burst Lightning",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "kicker-declined-when-cast-with-cascade",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b",
+    "702.85a"
+   ],
+   "why": "The kicker is optional: declined, the spell deals 2 and the lands stay untapped.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "No kicker"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 18
+     }
+    },
+    {
+     "card": "p0:Burst Lightning",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "no-kicker-ask-with-cascade-when-it-cannot-be-paid",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b",
+    "702.85a"
+   ],
+   "why": "Three lands can't pay the kicker {4}, so the spell is cast without a kicker question.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 18
+     }
+    },
+    {
+     "card": "p0:Burst Lightning",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "kicked-when-cast-for-energy-with-amped-raptor",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b"
+   ],
+   "why": "Amped Raptor's {E} replaces the mana cost only; the kicker is an additional cost.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ],
+     "hand": [
+      "Amped Raptor"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Amped Raptor",
+     "mana": "CR"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 16
+     }
+    },
+    {
+     "card": "p0:Burst Lightning",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "kicked-when-cast-with-powerbalance",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b"
+   ],
+   "why": "Powerbalance casts the revealed card for free, kicked.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Powerbalance",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 16
+     }
+    },
+    {
+     "card": "p0:Burst Lightning",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "kicked-from-exile-with-mana-of-any-type",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "609.4b"
+   ],
+   "why": "Tinybones: mana of any type pays the opponent's stashed card, its kicker included.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Tinybones, Bauble Burglar"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Burst Lightning"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Tinybones, Bauble Burglar",
+     "mana": "CCCB"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "BBBB",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Burst Lightning"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Burst Lightning",
+        "label": "Cast Burst Lightning (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "B",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Burst Lightning",
+        "label": "Cast Burst Lightning (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Burst Lightning",
+     "targets": [
+      "p1"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 16
+     }
+    },
+    {
+     "card": "p1:Burst Lightning",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "kicked-from-the-graveyard-uses-corams-permission",
+   "cr": [
+    "118.8",
+    "702.33a"
+   ],
+   "why": "Coram allows one spell a turn from the cards put there from a library: the kicked cast is that spell.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Coram, the Undertaker"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Lightning Bolt"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Coram, the Undertaker"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "RCCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Burst Lightning"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Burst Lightning",
+        "label": "Cast Burst Lightning (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Burst Lightning",
+        "label": "Cast Burst Lightning (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Burst Lightning",
+     "targets": [
+      "p1"
+     ],
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Lightning Bolt"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Burst Lightning",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "kicker-convoked-with-party-thrasher",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "702.51a",
+    "601.2f"
+   ],
+   "why": "Party Thrasher gives the exiled spell convoke: two creatures and two lands pay the kicker {4}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Wastes",
+      "Wastes"
+     ],
+     "hand": [
+      "Party Thrasher",
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Party Thrasher",
+     "mana": "CR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Party Thrasher",
+        "p0:Grizzly Bears"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 16
+     }
+    },
+    {
+     "card": "p0:Party Thrasher",
+     "tapped": true
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "no-kicker-ask-when-convoke-falls-short",
+   "cr": [
+    "702.33a",
+    "702.51a",
+    "601.2f"
+   ],
+   "why": "Two creatures and one land make three of the kicker's {4}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Wastes"
+     ],
+     "hand": [
+      "Party Thrasher",
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Party Thrasher",
+     "mana": "CR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "no-kicker-ask-with-phyrexian-tower-and-no-creature",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b",
+    "601.2g"
+   ],
+   "why": "Without a creature to sacrifice the Tower makes only {C}: three mana.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Wastes",
+      "Wastes"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "phyrexian-tower-taps-for-one-ability",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b",
+    "601.2g"
+   ],
+   "why": "The Tower taps once, for {C} or for {B}{B}: with one more land that is three mana at most.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Ornithopter",
+      "Wastes"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 18
+     }
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "kicker-paid-with-pyromancers-goggles",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b",
+    "601.2g"
+   ],
+   "why": "The Goggles' {R} helps to pay the kicker; spent on a red instant, it copies the spell.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Pyromancer's Goggles",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 12
+     }
+    }
+   ]
+  },
+  {
+   "name": "the-kicker-may-take-the-last-life",
+   "cr": [
+    "601.2g",
+    "704.3",
+    "704.5a"
+   ],
+   "why": "A player at 2 life may tap two Barbarian Rings for the kicker: the damage is dealt while the spell is cast, and the player loses only once it is.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Barbarian Ring",
+      "Barbarian Ring",
+      "Wastes",
+      "Wastes"
+     ],
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ],
+     "life": 2
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 0,
+      "p1": 20
+     }
+    }
+   ]
+  },
+  {
+   "name": "kicker-paid-with-ramos-counters",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b",
+    "601.2g"
+   ],
+   "why": "Ramos, Dragon Engine's five counters make ten mana while the spell is cast.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Ramos, Dragon Engine"
+     ],
+     "counters": {
+      "Ramos, Dragon Engine": {
+       "P1P1": 5
+      }
+     },
+     "hand": [
+      "Annoyed Altisaur"
+     ],
+     "library_top": [
+      "Burst Lightning"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Annoyed Altisaur",
+     "mana": "CCCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 16
+     }
+    }
+   ]
+  }
+ ]
+}

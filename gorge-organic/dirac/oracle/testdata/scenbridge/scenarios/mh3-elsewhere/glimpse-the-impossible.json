@@ -1,0 +1,495 @@
+{
+ "card": "Glimpse the Impossible",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "glimpsed-hydra-may-be-bestowed-from-exile",
+   "cr": [
+    "702.103a",
+    "118.9"
+   ],
+   "why": "Bestow works in any zone the card can be played from: X=2 bestowed Hydra from Glimpse's exile makes the Bears 4/4.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Forest",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Nyxborn Hydra",
+      "Plains",
+      "Plains"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Hydra",
+     "mana": "GGGG",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "glimpsed-nulldrifter-may-be-evoked-from-exile",
+   "cr": [
+    "702.74a",
+    "118.9"
+   ],
+   "why": "Evoke from exile: draw two, then it is sacrificed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Nulldrifter",
+      "Plains",
+      "Plains"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nulldrifter",
+     "mana": "UCC",
+     "cast_mode": "evoked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nulldrifter",
+     "zone": "graveyard"
+    },
+    {
+     "hand_size": {
+      "p0": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "glimpsed-riddlekeeper-may-be-emerged-from-exile",
+   "cr": [
+    "702.119a",
+    "118.9"
+   ],
+   "why": "Emerge from exile: sacrifice Craw Wurm (mana value 6), pay {C}{U}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Island",
+      "Island",
+      "Island",
+      "Wastes",
+      "Craw Wurm"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Twisted Riddlekeeper",
+      "Plains",
+      "Plains"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twisted Riddlekeeper",
+     "mana": "CU",
+     "cast_mode": "emerged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Craw Wurm"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Craw Wurm",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Twisted Riddlekeeper",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "glimpsed-unicorn-may-be-bestowed-from-exile",
+   "cr": [
+    "702.103a",
+    "118.9"
+   ],
+   "why": "Common with common: the glimpsed Unicorn may be cast bestowed on the Bears (4/4).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Nyxborn Unicorn",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Unicorn",
+     "mana": "WCCC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  },
+  {
+   "name": "glimpsed-glyph-elemental-may-be-bestowed",
+   "cr": [
+    "702.103a",
+    "118.9a"
+   ],
+   "why": "Bestow may be used in any zone from which the card can be played.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Glyph Elemental",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glyph Elemental",
+     "mana": "WW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Glyph Elemental",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "glimpsed-indebted-spirit-may-be-bestowed",
+   "cr": [
+    "702.103a",
+    "118.9a"
+   ],
+   "why": "Bestow may be used in any zone from which the card can be played.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Indebted Spirit",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Indebted Spirit",
+     "mana": "WWW",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Indebted Spirit",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "glimpsed-nantuko-may-be-bestowed",
+   "cr": [
+    "702.103a",
+    "118.9a"
+   ],
+   "why": "Bestow may be used in any zone from which the card can be played.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Springheart Nantuko",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Springheart Nantuko",
+     "mana": "GG",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Springheart Nantuko",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "glimpsed-elk-may-be-bestowed",
+   "cr": [
+    "702.103a",
+    "118.9a"
+   ],
+   "why": "Bestow may be used in any zone from which the card can be played.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Trickster's Elk",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RRR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Trickster's Elk",
+     "mana": "GG",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Trickster's Elk",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

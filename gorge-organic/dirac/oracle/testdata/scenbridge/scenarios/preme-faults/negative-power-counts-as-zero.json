@@ -1,0 +1,83 @@
+{
+ "card": "Brambleguard Captain",
+ "scenarios": [
+  {
+   "name": "negative-power-counts-as-zero",
+   "cr": [
+    "107.1b"
+   ],
+   "why": "+X/+0 with X from a negative power adds 0, not a minus.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Brambleguard Captain",
+      "Bear Cub"
+     ],
+     "hand": [
+      "Stab",
+      "Fleeting Distraction"
+     ],
+     "library_top": [
+      "Plains"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "B"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Stab",
+     "targets": [
+      "p0:Brambleguard Captain"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fleeting Distraction",
+     "targets": [
+      "p0:Brambleguard Captain"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "begin-combat"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Bear Cub"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

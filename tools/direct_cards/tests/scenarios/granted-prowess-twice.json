@@ -1,0 +1,138 @@
+{
+ "card": "Triton Wavebreaker",
+ "family": "bot-settings",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "two-granted-prowess-trigger-twice",
+   "cr": [
+    "113.2c",
+    "702.103b",
+    "702.108b"
+   ],
+   "why": "Two bestowed Tritons: the Bears is 4/4 and has prowess twice. The second is an Aura spell, so it triggers the first's prowess (5/5); each instance triggers on the Bolt: 7/7.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Mountain"
+     ],
+     "hand": [
+      "Triton Wavebreaker",
+      "Triton Wavebreaker",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Triton Wavebreaker",
+     "mana": "UU",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Triton Wavebreaker#2",
+     "mana": "UU",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "7/7"
+    }
+   ]
+  },
+  {
+   "name": "its-own-prowess-and-a-granted-one-trigger-twice",
+   "cr": [
+    "113.2c",
+    "702.103b",
+    "702.108b"
+   ],
+   "why": "A creature Triton has its own prowess and a second from a bestowed Triton: 2/2, then 3/3 from the prowess it had when the Aura spell was cast, then 5/5 as both trigger on the Bolt.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Triton Wavebreaker",
+      "Island",
+      "Island",
+      "Mountain"
+     ],
+     "hand": [
+      "Triton Wavebreaker",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Triton Wavebreaker#2",
+     "mana": "UU",
+     "targets": [
+      "p0:Triton Wavebreaker"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Triton Wavebreaker",
+     "pt": "5/5"
+    }
+   ]
+  }
+ ]
+}

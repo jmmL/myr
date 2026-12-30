@@ -1,0 +1,109 @@
+{
+ "card": "Fishing Pole",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "the-creatures-new-controller-taps-it",
+   "cr": [
+    "118.3",
+    "602.2",
+    "701.26a"
+   ],
+   "why": "The opponent took the equipped creature. The ability is theirs to activate, and tapping a permanent asks for no control of it (only a sacrifice does).",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Savannah Lions",
+      "Fishing Pole"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    },
+    "p1": {
+     "hand": [
+      "Involuntary Employment"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Fishing Pole",
+     "ability": "Equip",
+     "mana": "CC",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Involuntary Employment",
+     "mana": "RCCC",
+     "targets": [
+      "p0:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 1,
+     "card": "p0:Savannah Lions",
+     "ability": "bait",
+     "mana": "C"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Fishing Pole",
+     "counters": {
+      "BAIT": 1
+     },
+     "tapped": true
+    },
+    {
+     "card": "p0:Savannah Lions",
+     "tapped": true
+    }
+   ]
+  }
+ ]
+}

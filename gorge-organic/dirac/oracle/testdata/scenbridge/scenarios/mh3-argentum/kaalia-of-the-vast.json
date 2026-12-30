@@ -1,0 +1,124 @@
+{
+ "card": "Kaalia of the Vast",
+ "family": "argentum",
+ "author": "argentum",
+ "scenarios": [
+  {
+   "name": "dragon-enters-tapped-and-attacking",
+   "cr": [
+    "508.4",
+    "508.3a"
+   ],
+   "why": "Shivan Dragon enters from hand tapped and attacking: 2 and 5 damage. Grizzly Bears is no Angel, Demon or Dragon and is not offered.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Kaalia of the Vast"
+     ],
+     "hand": [
+      "Shivan Dragon",
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Kaalia of the Vast"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Shivan Dragon",
+       "zone": "battlefield",
+       "tapped": true
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 13
+     }
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "attacking-a-planeswalker-does-not-trigger",
+   "cr": [
+    "508.3a"
+   ],
+   "why": "Kaalia attacks Sorin, no opponent: no trigger. Sorin loses two loyalty.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Kaalia of the Vast"
+     ],
+     "hand": [
+      "Shivan Dragon"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Sorin, Solemn Visitor"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0",
+     "answers": [
+      {
+       "kind": "attackers",
+       "pick": [
+        "Sorin, Solemn Visitor)"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Shivan Dragon",
+     "zone": "hand"
+    },
+    {
+     "life": {
+      "p1": 20
+     }
+    },
+    {
+     "card": "p1:Sorin, Solemn Visitor",
+     "counters": {
+      "LOYALTY": 2
+     }
+    }
+   ]
+  }
+ ]
+}

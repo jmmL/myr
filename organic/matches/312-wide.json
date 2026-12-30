@@ -1,0 +1,15 @@
+{
+ "_doc": "Exp 312, a network 96 wide: its result without search, by organic/score_next.py. Fixed before the run, except the SET-MEs, which are the start's games and what 368's timing on the T4 gives. from: the 64-wide network that was widened. best: the best 64-wide network when this is played.",
+ "matches": {
+  "avg5-v-best-mh3": ["held-mh3", 20000, 31221, "avg5", "best"],
+  "avg5-v-best-fdn": ["held-fdn", 20000, 31222, "avg5", "best"],
+  "final-v-from-mh3": ["held-mh3", 20000, 31223, "final", "from"],
+  "final-v-from-fdn": ["held-fdn", 20000, 31224, "final", "from"]
+ },
+ "read": ["avg5-v-best", "final-v-from"],
+ "decides": "avg5-v-best",
+ "average_low_end_over": 0.505,
+ "set_high_end_not_under": 0.495,
+ "usual": {"match": "final-v-from", "games_before": "SET-ME", "narrow_games_in_the_same_hours": "SET-ME", "elo_per_doubling": 20.8, "price_of_slower_moves_elo": 4},
+ "rule": "candidate: this network goes on to the crown match with search, at equal time a move, if the average's 95% low end is over 0.505 and no set's high end is under 0.495. keep_the_width: later runs use this width only if the 95% low end of what the run gained is above what the 64-wide network usually gains in the same graphics-card hours plus the price of slower moves. One run can't settle a recipe (PROTOCOL.md, Seeds): keep_the_width means that the next set's run is trained at both widths, not that the question is closed."
+}

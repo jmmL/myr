@@ -1,0 +1,89 @@
+{
+ "card": "Marionette Apprentice",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "hundred-triggers-at-once",
+   "cr": [
+    "603.3b",
+    "603.10a"
+   ],
+   "why": "Eight Apprentices and six Bears die together. Each Apprentice sees the thirteen others die: 104 triggers at once, 1 life each.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Marionette Apprentice",
+      "Marionette Apprentice",
+      "Marionette Apprentice",
+      "Marionette Apprentice",
+      "Marionette Apprentice",
+      "Marionette Apprentice",
+      "Marionette Apprentice",
+      "Marionette Apprentice",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Toxic Deluge"
+     ]
+    },
+    "p1": {
+     "life": 200
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Toxic Deluge",
+     "mana": "CCB",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Marionette Apprentice"
+     },
+     "eq": 0
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 0
+    },
+    {
+     "life": {
+      "p0": 17
+     }
+    },
+    {
+     "life": {
+      "p1": 96
+     }
+    }
+   ]
+  }
+ ]
+}

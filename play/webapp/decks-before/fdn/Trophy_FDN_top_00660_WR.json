@@ -1,0 +1,91 @@
+{
+  "name": "Trophy_FDN_top_00660_WR",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck d5877697d2fd48e0b281eca727776e15:0, player win-rate bucket 0.64 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Abrade",
+      "count": 1
+    },
+    {
+      "name": "Axgard Cavalry",
+      "count": 2
+    },
+    {
+      "name": "Brazen Scourge",
+      "count": 1
+    },
+    {
+      "name": "Courageous Goblin",
+      "count": 1
+    },
+    {
+      "name": "Dragon Trainer",
+      "count": 1
+    },
+    {
+      "name": "Electroduplicate",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Firebrand",
+      "count": 2
+    },
+    {
+      "name": "Felidar Savior",
+      "count": 2
+    },
+    {
+      "name": "Goblin Boarders",
+      "count": 1
+    },
+    {
+      "name": "Goblin Surprise",
+      "count": 1
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 2
+    },
+    {
+      "name": "Gorehorn Raider",
+      "count": 1
+    },
+    {
+      "name": "Guarded Heir",
+      "count": 2
+    },
+    {
+      "name": "Heartfire Immolator",
+      "count": 2
+    },
+    {
+      "name": "Incinerating Blast",
+      "count": 1
+    },
+    {
+      "name": "Mischievous Pup",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 9
+    },
+    {
+      "name": "Plains",
+      "count": 5
+    },
+    {
+      "name": "Searslicer Goblin",
+      "count": 1
+    },
+    {
+      "name": "Sower of Chaos",
+      "count": 1
+    },
+    {
+      "name": "Wind-Scarred Crag",
+      "count": 2
+    }
+  ]
+}

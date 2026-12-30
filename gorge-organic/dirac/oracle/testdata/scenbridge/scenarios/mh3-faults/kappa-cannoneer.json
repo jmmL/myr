@@ -1,0 +1,278 @@
+{
+ "card": "Kappa Cannoneer",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "sacrifice-finishes-improvise",
+   "cr": [
+    "601.2g",
+    "702.126a"
+   ],
+   "why": "{5}{U}: {U} floats, three of five artifacts improvise, and the Tower sacrifices Grizzly Bears for the last {B}{B} while the spell is paid for.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Grizzly Bears",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic",
+      "Ornithopter",
+      "Memnite"
+     ],
+     "hand": [
+      "Kappa Cannoneer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kappa Cannoneer",
+     "mana": "U",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone",
+        "p0:Fountain of Youth",
+        "p0:Darksteel Relic"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Phyrexian Tower"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Sacrifice"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Millstone",
+     "tapped": true
+    },
+    {
+     "card": "p0:Phyrexian Tower",
+     "tapped": true
+    }
+   ]
+  },
+  {
+   "name": "the-player-picks-the-sacrifice",
+   "cr": [
+    "601.2g",
+    "702.126a"
+   ],
+   "why": "As above with a second creature: the player chooses which one goes.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Grizzly Bears",
+      "Hill Giant",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic",
+      "Tormod's Crypt",
+      "Jayemdae Tome"
+     ],
+     "hand": [
+      "Kappa Cannoneer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kappa Cannoneer",
+     "mana": "U",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone",
+        "p0:Fountain of Youth",
+        "p0:Darksteel Relic"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Phyrexian Tower"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Sacrifice"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Hill Giant",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "too-few-artifacts-is-taken-back",
+   "cr": [
+    "601.2g",
+    "733.1"
+   ],
+   "why": "Two artifacts and {B}{B} leave {1} unpaid: the cast is undone and nothing is tapped or sacrificed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Grizzly Bears",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic",
+      "Ornithopter",
+      "Memnite"
+     ],
+     "hand": [
+      "Kappa Cannoneer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kappa Cannoneer",
+     "mana": "U",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone",
+        "p0:Fountain of Youth"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Millstone",
+     "tapped": false
+    },
+    {
+     "card": "p0:Phyrexian Tower",
+     "tapped": false
+    }
+   ]
+  },
+  {
+   "name": "an-improvised-creature-is-not-there-to-sacrifice",
+   "cr": [
+    "601.2g",
+    "601.2h",
+    "733.1"
+   ],
+   "why": "The only creature improvises, so the Tower has none to sacrifice and the cast is undone.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Phyrexian Tower",
+      "Ornithopter",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic",
+      "Jayemdae Tome"
+     ],
+     "hand": [
+      "Kappa Cannoneer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Kappa Cannoneer",
+     "mana": "U",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Ornithopter",
+        "p0:Millstone",
+        "p0:Fountain of Youth"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Ornithopter",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Phyrexian Tower",
+     "tapped": false
+    }
+   ]
+  }
+ ]
+}

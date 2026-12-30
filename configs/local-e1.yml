@@ -1,0 +1,11 @@
+# E1's recipe (width-128 MLP from scratch, 200-sim closed-list self-play) on this Mac, capped at 1 hour.
+# Not a registered experiment: a local network to watch play.
+extends: draft-zero/configs/runs/e1-baseline-mlp.yml
+run: local-e1
+code: dev
+engine: {root: gorge-dz}
+budget: {max_hours: 1.0}
+actor: {workers: 2, chunk_games: 20}
+learner: {min_new_positions: 15000, threads: 2}
+eval: {opponents: [prev, nonet], pairs: 50, every_versions: 2, workers: 2}
+store: runs/local-e1

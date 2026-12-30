@@ -1,0 +1,291 @@
+{
+ "card": "Satya, Aetherflux Genius",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "satya-token-may-attack-the-planeswalker-while-satya-hits-player",
+   "cr": [
+    "508.4"
+   ],
+   "why": "Token's controller picks what it attacks.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ajani, Nacatl Pariah // Ajani, Nacatl Avenger",
+      "Savannah Lions"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Ajani, Nacatl Avenger",
+       "counters": {
+        "LOYALTY": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Ajani, Nacatl Avenger"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 17
+     }
+    },
+    {
+     "card": "p1:Ajani, Nacatl Avenger",
+     "counters": {
+      "LOYALTY": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "satya-token-may-attack-the-player",
+   "cr": [
+    "508.4"
+   ],
+   "why": "The defending player stays a choice.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ajani, Nacatl Pariah // Ajani, Nacatl Avenger",
+      "Savannah Lions"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Ajani, Nacatl Avenger",
+       "counters": {
+        "LOYALTY": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 15
+     }
+    },
+    {
+     "card": "p1:Ajani, Nacatl Avenger",
+     "counters": {
+      "LOYALTY": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "satya-alone-asks-nothing-beside-a-planeswalker",
+   "cr": [
+    "508.4"
+   ],
+   "why": "Up to one target chose nothing, so no token enters and nothing is chosen for it to attack.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Satya, Aetherflux Genius"
+     ],
+     "hand": [
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Ajani, Nacatl Pariah // Ajani, Nacatl Avenger",
+      "Savannah Lions"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p1:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Ajani, Nacatl Avenger",
+       "counters": {
+        "LOYALTY": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 17
+     }
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "",
+      "token": true
+     },
+     "eq": 0
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

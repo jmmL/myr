@@ -1,0 +1,5 @@
+family: Ref
+name: RefNotedPlayers
+value: 58
+status: active
+doc: a player ref: the players the resolution has noted (ExtNotePlayer; Defined$ Player.NotedFor<label>, gorge state.Player.Notes read by MatchesPlayerSpecFrom), in AliveFrom(controller) order, the living ones only. An OpRepeatEachPlayer set, never a single seat. Wheel of Potential. dirac/act_noteplayers.go.

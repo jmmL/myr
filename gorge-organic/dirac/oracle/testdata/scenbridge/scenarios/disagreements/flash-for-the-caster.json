@@ -1,0 +1,100 @@
+{
+  "source": "recorded games where dirac and gorge disagreed, traced 26 Dec 2026 against the printed cards",
+  "scenarios": [
+    {
+      "name": "take-for-a-ride-flash-through-laughing-jasper-flint",
+      "cr": [
+        "109.5",
+        "702.8a"
+      ],
+      "why": "Jasper's trigger targets an opponent, a crime by p0. The spell's flash reads the player who would cast it, so p0 may cast p1's card in the upkeep.",
+      "setup": {
+        "p0": {
+          "battlefield": [
+            "Laughing Jasper Flint"
+          ],
+          "library": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "p1": {
+          "battlefield": [
+            "Hill Giant"
+          ],
+          "library": [
+            "Take for a Ride",
+            "Take for a Ride",
+            "Take for a Ride",
+            "Take for a Ride",
+            "Take for a Ride",
+            "Take for a Ride",
+            "Take for a Ride",
+            "Take for a Ride",
+            "Take for a Ride",
+            "Take for a Ride",
+            "Take for a Ride",
+            "Take for a Ride"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "op": "pass_to",
+          "step": "upkeep",
+          "active": "p0",
+          "expect": [
+            {
+              "stack_size": 1
+            }
+          ]
+        },
+        {
+          "op": "resolve",
+          "expect": [
+            {
+              "count": {
+                "seat": 1,
+                "zone": "exile"
+              },
+              "eq": 2
+            }
+          ]
+        },
+        {
+          "op": "mana",
+          "seat": 0,
+          "mana": "RRR"
+        },
+        {
+          "op": "cast",
+          "seat": 0,
+          "card": "p1:Take for a Ride#3",
+          "targets": [
+            "p1:Hill Giant"
+          ]
+        },
+        {
+          "op": "resolve"
+        }
+      ],
+      "expect": [
+        {
+          "count": {
+            "seat": 1,
+            "zone": "graveyard"
+          },
+          "eq": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+family: ExtOp
+name: ExtNotePlayer
+value: 126
+status: active
+doc: ExtNotePlayer: a player note (gorge effPump's NoteCards$ Self | NoteCardsFor$ <label> over a player, and ClearNotedCardsFor$ <label>). C kop.NoteSeat notes the player the enclosing OpRepeatEachPlayer binds, kop.NoteClear forgets every note, kop.NoteExileHand exiles the bound player's whole hand and remembers the cards (ChangeZoneAll Origin$ Hand | Destination$ Exile | RememberChanged$ True over the noted players). dirac/act_noteplayers.go.

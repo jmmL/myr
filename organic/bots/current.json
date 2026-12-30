@@ -1,0 +1,6 @@
+{
+ "_doc": "The one place that says which bots are in use. When one is crowned, change this file and run `python3 tools/docs_check.py --write`. play: the bot of this side in Battlesphere. battlesphere: only while Battlesphere plays another bot there than the champion (an earlier one, or a newer one on trial), that bot; remove it in the release that brings the champion.",
+ "foundations": {"bot": "c2", "file": "organic/bots/c2.json", "experiment": "355", "since": "2026-12-30", "play": "355-po", "battlesphere": {"bot": "355", "file": "organic/bots/355-candidate.json"}},
+ "mh3": {"bot": "c2", "file": "organic/bots/c2.json", "experiment": "355", "since": "2026-12-30", "play": "mh3-355-po", "battlesphere": {"bot": "355", "file": "organic/bots/355-candidate.json"}},
+ "engine": "dirac. c2 needs an engine that plays every card (963 card rows): dd6b6d05ca or later. Against c1 on such an engine use c1w."
+}

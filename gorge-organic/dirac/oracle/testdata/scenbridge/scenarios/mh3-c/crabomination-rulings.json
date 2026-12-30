@@ -1,0 +1,290 @@
+{
+ "card": "Crabomination",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "a-land-card-stays-in-exile",
+   "cr": [
+    "601.1a"
+   ],
+   "why": "Ruling: the trigger does not let you play land cards.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Crabomination"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Crabomination",
+     "zone": "battlefield"
+    },
+    {
+     "count": {
+      "seat": 1,
+      "zone": "exile",
+      "name": "Forest"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "only-the-generic-part-is-reduced",
+   "cr": [
+    "702.119a",
+    "118.7a"
+   ],
+   "why": "Ruling: emerge never reduces the coloured part: {B}{B} is left whatever the artifact's mana value.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Crabomination"
+     ],
+     "battlefield": [
+      "Darksteel Colossus"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "B",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Crabomination"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "B",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Darksteel Colossus"
+       ]
+      }
+     ],
+     "cast_mode": "emerged"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Crabomination",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "the-free-spell-takes-no-emerge",
+   "cr": [
+    "118.9a",
+    "702.119c"
+   ],
+   "why": "Official ruling: a spell cast without paying its mana cost can't be cast for another alternative cost. The exiled Crabomination is cast free; the Ornithopter stays.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Crabomination"
+     ],
+     "battlefield": [
+      "Ornithopter"
+     ]
+    },
+    "p1": {
+     "library": [
+      "Crabomination",
+      "Forest",
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Crabomination"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Crabomination",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Ornithopter",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "krrik-life-pays-the-black-part-of-emerge",
+   "cr": [
+    "107.4f",
+    "702.119b"
+   ],
+   "why": "K'rrik: for each {B} in a cost you may pay 2 life rather than that mana. Emerge {5}{B}{B} less a Bonesplitter's 1 is {4}{B}{B}: four colorless mana and 4 life.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "K'rrik, Son of Yawgmoth",
+      "Bonesplitter"
+     ],
+     "hand": [
+      "Crabomination"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "mana": "CCCC",
+     "cast_mode": "emerged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Bonesplitter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Crabomination",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Bonesplitter",
+     "zone": "graveyard"
+    },
+    {
+     "life": {
+      "p0": 16
+     }
+    }
+   ]
+  },
+  {
+   "name": "a-lotus-petal-is-mana-or-the-sacrifice",
+   "cr": [
+    "601.2h",
+    "702.119c"
+   ],
+   "why": "Emerge {5}{B}{B}, {C}{C}{C}{C}{C} floating, sacrificing Lotus Petal (mana value 0). The Petal can't also make {B} by being sacrificed, so K'rrik's 4 life pays both {B}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "K'rrik, Son of Yawgmoth",
+      "Lotus Petal"
+     ],
+     "hand": [
+      "Crabomination"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCCC"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Crabomination",
+     "cast_mode": "emerged",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Lotus Petal"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 16
+     }
+    },
+    {
+     "card": "p0:Lotus Petal",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Crabomination",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

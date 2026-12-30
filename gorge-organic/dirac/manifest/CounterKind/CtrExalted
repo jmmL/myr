@@ -1,0 +1,8 @@
+family: CounterKind
+name: CtrExalted
+value: 158
+forge: Exalted
+census: ctr Exalted all=1 std=0 mbc=0 sole=0
+state: code 0
+status: active
+doc: CtrExalted: an exalted counter (CR 122.1b): each one is an instance of exalted on its permanent (CR 702.83a), one granted-exalted trigger per counter when a creature its controller controls attacks alone (gorge derives a keyword per counter; rules/melee.go). Emissary of Soulfire. dirac/kw_exaltedctr.go.

@@ -1,0 +1,311 @@
+{
+ "card": "Powerbalance",
+ "family": "mh3-a",
+ "author": "converted from Argentum Engine (MIT) and checked against the printed text; the rest from the printed text",
+ "scenarios": [
+  {
+   "name": "same-mana-value-cast-for-free",
+   "cr": [
+    "202.3",
+    "118.9"
+   ],
+   "why": "The opponent casts Centaur Courser (3); Phantom Warrior (3) is revealed and cast for free.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Centaur Courser"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Powerbalance"
+     ],
+     "library_top": [
+      "Phantom Warrior"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Centaur Courser",
+     "mana": "GGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "trigger_optional",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "choose",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "modes",
+       "pick": [
+        "yes"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Phantom Warrior",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p0:Centaur Courser",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "different-mana-value-stays-on-top",
+   "cr": [
+    "202.3"
+   ],
+   "why": "Force of Nature has another mana value: revealed, not cast, and still the card drawn next.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Centaur Courser"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Powerbalance"
+     ],
+     "library_top": [
+      "Force of Nature"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Centaur Courser",
+     "mana": "GGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Force of Nature",
+       "zone": "library"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Force of Nature",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Centaur Courser",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "declining-the-reveal",
+   "cr": [
+    "603.5"
+   ],
+   "why": "Not revealed: Phantom Warrior stays on top.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Centaur Courser"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Powerbalance"
+     ],
+     "library_top": [
+      "Phantom Warrior"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Centaur Courser",
+     "mana": "GGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p1:Phantom Warrior",
+       "zone": "library"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Phantom Warrior",
+     "zone": "hand"
+    },
+    {
+     "card": "p0:Centaur Courser",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "your-own-spells-do-not-trigger-it",
+   "cr": [
+    "603.2"
+   ],
+   "why": "You cast Centaur Courser yourself: no trigger.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Powerbalance"
+     ],
+     "hand": [
+      "Centaur Courser"
+     ],
+     "library_top": [
+      "Phantom Warrior"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Centaur Courser",
+     "mana": "GGG",
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Phantom Warrior",
+     "zone": "library"
+    },
+    {
+     "card": "p0:Centaur Courser",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "x-counts-on-the-stack",
+   "cr": [
+    "202.3e"
+   ],
+   "why": "Blaze for X = 2 has mana value 3 on the stack.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Blaze"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Powerbalance"
+     ],
+     "library_top": [
+      "Phantom Warrior"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Blaze",
+     "mana": "RRR",
+     "targets": [
+      "p1"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Play Phantom Warrior"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Phantom Warrior",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

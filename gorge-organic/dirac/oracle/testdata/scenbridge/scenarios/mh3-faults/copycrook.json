@@ -1,0 +1,1913 @@
+{
+ "card": "Copycrook",
+ "family": "mh3-faults",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "the-copy-dies-and-its-token-is-kept",
+   "cr": [
+    "603.7d",
+    "118.12"
+   ],
+   "why": "Copycrook as Satya attacks, makes a token of Grizzly Bears and dies. The delayed trigger is still Satya's: paying {E}{E}, the token's mana value, keeps the token.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Copycrook",
+      "Murder"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Satya, Aetherflux Genius"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Satya, Aetherflux Genius"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Copycrook"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "trigger_order",
+       "pick": [
+        "it connives",
+        "create a tapped"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Discard Wastes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Copycrook",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 2
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Tap target creature"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "the-copy-dies-and-the-payment-is-declined",
+   "cr": [
+    "603.7d",
+    "118.12"
+   ],
+   "why": "As above, declined: the token is sacrificed and the energy stays.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Copycrook",
+      "Murder"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Satya, Aetherflux Genius"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Satya, Aetherflux Genius"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Copycrook"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "trigger_order",
+       "pick": [
+        "it connives",
+        "create a tapped"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Discard Wastes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Copycrook",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Don't pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Tap target creature"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "the-copy-dies-before-its-trigger-resolves",
+   "cr": [
+    "113.7a",
+    "603.7d",
+    "118.12"
+   ],
+   "why": "Copycrook dies with Satya's attack trigger on the stack: the ability still resolves (CR 113.7a) and its delayed trigger still asks two energy.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Copycrook",
+      "Murder"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Satya, Aetherflux Genius"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Satya, Aetherflux Genius"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Copycrook"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "trigger_order",
+       "pick": [
+        "it connives",
+        "create a tapped"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 1
+      },
+      {
+       "card": "p0:Copycrook",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 2
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Tap target creature"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "a-token-too-dear-to-keep",
+   "cr": [
+    "603.7d",
+    "118.12"
+   ],
+   "why": "The token of Hill Giant costs {E}{E}{E}{E}; with two energy it cannot be kept.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Copycrook",
+      "Murder"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Satya, Aetherflux Genius"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Satya, Aetherflux Genius"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Copycrook"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "trigger_order",
+       "pick": [
+        "it connives",
+        "create a tapped"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Discard Wastes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Hill Giant"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Copycrook",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Don't pay"
+       ]
+      }
+     ],
+     "expect": []
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Hill Giant"
+     },
+     "eq": 1
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Tap target creature"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "no-token-costs-nothing",
+   "cr": [
+    "107.2",
+    "603.7d"
+   ],
+   "why": "No creature to copy: with no token the amount is 0 (CR 107.2), so nothing is paid.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon"
+     ],
+     "hand": [
+      "Copycrook",
+      "Murder"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Satya, Aetherflux Genius"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Satya, Aetherflux Genius"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Copycrook"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "trigger_order",
+       "pick": [
+        "it connives",
+        "create a tapped"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Discard Wastes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Copycrook",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Tap target creature"
+     },
+     "want": true
+    }
+   ]
+  },
+  {
+   "name": "the-copy-lives",
+   "cr": [
+    "603.7d",
+    "118.12"
+   ],
+   "why": "Control: Copycrook is still Satya at the end step.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Copycrook",
+      "Murder"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Satya, Aetherflux Genius"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Satya, Aetherflux Genius"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Copycrook"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "trigger_order",
+       "pick": [
+        "it connives",
+        "create a tapped"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Discard Wastes"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 2
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Tap target creature"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "another-copy-effect-before-the-trigger-resolves",
+   "cr": [
+    "113.7a",
+    "603.7d",
+    "118.12"
+   ],
+   "why": "Satya's attack trigger is on the stack when Cytoshape makes it a Pygmy Hippo, whose own text has an X. The delayed trigger is still Satya's: it asks two energy.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bespoke Battlewagon",
+      "Grizzly Bears",
+      "Pygmy Hippo",
+      "Satya, Aetherflux Genius"
+     ],
+     "hand": [
+      "Cytoshape",
+      "Murder"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Satya, Aetherflux Genius"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Cytoshape",
+     "mana": "GUC",
+     "targets": [
+      "p0:Satya, Aetherflux Genius"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Pygmy Hippo"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 1
+      },
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Pygmy Hippo"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Murder",
+     "mana": "BBC",
+     "targets": [
+      "p0:Satya, Aetherflux Genius"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Satya, Aetherflux Genius",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 2
+    },
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Pygmy Hippo"
+     },
+     "eq": 1
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Bespoke Battlewagon",
+      "label": "Tap target creature"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "copycrook-as-satya-dies-and-returns-as-linebreaker",
+   "cr": [
+    "603.7d",
+    "113.7a"
+   ],
+   "why": "Copycrook as Satya dies with the attack trigger on the stack and Persist returns it as a copy of Eldrazi Linebreaker. The end step still asks {E}{E}, the token's mana value, or the token is sacrificed; Linebreaker's own X is another number.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Copycrook",
+      "Dismember",
+      "Persist",
+      "Dismember"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Eldrazi Linebreaker"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Satya, Aetherflux Genius"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Copycrook"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "trigger_order",
+       "pick": [
+        "it connives",
+        "create a tapped"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dismember",
+     "mana": "BBC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Copycrook",
+       "zone": "graveyard"
+      },
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 1
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Discard Wastes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Persist",
+     "mana": "BC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Eldrazi Linebreaker"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Eldrazi Linebreaker"
+       },
+       "eq": 1
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "name": "copycrook-as-satya-dies-and-returns-as-linebreaker-unpaid",
+   "cr": [
+    "603.7d",
+    "113.7a"
+   ],
+   "why": "Copycrook as Satya dies with the attack trigger on the stack and Persist returns it as a copy of Eldrazi Linebreaker. The end step still asks {E}{E}, the token's mana value, or the token is sacrificed; Linebreaker's own X is another number.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Copycrook",
+      "Dismember",
+      "Persist",
+      "Dismember"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Eldrazi Linebreaker"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Satya, Aetherflux Genius"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Copycrook"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "trigger_order",
+       "pick": [
+        "it connives",
+        "create a tapped"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dismember",
+     "mana": "BBC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Copycrook",
+       "zone": "graveyard"
+      },
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 1
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Discard Wastes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Persist",
+     "mana": "BC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Eldrazi Linebreaker"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Eldrazi Linebreaker"
+       },
+       "eq": 1
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Don't pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "copycrook-as-satya-dies-and-returns-as-linebreaker-and-dies",
+   "cr": [
+    "603.7d",
+    "113.7a"
+   ],
+   "why": "Copycrook as Satya dies with the attack trigger on the stack and Persist returns it as a copy of Eldrazi Linebreaker. The end step still asks {E}{E}, the token's mana value, or the token is sacrificed; Linebreaker's own X is another number.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Copycrook",
+      "Dismember",
+      "Persist",
+      "Dismember"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Eldrazi Linebreaker"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Satya, Aetherflux Genius"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Copycrook"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "trigger_order",
+       "pick": [
+        "it connives",
+        "create a tapped"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dismember",
+     "mana": "BBC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Copycrook",
+       "zone": "graveyard"
+      },
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 1
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Discard Wastes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Persist",
+     "mana": "BC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Eldrazi Linebreaker"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Eldrazi Linebreaker"
+       },
+       "eq": 1
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dismember#2",
+     "mana": "BBC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Copycrook",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 2
+    }
+   ]
+  },
+  {
+   "name": "copycrook-as-satya-dies-and-returns-as-linebreaker-and-dies-unpaid",
+   "cr": [
+    "603.7d",
+    "113.7a"
+   ],
+   "why": "Copycrook as Satya dies with the attack trigger on the stack and Persist returns it as a copy of Eldrazi Linebreaker. The end step still asks {E}{E}, the token's mana value, or the token is sacrificed; Linebreaker's own X is another number.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Copycrook",
+      "Dismember",
+      "Persist",
+      "Dismember"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Satya, Aetherflux Genius",
+      "Eldrazi Linebreaker"
+     ],
+     "library": [
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Copycrook",
+     "mana": "UUCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Satya, Aetherflux Genius"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Copycrook"
+     ],
+     "defender": "p1",
+     "answers": [
+      {
+       "kind": "trigger_order",
+       "pick": [
+        "it connives",
+        "create a tapped"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dismember",
+     "mana": "BBC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Copycrook",
+       "zone": "graveyard"
+      },
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 1
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Discard Wastes"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Grizzly Bears"
+       },
+       "eq": 2
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Persist",
+     "mana": "BC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Eldrazi Linebreaker"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "count": {
+        "seat": 0,
+        "zone": "battlefield",
+        "name": "Eldrazi Linebreaker"
+       },
+       "eq": 1
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dismember#2",
+     "mana": "BBC",
+     "targets": [
+      "p0:Copycrook"
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Copycrook",
+       "zone": "graveyard"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "end"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Don't pay"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Grizzly Bears"
+     },
+     "eq": 1
+    }
+   ]
+  }
+ ]
+}

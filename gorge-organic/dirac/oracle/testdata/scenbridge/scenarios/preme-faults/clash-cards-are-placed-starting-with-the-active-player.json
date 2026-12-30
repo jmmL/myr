@@ -1,0 +1,97 @@
+{
+ "card": "Lash Out",
+ "scenarios": [
+  {
+   "name": "clash-cards-are-placed-starting-with-the-active-player",
+   "cr": [
+    "101.4",
+    "701.30c"
+   ],
+   "why": "Both clashing players decide where their card goes, so the player whose turn it is decides first even when the other player's spell started the clash.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Lash Out"
+     ],
+     "library": [
+      "Hill Giant",
+      "Hill Giant",
+      "Forest",
+      "Island",
+      "Swamp",
+      "Mountain",
+      "Plains",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Savannah Lions"
+     ],
+     "library": [
+      "Forest",
+      "Island",
+      "Swamp",
+      "Mountain",
+      "Plains",
+      "Shock"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "upkeep",
+     "active": "p1"
+    },
+    {
+     "op": "pass",
+     "seat": 1
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CR"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lash Out",
+     "targets": [
+      "p1:Savannah Lions"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "seat": 1,
+       "pick": [
+        "bottom"
+       ]
+      },
+      {
+       "kind": "any",
+       "seat": 0,
+       "pick": [
+        "top"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "life": {
+        "p1": 17
+       }
+      },
+      {
+       "card": "p1:Savannah Lions",
+       "zone": "graveyard"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

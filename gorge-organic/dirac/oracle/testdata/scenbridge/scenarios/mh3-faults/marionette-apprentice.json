@@ -1,0 +1,182 @@
+{
+ "card": "Marionette Apprentice",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "nightblade-entered-first",
+   "cr": [
+    "603.3b",
+    "603.2"
+   ],
+   "why": "One death triggers both; the controller orders them from one list, in the order the two entered.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nadier's Nightblade",
+      "Marionette Apprentice"
+     ],
+     "hand": [
+      "Dragon Fodder",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dragon Fodder",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:token:Goblin Token#1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21,
+      "p1": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "apprentice-entered-first",
+   "cr": [
+    "603.3b",
+    "603.2"
+   ],
+   "why": "One death triggers both; the controller orders them from one list, in the order the two entered.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Marionette Apprentice",
+      "Nadier's Nightblade"
+     ],
+     "hand": [
+      "Dragon Fodder",
+      "Lightning Bolt"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Dragon Fodder",
+     "mana": "RR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Lightning Bolt",
+     "mana": "R",
+     "targets": [
+      "p0:token:Goblin Token#1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21,
+      "p1": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "noncreature-token-nightblade-first",
+   "cr": [
+    "603.3b",
+    "603.2"
+   ],
+   "why": "A Treasure destroyed is an artifact put into a graveyard and a token leaving: one list again.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nadier's Nightblade",
+      "Marionette Apprentice"
+     ],
+     "hand": [
+      "Strike It Rich",
+      "Shatter"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Strike It Rich",
+     "mana": "R"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shatter",
+     "mana": "RR",
+     "targets": [
+      "p0:token:Treasure Token#1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p0": 21,
+      "p1": 18
+     }
+    }
+   ]
+  }
+ ]
+}

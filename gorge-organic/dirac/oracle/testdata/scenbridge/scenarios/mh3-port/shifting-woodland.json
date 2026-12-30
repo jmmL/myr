@@ -1,0 +1,52 @@
+{
+ "card": "Shifting Woodland",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "delirium-copies-graveyard-creature",
+   "cr": [
+    "707.2",
+    "702.1"
+   ],
+   "why": "Four card types in the graveyard: {2}{G}{G} makes Shifting Woodland a copy of Grizzly Bears until end of turn.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Shifting Woodland"
+     ],
+     "graveyard": [
+      "Grizzly Bears",
+      "Island",
+      "Lightning Bolt",
+      "Divination"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Shifting Woodland",
+     "mana": "GGGG",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "ability": "becomes a copy"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Shifting Woodland",
+     "pt": "2/2",
+     "types": [
+      "Creature"
+     ]
+    }
+   ]
+  }
+ ]
+}

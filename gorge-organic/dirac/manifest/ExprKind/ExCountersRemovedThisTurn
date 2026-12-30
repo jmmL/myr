@@ -1,0 +1,8 @@
+family: ExprKind
+name: ExCountersRemovedThisTurn
+value: 92
+forge: CountersRemovedThisTurn
+census: count CountersRemovedThisTurn all=3 std=0 mbc=0 sole=2
+state: player 4 (turn tallies)
+status: active
+doc: ExCountersRemovedThisTurn: the energy the reading controller paid or lost this turn (gorge Count$CountersRemovedThisTurn ENERGY You, rules host_turn_ledger.go: every negative energy PlayerCounterChange since the last TurnChange; CR 122.1, 107.14). kgen lowers the ENERGY You form only. Izzet Generatorium's activation gate. dirac/value_energypaid.go.

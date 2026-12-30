@@ -1,0 +1,97 @@
+{
+ "card": "Expel the Unworthy",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "kicked-with-only-emrakul",
+   "cr": [
+    "702.16b",
+    "601.2c"
+   ],
+   "why": "Protection from spells.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Emrakul, the World Anew"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WWWWW",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Expel the Unworthy",
+        "label": "kicked"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Expel the Unworthy",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "kicked-with-emrakul-and-a-wurm",
+   "cr": [
+    "702.16b",
+    "601.2c"
+   ],
+   "why": "The Wurm is a target.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Expel the Unworthy"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Emrakul, the World Anew",
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WWWWW",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Expel the Unworthy",
+        "label": "kicked"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Expel the Unworthy",
+     "zone": "hand"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

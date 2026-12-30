@@ -1,0 +1,1120 @@
+{
+ "card": "Corrupted Shapeshifter",
+ "family": "mh3-round5",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "annihilator-takes-the-prison-that-held-it",
+   "cr": [
+    "702.86a",
+    "610.3",
+    "614.12a",
+    "608.2n",
+    "704.3"
+   ],
+   "why": "Annihilator 2 makes the defending player sacrifice Static Prison: the Shapeshifter comes back during that resolution, its owner chooses as it enters, and it is 0/12, never a 0/0 that dies.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Static Prison"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Breaker of Creation"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Corrupted Shapeshifter",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "declare-attackers",
+     "active": "p1"
+    },
+    {
+     "op": "attack",
+     "seat": 1,
+     "attackers": [
+      "p1:Breaker of Creation"
+     ],
+     "defender": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Mountain",
+        "p0:Static Prison"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Static Prison",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Mountain",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "0/12",
+     "keywords": [
+      "Defender"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "annihilator-takes-the-prison-and-it-comes-back-a-flier",
+   "cr": [
+    "702.86a",
+    "610.3",
+    "614.12a",
+    "608.2n",
+    "704.3"
+   ],
+   "why": "The same, choosing the 3/3 flier: the owner's answer is the one that counts.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Static Prison"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Breaker of Creation"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Corrupted Shapeshifter",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "declare-attackers",
+     "active": "p1"
+    },
+    {
+     "op": "attack",
+     "seat": 1,
+     "attackers": [
+      "p1:Breaker of Creation"
+     ],
+     "defender": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Mountain",
+        "p0:Static Prison"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 3/3 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Static Prison",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Mountain",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "3/3",
+     "keywords": [
+      "Flying"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "edict-takes-the-banisher-that-held-it",
+   "cr": [
+    "701.21a",
+    "610.3",
+    "614.12a",
+    "608.2n",
+    "704.3"
+   ],
+   "why": "Diabolic Edict: one pick, the other sacrifice path. Banisher Priest leaves and the Shapeshifter it held comes back with its owner's choice made during the resolution.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Banisher Priest"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Swamp"
+     ],
+     "hand": [
+      "Diabolic Edict",
+      "Corrupted Shapeshifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Banisher Priest",
+     "mana": "WWW"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Corrupted Shapeshifter",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Diabolic Edict",
+     "mana": "BB",
+     "targets": [
+      "p0"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Banisher Priest"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Banisher Priest",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "zone": "battlefield"
+    },
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "0/12",
+     "keywords": [
+      "Defender"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "unpaid-prison-gives-it-back",
+   "cr": [
+    "118.12",
+    "610.3",
+    "614.12a",
+    "608.2n"
+   ],
+   "why": "Its controller refuses to pay {E}: the Prison is sacrificed by its own trigger and the Shapeshifter comes back with a new choice.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Static Prison"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Breaker of Creation"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p1:Corrupted Shapeshifter",
+       "zone": "exile"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "no"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Static Prison",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "0/12",
+     "keywords": [
+      "Defender"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two-prisons-two-shapeshifters",
+   "cr": [
+    "702.86a",
+    "610.3",
+    "614.12a",
+    "608.2n",
+    "704.3"
+   ],
+   "why": "Both Prisons go to annihilator 2: each Shapeshifter that comes back gets its own choice.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Static Prison",
+      "Static Prison"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Breaker of Creation"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter",
+      "Corrupted Shapeshifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter#2",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison#2",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter#2"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "declare-attackers",
+     "active": "p1"
+    },
+    {
+     "op": "attack",
+     "seat": 1,
+     "attackers": [
+      "p1:Breaker of Creation"
+     ],
+     "defender": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Static Prison",
+        "p0:Static Prison#2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 3/3 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Static Prison",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Static Prison#2",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "0/12",
+     "keywords": [
+      "Defender"
+     ]
+    },
+    {
+     "card": "p1:Corrupted Shapeshifter#2",
+     "zone": "battlefield",
+     "pt": "3/3",
+     "keywords": [
+      "Flying"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "shapeshifter-then-flute",
+   "cr": [
+    "702.86a",
+    "610.3",
+    "614.12a",
+    "608.2n",
+    "704.3"
+   ],
+   "why": "Both Prisons go to annihilator 2: the Shapeshifter's form and the Flute's name are both chosen.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Static Prison",
+      "Static Prison"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Breaker of Creation"
+     ],
+     "hand": [
+      "Corrupted Shapeshifter",
+      "Disruptor Flute"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Disruptor Flute",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Breaker of Creation"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison#2",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Disruptor Flute"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "declare-attackers",
+     "active": "p1"
+    },
+    {
+     "op": "attack",
+     "seat": 1,
+     "attackers": [
+      "p1:Breaker of Creation"
+     ],
+     "defender": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Static Prison",
+        "p0:Static Prison#2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Static Prison",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Static Prison#2",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "0/12",
+     "keywords": [
+      "Defender"
+     ]
+    },
+    {
+     "card": "p1:Disruptor Flute",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "flute-then-shapeshifter",
+   "cr": [
+    "702.86a",
+    "610.3",
+    "614.12a",
+    "608.2n",
+    "704.3"
+   ],
+   "why": "The same with the Flute under the older Prison.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Plains",
+      "Mountain",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Static Prison",
+      "Static Prison"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 0
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Breaker of Creation"
+     ],
+     "hand": [
+      "Disruptor Flute",
+      "Corrupted Shapeshifter"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p1"
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Disruptor Flute",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Breaker of Creation"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Corrupted Shapeshifter",
+     "mana": "UUUU"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "a 2/5 creature"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main1",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Disruptor Flute"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Static Prison#2",
+     "mana": "W"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Corrupted Shapeshifter"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "pass_to",
+     "step": "declare-attackers",
+     "active": "p1"
+    },
+    {
+     "op": "attack",
+     "seat": 1,
+     "attackers": [
+      "p1:Breaker of Creation"
+     ],
+     "defender": "p0"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Static Prison",
+        "p0:Static Prison#2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Hill Giant"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "a 0/12 creature"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Static Prison",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Static Prison#2",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Corrupted Shapeshifter",
+     "zone": "battlefield",
+     "pt": "0/12",
+     "keywords": [
+      "Defender"
+     ]
+    },
+    {
+     "card": "p1:Disruptor Flute",
+     "zone": "battlefield"
+    }
+   ]
+  }
+ ]
+}

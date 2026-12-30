@@ -1,0 +1,79 @@
+{
+ "card": "Colossal Dreadmask",
+ "family": "bot-settings",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "deathtouch-needs-one-damage-each",
+   "cr": [
+    "702.2c",
+    "702.19b"
+   ],
+   "why": "A 7/7 with trample and deathtouch: 1 is lethal for each blocker, the other 5 trample over.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Nightshade Dryad",
+      "Colossal Dreadmask"
+     ],
+     "attached": [
+      {
+       "card": "Colossal Dreadmask",
+       "to": "p0:Nightshade Dryad"
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm",
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Nightshade Dryad"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "block",
+     "blocks": [
+      [
+       "p1:Craw Wurm",
+       "p0:Nightshade Dryad"
+      ],
+      [
+       "p1:Hill Giant",
+       "p0:Nightshade Dryad"
+      ]
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 15
+     }
+    },
+    {
+     "card": "p1:Craw Wurm",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

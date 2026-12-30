@@ -1,0 +1,86 @@
+{
+ "card": "Banner of Kinship",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "a-creature-entering-beside-it-does-not-count",
+   "cr": [
+    "614.12"
+   ],
+   "why": "One Bear stays in play and one returns with the Banner: one counter.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Ghostly Flicker",
+      "Banner of Kinship"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Banner of Kinship",
+     "mana": "WWWCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Bear"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Banner of Kinship",
+       "zone": "battlefield",
+       "counters": {
+        "FELLOWSHIP": 2
+       }
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Ghostly Flicker",
+     "mana": "UUU",
+     "targets": [
+      "p0:Grizzly Bears",
+      "p0:Banner of Kinship"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Bear"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Banner of Kinship",
+     "zone": "battlefield",
+     "counters": {
+      "FELLOWSHIP": 1
+     }
+    }
+   ]
+  }
+ ]
+}

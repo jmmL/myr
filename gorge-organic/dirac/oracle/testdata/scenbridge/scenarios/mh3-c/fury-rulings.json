@@ -1,0 +1,158 @@
+{
+ "card": "Fury",
+ "family": "mh3-c",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "evoked-deals-damage-before-it-is-sacrificed",
+   "cr": [
+    "702.74a",
+    "603.3b"
+   ],
+   "why": "Ruling: the damage trigger can resolve before the evoke trigger.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Fury",
+      "Shock"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Hill Giant",
+      "Llanowar Elves"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fury",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Shock"
+       ]
+      }
+     ],
+     "cast_mode": "evoked"
+    },
+    {
+     "op": "resolve",
+     "targets": [
+      "p1:Hill Giant",
+      "p1:Llanowar Elves"
+     ],
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Fury: sacrifice it (evoked)",
+        "Fury: When"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Fury",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Shock",
+     "zone": "exile"
+    },
+    {
+     "card": "p1:Llanowar Elves",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "a-target-gone-its-share-is-lost",
+   "cr": [
+    "601.2d",
+    "608.2b"
+   ],
+   "why": "Official ruling: the division made when the trigger was put on the stack still applies; the damage meant for the target that left isn't dealt. 2 and 2 are assigned, the Bears are returned to hand in response, and Hill Giant (3/3) survives with 2 damage.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Fury"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Unsummon"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Fury",
+     "mana": "RRRRR"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p1:Grizzly Bears",
+        "p1:Hill Giant"
+       ]
+      },
+      {
+       "kind": "choose",
+       "pick": [
+        "p1:Grizzly Bears",
+        "p1:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "cast",
+     "seat": 1,
+     "card": "p1:Unsummon",
+     "mana": "U",
+     "targets": [
+      "p1:Grizzly Bears"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "zone": "hand"
+    },
+    {
+     "card": "p1:Hill Giant",
+     "zone": "battlefield",
+     "damage": 2
+    }
+   ]
+  }
+ ]
+}

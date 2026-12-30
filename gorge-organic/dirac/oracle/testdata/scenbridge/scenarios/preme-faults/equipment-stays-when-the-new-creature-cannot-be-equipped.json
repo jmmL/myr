@@ -1,0 +1,158 @@
+{
+ "card": "Stormrider Rig",
+ "scenarios": [
+  {
+   "name": "equipment-stays-when-the-new-creature-cannot-be-equipped",
+   "cr": [
+    "701.3b"
+   ],
+   "why": "An effect that would attach an Equipment to a creature it can't equip leaves it where it is.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Bear Cub",
+      "Stormrider Rig",
+      "Plains",
+      "Plains",
+      "Plains",
+      "Island",
+      "Island",
+      "Swamp",
+      "Swamp",
+      "Mountain",
+      "Mountain",
+      "Forest",
+      "Forest"
+     ],
+     "hand": [
+      "Progenitus",
+      "Savannah Lions"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CC"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Stormrider Rig",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WWUUBBRRGG"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Progenitus"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Progenitus",
+       "zone": "battlefield",
+       "pt": "10/10"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Stormrider Rig"
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Stormrider Rig",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "3/3"
+      },
+      {
+       "card": "p0:Progenitus",
+       "pt": "10/10"
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Savannah Lions"
+    },
+    {
+     "op": "pass",
+     "seat": 0
+    },
+    {
+     "op": "pass",
+     "seat": 1,
+     "expect": [
+      {
+       "card": "p0:Savannah Lions",
+       "zone": "battlefield"
+      },
+      {
+       "stack_size": 1
+      },
+      {
+       "trigger_on_stack": "p0:Stormrider Rig"
+      }
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "yes"
+       ],
+       "seat": 0
+      }
+     ],
+     "expect": [
+      {
+       "card": "p0:Stormrider Rig",
+       "zone": "battlefield"
+      },
+      {
+       "card": "p0:Savannah Lions",
+       "pt": "3/2"
+      },
+      {
+       "card": "p0:Bear Cub",
+       "pt": "2/2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

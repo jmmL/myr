@@ -1,0 +1,710 @@
+{
+ "card": "Voidpouncer",
+ "scenarios": [
+  {
+   "name": "kicked-from-exile",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.8a"
+   ],
+   "why": "Glimpse lets its controller play the exiled card: the kicker is paid on top of the mana cost.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Voidpouncer",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "CCR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CRCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Voidpouncer",
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Voidpouncer",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "unkicked-from-exile-stays-unkicked",
+   "cr": [
+    "118.8",
+    "702.33a"
+   ],
+   "why": "Declining the kicker gives the plain creature.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Voidpouncer",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "CCR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Voidpouncer",
+     "mana": "CR"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Voidpouncer",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "kicked-when-discovered",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "118.9d",
+    "601.2b",
+    "701.57a"
+   ],
+   "why": "Discover casts the exiled card without paying its mana cost, kicked.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Monstrous Vortex",
+      "Wastes",
+      "Wastes",
+      "Wastes"
+     ],
+     "hand": [
+      "Craw Wurm"
+     ],
+     "library_top": [
+      "Voidpouncer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Craw Wurm",
+     "mana": "CCCCGG"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "Play Voidpouncer"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Kicked"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Voidpouncer",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "kicked-from-exile-with-colorless-mana-as-any-color",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "609.4b"
+   ],
+   "why": "Abstruse Appropriation: colorless mana pays the red pip, and the kicker with it.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Abstruse Appropriation"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Voidpouncer"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Abstruse Appropriation",
+     "mana": "CCWB",
+     "targets": [
+      "p1:Voidpouncer"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCCC",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Voidpouncer"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Voidpouncer",
+        "label": "Cast Voidpouncer (kicked)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p1:Voidpouncer",
+        "label": "Cast Voidpouncer (kicked)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Voidpouncer",
+     "cast_mode": "kicked"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Voidpouncer",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "kicked-and-emerged-with-herigast",
+   "cr": [
+    "118.8",
+    "702.33a",
+    "702.119a",
+    "601.2f"
+   ],
+   "why": "Herigast gives Voidpouncer emerge {1}{R}; the kicker {2}{C} joins the total, and the sacrificed Centaur Courser's mana value 3 takes off all the generic: {R}{C}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Centaur Courser"
+     ],
+     "hand": [
+      "Voidpouncer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (emerged)"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (kicked) (emerged)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (kicked) (emerged)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Voidpouncer",
+     "cast_mode": "kicked",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Centaur Courser"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Voidpouncer",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p0:Centaur Courser",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "kicked-and-emerged-from-exile",
+   "cr": [
+    "118.8",
+    "118.9d",
+    "601.2b",
+    "702.33a",
+    "702.119a"
+   ],
+   "why": "Glimpse lets its controller cast the exiled Voidpouncer: for Herigast's emerge cost {1}{R}, kicked {2}{C}, less the Courser's 3.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Centaur Courser"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Voidpouncer",
+      "Forest",
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "CCR"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (emerged)"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (kicked) (emerged)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (kicked) (emerged)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Voidpouncer",
+     "cast_mode": "kicked",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Centaur Courser"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Voidpouncer",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p0:Centaur Courser",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "kicked-and-emerged-from-the-librarys-top",
+   "cr": [
+    "118.8",
+    "118.9d",
+    "601.2b",
+    "702.33a",
+    "702.119a"
+   ],
+   "why": "Eladamri lets its controller cast creature spells from the library's top, for an emerge cost and kicked too.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Centaur Courser",
+      "Eladamri, Korvecdal"
+     ],
+     "library_top": [
+      "Voidpouncer"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (emerged)"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (kicked) (emerged)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (kicked) (emerged)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Voidpouncer",
+     "cast_mode": "kicked",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Centaur Courser"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Voidpouncer",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p0:Centaur Courser",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "kicked-and-emerged-with-retrace",
+   "cr": [
+    "118.8",
+    "118.9d",
+    "601.2b",
+    "702.33a",
+    "702.119a"
+   ],
+   "why": "Six gives the card retrace: the land is discarded beside the emerge cost and the kicker.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Herigast, Erupting Nullkite",
+      "Centaur Courser",
+      "Six"
+     ],
+     "graveyard": [
+      "Voidpouncer"
+     ],
+     "hand": [
+      "Forest"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (emerged)"
+       },
+       "want": true
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (kicked) (emerged)"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Voidpouncer",
+        "label": "Cast Voidpouncer (kicked) (emerged)"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Voidpouncer",
+     "cast_mode": "kicked",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Centaur Courser"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Voidpouncer",
+     "zone": "battlefield",
+     "counters": {
+      "P1P1": 2
+     }
+    },
+    {
+     "card": "p0:Centaur Courser",
+     "zone": "graveyard"
+    },
+    {
+     "card": "p0:Forest",
+     "zone": "graveyard"
+    }
+   ]
+  }
+ ]
+}

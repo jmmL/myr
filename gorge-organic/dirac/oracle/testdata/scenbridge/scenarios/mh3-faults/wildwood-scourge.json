@@ -1,0 +1,335 @@
+{
+ "card": "Wildwood Scourge",
+ "family": "mh3-faults",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "one-tap-x3",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "{G} floats, one artifact taps, the Tower's {B}{B}: {3}{G}",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Phyrexian Tower",
+      "Grizzly Bears",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic"
+     ],
+     "hand": [
+      "Wildwood Scourge"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wildwood Scourge",
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "X = 3"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Phyrexian Tower"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Sacrifice"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "one-tap-x2-keeps-the-creature",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "X = 2 needs only the Tower's {C}",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Phyrexian Tower",
+      "Grizzly Bears",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic"
+     ],
+     "hand": [
+      "Wildwood Scourge"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wildwood Scourge",
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "X = 2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Phyrexian Tower"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "battlefield"
+    }
+   ]
+  },
+  {
+   "name": "two-taps-x4",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "two artifacts and {B}{B}",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Phyrexian Tower",
+      "Grizzly Bears",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic"
+     ],
+     "hand": [
+      "Wildwood Scourge"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wildwood Scourge",
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone",
+        "p0:Fountain of Youth"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "X = 4"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Phyrexian Tower"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Sacrifice"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "zone": "graveyard"
+    }
+   ]
+  },
+  {
+   "name": "no-creature-no-sacrifice",
+   "cr": [
+    "601.2g"
+   ],
+   "why": "nothing to sacrifice: X = 2 is the most, so X = 3 is not asked",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Archway of Innovation",
+      "Phyrexian Tower",
+      "Millstone",
+      "Fountain of Youth",
+      "Darksteel Relic"
+     ],
+     "hand": [
+      "Wildwood Scourge"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Craw Wurm"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "U"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Archway of Innovation",
+     "ability_index": 1
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Wildwood Scourge",
+     "mana": "G",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Millstone"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "X = 2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Phyrexian Tower"
+       ]
+      }
+     ],
+     "expect": [
+      {
+       "stack_size": 1
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

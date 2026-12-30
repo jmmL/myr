@@ -1,0 +1,86 @@
+{
+ "card": "Shoulder to Shoulder",
+ "scenarios": [
+  {
+   "name": "copied-support-spell-may-choose-new-targets",
+   "cr": [
+    "701.41a",
+    "707.10c"
+   ],
+   "why": "Support's creatures are targets, so whoever copies the spell may choose new ones for the copy.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Shoulder to Shoulder",
+      "Twincast"
+     ],
+     "battlefield": [
+      "Bear Cub",
+      "Savannah Lions"
+     ],
+     "library": [
+      "Plains",
+      "Plains",
+      "Plains"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WWW"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Shoulder to Shoulder",
+     "targets": [
+      "p0:Bear Cub"
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "UU"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twincast",
+     "targets": [
+      "p0:Shoulder to Shoulder"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "target",
+       "pick": [
+        "p0:Savannah Lions"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "resolve",
+     "expect": [
+      {
+       "card": "p0:Bear Cub",
+       "pt": "3/3"
+      },
+      {
+       "card": "p0:Savannah Lions",
+       "pt": "3/2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

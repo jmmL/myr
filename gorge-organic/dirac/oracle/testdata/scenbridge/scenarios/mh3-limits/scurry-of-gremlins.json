@@ -1,0 +1,143 @@
+{
+ "card": "Scurry of Gremlins",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "four-uses-over-forty-creatures",
+   "cr": [
+    "602.1",
+    "611.2c"
+   ],
+   "why": "Nothing limits how often it is used: four uses give +4/+0 and haste to each of forty creatures.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Scurry of Gremlins",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears",
+      "Grizzly Bears"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 16
+      }
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": ""
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Scurry of Gremlins",
+     "mana": ""
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Scurry of Gremlins",
+     "mana": ""
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Scurry of Gremlins",
+     "mana": ""
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Scurry of Gremlins",
+     "mana": ""
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "6/2",
+     "keywords": [
+      "Haste"
+     ]
+    },
+    {
+     "card": "p0:Grizzly Bears#32",
+     "pt": "6/2",
+     "keywords": [
+      "Haste"
+     ]
+    },
+    {
+     "card": "p0:Grizzly Bears#33",
+     "pt": "6/2",
+     "keywords": [
+      "Haste"
+     ]
+    },
+    {
+     "card": "p0:Grizzly Bears#40",
+     "pt": "6/2",
+     "keywords": [
+      "Haste"
+     ]
+    }
+   ]
+  }
+ ]
+}

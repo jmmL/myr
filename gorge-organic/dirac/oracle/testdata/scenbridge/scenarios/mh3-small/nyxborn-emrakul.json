@@ -1,0 +1,97 @@
+{
+ "card": "Nyxborn Unicorn",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "bestow-with-only-emrakul",
+   "cr": [
+    "702.16b",
+    "601.2c"
+   ],
+   "why": "A bestowed spell targets as a spell does (CR 702.103b).",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Nyxborn Unicorn"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Emrakul, the World Anew"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WWWWWWWW",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nyxborn Unicorn",
+        "label": "bestow"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nyxborn Unicorn",
+     "zone": "hand"
+    }
+   ]
+  },
+  {
+   "name": "bestow-with-emrakul-and-a-giant",
+   "cr": [
+    "702.16b",
+    "601.2c"
+   ],
+   "why": "The Giant is a target.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Nyxborn Unicorn"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Emrakul, the World Anew",
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "WWWWWWWW",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nyxborn Unicorn",
+        "label": "bestow"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Nyxborn Unicorn",
+     "zone": "hand"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

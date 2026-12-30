@@ -1,0 +1,274 @@
+{
+ "card": "Rosheen, Roaring Prophet",
+ "family": "mh3-payments",
+ "author": "printed text and CR",
+ "scenarios": [
+  {
+   "name": "cycling-x-is-paid-as-the-trigger-resolves",
+   "cr": [
+    "106.6",
+    "118.12",
+    "702.29a",
+    "603.3"
+   ],
+   "why": "Rosheen reveals Blaze and Endless One: four mana for the {X} of Decree's cycling trigger, four Soldiers.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Rosheen, Roaring Prophet"
+     ],
+     "hand": [
+      "Decree of Justice",
+      "Blaze",
+      "Endless One"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Decree of Justice",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "4"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Soldier Token"
+     },
+     "eq": 4
+    }
+   ]
+  },
+  {
+   "name": "cycling-x-beside-lands",
+   "cr": [
+    "106.6",
+    "118.12",
+    "702.29a",
+    "603.3"
+   ],
+   "why": "Rosheen makes {C}{C} for Blaze and two Wastes make one each: X is 4.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Rosheen, Roaring Prophet",
+      "Wastes"
+     ],
+     "hand": [
+      "Decree of Justice",
+      "Blaze"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Decree of Justice",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "4"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Soldier Token"
+     },
+     "eq": 4
+    }
+   ]
+  },
+  {
+   "name": "cycling-x-with-no-x-card-in-hand",
+   "cr": [
+    "106.6",
+    "118.12",
+    "702.29a",
+    "603.3"
+   ],
+   "why": "Nothing to reveal: only the Wastes pays, X = 1.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Rosheen, Roaring Prophet"
+     ],
+     "hand": [
+      "Decree of Justice",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Decree of Justice",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "1"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Soldier Token"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "cycling-x-may-be-less",
+   "cr": [
+    "106.6",
+    "118.12",
+    "702.29a",
+    "603.3"
+   ],
+   "why": "X is the player's choice: one, from the Wastes.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Wastes",
+      "Rosheen, Roaring Prophet"
+     ],
+     "hand": [
+      "Decree of Justice",
+      "Blaze"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Decree of Justice",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "1"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Soldier Token"
+     },
+     "eq": 1
+    }
+   ]
+  },
+  {
+   "name": "two-reveals-and-an-artifact-in-hand",
+   "cr": [
+    "106.6",
+    "118.12",
+    "702.29a",
+    "603.3"
+   ],
+   "why": "Metalworker, with no such restriction, reveals Ornithopter for {C}{C}; Rosheen reveals Blaze for two more.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Metalworker",
+      "Rosheen, Roaring Prophet"
+     ],
+     "hand": [
+      "Decree of Justice",
+      "Blaze",
+      "Ornithopter"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Decree of Justice",
+     "mana": "WCC"
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "4"
+       ],
+       "seat": 0
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": {
+      "seat": 0,
+      "zone": "battlefield",
+      "name": "Soldier Token"
+     },
+     "eq": 4
+    }
+   ]
+  }
+ ]
+}

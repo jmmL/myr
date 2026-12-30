@@ -1,0 +1,560 @@
+{
+ "card": "Suppression Ray",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "already-tapped-creature-gets-no-counter",
+   "cr": [
+    "608.2c"
+   ],
+   "why": "Ruling: only creatures the Ray itself tapped can be chosen; the one creature was tapped already.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Suppression Ray"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "tapped": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Suppression Ray",
+     "mana": "WWWWW",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 1 energy"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "tapped": true,
+     "counters": {
+      "STUN": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "pay-then-choose-none",
+   "cr": [
+    "107.14"
+   ],
+   "why": "'Up to that many': pay 2 and choose nothing, with only one creature. The energy is spent.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Longtusk Cub"
+     ],
+     "hand": [
+      "Suppression Ray"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Suppression Ray",
+     "mana": "WWWWW",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 2 energy"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": []
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": ""
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "tapped": true,
+     "counters": {
+      "STUN": 0
+     }
+    },
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "activate",
+      "card": "p0:Longtusk Cub"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "no-creature-nothing-is-asked-to-be-chosen",
+   "cr": [
+    "701.26a",
+    "608.2c",
+    "122.1d"
+   ],
+   "why": "No creature: energy may be paid, nothing is chosen.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Suppression Ray"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Forest"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Suppression Ray",
+     "mana": "WWWWW",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 2 energy"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Forest",
+     "tapped": false
+    }
+   ]
+  },
+  {
+   "name": "one-creature-may-get-the-counter",
+   "cr": [
+    "701.26a",
+    "608.2c",
+    "122.1d"
+   ],
+   "why": "One creature tapped by the Ray: it can be chosen.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Suppression Ray"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 1
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Suppression Ray",
+     "mana": "WWWWW",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 1 energy"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "tapped": true,
+     "counters": {
+      "STUN": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "several-creatures-only-the-newly-tapped-are-offered",
+   "cr": [
+    "701.26a",
+    "608.2c",
+    "122.1d"
+   ],
+   "why": "Two tapped by the Ray, one tapped before: only the two can be chosen.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Suppression Ray"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 3
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Savannah Lions",
+      "Hill Giant"
+     ],
+     "tapped": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Suppression Ray",
+     "mana": "WWWWW",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "3"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 3 energy"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Savannah Lions",
+        "p1:Hill Giant"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "tapped": true,
+     "counters": {
+      "STUN": 0
+     }
+    },
+    {
+     "card": "p1:Savannah Lions",
+     "tapped": true,
+     "counters": {
+      "STUN": 1
+     }
+    },
+    {
+     "card": "p1:Hill Giant",
+     "tapped": true,
+     "counters": {
+      "STUN": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "one-new-one-old-may-still-choose-none",
+   "cr": [
+    "701.26a",
+    "608.2c",
+    "122.1d"
+   ],
+   "why": "One newly tapped creature beside an already tapped one: choosing none is allowed.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Suppression Ray"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "tapped": [
+      "Grizzly Bears"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Suppression Ray",
+     "mana": "WWWWW",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "2"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 2 energy"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": []
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "tapped": true,
+     "counters": {
+      "STUN": 0
+     }
+    },
+    {
+     "card": "p1:Hill Giant",
+     "tapped": true,
+     "counters": {
+      "STUN": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "tapped-by-an-earlier-ray-is-not-tapped-this-way",
+   "cr": [
+    "701.26a",
+    "608.2c",
+    "122.1d"
+   ],
+   "why": "A second Ray finds the first one's creature still tapped, so only the creature that entered since gets a counter.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Suppression Ray",
+      "Suppression Ray"
+     ],
+     "player_counters": [
+      {
+       "kind": "ENERGY",
+       "n": 2
+      }
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Grizzly Bears"
+     ],
+     "hand": [
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Suppression Ray",
+     "mana": "WWWWW",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 1 energy"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "p1:Grizzly Bears"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Suppression Ray#2",
+     "mana": "WWWWW",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "1"
+       ]
+      },
+      {
+       "kind": "any",
+       "pick": [
+        "Pay 1 energy"
+       ]
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p1:Grizzly Bears",
+     "tapped": true,
+     "counters": {
+      "STUN": 1
+     }
+    }
+   ]
+  }
+ ]
+}

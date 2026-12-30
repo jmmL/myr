@@ -1,0 +1,163 @@
+package dirac
+
+// Exp 349's per-decision timer (organic/engine_cost.py copies it into both engines as dirac/enginecost_test.go).
+// Random legal play of real decks from fixed seeds: a game is the same decisions on both engines until a rules change
+// shows, so the k-th decision of a game is the same state for as long as the running hash agrees. Every game is played
+// ENGINE_COST_REPS times and each decision keeps its fastest time, which removes interruptions by the machine.
+// Output, little endian, one record a decision: game u32, hash u64 (everything offered and picked so far, and both
+// players' views), making the choices ns u32, applying the pick ns u32.
+
+import (
+	"bufio"
+	"encoding/binary"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"runtime"
+	"sort"
+	"strconv"
+	"testing"
+	"time"
+	"unsafe"
+
+	"github.com/adams-shaun/gorge/dirac/cardset/cardsettest"
+)
+
+func TestEngineCostSteps(t *testing.T) {
+	out := os.Getenv("ENGINE_COST_OUT")
+	if out == "" {
+		t.Skip("ENGINE_COST_OUT is not set")
+	}
+	games, _ := strconv.Atoi(os.Getenv("ENGINE_COST_GAMES"))
+	reps, _ := strconv.Atoi(os.Getenv("ENGINE_COST_REPS"))
+	files, _ := filepath.Glob(filepath.Join(os.Getenv("ENGINE_COST_DECKS"), "*.json"))
+	sort.Strings(files)
+	if games < 1 || reps < 1 || len(files) < 2 {
+		t.Fatal("ENGINE_COST_GAMES, ENGINE_COST_REPS and ENGINE_COST_DECKS are needed")
+	}
+	set := cardsettest.Set(t, os.Getenv("ENGINE_COST_SET"))
+	tbl, err := set.Pool()
+	if err != nil {
+		t.Fatal(err)
+	}
+	Register(tbl)
+	t.Cleanup(func() { ReleaseTable(tbl) })
+	deck := func(f string) (ids []CardID, ok bool) {
+		var d struct {
+			Cards []struct {
+				Name  string
+				Count int
+			}
+		}
+		raw, err := os.ReadFile(f)
+		if err == nil {
+			err = json.Unmarshal(raw, &d)
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, c := range d.Cards {
+			i, found := set.Lookup(c.Name)
+			if !found || set.InertID(set.PoolID(i)) {
+				return nil, false
+			}
+			for range c.Count {
+				ids = append(ids, set.PoolID(i))
+			}
+		}
+		return ids, true
+	}
+	var decks [][]CardID
+	for _, f := range files {
+		if ids, ok := deck(f); ok {
+			decks = append(decks, ids)
+		}
+	}
+	if len(decks)*10 < len(files)*9 {
+		t.Fatalf("only %d of %d decks are playable", len(decks), len(files))
+	}
+
+	type rec struct {
+		hash        uint64
+		step, apply uint32
+	}
+	const maxDec = 5000
+	recs := make([]rec, 0, maxDec)
+	f, err := os.Create(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	w := bufio.NewWriterSize(f, 1<<20)
+	var s State
+	var d Decision
+	var m0, m1 runtime.MemStats
+	var allocs, bytes, copied, total uint64
+	for g := range games {
+		pick := NewRandomPolicy(uint64(g) * 0x9e37)
+		da, db := decks[pick.next()%uint64(len(decks))], decks[pick.next()%uint64(len(decks))]
+		recs = recs[:0]
+		for r := range reps {
+			s.Init(tbl, da, db, uint64(g)+1, Config{Mulligans: 2})
+			pol := NewRandomPolicy(uint64(g) ^ 0xabcdef)
+			h := uint64(14695981039346656037)
+			if r == 0 {
+				runtime.ReadMemStats(&m0)
+			}
+			for n := 0; n < maxDec; n++ {
+				t0 := time.Now()
+				s.StepInto(&d)
+				t1 := time.Now()
+				if d.Kind == DkNone {
+					break
+				}
+				x := pol.Pick(&d)
+				for _, o := range d.Options[:d.N] {
+					h = (h ^ uint64(o)) * 1099511628211
+				}
+				h = (h ^ uint64(d.Kind)<<16 ^ uint64(d.Sub)<<8 ^ uint64(d.Player)) * 1099511628211
+				for seat := range uint8(2) {
+					h = (h ^ s.ViewHash(seat, nil)) * 1099511628211
+				}
+				h = (h ^ uint64(x)) * 1099511628211
+				t2 := time.Now()
+				s.Apply(x)
+				a := uint32(time.Since(t2))
+				if r == 0 {
+					recs = append(recs, rec{h, uint32(t1.Sub(t0)), a})
+					copied += uint64(s.CopySize())
+				} else {
+					q := &recs[n]
+					if q.hash != h {
+						t.Fatalf("game %d decision %d: a repeat played differently", g, n)
+					}
+					q.step, q.apply = min(q.step, uint32(t1.Sub(t0))), min(q.apply, a)
+				}
+			}
+			if r == 0 {
+				runtime.ReadMemStats(&m1)
+				allocs, bytes = allocs+m1.Mallocs-m0.Mallocs, bytes+m1.TotalAlloc-m0.TotalAlloc
+			}
+		}
+		total += uint64(len(recs))
+		for _, q := range recs {
+			var b [20]byte
+			binary.LittleEndian.PutUint32(b[0:], uint32(g))
+			binary.LittleEndian.PutUint64(b[4:], q.hash)
+			binary.LittleEndian.PutUint32(b[12:], q.step)
+			binary.LittleEndian.PutUint32(b[16:], q.apply)
+			if _, err := w.Write(b[:]); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	if err := w.Flush(); err != nil {
+		t.Fatal(err)
+	}
+	sum, _ := json.Marshal(map[string]any{"games": games, "decks": len(decks), "decisions": total,
+		"allocs_per_decision": float64(allocs) / float64(total), "alloc_bytes_per_decision": float64(bytes) / float64(total),
+		"copy_bytes": float64(copied) / float64(total), "state_bytes": unsafe.Sizeof(s)})
+	if err := os.WriteFile(out+".json", sum, 0o644); err != nil {
+		t.Fatal(err)
+	}
+}

@@ -1,0 +1,94 @@
+{
+ "card": "Golden-Tail Trainer",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "trainer-cuts-a-bestowed-aura-by-its-boosted-power",
+   "cr": [
+    "702.103b",
+    "601.2f"
+   ],
+   "why": "Trainer with a +1/+1 counter has power 2: bestow {3}{W} costs {1}{W}; the creature spell still {1}{W}.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Golden-Tail Trainer",
+      "Grizzly Bears"
+     ],
+     "counters": {
+      "Golden-Tail Trainer": {
+       "P1P1": 1
+      }
+     },
+     "hand": [
+      "Nyxborn Unicorn"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nyxborn Unicorn"
+       },
+       "want": false
+      },
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nyxborn Unicorn",
+        "label": "estow"
+       },
+       "want": false
+      }
+     ]
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "W",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Nyxborn Unicorn",
+        "label": "estow"
+       },
+       "want": true
+      }
+     ]
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Unicorn",
+     "mana": "",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

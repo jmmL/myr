@@ -1,0 +1,51 @@
+{
+ "card": "Emrakul, the World Anew",
+ "family": "mh3-port",
+ "author": "Oracle + CR only (XMage MH3 test intents)",
+ "scenarios": [
+  {
+   "name": "blockable-by-creature-not-cast-this-turn",
+   "cr": [
+    "702.16b",
+    "509.1b"
+   ],
+   "why": "Protection covers only permanents cast this turn: a Wind Drake that was already on the battlefield can block.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Emrakul, the World Anew"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Wind Drake"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Emrakul, the World Anew"
+     ],
+     "defender": "p1"
+    },
+    {
+     "op": "pass_to",
+     "decision": "blockers",
+     "expect": [
+      {
+       "can_block": {
+        "blocker": "p1:Wind Drake",
+        "attacker": "p0:Emrakul, the World Anew"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ]
+}

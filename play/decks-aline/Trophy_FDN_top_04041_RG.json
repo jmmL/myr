@@ -1,0 +1,99 @@
+{
+  "name": "Trophy_FDN_top_04041_RG",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck d892a29c1cd44867969477ae11e15b0d:1, player win-rate bucket 0.64 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Beast-Kin Ranger",
+      "count": 1
+    },
+    {
+      "name": "Cackling Prowler",
+      "count": 2
+    },
+    {
+      "name": "Courageous Goblin",
+      "count": 1
+    },
+    {
+      "name": "Dragon Trainer",
+      "count": 1
+    },
+    {
+      "name": "Embercleave",
+      "count": 1
+    },
+    {
+      "name": "Fiery Annihilation",
+      "count": 1
+    },
+    {
+      "name": "Firebrand Archer",
+      "count": 1
+    },
+    {
+      "name": "Firespitter Whelp",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Garruk's Uprising",
+      "count": 1
+    },
+    {
+      "name": "Giant Growth",
+      "count": 1
+    },
+    {
+      "name": "Goblin Boarders",
+      "count": 1
+    },
+    {
+      "name": "Heraldic Banner",
+      "count": 1
+    },
+    {
+      "name": "Inspiring Call",
+      "count": 1
+    },
+    {
+      "name": "Involuntary Employment",
+      "count": 1
+    },
+    {
+      "name": "Llanowar Elves",
+      "count": 1
+    },
+    {
+      "name": "Mossborn Hydra",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 9
+    },
+    {
+      "name": "Nessian Hornbeetle",
+      "count": 1
+    },
+    {
+      "name": "Shivan Dragon",
+      "count": 1
+    },
+    {
+      "name": "Slumbering Cerberus",
+      "count": 1
+    },
+    {
+      "name": "Sower of Chaos",
+      "count": 2
+    },
+    {
+      "name": "Wary Thespian",
+      "count": 1
+    }
+  ]
+}

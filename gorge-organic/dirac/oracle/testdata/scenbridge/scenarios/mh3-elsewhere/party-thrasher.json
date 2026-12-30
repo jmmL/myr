@@ -1,0 +1,436 @@
+{
+ "card": "Party Thrasher",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "bestow-convoked",
+   "cr": [
+    "702.103d",
+    "702.51a"
+   ],
+   "why": "Party Thrasher gives noncreature spells cast from exile convoke; a bestowed spell is one.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Party Thrasher",
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Nyxborn Unicorn",
+      "Forest",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Nyxborn Unicorn",
+     "mana": "WCC",
+     "targets": [
+      "p0:Grizzly Bears"
+     ],
+     "cast_mode": "bestowed",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    },
+    {
+     "card": "p0:Hill Giant",
+     "tapped": true
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "no"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "foreign-overrun-convoked",
+   "cr": [
+    "601.2a",
+    "702.51a"
+   ],
+   "why": "A spell's controller is the player who casts it (CR 601.2a), so an opponent's exiled card is a spell you cast: Party Thrasher gives it convoke",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Party Thrasher",
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Bloodsoaked Insight"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Overrun",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "BBCCCCC",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Overrun",
+     "mana": "CCC",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears",
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "5/5",
+     "tapped": true
+    },
+    {
+     "card": "p0:Hill Giant",
+     "tapped": true
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "no"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "foreign-overload-convoked",
+   "cr": [
+    "601.2a",
+    "702.51a"
+   ],
+   "why": "A spell's controller is the player who casts it (CR 601.2a), so an opponent's exiled card is a spell you cast: Party Thrasher gives it convoke",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Party Thrasher",
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Bloodsoaked Insight"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Fangs of Kalonia",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "BBCCCCC",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Fangs of Kalonia",
+     "mana": "CCCC",
+     "cast_mode": "overloaded",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears",
+        "p0:Hill Giant"
+       ]
+      }
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "4/4"
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "no"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "foreign-kicked-convoked",
+   "cr": [
+    "601.2a",
+    "702.51a"
+   ],
+   "why": "A spell's controller is the player who casts it (CR 601.2a), so an opponent's exiled card is a spell you cast: Party Thrasher gives it convoke",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Party Thrasher",
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Bloodsoaked Insight"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Burst Lightning",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "BBCCCCC",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p1:Burst Lightning",
+     "mana": "CCC",
+     "cast_mode": "kicked",
+     "answers": [
+      {
+       "kind": "any",
+       "pick": [
+        "p0:Grizzly Bears",
+        "p0:Hill Giant"
+       ]
+      }
+     ],
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 16
+     }
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "no"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "opponents-thrasher-gives-nothing",
+   "cr": [
+    "601.2a",
+    "702.51a"
+   ],
+   "why": "A spell's controller is the player who casts it (CR 601.2a), so an opponent's exiled card is a spell you cast: Party Thrasher gives it convoke",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Bloodsoaked Insight"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Overrun",
+      "Forest",
+      "Island"
+     ],
+     "battlefield": [
+      "Party Thrasher"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "BBCCCCC",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "CCC"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p1:Overrun"
+     },
+     "want": false
+    }
+   ]
+  },
+  {
+   "name": "foreign-convoke-one-short",
+   "cr": [
+    "601.2a",
+    "702.51a"
+   ],
+   "why": "A spell's controller is the player who casts it (CR 601.2a), so an opponent's exiled card is a spell you cast: Party Thrasher gives it convoke",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Party Thrasher",
+      "Grizzly Bears",
+      "Hill Giant"
+     ],
+     "hand": [
+      "Bloodsoaked Insight"
+     ]
+    },
+    "p1": {
+     "library_top": [
+      "Overrun",
+      "Forest",
+      "Island"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Bloodsoaked Insight",
+     "mana": "BBCCCCC",
+     "targets": [
+      "p1"
+     ]
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "C"
+    }
+   ],
+   "expect": [
+    {
+     "offered": {
+      "seat": 0,
+      "kind": "cast",
+      "card": "p1:Overrun"
+     },
+     "want": false
+    }
+   ],
+   "setup_answers": [
+    {
+     "kind": "any",
+     "pick": [
+      "no"
+     ]
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

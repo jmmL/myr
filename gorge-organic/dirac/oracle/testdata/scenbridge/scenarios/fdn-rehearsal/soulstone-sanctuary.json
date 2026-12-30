@@ -1,0 +1,272 @@
+{
+ "card": "Soulstone Sanctuary",
+ "family": "mh3-text",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "ten-activations-between-ten-boots",
+   "cr": [
+    "613.7"
+   ],
+   "why": "Activated ten times, with a new keyword-granting Equipment after each: still one 3/3 land creature with vigilance.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Soulstone Sanctuary"
+     ],
+     "library_top": [
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island",
+      "Island"
+     ],
+     "hand": [
+      "Swiftfoot Boots",
+      "Swiftfoot Boots",
+      "Swiftfoot Boots",
+      "Swiftfoot Boots",
+      "Swiftfoot Boots",
+      "Swiftfoot Boots",
+      "Swiftfoot Boots",
+      "Swiftfoot Boots",
+      "Swiftfoot Boots",
+      "Swiftfoot Boots"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Soulstone Sanctuary",
+     "ability": "becomes",
+     "mana": "CCCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Swiftfoot Boots",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Soulstone Sanctuary",
+     "ability": "becomes",
+     "mana": "CCCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Swiftfoot Boots#2",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Soulstone Sanctuary",
+     "ability": "becomes",
+     "mana": "CCCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Swiftfoot Boots#3",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Soulstone Sanctuary",
+     "ability": "becomes",
+     "mana": "CCCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Swiftfoot Boots#4",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Soulstone Sanctuary",
+     "ability": "becomes",
+     "mana": "CCCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Swiftfoot Boots#5",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Soulstone Sanctuary",
+     "ability": "becomes",
+     "mana": "CCCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Swiftfoot Boots#6",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Soulstone Sanctuary",
+     "ability": "becomes",
+     "mana": "CCCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Swiftfoot Boots#7",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Soulstone Sanctuary",
+     "ability": "becomes",
+     "mana": "CCCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Swiftfoot Boots#8",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Soulstone Sanctuary",
+     "ability": "becomes",
+     "mana": "CCCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Swiftfoot Boots#9",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "activate",
+     "seat": 0,
+     "card": "p0:Soulstone Sanctuary",
+     "ability": "becomes",
+     "mana": "CCCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Swiftfoot Boots#10",
+     "mana": "CC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "attack",
+     "seat": 0,
+     "attackers": [
+      "p0:Soulstone Sanctuary"
+     ],
+     "defender": "p1",
+     "expect": [
+      {
+       "card": "p0:Soulstone Sanctuary",
+       "pt": "3/3"
+      }
+     ]
+    },
+    {
+     "op": "pass_to",
+     "step": "main2",
+     "active": "p0"
+    }
+   ],
+   "expect": [
+    {
+     "life": {
+      "p1": 17
+     }
+    },
+    {
+     "card": "p0:Soulstone Sanctuary",
+     "pt": "3/3",
+     "keywords": [
+      "vigilance"
+     ]
+    }
+   ]
+  }
+ ]
+}

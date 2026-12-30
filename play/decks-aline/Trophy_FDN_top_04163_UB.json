@@ -1,0 +1,79 @@
+{
+  "name": "Trophy_FDN_top_04163_UB",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck ad50865fbffc4c24ac06117fea456fa0:0, player win-rate bucket 0.66 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Abyssal Harvester",
+      "count": 1
+    },
+    {
+      "name": "Arbiter of Woe",
+      "count": 1
+    },
+    {
+      "name": "Bigfin Bouncer",
+      "count": 1
+    },
+    {
+      "name": "Dreadwing Scavenger",
+      "count": 1
+    },
+    {
+      "name": "Eaten Alive",
+      "count": 2
+    },
+    {
+      "name": "Fleeting Distraction",
+      "count": 1
+    },
+    {
+      "name": "Hungry Ghoul",
+      "count": 2
+    },
+    {
+      "name": "Infestation Sage",
+      "count": 1
+    },
+    {
+      "name": "Island",
+      "count": 8
+    },
+    {
+      "name": "Lightshell Duo",
+      "count": 2
+    },
+    {
+      "name": "Micromancer",
+      "count": 1
+    },
+    {
+      "name": "Refute",
+      "count": 2
+    },
+    {
+      "name": "Soul-Shackled Zombie",
+      "count": 2
+    },
+    {
+      "name": "Stab",
+      "count": 2
+    },
+    {
+      "name": "Strix Lookout",
+      "count": 2
+    },
+    {
+      "name": "Swamp",
+      "count": 9
+    },
+    {
+      "name": "Tragic Banshee",
+      "count": 1
+    },
+    {
+      "name": "Uncharted Voyage",
+      "count": 1
+    }
+  ]
+}

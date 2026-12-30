@@ -1,0 +1,47 @@
+{
+ "card": "Twilight's Call",
+ "family": "mh3-faults",
+ "author": "claude",
+ "covers": {},
+ "scenarios": [
+  {
+   "name": "marshal-raises-no-power-for-a-creature-beside-it",
+   "cr": [
+    "614.12"
+   ],
+   "why": "Biomancer in play, Marshal and Bears return together: Bears get 2",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Master Biomancer"
+     ],
+     "hand": [
+      "Twilight's Call"
+     ],
+     "graveyard": [
+      "Benalish Marshal",
+      "Grizzly Bears"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Twilight's Call",
+     "mana": "BBBBBB"
+    },
+    {
+     "op": "resolve"
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Grizzly Bears",
+     "pt": "5/5"
+    }
+   ]
+  }
+ ]
+}

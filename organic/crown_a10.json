@@ -1,0 +1,44 @@
+{
+ "_doc": "Config keys that make model 1 (the baseline seat) play a10, the Foundations champion (CROWNED_BOT.md, crowned 2026-12-24, exp 297): a9's keys plus the bundle's. The seat's network is organic/runs/305-crown-206/final/net.orgw. Merge into a match's Env config; model 0's entries are the challenger's (here: none of it). look_ext_rule, look_ext_combat_cap and cache_key128 hold for both seats. Needs an engine with 297's patches: organic/liborganic-297.dylib or the next engine (gorge 87b4185a62 or later). unbiased_deal is model 0's, opp_unbiased_deal model 1's.",
+ "open_rule": [
+  "",
+  "organic/runs/305-crown-206/final/open_rule_23bb195e9fd2.json"
+ ],
+ "bottom_rule": [
+  "",
+  "organic/runs/200-mulligan/bottom_fit/bottom_rule.json"
+ ],
+ "playout_look_tau": [
+  0.0,
+  0.03
+ ],
+ "playout_look_k": 1,
+ "opp_playout": 56,
+ "playout_cache_mb": 4,
+ "look_cache_mb": 4,
+ "look_ext": [
+  false,
+  true
+ ],
+ "look_ext_combat_cap": 4,
+ "look_ext_rule": {
+  "priority": 0.95,
+  "attackers": 0.95,
+  "blockers": 0.95,
+  "target": 0.95,
+  "modes": 0,
+  "choose": 0.95,
+  "trig-order": 0
+ },
+ "playout_drop_z": [
+  0,
+  2
+ ],
+ "playout_max_asks": [
+  0,
+  10000
+ ],
+ "unbiased_deal": false,
+ "opp_unbiased_deal": true,
+ "cache_key128": true
+}

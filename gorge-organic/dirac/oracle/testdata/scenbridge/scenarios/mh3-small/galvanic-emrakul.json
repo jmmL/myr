@@ -1,0 +1,102 @@
+{
+ "card": "Galvanic Discharge",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "cannot-be-cast-with-only-emrakul",
+   "cr": [
+    "702.16b",
+    "601.2c"
+   ],
+   "why": "No legal creature or planeswalker: Discharge stays in hand.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Mountain"
+     ],
+     "hand": [
+      "Galvanic Discharge"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Emrakul, the World Anew"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Galvanic Discharge"
+       },
+       "want": false
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Galvanic Discharge",
+     "zone": "hand"
+    },
+    {
+     "card": "p1:Emrakul, the World Anew",
+     "pt": "12/12"
+    }
+   ]
+  },
+  {
+   "name": "emrakul-and-a-giant",
+   "cr": [
+    "702.16b",
+    "601.2c"
+   ],
+   "why": "The Giant is a target.",
+   "setup": {
+    "p0": {
+     "hand": [
+      "Galvanic Discharge"
+     ]
+    },
+    "p1": {
+     "battlefield": [
+      "Emrakul, the World Anew",
+      "Hill Giant"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "R",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Galvanic Discharge"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "card": "p0:Galvanic Discharge",
+     "zone": "hand"
+    }
+   ]
+  }
+ ],
+ "covers": {}
+}

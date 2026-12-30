@@ -1,0 +1,59 @@
+{
+ "card": "Crabomination",
+ "family": "mh3-text",
+ "author": "claude",
+ "scenarios": [
+  {
+   "name": "glimpsed-emerged",
+   "cr": [
+    "702.119a",
+    "118.9"
+   ],
+   "why": "Emerge from artifact from exile: {5}{B}{B} less 2, Solar Transformer sacrificed.",
+   "setup": {
+    "p0": {
+     "battlefield": [
+      "Solar Transformer"
+     ],
+     "hand": [
+      "Glimpse the Impossible"
+     ],
+     "library_top": [
+      "Crabomination",
+      "Forest",
+      "Island"
+     ]
+    },
+    "p1": {}
+   },
+   "steps": [
+    {
+     "op": "cast",
+     "seat": 0,
+     "card": "p0:Glimpse the Impossible",
+     "mana": "RCC"
+    },
+    {
+     "op": "resolve"
+    },
+    {
+     "op": "mana",
+     "seat": 0,
+     "mana": "BBBBB",
+     "expect": [
+      {
+       "offered": {
+        "seat": 0,
+        "kind": "cast",
+        "card": "p0:Crabomination"
+       },
+       "want": true
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ],
+ "covers": {}
+}

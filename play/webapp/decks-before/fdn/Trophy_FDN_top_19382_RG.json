@@ -1,0 +1,103 @@
+{
+  "name": "Trophy_FDN_top_19382_RG",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck 69abbb33091f4cce83ee34004c788554:0, player win-rate bucket 0.68 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Abrade",
+      "count": 2
+    },
+    {
+      "name": "Affectionate Indrik",
+      "count": 1
+    },
+    {
+      "name": "Ambush Wolf",
+      "count": 1
+    },
+    {
+      "name": "Axgard Cavalry",
+      "count": 2
+    },
+    {
+      "name": "Battlesong Berserker",
+      "count": 1
+    },
+    {
+      "name": "Burst Lightning",
+      "count": 1
+    },
+    {
+      "name": "Cackling Prowler",
+      "count": 1
+    },
+    {
+      "name": "Chandra, Flameshaper",
+      "count": 1
+    },
+    {
+      "name": "Courageous Goblin",
+      "count": 1
+    },
+    {
+      "name": "Eager Trufflesnout",
+      "count": 1
+    },
+    {
+      "name": "Fanatical Firebrand",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 8
+    },
+    {
+      "name": "Goblin Surprise",
+      "count": 1
+    },
+    {
+      "name": "Incinerating Blast",
+      "count": 1
+    },
+    {
+      "name": "Mountain",
+      "count": 8
+    },
+    {
+      "name": "Quakestrider Ceratops",
+      "count": 1
+    },
+    {
+      "name": "Reclamation Sage",
+      "count": 1
+    },
+    {
+      "name": "Ruby, Daring Tracker",
+      "count": 1
+    },
+    {
+      "name": "Rugged Highlands",
+      "count": 1
+    },
+    {
+      "name": "Slumbering Cerberus",
+      "count": 1
+    },
+    {
+      "name": "Snakeskin Veil",
+      "count": 1
+    },
+    {
+      "name": "Sure Strike",
+      "count": 1
+    },
+    {
+      "name": "Sylvan Scavenging",
+      "count": 1
+    },
+    {
+      "name": "Thrill of Possibility",
+      "count": 1
+    }
+  ]
+}

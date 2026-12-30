@@ -1,0 +1,67 @@
+# Separate git repos / external clones (each has its own history)
+/draft-zero/
+/manabot/
+/mtg-kernel/
+/gorge-*/
+!/gorge-organic/
+/gym/
+/queue-src/
+/experiments/drafts/
+
+# Run artifacts, checkpoints, logs (large; preserved by their own scripts)
+/runs/
+*/runs/
+*.log
+*.pt
+*.dzgw
+*.npy
+*.npz
+
+# Build outputs
+/play/bin/
+*.dylib
+*.so
+*.o
+target/
+node_modules/
+
+# Python / OS junk
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+
+# play: downloaded card art cache and saved game logs
+/play/art/
+/play/data/
+/play/data-aline/
+/play/data-aline-next/
+organic/.venv-coreml/
+/release/
+# live queue and run-wrapper state (the queue runners rewrite these; a snapshot is kept in experiments/QUEUE.snapshot.json)
+/experiments/QUEUE.json
+/experiments/QUEUE.archive.json
+/experiments/queue_events.jsonl
+/experiments/QUEUE.json.lock
+/experiments/.arms/
+/experiments/.audit.lock
+# cgo headers written beside each liborganic-*.dylib build
+/organic/liborganic*.h
+experiments/.queue-runner.pid
+tools/queueviz/server.out
+
+# Local environments and data moved out of draft-zero (2026-12-21)
+/gorge/
+/.venv/
+/data/
+experiments/.upgrade.lock
+experiments/.upgraded
+experiments/.upgrade_tried
+
+# Downloads kept by tools/card_sources.py
+/.cache/
+/.pixi/
+
+# The engine's recorded test games are tracked, whatever the rules above say. (Its own ignore file is gorge-organic/.gitignore.)
+!/gorge-organic/**/testdata/**

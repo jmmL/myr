@@ -1,0 +1,83 @@
+{
+  "name": "Trophy_FDN_top_04632_WpG",
+  "format": "limited",
+  "notes": "17lands FDN PremierDraft deck cacc4a1fdc2d46adbb14fcf59821b6f0:0, player win-rate bucket 0.60 (CC BY 4.0)",
+  "cards": [
+    {
+      "name": "Anthem of Champions",
+      "count": 1
+    },
+    {
+      "name": "Cathar Commando",
+      "count": 2
+    },
+    {
+      "name": "Dauntless Veteran",
+      "count": 1
+    },
+    {
+      "name": "Dazzling Angel",
+      "count": 2
+    },
+    {
+      "name": "Felidar Savior",
+      "count": 1
+    },
+    {
+      "name": "Fleeting Flight",
+      "count": 1
+    },
+    {
+      "name": "Forest",
+      "count": 5
+    },
+    {
+      "name": "Goldvein Pick",
+      "count": 3
+    },
+    {
+      "name": "Good-Fortune Unicorn",
+      "count": 1
+    },
+    {
+      "name": "Guarded Heir",
+      "count": 1
+    },
+    {
+      "name": "Healer's Hawk",
+      "count": 2
+    },
+    {
+      "name": "Helpful Hunter",
+      "count": 3
+    },
+    {
+      "name": "Heraldic Banner",
+      "count": 1
+    },
+    {
+      "name": "Mischievous Pup",
+      "count": 1
+    },
+    {
+      "name": "Plains",
+      "count": 10
+    },
+    {
+      "name": "Skyknight Squire",
+      "count": 1
+    },
+    {
+      "name": "Squad Rallier",
+      "count": 1
+    },
+    {
+      "name": "Sun-Blessed Healer",
+      "count": 1
+    },
+    {
+      "name": "Vanguard Seraph",
+      "count": 2
+    }
+  ]
+}

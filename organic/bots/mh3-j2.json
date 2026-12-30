@@ -1,0 +1,10 @@
+{
+ "name": "mh3-j2",
+ "_doc": "The MH3 bot since 23 Dec (exp 298): 239's joint network with search, no opening rules.",
+ "net": "organic/runs/239-mh3-joint/J2/final.orgw",
+ "net_sha256": "d3a8a0d89bcba614a07bce8f4bfddfbab45ac6b9947b07ff4c51146c24b58d45",
+ "worlds": 64,
+ "search_settings": {
+  "mh3": {}
+ }
+}
