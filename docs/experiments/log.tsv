@@ -1,0 +1,163 @@
+exp	date	topic	verdict	result
+001	2026-12-03	baseline	diagnostic	dirac engine about 6-7x faster than gorge; adopted for training
+002	2026-12-03	training	keep	First AlphaZero-style baseline, 30k games; 59.3 ± 1.6% v no network
+004	2026-12-04	training	discard	Removing value blending from search targets: 40.5 ± 5.0% v baseline
+006	2026-12-04	training	discard	Playout-cap randomisation: 23% fewer games an hour and an early loss
+008	2026-12-04	training	discard	First search-free PPO from scratch: 34-36% v the baseline
+019	2026-12-04	network	inconclusive	Trunk width 128 v 64 from scratch: no difference
+021	2026-12-04	training	discard	Uniform weight averaging of old checkpoints: -1.8 and 0.0 points
+029	2026-12-05	outside code	diagnostic	manabot damped policy gradient learned our limited format to only about 20% v a hand-written bot at this scale
+033	2026-12-05	engine	discard	Automatic mana payment in manabot: no gain v self
+039	2026-12-05	adapter	keep	A missing land-drop mapping in an XMage adapter explained an apparent 0-4; fixed: 53.8% v 0%
+042	2026-12-05	training	discard	Continuing the AlphaZero baseline: ceiling reached at 50.7% v itself
+045	2026-12-05	search	diagnostic	400 v 100 simulations: 54.8 ± 2.1%
+048	2026-12-05	search	diagnostic	Gains continue to at least 5000 simulations (51.8 ± 2.0% over 1600)
+049	2026-12-06	engine	diagnostic	Engine bake-off: dirac 1.7 ms a random game, managym 5x slower, mtg-kernel 140x slower
+050	2026-12-06	training	keep	New search-free PPO bot: 221k games, 68.8 ± 3.0% v hand-written bot, 95.7% v random
+053	2026-12-06	training	diagnostic	Its raw network scored 71.0 ± 3.2% v the old baseline without search, 40.8% v it at 100 simulations
+055	2026-12-06	training	keep	Same recipe on 28k decks: 59.3% v its start
+056	2026-12-06	hidden cards	diagnostic	Learned guess of opponent's hand: cross-entropy 23% better than list counting
+057	2026-12-07	search	diagnostic	Clairvoyant search 50.5 ± 4.7%, fair search 41.5 ± 4.0% in the same probe
+060	2026-12-07	search	keep	Play-out search beats tree search at equal time (55.0 ± 2.4%) and the old baseline at 1 s (54.5 ± 3.3%)
+062	2026-12-07	search	discard	Root-parallel trees: 3.4x simulations a second, no gain at equal time
+069	2026-12-07	speed	keep	Go inference with tree search 3.2x faster; trainer update 1.56x
+072	2026-12-08	judge	discard	A 12x larger value-only judge was no better than the small one at equal data
+073	2026-12-08	speed	diagnostic	Neural accelerator about 4.7x one CPU core for this network
+074	2026-12-08	training	discard	Training on search targets: 45.8 and 47.2% v plain PPO control; control beat the champion 56.2 ± 2.8%
+076	2026-12-09	speed	keep	Plain training 2.9x faster by using the whole machine
+077	2026-12-09	exploiter	diagnostic	Exploiter trained only v the champion: 53.3 ± 2.7%
+080	2026-12-10	training	keep	Continued PPO; with search 51.7 ± 3.0% v champion with search (became a5)
+081	2026-12-10	LLM	diagnostic	Gemma 4 12B as player v a4: 1 win in 10 games; thinking mode similar on a few pairs
+083	2026-12-10	network	discard	Larger network: 47.8 ± 2.9% raw, 49.0 ± 4.4% with search
+089	2026-12-12	distillation	discard	Offline distillation of search: flat (49-50%) despite 18% lower validation KL; plain PPO from the same start gained about 33 Elo
+098	2026-12-12	training	inconclusive	Longer PPO: 51.9 ± 0.5% raw v a5 and still rising slowly
+099	2026-12-12	inputs	inconclusive	Own deck list as input: level; the network ignored it
+101	2026-12-12	search	diagnostic	a5's raw network recovers few of a4 search's corrections
+109	2026-12-12	analysis	diagnostic	Network recognised bad opening hands but never redrew; one card vector drove a targeting habit
+110	2026-12-12	weight editing	inconclusive	Editing 192 weights to redraw from the value signal: 50.4 ± 0.2%
+111	2026-12-12	weight editing	inconclusive	Doubling the last policy layer's weights: 52.4 ± 1.4%
+117	2026-12-12	openings	inconclusive	Learned redraw and put-back: 51.6 ± 0.5% raw; under search 51.1 ± 1.7%
+123	2026-12-13	search	discard	Lower temperature inside play-outs: raw gain, no gain in search
+124	2026-12-13	habits	diagnostic	Forcing a skipped post-combat creature: no overall effect (8000 deals)
+125	2026-12-13	search	discard	8 to 32 play-outs a candidate each about 3 points weaker than 144
+126	2026-12-13	search	keep	Early stopping agrees with full search on 99.8% of moves at 15% of play-outs
+127	2026-12-13	search	discard	Shorter play-out horizons: 44.5 to 47.8%
+128	2026-12-13	search	discard	Small play-out policy network: passed at equal play-outs (48.3 ± 1.1%), equal-time test not run
+130	2026-12-13	outside bot	diagnostic	Basilisk 3 redraws 72% of zero-land hands v our 0.003% at the time
+133	2026-12-13	crown	keep	Round robin with search: 51.9% (50.6 to 53.2) v a5 (on the leaky encoder, replayed in 161)
+144	2026-12-14	inputs	discard	Remaining-library input: no effect
+145	2026-12-14	speed	keep	Accelerators beside a full CPU: +58% network throughput
+146	2026-12-14	leaks	keep	Visibility tests added: swapping hidden cards must not change the network's input
+152	2026-12-14	speed	keep	Persistent Go match runner: peak memory 35-40% lower
+154	2026-12-14	speed	keep	C forward pass: 1.87x per network step
+158	2026-12-14	search	keep	Weight of the network's prior in search tuned: 53.5 ± 1.3%
+160	2026-12-14	engine	keep	Auto-payment had made several cards almost never castable; fixed (e.g. one from 0.1% to 94% offered)
+161	2026-12-14	crown	keep	Replay with fixed encoder: a6 51.3 ± 1.3% v a5
+162	2026-12-14	ladder	diagnostic	Raw ladder monotonic: a6 v a3 59.7%, a4 56.7%, a5 52.1%
+164	2026-12-14	training	discard	Fork training: luck-free move effect too small (2.6% of forks)
+166	2026-12-14	judge	discard	Learned referee for search's close calls: no gain over a threshold
+168	2026-12-14	variance	discard	Luck-corrected scoring cut variance only 4.7%
+170	2026-12-14	training	keep	Retrain on the corrected game: 53.4 ± 0.5% raw, 53.3 ± 1.5% with search
+173	2026-12-14	training	discard	Gumbel search self-play fell to 33-36% v start
+174	2026-12-14	hidden cards	discard	Belief head to deal search worlds: level
+175	2026-12-14	training	discard	Higher entropy and a league of past champions: no lift
+176	2026-12-14	search	discard	Whole-turn plan search: 41.9% at equal time
+178	2026-12-14	speed	diagnostic	Parallelism audit: far more cores busy after fixing defaults
+179	2026-12-14	sets	keep	MH3 added: 95.6% of deck slots playable
+181	2026-12-15	speed	diagnostic	Training step tuning limited to about 1.14x without other changes
+182	2026-12-15	network	discard	Incoming-target messages: level over two seeds
+183	2026-12-15	learning from search	discard	Networks of every size memorise search's overrules (18-22% held out)
+184	2026-12-15	learning from search	discard	Value head trained on search values barely changes search
+186	2026-12-15	search	inconclusive	Trusting search more than tuned: no gain (50.7 ± 1.3%)
+188	2026-12-15	learning from search	diagnostic	Search agrees with its own overrules 80% of the time
+189	2026-12-15	learning from search	discard	Cleaner search lessons: best arm 47.9% v start
+191	2026-12-15	search	keep	Shorter prefix saves 28% of evaluations with no loss
+194	2026-12-15	hidden cards	diagnostic	Perfect knowledge of opponent's hand: 52.9% (51.4 to 54.4)
+197	2026-12-16	network	discard	4 layers v 2: 50.3 ± 0.8%
+198	2026-12-16	learning from search	diagnostic	Recovery of search gains grows +0.8 points per doubling of data
+199	2026-12-16	ladder	keep	a7 raw v a3 62.4%, a4 60.4%, a5 55.3%, a6 52.3%
+200	2026-12-17	openings	keep	Better redraw and put-back rules: 50.8% (50.2 to 51.4) with search
+201	2026-12-17	training	inconclusive	Averaging checkpoints and shrinking the step: about +0.5 points
+202	2026-12-17	search	keep	One-step look-ahead player: +3.7 points raw, 52.3% (50.9 to 53.7) in search
+204	2026-12-17	search	discard	3 and 4 turn play-outs: no gain for 1.6-1.9x the time
+206	2026-12-17	scaling	keep	4M more games: 55.8 ± 0.3% raw v a8's network; 4M v 3M saves +4.7 Elo
+207	2026-12-18	search	discard	Keyed random draws: spread down 10%, strength level
+208	2026-12-18	network	discard	Attention across legal moves: 49.8 ± 0.7%
+209	2026-12-18	search	keep	Look-ahead anatomy: choosing greedily inside it adds 1.1 ± 0.6 points
+212	2026-12-18	search	keep	Looking at the opponent's reply: 51.3 ± 0.4% raw at 2x look time
+214	2026-12-18	crown	keep	Look-ahead inside search at equal time: 55.3% (53.5 to 57.1); became a8
+217	2026-12-19	sets	diagnostic	Card coverage: Bloomburrow 99% of slots playable; MH3 then 2% of decks
+218	2026-12-19	inputs	diagnostic	Without per-card vectors -5.8 points; without card descriptions 24% score
+219	2026-12-19	inputs	inconclusive	Per-card vector dropout; the frozen-target variant adopted for multi-set starts
+228	2026-12-20	sets	keep	MH3 training pool: 7,428 decks
+234	2026-12-20	adaptation	keep	MH3 self-play from a Foundations-era start: 74.8 ± 1.1% v zero-shot on MH3
+238	2026-12-20	search	inconclusive	Greedy imagined players with search: 48.8%
+239	2026-12-20	joint training	keep	Joint FDN+MH3 from the MH3 specialist: MH3 56.6%, FDN 53.2% v start; FDN level with the champion
+247	2026-12-20	search	inconclusive	Reply look inside search: 51.2% (50.0 to 52.4)
+248	2026-12-20	search	keep	Search on MH3 networks: 81.9 ± 2.1% v the same network raw
+250	2026-12-20	speed	diagnostic	Learner fixes 1.8x to 2.2x rows a second; newer PyTorch +20%
+252	2026-12-20	speed	keep	C forward plus caches: 2.48x per searched move
+261	2026-12-21	speed	discard	Batching value calls across play-outs: -4% on replay
+263	2026-12-21	speed	discard	Cheaper cache keys: 3.5% (bar 5%)
+264	2026-12-21	speed	discard	Rewriting the learner step in another framework or compiling it was slower
+272	2026-12-21	training	discard	Subsampled rows and a perfect-information critic: little variance reduction
+273	2026-12-21	speed	discard	Packed (ragged) learner: slower
+275	2026-12-21	judge	discard	Critic trained on search values: passed an offline gate, lost the match
+277	2026-12-21	thinking	inconclusive	Probes for a network that iterates or remembers: no case for it
+280	2026-12-21	ladder	diagnostic	a8 with search: 63.8% v a3 with search, 68.1% v the old baseline at 5000 simulations
+281	2026-12-21	rules	keep	MH3 card options checked against XMage and Forge: 732 of 742 scenarios agree, none where all three differ
+283	2026-12-21	human data	diagnostic	Networks pretrained only on human replays play very weakly (3 to 5% v a strong self-play bot)
+288	2026-12-21	search	keep	16 re-dealt worlds v 1 in the raw look-ahead: +1.3 points
+290	2026-12-21	search	diagnostic	Shared choices in a tree appear in 35-56% of play-outs but add nothing over flat search
+291	2026-12-21	search	discard	Deeper looks near the root: no change in moves chosen for about 5x the time
+294	2026-12-22	human data	diagnostic	Human-trained network matches human choices better but beats self-play nowhere
+295	2026-12-22	speed	keep	Vector forward pass: 2.0x per searched move on free cloud CPUs
+296	2026-12-22	weight editing	discard	Hand edits and narrow hunters: no overall gain
+297	2026-12-22	crown	keep	Bundle of small search gains: 50.86% (50.24 to 51.49); became a10
+298	2026-12-22	search	keep	Search on the joint MH3 network: 77.0 ± 2.3% v raw
+299	2026-12-22	rules	keep	Eight engine faults behind MH3 rules mismatches fixed
+300	2026-12-23	speed	keep	Compiled learning step on an L4: 1.55x
+301	2026-12-23	joint training	keep	More joint games: MH3 56.9 ± 0.5%, FDN 52.6 ± 0.5% v start
+302	2026-12-23	speed	keep	Encoding each decision once: 1.27x whole update
+303	2026-12-23	speed	keep	AVX-512 forward: self-play 1.2x
+305	2026-12-23	crown	keep	4M-game network with search: 54.35 ± 1.5% v a8; became a9
+306	2026-12-23	weight transfer	discard	Adding one set's training change to another network's weights breaks both sets
+310	2026-12-23	speed	keep	MH3 slow moves: 0.66x time a move
+311	2026-12-23	crown	keep	MH3 bot K2: 53.8% (51.9 to 55.8) on MH3; FDN check passed
+313	2026-12-24	openings	keep	MH3 opening rules: 51.5% (51.1 to 51.9)
+318	2026-12-24	speed	inconclusive	Self-play in-flight tuning: no gain at the default, 1.10x at 512 games (one machine only)
+323	2026-12-24	analysis	diagnostic	Losses come from many small mistakes; few large ones
+324	2026-12-24	search	discard	Searching whole attacks and blocks: 49.5 ± 0.75%
+327	2026-12-24	training	keep	Predicting the board's future as an extra target: +4.4 points at 250k games from scratch; not yet used in a long run
+329	2026-12-24	outside bots	diagnostic	a9 with search: 91.6% v the hand-written bot, 85.4% v XMage's "Mad" bot
+330	2026-12-24	search	discard	Position score refitted on search scores: under 1 point
+331	2026-12-24	speed	diagnostic	Uncoupling self-play threads: 1.12-1.18x whole update
+332	2026-12-24	speed	keep	Fewer small GPU jobs in the learner: 1.10x on L4
+334	2026-12-25	scaling	diagnostic	8M more joint games: +34.9 ± 2.5 Elo v start; 8M v 4M +13.6 ± 1.9; no plateau seen
+335	2026-12-25	speed	discard	Same speed bundle on a T4: 1.02x (processor bound)
+337	2026-12-25	engine	keep	Merged engine: 0 of 20,000 games differ; searched games about 1.35x
+338	2026-12-25	network	discard	Relation-aware attention, fresh short runs: 49.6% (range about ±2.9)
+339	2026-12-25	training	diagnostic	Learning from the most useful third of rows: 2.2x games an hour, a picked game worth 1.03 (0.58 to 1.51)
+340	2026-12-25	search	inconclusive	16x search limits (2.3x time): +1.25 points (0.27 to 2.30) on FDN
+341	2026-12-25	training	diagnostic	Averaging the last saves of the 8M run: +1.0 point
+342	2026-12-25	training	diagnostic	Positions where the outcome hangs on the move are worth about 1.34x to learn from; not trained
+343	2026-12-25	habits	diagnostic	Casting own-turn instants early does not cost games; holding them would have LOST 3 to 4 points per player per game (measured on earlier champions)
+345	2026-12-25	crown	keep	c1: 53.05 ± 1.57% average (FDN 51.6 ± 2.15, MH3 54.5 ± 2.3)
+346	2026-12-25	habits	diagnostic	No stuck habit of attacking with everything
+348	2026-12-25	exploiter	diagnostic	Exploiters did not find a planted weakness within budget; dropped
+350	2026-12-26	training	inconclusive	Helper scoring every legal move: gradient no steadier (0.93x), helper failed to learn
+355	2026-12-26	crown	keep	c2: 52.46% v c1 (MH3 54.8, FDN 50.1); MH3 still rising, FDN flat
+356	2026-12-27	exploiter	inconclusive	Two hand-made habit rivals scored under their controls; other habits not run
+357	2026-12-27	search	discard	Halving the network prior's weight in search: 49.4 ± 1.4%
+366	2026-12-27	speed	diagnostic	Sharing imagined games across 8 threads: slowest moves 0.84x as long, same move 99.9%
+367	2026-12-27	outside bots	diagnostic	c1 with search v the hand-written bot: FDN 92.8 ± 0.8, MH3 95.6 ± 0.6 (MH3 on older, incomplete deck lists)
+369	2026-12-27	speed	keep	L4 learning step with 16-bit and finer padding: 2.26x
+371	2026-12-28	habits	diagnostic	Creatures after combat: -2.8 points; all casts after combat: -8.4
+373	2026-12-28	engine	keep	Mana payment solver: FDN 49.7 ± 1.5, MH3 52.2 ± 1.8; no crashes in 1,200 games
+380	2026-12-28	hidden cards	discard	Newer opponent deck lists: no clear gain in predicting the opponent's instants; strength not measured
+383	2026-12-29	analysis	diagnostic	c1's win estimate ranks human positions less well than its own (AUC 0.75 v 0.81)
+384	2026-12-29	training	inconclusive	Larger critic that sees hidden cards: gradient no steadier
+392	2026-12-30	speed	diagnostic	Free cloud CPUs take about 3x the processor time of the development container
+393	2026-12-30	analysis	diagnostic	Win forecasts after a redraw are no further off than with seven cards
+399	2026-12-30	analysis	diagnostic	c1 v human card results on MH3: 25 cards lag, 37 lead; one clear misplay, gone in c2
+400	2026-12-30	analysis	diagnostic	Apparent loss of lead under search on FDN was an unequal comparison; on MH3 search shrinks c2's lead by about 2 points

@@ -1,0 +1,47 @@
+bot	anchor	anchor_setting	pairs	score	ci95	breakdown	exp_id
+a6 raw	a3 raw	raw, no search, held-out decks, seed 21625, opening rules: neither	2000	0.5965	0.0113		162
+a6 raw	a4 raw	raw, no search, held-out decks, seed 21625, opening rules: neither	2000	0.5667	0.0112		162
+a6 raw	a5 raw	raw, no search, held-out decks, seed 21625, opening rules: neither	2000	0.5210	0.0107		162
+a5 raw	a3 raw	raw, no search, held-out decks, seed 21625, opening rules: neither	2000	0.5750	0.0111		162
+a5 raw	a4 raw	raw, no search, held-out decks, seed 21625, opening rules: neither	2000	0.5507	0.0110		162
+a4 raw	a3 raw	raw, no search, held-out decks, seed 21625, opening rules: neither	2000	0.5317	0.0109		162
+a7 raw	a3 raw	raw, no search, held-out decks, seed 21625 (lib 173b, h2h Python), opening rules: neither	2000	0.6238	0.0113	573/1349/78	199
+a7 raw	a4 raw	raw, no search, held-out decks, seed 21625 (lib 173b, h2h Python), opening rules: neither	2000	0.6040	0.0114	520/1376/104	199
+a7 raw	a5 raw	raw, no search, held-out decks, seed 21625 (lib 173b, h2h Python), opening rules: neither	2000	0.5525	0.0107	354/1502/144	199
+a7 raw	a6 raw	raw, no search, held-out decks, seed 21625 (lib 173b, h2h Python), opening rules: neither	2000	0.5226	0.0109	293/1503/203	199
+a8 raw	a3 raw	raw, no search, held-out decks, seed 21625 (lib 214, Go seats), opening rules: new bot only (unequal)	2000	0.6298	0.0122	637/1245/118	246
+a8 raw	a4 raw	raw, no search, held-out decks, seed 21625 (lib 214, Go seats), opening rules: new bot only (unequal)	2000	0.6062	0.0123	572/1281/147	246
+a8 raw	a5 raw	raw, no search, held-out decks, seed 21625 (lib 214, Go seats), opening rules: new bot only (unequal)	2000	0.5576	0.0119	421/1387/191	246
+a8 raw	a6 raw	raw, no search, held-out decks, seed 21625 (lib 214, Go seats), opening rules: new bot only (unequal)	2000	0.5433	0.0116	372/1429/199	246
+a8 + search (cap 64, look 0.03)	a3	a3 + cheap play-out search (162 settings: 144 cap, tau 0.02, 2 turns / 40, stop z 2 eq 0.005), sealed decks seed 28001	250	0.6380	0.0368	88/143/19	280
+a8 + search (cap 64, look 0.03)	g011	g011 at 5,000 sims (dirac/search, 162 settings), sealed decks seed 28001	270	0.6815	0.0326	107/154/9	280
+a9 raw	a3 raw	raw, no search, held-out decks, seed 21625 (liborganic-239, Go seats), opening rules: new bot only (unequal)	2000	0.7035	0.0119	867/1080/53	305
+a9 raw	a4 raw	raw, no search, held-out decks, seed 21625 (liborganic-239, Go seats), opening rules: new bot only (unequal)	2000	0.6735	0.0123	784/1126/90	305
+a9 raw	a5 raw	raw, no search, held-out decks, seed 21625 (liborganic-239, Go seats), opening rules: new bot only (unequal)	2000	0.6268	0.0119	612/1283/105	305
+a9 raw	a6 raw	raw, no search, held-out decks, seed 21625 (liborganic-239, Go seats), opening rules: new bot only (unequal)	2000	0.6195	0.0119	591/1296/113	305
+a9 raw	a7 raw	raw, no search, held-out decks, seed 21625 (liborganic-239, Go seats), opening rules: new bot only (unequal)	2000	0.5910	0.0120	515/1334/151	305
+mh3-k2 raw	a3 raw	raw, no search, held-out decks, seed 21625 (joint engine, Go seats), opening rules: neither	2000	0.6462	0.0115	652/1281/67	311
+mh3-k2 raw	a4 raw	raw, no search, held-out decks, seed 21625 (joint engine, Go seats), opening rules: neither	2000	0.6290	0.0112	584/1348/68	311
+mh3-k2 raw	a5 raw	raw, no search, held-out decks, seed 21625 (joint engine, Go seats), opening rules: neither	2000	0.5813	0.0112	451/1423/126	311
+mh3-k2 raw	a6 raw	raw, no search, held-out decks, seed 21625 (joint engine, Go seats), opening rules: neither	2000	0.5605	0.0111	390/1462/148	311
+mh3-k2 raw	a7 raw	raw, no search, held-out decks, seed 21625 (joint engine, Go seats), opening rules: neither	2000	0.5376	0.0109	328/1494/178	311
+mh3-k2 raw	a9 raw	raw, no search, held-out decks, seed 21625 (joint engine, Go seats), opening rules: neither	2000	0.4657	0.0107	173/1517/310	311
+mh3-k2 raw on MH3	a7 raw	raw, no search, MH3 held-out decks, seed 21625 (joint engine, Go seats), opening rules: neither	2000	0.8233	0.0107	1304/685/11	311
+mh3-k2 raw on MH3	M2 raw	raw, no search, MH3 held-out decks, seed 21625 (joint engine, Go seats), opening rules: neither	2000	0.6330	0.0116	615/1302/83	311
+mh3-k2 raw on MH3	J2 raw	raw, no search, MH3 held-out decks, seed 21625 (joint engine, Go seats), opening rules: neither	2000	0.5645	0.0114	416/1426/158	311
+c1 raw	a3 raw	raw, no search, held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal)	2000	0.7155	0.0120	916/1030/54	345
+c1 raw	a4 raw	raw, no search, held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal)	2000	0.6965	0.0123	864/1058/78	345
+c1 raw	a5 raw	raw, no search, held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal)	2000	0.6490	0.0123	701/1194/105	345
+c1 raw	a6 raw	raw, no search, held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal)	2000	0.6375	0.0122	660/1230/110	345
+c1 raw	a7 raw	raw, no search, held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal)	2000	0.6058	0.0120	557/1309/134	345
+c1 raw	a9 raw	raw, no search, held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal)	2000	0.5420	0.0122	401/1366/233	345
+c1 raw on MH3	a7 raw	raw, no search, MH3 held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal)	2000	0.8680	0.0100	1486/500/14	345
+c1 raw on MH3	M2 raw	raw, no search, MH3 held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal)	2000	0.7143	0.0124	930/997/73	345
+c1 raw on MH3	J2 raw	raw, no search, MH3 held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal)	2000	0.6500	0.0124	710/1180/110	345
+c1 raw on MH3	K2 raw	raw, no search, MH3 held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal)	2000	0.5885	0.0126	539/1276/185	345
+c2 raw	a7 raw	raw, no search, FDN held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal)	2000	0.6012	0.0123	560/1285/155	355
+c2 raw	c1 raw	raw, no search, FDN held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal; c1 also without its keep_hand switch)	2000	0.5270	0.0116	338/1432/230	355
+c2 raw on MH3	a7 raw	raw, no search, MH3 held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal)	2000	0.8632	0.0099	1459/535/6	355
+c2 raw on MH3	c1 raw	raw, no search, MH3 held-out decks, seed 21625 (joint engine, Go seats), opening rules: new bot only (unequal; c1 also without its keep_hand switch)	2000	0.5853	0.0127	535/1271/194	355
+c2 raw	c1 raw	raw, no search, FDN held-out decks, seed 21625 (joint engine, Go seats), opening rules: both	2000	0.5078	0.0109	261/1509/230	400
+c2 raw on MH3	c1 raw	raw, no search, MH3 held-out decks, seed 21625 (joint engine, Go seats), opening rules: both	2000	0.5720	0.0123	479/1330/191	400
